@@ -33,7 +33,7 @@ export function report(error: unknown, { url, request }: RequestEvent) {
   const event = {
     platform: 'javascript',
     level: 'error',
-    tags: { runtime: 'vercel' },
+    tags: { runtime: 'worker' },
     request: {
       url: url.origin + url.pathname,
       method: request.method,

@@ -1,4 +1,4 @@
-import { filterXSS } from 'xss';
+import xss from 'xss';
 import { parse } from 'yaml';
 import { withDefaults } from '#lib/install.js';
 import { raw, site, templateUrls } from '#lib/site.js';
@@ -31,7 +31,7 @@ const templates = async (url: string): Promise<Template[]> =>
   (await (await get(url)).json()).templates;
 
 const tidy = (html: string) =>
-  filterXSS(html, {
+  xss(html, {
     whiteList: { a: ['href'], b: [], code: [], i: [], br: [] },
     stripIgnoreTag: true,
     stripIgnoreTagBody: ['script', 'style']

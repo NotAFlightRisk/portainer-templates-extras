@@ -10,6 +10,7 @@ node_modules/
 .svelte-kit/
 /build/
 /.vercel/
+/.wrangler/
 vite.config.ts.timestamp-*
 
 # Logs, editors and OS crap
