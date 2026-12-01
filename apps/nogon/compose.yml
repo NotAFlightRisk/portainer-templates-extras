@@ -1,0 +1,16 @@
+services:
+  nogon:
+    image: ghcr.io/asciimoo/nogon:latest
+    restart: unless-stopped
+    ports:
+      - "${NOGON_PORT:-4433}:4433"
+    environment:
+      NOGON_DATA_DIR: /hister/data
+      NOGON__SERVER__ADDRESS: "0.0.0.0:4433"
+      NOGON__SERVER__BASE_URL: ${NOGON_URL:?Set the address you'll open it on}
+      NOGON__APP__ACCESS_TOKEN: ${NOGON_TOKEN:?Set an access token}
+    volumes:
+      - nogon-data:/hister/data
+
+volumes:
+  nogon-data:

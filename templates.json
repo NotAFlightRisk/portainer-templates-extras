@@ -924,42 +924,6 @@
     {
       "id": 27,
       "type": 3,
-      "title": "Hister",
-      "name": "hister",
-      "description": "Search engine for your own browsing history. A browser extension sends every page you visit to it, and you search the full text of everything you've read, with previews, rules for what gets kept and an MCP server for AI tools. Source: https://github.com/asciimoo/hister",
-      "categories": [
-        "Tools",
-        "Productivity"
-      ],
-      "platform": "linux",
-      "logo": "https://raw.githubusercontent.com/asciimoo/hister/master/webui/app/static/logo.png",
-      "restart_policy": "unless-stopped",
-      "env": [
-        {
-          "name": "HISTER_TOKEN",
-          "label": "Access token (required)",
-          "description": "What you'll log in with, and what the browser extension sends. Generate one with: openssl rand -hex 32"
-        },
-        {
-          "name": "HISTER_URL",
-          "label": "Address you'll open it on (required)",
-          "description": "Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:4433"
-        },
-        {
-          "name": "HISTER_PORT",
-          "label": "Host port for the web UI",
-          "default": "4433"
-        }
-      ],
-      "note": "Set the <b>access token</b> (<code>openssl rand -hex 32</code> makes a good one) and the <b>address</b> before you deploy, since the stack won't start without both. The address has to be exactly what you type in the browser, like <code>http://192.168.1.20:4433</code>, with the same port as the host port field. Get it wrong and the page still loads, but search just says \"Cannot connect to Hister\", so fix the address and update the stack. Then open it and sign in with the token as the password. To fill it, install the Hister extension for <a href=\"https://addons.mozilla.org/en-US/firefox/addon/hister/\" target=\"_blank\">Firefox</a> or <a href=\"https://chromewebstore.google.com/detail/hister/cciilamhchpmbdnniabclekddabkifhb\" target=\"_blank\">Chrome</a> and give it the same address and token. Pages are only indexed from then on, and importing your old history is done with the <code>hister</code> command line tool. Everything, the index and settings included, lives in the <code>hister-data</code> volume. Docs: <a href=\"https://hister.org/docs\" target=\"_blank\">hister.org/docs</a>",
-      "repository": {
-        "url": "https://github.com/NotAFlightRisk/portainer-templates-extras",
-        "stackfile": "apps/hister/compose.yml"
-      }
-    },
-    {
-      "id": 28,
-      "type": 3,
       "title": "Jellystat",
       "name": "jellystat",
       "description": "Statistics for Jellyfin (and Emby): who watched what, when and on which device, with live sessions, per-library and per-user stats, play history and charts of when people actually watch. Source: https://github.com/CyferShepard/Jellystat",
@@ -1000,7 +964,7 @@
       }
     },
     {
-      "id": 29,
+      "id": 28,
       "type": 1,
       "title": "jotty·page",
       "name": "jotty",
@@ -1026,7 +990,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:1122</code> and you'll land on a setup page, where whoever gets there first creates the admin account. There are no open sign-ups after that, the admin adds everyone else from the user menu under Settings --> Admin Dashboard --> Users. Checklists and notes are plain Markdown files in the first volume, with users and sessions alongside them, and themes and custom CSS sit in the second, so everything survives updates. It runs fine over plain http. If you put it behind an HTTPS proxy, add <code>HTTPS=true</code> to the container's environment so the login cookie is marked secure. No analytics, but the server checks GitHub for new releases, which you can switch off with Notify me of new updates under Admin Dashboard --> App preferences. Docs: <a href=\"https://github.com/fccview/jotty/tree/main/howto\" target=\"_blank\">github.com/fccview/jotty</a>"
     },
     {
-      "id": 30,
+      "id": 29,
       "type": 1,
       "title": "JupyterLab",
       "name": "jupyterlab",
@@ -1050,7 +1014,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8888</code>. It asks for a token, which is in the container's logs (the link ending <code>/lab?token=...</code>). Put that token and a new password into Setup a Password underneath, and you'll log in with the password from then on - otherwise the token changes on every restart. Whoever logs in gets a terminal inside the container, so keep it off the open internet unless it's behind HTTPS. Your notebooks, settings, password and anything you <code>pip install --user</code> live in the home folder volume. A plain <code>pip install</code> goes into the image and is gone after an update. Docs: <a href=\"https://jupyter-docker-stacks.readthedocs.io\" target=\"_blank\">jupyter-docker-stacks.readthedocs.io</a>"
     },
     {
-      "id": 31,
+      "id": 30,
       "type": 1,
       "title": "Kanboard",
       "name": "kanboard",
@@ -1077,7 +1041,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8094</code> and sign in as <code>admin</code> / <code>admin</code>, then change that password straight away under My profile --&gt; Change password, as it's the same on every install. There are no open sign-ups, the admin adds users. Set Settings --&gt; Application URL to the address you use, so links in emails point to the right place. The SQLite database and attachments live in the data volume, plugins in the other. Docs: <a href=\"https://docs.kanboard.org/v1/admin/docker/\" target=\"_blank\">docs.kanboard.org</a>"
     },
     {
-      "id": 32,
+      "id": 31,
       "type": 3,
       "title": "Kaneo",
       "name": "kaneo",
@@ -1118,7 +1082,7 @@
       }
     },
     {
-      "id": 33,
+      "id": 32,
       "type": 3,
       "title": "Kener",
       "name": "kener",
@@ -1153,7 +1117,7 @@
       }
     },
     {
-      "id": 34,
+      "id": 33,
       "type": 3,
       "title": "KitchenOwl",
       "name": "kitchenowl",
@@ -1184,7 +1148,7 @@
       }
     },
     {
-      "id": 35,
+      "id": 34,
       "type": 3,
       "title": "Langflow",
       "name": "langflow",
@@ -1221,7 +1185,7 @@
       }
     },
     {
-      "id": 36,
+      "id": 35,
       "type": 3,
       "title": "LibreTranslate",
       "name": "libretranslate",
@@ -1253,7 +1217,7 @@
       }
     },
     {
-      "id": 37,
+      "id": 36,
       "type": 3,
       "title": "LinkAce",
       "name": "linkace",
@@ -1289,7 +1253,7 @@
       }
     },
     {
-      "id": 38,
+      "id": 37,
       "type": 3,
       "title": "Livebook",
       "name": "livebook",
@@ -1325,7 +1289,7 @@
       }
     },
     {
-      "id": 39,
+      "id": 38,
       "type": 1,
       "title": "LubeLogger",
       "name": "lubelogger",
@@ -1360,7 +1324,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8180</code>. There's no login out of the box, so anyone who can reach it can see and change everything until you turn one on under Settings --&gt; Admin --&gt; Enable Authentication, which sets up the root account. Vehicles, records, uploaded receipts and settings live in the first volume, and the second keeps everyone logged in across updates. The server checks GitHub for new versions and its sponsor list. Docs: <a href=\"https://docs.lubelogger.com\" target=\"_blank\">docs.lubelogger.com</a>"
     },
     {
-      "id": 40,
+      "id": 39,
       "type": 1,
       "title": "Maintainerr",
       "name": "maintainerr",
@@ -1391,7 +1355,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:6246</code> and pick your media server, then add Sonarr, Radarr and Seerr under Services if you use them. There's no login at all, so anyone who can reach it can change your rules and delete your media - keep it on your own network, or behind a proxy that asks for a password. Each rule's collection waits out a grace period (30 days unless you change it) before anything's deleted, so you can check what it caught first. The database and logs live in the <code>/opt/data</code> volume. It sends an anonymous usage report once a week, on until you switch it off under Settings --&gt; About --&gt; Telemetry. Docs: <a href=\"https://docs.maintainerr.info\" target=\"_blank\">docs.maintainerr.info</a>"
     },
     {
-      "id": 41,
+      "id": 40,
       "type": 3,
       "title": "marimo",
       "name": "marimo",
@@ -1427,7 +1391,7 @@
       }
     },
     {
-      "id": 42,
+      "id": 41,
       "type": 3,
       "title": "Mathesar",
       "name": "mathesar",
@@ -1458,7 +1422,7 @@
       }
     },
     {
-      "id": 43,
+      "id": 42,
       "type": 1,
       "title": "Mermaid Live Editor",
       "name": "mermaid-live-editor",
@@ -1477,7 +1441,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8980</code>. There's no login and nothing to back up on the server, since your diagram and its history are kept in your browser's own storage, so another browser or a cleared cache starts empty. Share puts the whole diagram in the link, and Actions --&gt; PNG or SVG downloads it straight from your browser. The pink banner, Save diagram, Edit visually and Contact sales all belong to Mermaid Chart, the makers' paid service, and the two save buttons send your diagram there when clicked, as do the mermaid.ink and Kroki links under Actions. Otherwise the only outside request is the Config tab fetching its schema from mermaid.js.org. Docs: <a href=\"https://mermaid.js.org/intro/\" target=\"_blank\">mermaid.js.org</a>"
     },
     {
-      "id": 44,
+      "id": 43,
       "type": 3,
       "title": "MyIP",
       "name": "myip",
@@ -1508,7 +1472,7 @@
       }
     },
     {
-      "id": 45,
+      "id": 44,
       "type": 3,
       "title": "NocoBase",
       "name": "nocobase",
@@ -1541,6 +1505,42 @@
       "repository": {
         "url": "https://github.com/NotAFlightRisk/portainer-templates-extras",
         "stackfile": "apps/nocobase/compose.yml"
+      }
+    },
+    {
+      "id": 45,
+      "type": 3,
+      "title": "Nogon",
+      "name": "nogon",
+      "description": "Search engine for your own browsing history, formerly Hister. A browser extension sends every page you visit to it, and you search the full text of everything you've read, with previews, rules for what gets kept and an MCP server for AI tools. Source: https://github.com/asciimoo/nogon",
+      "categories": [
+        "Tools",
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/asciimoo/nogon/master/webui/app/static/logo.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "NOGON_TOKEN",
+          "label": "Access token (required)",
+          "description": "What you'll log in with, and what the browser extension sends. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "NOGON_URL",
+          "label": "Address you'll open it on (required)",
+          "description": "Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:4433"
+        },
+        {
+          "name": "NOGON_PORT",
+          "label": "Host port for the web UI",
+          "default": "4433"
+        }
+      ],
+      "note": "Set the <b>access token</b> (<code>openssl rand -hex 32</code> makes a good one) and the <b>address</b> before you deploy, since the stack won't start without both. The address has to be exactly what you type in the browser, like <code>http://192.168.1.20:4433</code>, with the same port as the host port field. Get it wrong and the page still loads, but search just says \"Cannot connect to Nogon\", so fix the address and update the stack. Then open it and sign in with the token as the password. To fill it, install the Nogon extension for <a href=\"https://addons.mozilla.org/en-US/firefox/addon/nogon/\" target=\"_blank\">Firefox</a> or <a href=\"https://chromewebstore.google.com/detail/nogon/cciilamhchpmbdnniabclekddabkifhb\" target=\"_blank\">Chrome</a> and give it the same address and token. Pages are only indexed from then on, and importing your old history is done with the <code>nogon import browser</code> command. Everything, the index and settings included, lives in the <code>nogon-data</code> volume. Docs: <a href=\"https://nogon.eu/docs\" target=\"_blank\">nogon.eu/docs</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/portainer-templates-extras",
+        "stackfile": "apps/nogon/compose.yml"
       }
     },
     {
