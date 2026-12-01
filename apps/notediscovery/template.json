@@ -1,0 +1,27 @@
+{
+  "title": "NoteDiscovery",
+  "name": "notediscovery",
+  "description": "Markdown notes app that keeps everything as plain files in folders. Full-text search, wiki-style links with backlinks and a graph view, tags, templates, drawings, Mermaid and maths, themes, and read-only share links for single notes. Source: https://github.com/gamosoft/NoteDiscovery",
+  "categories": ["Productivity", "Documents"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/gamosoft/NoteDiscovery/main/frontend/logo.svg",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "NOTEDISCOVERY_PASSWORD",
+      "label": "Password (required)",
+      "description": "What you'll log in with. Anything long and hard to guess, or generate one with: openssl rand -hex 16"
+    },
+    {
+      "name": "NOTEDISCOVERY_SECRET_KEY",
+      "label": "Session secret (required)",
+      "description": "Signs the login cookie, so keep it secret and don't change it or everyone's logged out. Generate one with: openssl rand -hex 32"
+    },
+    {
+      "name": "NOTEDISCOVERY_PORT",
+      "label": "Host port for the web UI",
+      "default": "8020"
+    }
+  ],
+  "note": "Set the <b>password</b> and the <b>session secret</b> before you deploy, since the stack won't start without both (<code>openssl rand -hex 32</code> makes a good secret). Then open <code>http://&lt;your-host&gt;:8020</code> (or whichever port you picked) and log in with the password. There's one password and no user accounts, so anyone you give it to sees all the same notes. Notes are plain markdown files in the <code>notediscovery-data</code> volume, with uploads in an <code>_attachments</code> folder beside each note and note templates in <code>_templates</code>. Settings --&gt; Your notes --&gt; Download gets the lot as a zip. The share button on a note makes a link that lets anyone who has it read that one note without logging in. To change the password, change it on the form and update the stack. Put it behind HTTPS before it goes anywhere near the internet, since the password is sent as plain text otherwise. Docs: <a href=\"https://github.com/gamosoft/NoteDiscovery/tree/main/documentation\" target=\"_blank\">github.com/gamosoft/NoteDiscovery</a>"
+}
