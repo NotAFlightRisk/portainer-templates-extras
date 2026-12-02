@@ -1,0 +1,40 @@
+services:
+  open-notebook:
+    image: lfnovo/open_notebook:v1-latest
+    restart: unless-stopped
+    ports:
+      - "${OPEN_NOTEBOOK_PORT:-8502}:8502"
+    environment:
+      API_URL: /api
+      OPEN_NOTEBOOK_PASSWORD: ${OPEN_NOTEBOOK_PASSWORD:?Set a login password}
+      OPEN_NOTEBOOK_ENCRYPTION_KEY: ${OPEN_NOTEBOOK_ENCRYPTION_KEY:?Set an encryption key}
+      SURREAL_URL: ws://surrealdb:8000/rpc
+      SURREAL_USER: root
+      SURREAL_PASSWORD: ${OPEN_NOTEBOOK_DB_PASSWORD:?Set a database password}
+      SURREAL_NAMESPACE: open_notebook
+      SURREAL_DATABASE: open_notebook
+    volumes:
+      - open-notebook-data:/app/data
+    depends_on:
+      surrealdb:
+        condition: service_healthy
+
+  surrealdb:
+    image: surrealdb/surrealdb:v2
+    restart: unless-stopped
+    user: root
+    command: ["start", "--log", "info", "rocksdb:/data/database.db"]
+    environment:
+      SURREAL_USER: root
+      SURREAL_PASS: ${OPEN_NOTEBOOK_DB_PASSWORD:?Set a database password}
+    volumes:
+      - surrealdb-data:/data
+    healthcheck:
+      test: ["CMD", "/surreal", "is-ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  open-notebook-data:
+  surrealdb-data:
