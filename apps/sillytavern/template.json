@@ -1,0 +1,27 @@
+{
+  "title": "SillyTavern",
+  "name": "sillytavern",
+  "description": "Chat frontend for LLMs, built for character roleplay and long-running stories: character cards, group chats, lorebooks, prompt presets and extensions, with OpenAI, Claude, Gemini, OpenRouter, Ollama, KoboldCpp and plenty more as the backend. Source: https://github.com/SillyTavern/SillyTavern",
+  "categories": ["AI"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/SillyTavern/SillyTavern/release/public/img/apple-icon-512x512.png",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "SILLYTAVERN_PASSWORD",
+      "label": "Password (required)",
+      "description": "What your browser will ask for when you open it. Generate one with: openssl rand -hex 16"
+    },
+    {
+      "name": "SILLYTAVERN_USERNAME",
+      "label": "Username",
+      "default": "user"
+    },
+    {
+      "name": "SILLYTAVERN_PORT",
+      "label": "Host port for the web UI",
+      "default": "8030"
+    }
+  ],
+  "note": "Set a <b>password</b> before you deploy, since the stack won't start without one. Then open <code>http://&lt;your-host&gt;:8030</code> (or whichever port you picked), and your browser will pop up a login box for the username and password. It does nothing until it's connected to a model: click the plug icon at the top (API Connections), pick Chat Completion for OpenAI, Claude, Gemini or OpenRouter, or Text Completion for something like KoboldCpp or Ollama, and paste in the key or the address. A model on your own machine needs its LAN address, like <code>http://192.168.1.20:11434</code>, since <code>localhost</code> is the container itself. API keys are saved on the server in plain text. Characters, chats, settings and backups live in the <code>sillytavern-data</code> volume, extensions installed for everyone in <code>sillytavern-extensions</code>, and <code>config.yaml</code> in <code>sillytavern-config</code>, though the login set here always wins over that file. To change the password, change it on the form and update the stack. Put it behind HTTPS before it goes anywhere near the internet, since basic auth sends the password with every request. Docs: <a href=\"https://docs.sillytavern.app\" target=\"_blank\">docs.sillytavern.app</a>"
+}
