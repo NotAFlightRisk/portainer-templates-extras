@@ -15,6 +15,11 @@ type ComposePort =
 const freshFor = 10 * 60_000;
 let cached: { at: number; catalogue: Promise<Catalogue> } | undefined;
 
+/** Cloudflare keeps GitHub's good answers too, so each new Worker doesn't go asking again */
+const cfCache = {
+  cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': freshFor / 1000, '400-599': -1 } }
+};
+
 /** Vercel's edge keeps a page for an hour, so a new template shows up without a deploy */
 export const edgeCache = { 'cache-control': 'public, s-maxage=3600' };
 
@@ -22,7 +27,7 @@ export const edgeCache = { 'cache-control': 'public, s-maxage=3600' };
 const squash = (title: string) => title.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 async function get(url: string) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(8_000) });
+  const res = await fetch(url, { signal: AbortSignal.timeout(8_000), ...cfCache });
   if (!res.ok) throw new Error(`${url} answered ${res.status}`);
   return res;
 }
