@@ -4,7 +4,7 @@
   "description": "File toolkit with over 200 tools for images, PDFs, video, audio and data files, like compressing, converting, OCR, background removal and transcription, with saved pipelines and a REST API. Source: https://github.com/snapotter-hq/SnapOtter",
   "categories": ["Tools", "Documents", "Media"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/snapotter-hq/SnapOtter/main/apps/web/public/logo-512.png",
+  "logo": "https://raw.githubusercontent.com/snapotter-hq/SnapOtter/main/apps/web/public/logo.png",
   "restart_policy": "unless-stopped",
   "env": [
     {

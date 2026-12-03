@@ -4,7 +4,7 @@
   "description": "Personal finance app for logging what you spend and earn across accounts and currencies, with receipt photos, scheduled transactions and charts. Imports bank statement files, GnuCash and Firefly III, and installs on a phone like an app. Source: https://github.com/mayswind/ezbookkeeping",
   "categories": ["Finance"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/mayswind/ezbookkeeping/main/public/img/ezbookkeeping-512.png",
+  "logo": "https://raw.githubusercontent.com/mayswind/ezbookkeeping/main/public/touchicon.png",
   "restart_policy": "unless-stopped",
   "env": [
     {

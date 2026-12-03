@@ -4,7 +4,7 @@
   "description": "Chore and task tracker for households, with natural-language scheduling, assignee rotation, subtasks, points and rewards, labels, NFC tags and a calendar feed. Source: https://github.com/donetick/donetick",
   "categories": ["Productivity", "Home Automation"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/donetick/donetick/develop/assets/logo.svg",
+  "logo": "https://raw.githubusercontent.com/donetick/donetick/develop/assets/icon.png",
   "image": "donetick/donetick:latest",
   "restart_policy": "unless-stopped",
   "ports": ["2021:2021/tcp"],

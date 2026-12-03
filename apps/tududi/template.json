@@ -4,7 +4,7 @@
   "description": "Task manager for organising your life into areas, projects and tasks, with notes, tags, recurring tasks, Today and Upcoming views, and CalDAV sync with your other apps. Source: https://github.com/chrisvel/tududi",
   "categories": ["Productivity", "Project Management"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/chrisvel/tududi/main/public/icon-logo.png",
+  "logo": "https://raw.githubusercontent.com/chrisvel/tududi/main/public/apple-touch-icon.png",
   "restart_policy": "unless-stopped",
   "env": [
     {

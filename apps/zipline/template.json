@@ -15,7 +15,7 @@
     {
       "name": "ZIPLINE_DB_PASSWORD",
       "label": "Database password (required)",
-      "description": "Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or Zipline can't reach its database."
+      "description": "Letters and numbers only, since it goes into a database URL. Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or Zipline can't reach its database."
     },
     {
       "name": "ZIPLINE_PORT",
