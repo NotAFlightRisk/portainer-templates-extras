@@ -32,6 +32,18 @@ class StackImagesTest(unittest.TestCase):
         self.assertIn("chrisvel/tududi:latest", online.stack_images("tududi"))
 
 
+class LogoTest(unittest.TestCase):
+    def problems(self, kind, size):
+        answer = ({"Content-Type": kind}, b"x" * size)
+        with mock.patch.object(online, "fetch", return_value=answer):
+            return online.logo_problems("https://example.com/logo.png")
+
+    def test_big_logos_warn_and_pages_fail(self):
+        self.assertEqual(self.problems("image/png", online.LOGO_BYTES), ([], []))
+        self.assertEqual(len(self.problems("image/png", 60_000)[1]), 1)
+        self.assertEqual(len(self.problems("text/html", 100)[0]), 1)
+
+
 class MainListTest(unittest.TestCase):
     def test_suffixes_are_ignored_and_our_own_copies_are_skipped(self):
         main_list = {

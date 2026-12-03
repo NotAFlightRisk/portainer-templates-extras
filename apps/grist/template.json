@@ -4,7 +4,7 @@
   "description": "Spreadsheet that works like a database, with typed columns, Python formulas, linked tables, charts and forms. Source: https://github.com/gristlabs/grist-core",
   "categories": ["Database", "Productivity"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/gristlabs/grist-core/main/static/icons/grist.png",
+  "logo": "https://raw.githubusercontent.com/gristlabs/grist-core/main/static/icons/favicon.png",
   "restart_policy": "unless-stopped",
   "env": [
     {

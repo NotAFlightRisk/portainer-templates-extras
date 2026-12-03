@@ -4,7 +4,7 @@
   "description": "Coding time tracker that works with the WakaTime editor plugins. Point them at your own server and get stats per project, language, editor and machine, plus badges you can put in a README. Source: https://github.com/muety/wakapi",
   "categories": ["Development", "Analytics"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/muety/wakapi/master/static/assets/images/icon-512x512.png",
+  "logo": "https://raw.githubusercontent.com/muety/wakapi/master/static/assets/images/icon-192x192.png",
   "restart_policy": "unless-stopped",
   "env": [
     {

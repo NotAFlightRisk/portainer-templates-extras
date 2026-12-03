@@ -4,7 +4,7 @@
   "description": "Database manager in the browser for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, MongoDB, Redis and more: browse and edit tables, write queries, compare schemas, draw diagrams and import or export data. Source: https://github.com/dbgate/dbgate",
   "categories": ["Database", "Development", "Tools"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/dbgate/dbgate/master/packages/web/public/logo512.png",
+  "logo": "https://raw.githubusercontent.com/dbgate/dbgate/master/app/icons/128x128.png",
   "restart_policy": "unless-stopped",
   "env": [
     {

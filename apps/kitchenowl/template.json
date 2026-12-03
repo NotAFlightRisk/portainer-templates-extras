@@ -4,7 +4,7 @@
   "description": "Grocery list and recipe manager for households, with shopping lists that sync live between everyone, recipes you can add to the list in one go, a meal planner and shared expenses. Source: https://github.com/TomBursch/kitchenowl",
   "categories": ["Productivity", "Finance"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/TomBursch/kitchenowl/main/kitchenowl/assets/icon/icon-rounded.png",
+  "logo": "https://raw.githubusercontent.com/TomBursch/kitchenowl/main/kitchenowl/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png",
   "restart_policy": "unless-stopped",
   "env": [
     {

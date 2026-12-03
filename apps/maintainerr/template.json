@@ -4,7 +4,7 @@
   "description": "Library tidier for Plex, Jellyfin and Emby. You write rules like \"nobody's watched it in six months\", it gathers what matches into a leaving-soon collection, then has Sonarr and Radarr delete it once the grace period's up. Source: https://github.com/Maintainerr/Maintainerr",
   "categories": ["Media"],
   "platform": "linux",
-  "logo": "https://raw.githubusercontent.com/Maintainerr/Maintainerr/development/apps/ui/public/logo_icon.svg",
+  "logo": "https://raw.githubusercontent.com/Maintainerr/Maintainerr/development/apps/ui/public/logo.png",
   "image": "ghcr.io/maintainerr/maintainerr:3",
   "restart_policy": "unless-stopped",
   "ports": ["6246:6246/tcp"],

@@ -11,6 +11,7 @@ import yaml
 from build import APPS, REPO_URL, build, report, title_key
 
 MAIN_LIST = "https://portainer-templates.as93.net/templates.json"
+LOGO_BYTES = 50_000
 TYPE_SUFFIX = re.compile(r"\s*\((container|stack|swarm|edge)\)$", re.IGNORECASE)
 MANIFESTS = ", ".join(
     f"application/vnd.{kind}"
@@ -23,12 +24,12 @@ MANIFESTS = ", ".join(
 )
 
 
-def fetch(url, headers=None, body=True):
+def fetch(url, headers=None):
     request = urllib.request.Request(
         url, headers={"User-Agent": "curl/8", **(headers or {})}
     )
     with urllib.request.urlopen(request, timeout=30) as response:
-        return response.headers, response.read() if body else b""
+        return response.headers, response.read()
 
 
 def split_image(image):
@@ -103,12 +104,17 @@ def image_problems(image):
 
 
 def logo_problems(url):
+    """(errors, warnings) for one logo: it has to be an image, and small enough for a 56px tile"""
     try:
-        headers, _ = fetch(url, body=False)
+        headers, body = fetch(url)
     except (HTTPError, URLError) as err:
-        return [f"logo {url} failed ({err})"]
+        return [f"logo {url} failed ({err})"], []
     kind = headers.get("Content-Type", "")
-    return [] if kind.startswith("image/") else [f"logo {url} is {kind}, not an image"]
+    if not kind.startswith("image/"):
+        return [f"logo {url} is {kind}, not an image"], []
+    return [], [] if len(body) <= LOGO_BYTES else [
+        f"logo is {len(body) // 1000} KB, so look for a smaller one upstream"
+    ]
 
 
 def main_list_titles():
@@ -134,7 +140,7 @@ def main():
     errors = warnings = 0
     for template in output["templates"]:
         slug = template["name"]
-        found, noted = logo_problems(template["logo"]), []
+        found, noted = logo_problems(template["logo"])
         if title_key(template["title"]) in theirs:
             found.append(
                 f"{template['title']} is already in the main list, so ours would be dropped"
