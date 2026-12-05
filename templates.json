@@ -2284,7 +2284,7 @@
         "Productivity"
       ],
       "platform": "linux",
-      "logo": "https://raw.githubusercontent.com/CodeWithCJ/SparkyFitness/main/SparkyFitnessMobile/assets/images/logo.png",
+      "logo": "https://raw.githubusercontent.com/CodeWithCJ/SparkyFitness/main/custom_components/sparkyfitness/brand/icon.png",
       "restart_policy": "unless-stopped",
       "env": [
         {
