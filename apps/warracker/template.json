@@ -1,0 +1,22 @@
+{
+  "title": "Warracker",
+  "name": "warracker",
+  "description": "Warranty tracker for keeping receipts, manuals and serial numbers with each thing you've bought, and seeing what's about to run out, with reminders through Apprise or email and sharing between users. Source: https://github.com/sassanix/Warracker",
+  "categories": ["Productivity"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/sassanix/Warracker/main/frontend/img/favicon-512x512.png",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "WARRACKER_DB_PASSWORD",
+      "label": "Database password (required)",
+      "description": "Only used between Warracker and its database, and the database keeps the first one, so don't change it later. Generate one with: openssl rand -hex 32"
+    },
+    {
+      "name": "WARRACKER_PORT",
+      "label": "Host port for the web UI",
+      "default": "8005"
+    }
+  ],
+  "note": "Set the <b>database password</b> before you deploy, since the stack won't start without it (<code>openssl rand -hex 32</code> makes a good one). Then open <code>http://&lt;your-host&gt;:8005</code> (or whichever port you picked) and register, and the first account becomes the admin. It can show a 502 for the first minute while the backend starts. Sign-ups stay open to anyone who can reach it until the admin switches off Registration Enabled under Settings --&gt; Site Settings. Warranties live in the <code>warracker-db</code> volume, and receipts, manuals and photos in <code>warracker-uploads</code>, along with the login secret it makes on first start. Reminders can go to Discord, Telegram and the like through Apprise, which the admin sets up in the settings, while email reminders need SMTP settings that this template leaves out. No analytics, and the only thing it fetches from elsewhere is the About page checking GitHub for new versions. Docs: <a href=\"https://github.com/sassanix/Warracker\" target=\"_blank\">github.com/sassanix/Warracker</a>"
+}
