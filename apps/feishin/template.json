@@ -1,0 +1,21 @@
+{
+  "title": "Feishin",
+  "name": "feishin",
+  "description": "Music player for a Navidrome, Jellyfin or OpenSubsonic server, with a modern library browser, a full-screen player, lyrics, scrobbling and a smart playlist editor for Navidrome, all in the browser. Source: https://github.com/jeffvli/feishin",
+  "categories": ["Music", "Media"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/jeffvli/feishin/development/assets/icons/256x256.png",
+  "image": "ghcr.io/jeffvli/feishin:1",
+  "restart_policy": "unless-stopped",
+  "ports": ["9190:9180/tcp"],
+  "env": [
+    {
+      "name": "ANALYTICS_DISABLED",
+      "label": "Analytics off",
+      "description": "Keeps Feishin's Umami analytics script out of the page, so leave it as it is.",
+      "default": "true",
+      "preset": true
+    }
+  ],
+  "note": "Open <code>http://&lt;your-host&gt;:9190</code>, pick Navidrome, Jellyfin or OpenSubsonic, type your music server's address the way your browser reaches it (like <code>http://192.168.1.10:4533</code>), then sign in with your account on that server. Feishin is only the player, so there's nothing to back up here: your servers and settings are saved in the browser, and the music streams straight from your server to it. Open Feishin over https and the server has to be https as well, or the browser blocks it. To set the server for everyone, so they only type a username and password, add <code>SERVER_TYPE</code> (navidrome, jellyfin or subsonic), <code>SERVER_URL</code> and <code>SERVER_LOCK=true</code> to the container's environment. The page checks GitHub for new Feishin releases. Docs: <a href=\"https://github.com/jeffvli/feishin#web-and-docker\" target=\"_blank\">github.com/jeffvli/feishin</a>"
+}
