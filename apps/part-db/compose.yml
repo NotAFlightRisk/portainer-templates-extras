@@ -1,0 +1,20 @@
+services:
+  part-db:
+    image: jbtronics/part-db1:latest
+    restart: unless-stopped
+    ports:
+      - "${PARTDB_PORT:-8280}:80"
+    environment:
+      DATABASE_URL: sqlite:///%kernel.project_dir%/var/db/app.db
+      APP_SECRET: ${PARTDB_SECRET:?Set a secret}
+      INITIAL_ADMIN_PW: ${PARTDB_ADMIN_PASSWORD:?Set an admin password}
+      DB_AUTOMIGRATE: "true"
+    volumes:
+      - part-db-db:/var/www/html/var/db
+      - part-db-media:/var/www/html/public/media
+      - part-db-uploads:/var/www/html/uploads
+
+volumes:
+  part-db-db:
+  part-db-media:
+  part-db-uploads:
