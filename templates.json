@@ -2757,6 +2757,30 @@
     },
     {
       "id": 83,
+      "type": 1,
+      "title": "Watcharr",
+      "name": "watcharr",
+      "description": "Watched list for movies, TV shows and anime, where you mark what you've watched, are watching or plan to watch, rate it, follow friends, and bring your history over from Trakt, IMDb, MyAnimeList, Ryot and a few others. Source: https://github.com/sbondCo/Watcharr",
+      "categories": [
+        "Media",
+        "Video"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/sbondCo/Watcharr/dev/static/logo-sqre.png",
+      "image": "ghcr.io/sbondco/watcharr:latest",
+      "restart_policy": "unless-stopped",
+      "ports": [
+        "3080:3080/tcp"
+      ],
+      "volumes": [
+        {
+          "container": "/data"
+        }
+      ],
+      "note": "Open <code>http://&lt;your-host&gt;:3080</code> and whoever gets there first creates the admin account. Sign-ups stay open after that, so anyone who can reach it can make their own account, until the admin switches off Signup in the face menu at the top right --&gt; Server. Lists, ratings, the server settings and cached posters all live in the <code>/data</code> volume. Movie and show details come from TMDB through the server, with a key that's built in, and games need a Twitch app's credentials (for IGDB) adding on that same Server page. Docs: <a href=\"https://watcharr.app/docs\" target=\"_blank\">watcharr.app/docs</a>"
+    },
+    {
+      "id": 84,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -2793,7 +2817,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -2844,7 +2868,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
