@@ -1,0 +1,27 @@
+{
+  "title": "Part-DB",
+  "name": "part-db",
+  "description": "Inventory for electronic parts, where you keep track of what's in which drawer, with datasheets, footprints, suppliers and prices for each part, projects and their bills of materials, and labels with QR codes for your boxes. Source: https://github.com/Part-DB/Part-DB-server",
+  "categories": ["Productivity"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/Part-DB/Part-DB-server/master/public/icon/android-chrome-384x384.png",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "PARTDB_SECRET",
+      "label": "App secret (required)",
+      "description": "Signs logins and forms, so keep it secret. Generate one with: openssl rand -hex 16"
+    },
+    {
+      "name": "PARTDB_ADMIN_PASSWORD",
+      "label": "Admin password (required)",
+      "description": "The password for the admin user, only read on the very first start. Leave out any $ signs, as Portainer reads them as variables. Generate one with: openssl rand -hex 12"
+    },
+    {
+      "name": "PARTDB_PORT",
+      "label": "Host port for the web UI",
+      "default": "8280"
+    }
+  ],
+  "note": "Set the <b>app secret</b> and <b>admin password</b> before you deploy, since the stack won't start without them. The first start sets up the database, which takes a minute. Then open <code>http://&lt;your-host&gt;:8280</code> (or whichever port you picked) and log in as <code>admin</code> with that password, and it'll ask you to pick a new one straight away. The password field is only read on that first start, so changing it later does nothing. There are no open sign-ups, and the admin adds everyone else from the sidebar under Tools --&gt; System --&gt; Users. Parts live in a SQLite database in the <code>part-db-db</code> volume, with uploaded files in <code>part-db-media</code> and <code>part-db-uploads</code>, and the database gets backed up into the uploads volume before each update changes it. Docs: <a href=\"https://docs.part-db.de/\" target=\"_blank\">docs.part-db.de</a>"
+}
