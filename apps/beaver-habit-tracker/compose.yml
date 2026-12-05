@@ -1,0 +1,16 @@
+services:
+  beaver-habit-tracker:
+    image: daya0576/beaverhabits:latest
+    restart: unless-stopped
+    user: root
+    ports:
+      - "${BEAVER_PORT:-8190}:8080"
+    environment:
+      JWT_SECRET: ${BEAVER_SECRET:?Set a secret}
+      NICEGUI_STORAGE_SECRET: ${BEAVER_SECRET:?Set a secret}
+      MAX_USER_COUNT: ${BEAVER_MAX_USERS:--1}
+    volumes:
+      - beaver-habit-tracker-data:/app/.user
+
+volumes:
+  beaver-habit-tracker-data:

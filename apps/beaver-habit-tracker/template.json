@@ -1,0 +1,22 @@
+{
+  "title": "Beaver Habit Tracker",
+  "name": "beaver-habit-tracker",
+  "description": "Habit tracker without goals or targets, where you just tick off each day and see the streaks, a heatmap per habit, notes on any day, and an API for ticking things off from elsewhere. Source: https://github.com/daya0576/beaverhabits",
+  "categories": ["Productivity"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/daya0576/beaverhabits/main/statics/images/apple-touch-icon-v4.png",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "BEAVER_SECRET",
+      "label": "Login secret (required)",
+      "description": "Signs everyone's logins, so keep it secret and don't change it or everyone's logged out. Generate one with: openssl rand -hex 32"
+    },
+    {
+      "name": "BEAVER_PORT",
+      "label": "Host port for the web UI",
+      "default": "8190"
+    }
+  ],
+  "note": "Set the <b>login secret</b> before you deploy, since the stack won't start without it (<code>openssl rand -hex 32</code> makes a good one). Then open <code>http://&lt;your-host&gt;:8190</code> (or whichever port you picked) and register with an email and password. Sign-ups stay open to anyone who can reach it, and each account gets its own habits. Once everyone who needs one has an account, add <code>BEAVER_MAX_USERS</code> to the stack's environment variables with the number of accounts there are now, and update the stack, which closes registration. Habits live in a SQLite database in the <code>beaver-habit-tracker-data</code> volume, and the menu --&gt; Tools --&gt; Export saves them as JSON. Put it behind HTTPS before it goes anywhere near the internet. Docs: <a href=\"https://github.com/daya0576/beaverhabits/wiki\" target=\"_blank\">github.com/daya0576/beaverhabits/wiki</a>"
+}
