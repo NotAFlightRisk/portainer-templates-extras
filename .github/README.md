@@ -104,11 +104,15 @@
 
 ## Usage
 
-In Portainer, head to Settings --> App Templates, paste this in as the URL, and save:
+The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Portainer only takes one templates URL, and swapping it for ours means swapping hundreds of apps for these few.
+
+Ours is for when you only want these, or want the newest ones before the main list picks them up. In Portainer, head to Settings --> App Templates, paste this in as the URL, and save:
 
 ```
 https://raw.githubusercontent.com/NotAFlightRisk/portainer-templates-extras/main/templates.json
 ```
+
+Or browse them on the [website](https://portainer-templates-extras.peng.ly), which has install steps for each app.
 
 ---
 
