@@ -25,7 +25,9 @@ STACK_KEYS_FOR_COMPOSE = {"image", "ports", "volumes"}
 HOST_ACCESS = {"privileged", "devices", "cap_add"}
 HOST_NAMESPACES = ("network_mode", "pid", "ipc")
 DOCKER_SOCKET = "/var/run/docker.sock"
-SECRET_NAME = re.compile(r"PASSW(OR)?D|SECRET|TOKEN|(^|_)KEY$", re.IGNORECASE)
+SECRET_NAME = re.compile(
+    r"PASSW(OR)?D|SECRET|TOKEN|AUTH_CODE|(^|_)(KEY|PASS)$", re.IGNORECASE
+)
 NAME = r"[A-Za-z_][A-Za-z0-9_]*"
 COMPOSE_VAR = re.compile(rf"(?<!\$)\$(?:\{{({NAME})(?:(:?[-?+])([^}}]*))?\}}|({NAME}))")
 
@@ -81,7 +83,7 @@ def env_problems(env):
             and sum(o.get("default") is True for o in var["select"]) != 1
         ):
             found.append(f"env {name} needs exactly one select option marked default")
-        if SECRET_NAME.search(name) and var.get("default"):
+        if SECRET_NAME.search(name) and env_default(var):
             found.append(f"env {name} looks like a secret, so it can't have a default")
     return found
 
@@ -130,6 +132,24 @@ def service_problems(name, service):
     return found
 
 
+def strings(node):
+    """Every string in a parsed compose file, so a variable in a comment doesn't count"""
+    if isinstance(node, dict):
+        return [text for value in node.values() for text in strings(value)]
+    if isinstance(node, list):
+        return [text for item in node for text in strings(item)]
+    return [node] if isinstance(node, str) else []
+
+
+def compose_vars(compose):
+    """(name, operator, value) for every variable a parsed compose file uses"""
+    return [
+        (braced or bare, op, value)
+        for text in strings(compose)
+        for braced, op, value, bare in COMPOSE_VAR.findall(text)
+    ]
+
+
 def compose_problems(text, env):
     """Things that make a stack fail in Portainer, fail quietly, or reach into the host"""
     compose = yaml.safe_load(text)
@@ -141,11 +161,14 @@ def compose_problems(text, env):
         found += service_problems(name, service)
     defaults = {var["name"]: env_default(var) for var in env}
     used = set()
-    for braced, op, value, bare in COMPOSE_VAR.findall(text):
-        name = braced or bare
+    for name, op, value in compose_vars(compose):
         used.add(name)
         if name not in defaults and op not in ("-", ":-", "+", ":+"):
             found.append(f"needs ${{{name}}} but the template has no env for it")
+        if name in defaults and op in ("-", "?", "+"):
+            found.append(
+                f"Portainer sends {name} even when it's blank, so use ${{{name}:{op}...}}"
+            )
         if name in defaults and op in ("-", ":-") and value != defaults[name]:
             found.append(
                 f"defaults {name} to {value!r} but the template says {defaults[name]!r}"

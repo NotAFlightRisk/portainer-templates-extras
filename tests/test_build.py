@@ -132,6 +132,24 @@ class BuildTest(unittest.TestCase):
             ],
         )
 
+    def test_variables_portainer_always_sends_need_the_colon(self):
+        compose = COMPOSE.replace("${THING_PORT:-8080}", "${THING_PORT-8080}")
+        compose += "    environment:\n      SECRET: ${THING_SECRET?set it}\n"
+        env = STACK["env"] + [{"name": "THING_SECRET", "label": "Secret"}]
+        self.add("thing", STACK | {"env": env}, compose)
+        self.assertEqual(
+            sorted(self.problems()),
+            [
+                "Portainer sends THING_PORT even when it's blank, so use ${THING_PORT:-...}",
+                "Portainer sends THING_SECRET even when it's blank, so use ${THING_SECRET:?...}",
+            ],
+        )
+
+    def test_variable_only_in_a_comment_is_unused(self):
+        env = STACK["env"] + [{"name": "THING_UNUSED", "label": "Unused"}]
+        self.add("thing", STACK | {"env": env}, COMPOSE + "    # ${THING_UNUSED}\n")
+        self.assertEqual(self.problems(), ["never uses env THING_UNUSED"])
+
     def test_stack_that_portainer_would_mangle_is_caught(self):
         compose = COMPOSE.replace("restart: unless-stopped", "container_name: thing")
         compose += "    volumes:\n      - ./data:/data\n"
@@ -175,6 +193,25 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(
             self.problems(),
             ["env DB_PASSWORD looks like a secret, so it can't have a default"],
+        )
+
+    def test_select_defaults_and_pass_style_names_count_as_secrets(self):
+        options = [
+            {"text": "A", "value": "a", "default": True},
+            {"text": "B", "value": "b"},
+        ]
+        env = [
+            {"name": "APP_SECRET", "label": "Secret", "select": options},
+            {"name": "UPLOAD_PASS", "label": "Password", "default": "x"},
+            {"name": "ACCESS_AUTH_CODE", "label": "Code", "default": "x"},
+        ]
+        self.add("thing", CONTAINER | {"env": env})
+        self.assertEqual(
+            sorted(self.problems()),
+            [
+                f"env {name} looks like a secret, so it can't have a default"
+                for name in ("ACCESS_AUTH_CODE", "APP_SECRET", "UPLOAD_PASS")
+            ],
         )
 
     def test_out_of_range_port_is_caught(self):
