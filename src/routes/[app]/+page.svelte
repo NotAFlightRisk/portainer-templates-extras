@@ -114,11 +114,11 @@
           <div class="table">
             <table>
               <thead>
-                <tr
-                  ><th scope="col">Variable</th><th scope="col">What it's for</th><th scope="col"
-                    >Default</th
-                  ></tr
-                >
+                <tr>
+                  <th scope="col">Variable</th><th scope="col">What it's for</th><th scope="col">
+                    Default
+                  </th>
+                </tr>
               </thead>
               <tbody>
                 {#each env as variable (variable.name)}
@@ -128,9 +128,9 @@
                       <strong>{variable.label}</strong>
                       {#if variable.description}<span>{variable.description}</span>{/if}
                       {#if variable.select}
-                        <span
-                          >One of {variable.select.map((option) => option.value).join(', ')}.</span
-                        >
+                        <span>
+                          One of {variable.select.map((option) => option.value).join(', ')}.
+                        </span>
                       {/if}
                     </td>
                     <td data-label="Default">
@@ -157,10 +157,9 @@
           <div class="table">
             <table>
               <thead>
-                <tr
-                  ><th scope="col">Service</th><th scope="col">Image</th><th scope="col">Ports</th
-                  ></tr
-                >
+                <tr>
+                  <th scope="col">Service</th><th scope="col">Image</th><th scope="col">Ports</th>
+                </tr>
               </thead>
               <tbody>
                 {#each data.services as service (service.name)}

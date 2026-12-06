@@ -240,9 +240,9 @@
       </p>
       <div class="links">
         <a class="arrow-link" href={site.requestApp}>Request an app <Icon name="arrow" /></a>
-        <a class="arrow-link" href="{site.repo}/blob/main/.github/CONTRIBUTING.md"
-          >Contributing guide <Icon name="arrow" /></a
-        >
+        <a class="arrow-link" href="{site.repo}/blob/main/.github/CONTRIBUTING.md">
+          Contributing guide <Icon name="arrow" />
+        </a>
       </div>
     </article>
   </div>
