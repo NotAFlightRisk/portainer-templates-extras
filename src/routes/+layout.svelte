@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '@fontsource-variable/inter';
+  import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
   import '@fontsource-variable/geist-mono';
   import '../app.css';
   import { onMount } from 'svelte';
@@ -11,6 +11,10 @@
 
   onMount(() => loadPlausible());
 </script>
+
+<svelte:head>
+  <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin="anonymous" />
+</svelte:head>
 
 <a class="skip pill primary" href="#content">Skip to content</a>
 <Header />
