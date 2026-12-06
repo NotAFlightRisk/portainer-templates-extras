@@ -127,14 +127,18 @@ def logs(name, is_stack):
     ).stdout
 
 
-def tidy(name, is_stack):
+def tidy(name, is_stack, prune):
     command = (
         ["compose", "-p", name, "down", "-v"] if is_stack else ["rm", "-f", "-v", name]
     )
     subprocess.run(["docker", *command], capture_output=True, check=False)
+    if prune:
+        subprocess.run(
+            ["docker", "image", "prune", "-af"], capture_output=True, check=False
+        )
 
 
-def smoke(template, timeout):
+def smoke(template, timeout, prune):
     slug, is_stack = template["name"], template["type"] == 3
     name = f"smoke-{slug}"
     try:
@@ -157,7 +161,7 @@ def smoke(template, timeout):
         print(f"✗ {template['title']} wouldn't start\n{err.stderr}")
         return False
     finally:
-        tidy(name, is_stack)
+        tidy(name, is_stack, prune)
 
 
 def main():
@@ -166,6 +170,11 @@ def main():
         "apps", nargs="*", help="folder names under apps/ (default: all)"
     )
     parser.add_argument("--timeout", type=int, default=240, help="seconds per app")
+    parser.add_argument(
+        "--prune",
+        action="store_true",
+        help="delete every unused Docker image after each app, so a full run fits on CI",
+    )
     args = parser.parse_args()
     output, problems = build()
     if problems:
@@ -174,7 +183,7 @@ def main():
     unknown = set(args.apps) - {t["name"] for t in picked}
     if unknown:
         sys.exit(f"no such app: {', '.join(sorted(unknown))}")
-    failed = [t["title"] for t in picked if not smoke(t, args.timeout)]
+    failed = [t["title"] for t in picked if not smoke(t, args.timeout, args.prune)]
     if failed:
         sys.exit(f"{len(failed)} didn't come up: {', '.join(failed)}")
 
