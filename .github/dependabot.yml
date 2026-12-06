@@ -1,4 +1,4 @@
-# Keeps the Actions and the Python tooling patched.
+# Keeps the Actions, the Python tooling and the website's packages patched.
 # Docs: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 
 version: 2
@@ -35,3 +35,20 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "website"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "javascript"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
