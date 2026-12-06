@@ -47,8 +47,10 @@
           aria-selected={i === active}
           aria-controls="{id}-{tab.id}"
           tabindex={i === active ? 0 : -1}
-          onclick={() => (active = i)}>{tab.label}</button
+          onclick={() => (active = i)}
         >
+          {tab.label}
+        </button>
       {/each}
     </div>
     <span class="name" aria-hidden="true">{name}</span>

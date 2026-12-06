@@ -25,5 +25,7 @@
   stroke-width="1.75"
   stroke-linecap="round"
   stroke-linejoin="round"
-  aria-hidden="true"><path d={paths[name]} /></svg
+  aria-hidden="true"
 >
+  <path d={paths[name]} />
+</svg>
