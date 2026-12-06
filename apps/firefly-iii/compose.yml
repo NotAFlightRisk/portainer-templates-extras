@@ -49,4 +49,3 @@ services:
 volumes:
   firefly-upload:
   postgres-data:
-
