@@ -13,7 +13,8 @@ import time
 import urllib.request
 from urllib.error import HTTPError, URLError
 
-from build import APPS, build, env_default
+import yaml
+from build import APPS, build, compose_vars, env_default
 
 STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
 ADDRESS_NAME = re.compile(r"_URL$")
@@ -35,12 +36,21 @@ def stand_in(var):
     return key.hex() if hint[1] == "hex" else base64.b64encode(key).decode()
 
 
-def form_values(template, address="http://localhost"):
-    """What a deploy with the defaults sends, with a stand-in for anything required"""
+def required(compose):
+    """Fields Portainer won't leave blank, which only stacks have (compose's ${VAR:?})"""
+    return {name for name, op, _ in compose_vars(yaml.safe_load(compose)) if op == ":?"}
+
+
+def form_value(var, needed, address):
+    if var["name"] not in needed or env_default(var):
+        return env_default(var)
+    return address if ADDRESS_NAME.search(var["name"]) else stand_in(var)
+
+
+def form_values(template, needed, address="http://localhost"):
+    """What a deploy with the form left alone sends, standing in for required fields"""
     return {
-        var["name"]: env_default(var)
-        or (address if ADDRESS_NAME.search(var["name"]) else stand_in(var))
-        for var in template.get("env", [])
+        var["name"]: form_value(var, needed, address) for var in template.get("env", [])
     }
 
 
@@ -56,7 +66,7 @@ def start_container(template, name):
             else volume["container"]
         )
         args += ["-v", mount + (":ro" if volume.get("readonly") else "")]
-    for key, value in form_values(template).items():
+    for key, value in form_values(template, set()).items():
         args += ["-e", f"{key}={value}"]
     if template.get("privileged"):
         args.append("--privileged")
@@ -70,14 +80,16 @@ def start_container(template, name):
 
 def start_stack(slug, template, name):
     """docker compose up with the form's values, the way Portainer deploys a stack"""
-    env = os.environ | form_values(template)
-    compose = ["compose", "-p", name, "-f", str(APPS / slug / "compose.yml")]
+    path = APPS / slug / "compose.yml"
+    needed = required(path.read_text())
+    env = os.environ | form_values(template, needed)
+    compose = ["compose", "-p", name, "-f", str(path)]
     config = json.loads(docker(*compose, "config", "--format", "json", env=env).stdout)
     ports = [
         p for service in config["services"].values() for p in service.get("ports", [])
     ]
     port = ports[0]["published"] if ports else None
-    env |= form_values(template, f"http://127.0.0.1:{port}")
+    env |= form_values(template, needed, f"http://127.0.0.1:{port}")
     docker(*compose, "up", "-d", env=env)
     return port
 
