@@ -1,0 +1,34 @@
+{
+  "title": "transfer.sh",
+  "name": "transfer-sh",
+  "description": "File sharing from the command line: curl a file up and get a link back, or drop it on the web page. Links can stop working after a set number of downloads or days, and every upload gets its own deletion link. Source: https://github.com/dutchcoders/transfer.sh",
+  "categories": ["File Sharing"],
+  "platform": "linux",
+  "logo": "https://avatars.githubusercontent.com/u/5444419?s=256",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "TRANSFERSH_USER",
+      "label": "Upload username",
+      "description": "Goes with the upload password below.",
+      "default": "transfer"
+    },
+    {
+      "name": "TRANSFERSH_PASSWORD",
+      "label": "Upload password (required)",
+      "description": "Anyone uploading needs this, so strangers can't fill your disk. Downloads don't. Leave out $ signs, or generate one with: openssl rand -hex 16"
+    },
+    {
+      "name": "TRANSFERSH_PURGE_DAYS",
+      "label": "Delete uploads after this many days",
+      "description": "0 keeps everything until you delete it. Otherwise anything older is cleared out once an hour.",
+      "default": "0"
+    },
+    {
+      "name": "TRANSFERSH_PORT",
+      "label": "Host port for the web UI",
+      "default": "8075"
+    }
+  ],
+  "note": "Set the <b>upload password</b> before you deploy, since the stack won't start without one. Then open <code>http://&lt;your-host&gt;:8075</code> (or whichever port you picked) and drop some files on the page. Your browser asks for the upload username and password the first time, then shows each file's link and a deletion token. From a terminal it's <code>curl -u transfer:&lt;password&gt; --upload-file ./hello.txt http://&lt;your-host&gt;:8075/hello.txt</code>, which prints the link (add <code>-i</code> to see the deletion link too). Links are built from the address you're on, and anyone with one can download without logging in. Add <code>-H \"Max-Downloads: 1\"</code> or <code>-H \"Max-Days: 5\"</code> to the curl for a link that stops working. Files stay until you delete them unless you set the days field, and an expired link's file only goes once that clean-up runs. Everything lives in the <code>transfer-sh-data</code> volume, so it survives updates, and changing the password on the form and redeploying swaps it. The page loads GitHub's star buttons and repo stats, nothing else. Docs: <a href=\"https://github.com/dutchcoders/transfer.sh#readme\" target=\"_blank\">github.com/dutchcoders/transfer.sh</a>"
+}
