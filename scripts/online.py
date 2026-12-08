@@ -91,6 +91,8 @@ def image_problems(image):
     except HTTPError as err:
         if err.code == 429:
             return [], [f"{image}: registry rate limited us, so not checked"]
+        if err.code >= 500:
+            return [], [f"{image}: registry answered {err.code}, so not checked"]
         return [f"{image}: registry says {err.code}, does the tag exist?"], []
     except URLError as err:
         return [], [f"{image}: registry unreachable ({err.reason})"]
@@ -108,7 +110,10 @@ def logo_problems(url):
     try:
         headers, body = fetch(url)
     except (HTTPError, URLError) as err:
-        return [f"logo {url} failed ({err})"], []
+        problem = f"logo {url} failed ({err})"
+        if isinstance(err, HTTPError) and err.code >= 500:
+            return [], [f"{problem}, so not checked"]
+        return [problem], []
     kind = headers.get("Content-Type", "")
     if not kind.startswith("image/"):
         return [f"logo {url} is {kind}, not an image"], []
