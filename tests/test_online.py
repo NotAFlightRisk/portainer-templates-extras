@@ -3,6 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 from unittest import mock
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -42,6 +43,21 @@ class LogoTest(unittest.TestCase):
         self.assertEqual(self.problems("image/png", online.LOGO_BYTES), ([], []))
         self.assertEqual(len(self.problems("image/png", 60_000)[1]), 1)
         self.assertEqual(len(self.problems("text/html", 100)[0]), 1)
+
+
+class HostErrorTest(unittest.TestCase):
+    def counts(self, code):
+        error = HTTPError("https://example.com", code, "nope", {}, None)
+        with mock.patch.object(online, "fetch", side_effect=error):
+            found = [
+                online.logo_problems("https://example.com/logo.png"),
+                online.image_problems("ghcr.io/you/app:1"),
+            ]
+        return [(len(errors), len(warnings)) for errors, warnings in found]
+
+    def test_a_struggling_host_warns_and_a_missing_file_fails(self):
+        self.assertEqual(self.counts(503), [(0, 1), (0, 1)])
+        self.assertEqual(self.counts(404), [(1, 0), (1, 0)])
 
 
 class MainListTest(unittest.TestCase):
