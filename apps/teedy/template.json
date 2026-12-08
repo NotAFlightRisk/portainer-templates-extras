@@ -1,0 +1,22 @@
+{
+  "title": "Teedy",
+  "name": "teedy",
+  "description": "Document management for scans and everyday files: tag them, search inside them (text in images and PDFs gets read too), keep old versions and share a document by link. Source: https://github.com/sismics/docs",
+  "categories": ["Documents", "Productivity"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/sismics/docs/master/docs-web/src/main/webapp/src/img/icons/icon-384x384.png",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "TEEDY_DB_PASSWORD",
+      "label": "Database password (required)",
+      "description": "Only used between Teedy and its database, so you won't need it again. Leave out $ signs, or generate one with: openssl rand -hex 16"
+    },
+    {
+      "name": "TEEDY_PORT",
+      "label": "Host port for the web UI",
+      "default": "8077"
+    }
+  ],
+  "note": "Set the <b>database password</b> before you deploy, since the stack won't start without one. Then open <code>http://&lt;your-host&gt;:8077</code> (or whichever port you picked) and log in as <b>admin</b> with the password <b>admin</b>. Change it straight away under Settings --&gt; User account, as until you do, anyone who can reach the page can log in as admin. There are no sign-ups, so add people under Settings --&gt; Users. Files dropped on Quick upload wait there until you tick them and click Add to new document, or you can start from Add a document. Text in images and PDFs is read in the background, so it turns up in search a few seconds later. A document's Share button makes a link that works without logging in. Files are stored encrypted in the <code>teedy-data</code> volume and everything else in <code>teedy-db</code>, so back up both. The Give us a feedback tab sends whatever you type to api.teedy.io, and nothing else leaves your server. The image is amd64 only, so it won't run on a Raspberry Pi. Docs: <a href=\"https://github.com/sismics/docs#readme\" target=\"_blank\">github.com/sismics/docs</a>"
+}
