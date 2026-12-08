@@ -2540,6 +2540,37 @@
     },
     {
       "id": 77,
+      "type": 3,
+      "title": "Teedy",
+      "name": "teedy",
+      "description": "Document management for scans and everyday files: tag them, search inside them (text in images and PDFs gets read too), keep old versions and share a document by link. Source: https://github.com/sismics/docs",
+      "categories": [
+        "Documents",
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/sismics/docs/master/docs-web/src/main/webapp/src/img/icons/icon-384x384.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "TEEDY_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Only used between Teedy and its database, so you won't need it again. Leave out $ signs, or generate one with: openssl rand -hex 16"
+        },
+        {
+          "name": "TEEDY_PORT",
+          "label": "Host port for the web UI",
+          "default": "8077"
+        }
+      ],
+      "note": "Set the <b>database password</b> before you deploy, since the stack won't start without one. Then open <code>http://&lt;your-host&gt;:8077</code> (or whichever port you picked) and log in as <b>admin</b> with the password <b>admin</b>. Change it straight away under Settings --&gt; User account, as until you do, anyone who can reach the page can log in as admin. There are no sign-ups, so add people under Settings --&gt; Users. Files dropped on Quick upload wait there until you tick them and click Add to new document, or you can start from Add a document. Text in images and PDFs is read in the background, so it turns up in search a few seconds later. A document's Share button makes a link that works without logging in. Files are stored encrypted in the <code>teedy-data</code> volume and everything else in <code>teedy-db</code>, so back up both. The Give us a feedback tab sends whatever you type to api.teedy.io, and nothing else leaves your server. The image is amd64 only, so it won't run on a Raspberry Pi. Docs: <a href=\"https://github.com/sismics/docs#readme\" target=\"_blank\">github.com/sismics/docs</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/portainer-templates-extras",
+        "stackfile": "apps/teedy/compose.yml"
+      }
+    },
+    {
+      "id": 78,
       "type": 1,
       "title": "Termix",
       "name": "termix",
@@ -2563,7 +2594,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8080</code> and create an account, which becomes the admin. Registration stays open after that, so switch it off in the admin settings unless you want other people signing up. Hosts, keys and the database live in the <code>/app/data</code> volume, and its secrets are generated there on first start. Behind a reverse proxy it needs websockets. It sends a small anonymous usage report once a day, which you can switch off in Admin Settings &gt; Usage Statistics. Docs: <a href=\"https://docs.termix.site\" target=\"_blank\">docs.termix.site</a>"
     },
     {
-      "id": 78,
+      "id": 79,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -2599,7 +2630,7 @@
       }
     },
     {
-      "id": 79,
+      "id": 80,
       "type": 1,
       "title": "TREK",
       "name": "trek",
@@ -2650,7 +2681,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8099</code> and sign in as <code>admin@trek.local</code>. The password's printed in the container's logs on first start, over a thousand lines up, so set Lines to 5000 in Portainer's log view and search for <code>Password:</code>. TREK makes you pick a new one straight away. Anyone who can reach it can register their own account, so switch off Password Registration under Admin --&gt; Security if that's not what you want. Place search, address search and routing go through TREK's own servers at liketrek.com, under a key the install fetches for itself. Add <code>TREK_SERVICES=off</code> and <code>TREK_PLACES_ENABLED=false</code> envs to send nothing there. The database, its encryption key and every upload live in the two volumes. Docs: <a href=\"https://github.com/liketrek/TREK/wiki\" target=\"_blank\">github.com/liketrek/TREK/wiki</a>"
     },
     {
-      "id": 80,
+      "id": 81,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -2697,7 +2728,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 82,
       "type": 1,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -2721,7 +2752,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:4873</code> to browse packages, and point npm at it with <code>npm config set registry http://&lt;your-host&gt;:4873/</code>. Anything it doesn't host comes from npmjs and gets cached. There's no admin: <code>npm login --registry http://&lt;your-host&gt;:4873/</code> makes an account the first time, and any account can publish and unpublish any package. Sign-ups stay open and packages can be read without logging in, which is upstream's default and only changes in its config.yaml, so keep it on your own network. Authors with an email get their avatar from Gravatar in the web UI. Accounts, packages, the npmjs cache and the generated token secret live in the volume. Docs: <a href=\"https://www.verdaccio.org/docs/docker\" target=\"_blank\">verdaccio.org</a>"
     },
     {
-      "id": 82,
+      "id": 83,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -2757,7 +2788,7 @@
       }
     },
     {
-      "id": 83,
+      "id": 84,
       "type": 1,
       "title": "Wallos",
       "name": "wallos",
@@ -2791,7 +2822,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8282</code> and register. The first account becomes the admin, and sign-ups are closed after that. The database and any logos you upload live in the two volumes. Docs: <a href=\"https://github.com/ellite/wallos#readme\" target=\"_blank\">github.com/ellite/wallos</a>"
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -2821,7 +2852,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 1,
       "title": "Watcharr",
       "name": "watcharr",
@@ -2845,7 +2876,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:3080</code> and whoever gets there first creates the admin account. Sign-ups stay open after that, so anyone who can reach it can make their own account, until the admin switches off Signup in the face menu at the top right --&gt; Server. Lists, ratings, the server settings and cached posters all live in the <code>/data</code> volume. Movie and show details come from TMDB through the server, with a key that's built in, and games need a Twitch app's credentials (for IGDB) adding on that same Server page. Docs: <a href=\"https://watcharr.app/docs\" target=\"_blank\">watcharr.app/docs</a>"
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -2882,7 +2913,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -2933,7 +2964,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
