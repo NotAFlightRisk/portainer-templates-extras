@@ -1241,7 +1241,7 @@
       "type": 3,
       "title": "LibreChat",
       "name": "librechat",
-      "description": "Self-hosted chat for OpenAI, Claude, Gemini and local models in one place, with accounts for the whole household or team, agents, MCP tools, file uploads, artifacts and web search. Source: https://github.com/LibreChat-AI/LibreChat",
+      "description": "Self-hosted AI chat for OpenAI, Claude, Gemini and local models in one place, with an account for everyone in the house or team, agents, MCP tools, scheduled chats, image uploads and shared prompts. Source: https://github.com/LibreChat-AI/LibreChat",
       "categories": [
         "AI",
         "Chat"
@@ -1256,7 +1256,7 @@
           "default": "3070"
         }
       ],
-      "note": "TBD",
+      "note": "Open it on port 3070 and sign up straight away, since the first account is the admin. Then close sign-ups by adding <code>LIBRECHAT_SIGNUPS</code> set to <code>false</code> to the stack's environment variables and updating it. Everyone can use their own API key, from the cog next to each provider in the model menu. To share one key with everybody, add <code>LIBRECHAT_OPENAI_KEY</code>, <code>LIBRECHAT_ANTHROPIC_KEY</code> or <code>LIBRECHAT_GOOGLE_KEY</code> instead. For Ollama, LM Studio or similar in place of OpenAI, set <code>LIBRECHAT_OPENAI_ENDPOINT</code> to its address, like <code>http://192.168.1.20:11434/v1</code>, and <code>LIBRECHAT_OPENAI_KEY</code> to any word if it doesn't need a key. Chats live in MongoDB (the <code>mongodb-data</code> volume) and pictures in <code>librechat-images</code>. The keys that encrypt logins and saved API keys are made on first start and kept in <code>librechat-data</code>, so back that up too. MongoDB needs a processor with AVX, or ARMv8.2 on ARM, so a Raspberry Pi 4 won't run it. Searching inside documents and old chats needs extra services, so both are left out. The microphone only works over HTTPS. Docs: <a href=\"https://www.librechat.ai/docs\" target=\"_blank\">librechat.ai/docs</a>",
       "repository": {
         "url": "https://github.com/NotAFlightRisk/portainer-templates-extras",
         "stackfile": "apps/librechat/compose.yml"
