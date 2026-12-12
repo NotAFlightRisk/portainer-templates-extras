@@ -1251,11 +1251,6 @@
       "restart_policy": "unless-stopped",
       "env": [
         {
-          "name": "LIBRECHAT_OPENAI_ENDPOINT",
-          "label": "OpenAI-compatible address (optional)",
-          "description": "To use Ollama, LM Studio or similar in place of OpenAI, like http://host.docker.internal:11434/v1. Leave it empty for OpenAI itself."
-        },
-        {
           "name": "LIBRECHAT_PORT",
           "label": "Host port for the web UI",
           "default": "3070"
