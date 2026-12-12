@@ -1,0 +1,13 @@
+{
+  "title": "OneDev",
+  "name": "onedev",
+  "description": "Git server with the rest of the workflow built in: issues and kanban boards, pull requests with code review, code search, package registries and CI/CD pipelines, all in one container. Source: https://github.com/theonedev/onedev",
+  "categories": ["Development", "Project Management"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/theonedev/onedev/main/server-core/src/main/java/io/onedev/server/web/img/logo.png",
+  "image": "1dev/server:17",
+  "restart_policy": "unless-stopped",
+  "ports": ["6610:6610/tcp", "6611:6611/tcp"],
+  "volumes": [{ "container": "/opt/onedev" }],
+  "note": "Open <code>http://&lt;your-host&gt;:6610</code> straight away, since whoever gets there first makes the admin account. The second step asks for the <b>Server URL</b> and fills in <code>localhost</code>, so change it to the address you'll really use, like <code>http://192.168.1.20:6610</code>, or the clone links will be wrong. Git over SSH is on port 6611. Anyone who can reach it can sign up, though they can't see or create any projects until you let them. Turn that off under Administration --&gt; Security Settings. Builds need somewhere to run, and that's left out as it would mean handing over your Docker socket. To use them, add an agent under Administration --&gt; Agents, then a Remote Docker Executor under Job Executors. It can use up to half of your RAM, and adding a <code>max_memory_percent</code> environment variable set to something like <code>20</code> brings that down. Repos, the database and settings are all in the one volume. Your browser checks onedev.io for updates, which you can turn off in System Settings. Docs: <a href=\"https://docs.onedev.io\" target=\"_blank\">docs.onedev.io</a>"
+}
