@@ -1,0 +1,22 @@
+{
+  "title": "LibreChat",
+  "name": "librechat",
+  "description": "Self-hosted chat for OpenAI, Claude, Gemini and local models in one place, with accounts for the whole household or team, agents, MCP tools, file uploads, artifacts and web search. Source: https://github.com/LibreChat-AI/LibreChat",
+  "categories": ["AI", "Chat"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/main/client/public/assets/logo.svg",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "LIBRECHAT_OPENAI_ENDPOINT",
+      "label": "OpenAI-compatible address (optional)",
+      "description": "To use Ollama, LM Studio or similar in place of OpenAI, like http://host.docker.internal:11434/v1. Leave it empty for OpenAI itself."
+    },
+    {
+      "name": "LIBRECHAT_PORT",
+      "label": "Host port for the web UI",
+      "default": "3070"
+    }
+  ],
+  "note": "TBD"
+}
