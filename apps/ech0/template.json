@@ -1,0 +1,22 @@
+{
+  "title": "Ech0",
+  "name": "ech0",
+  "description": "Personal microblog for short posts, photos, music and links on one timeline, with tags, comments you approve, posts kept to signed-in users if you like, and an RSS feed. Source: https://github.com/lin-snow/Ech0",
+  "categories": ["Social", "Productivity"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/lin-snow/Ech0/main/web/public/android-chrome-512x512.png",
+  "image": "sn0wl1n/ech0:latest",
+  "restart_policy": "unless-stopped",
+  "ports": ["6277:6277/tcp"],
+  "volumes": [{ "container": "/app/data" }],
+  "env": [
+    {
+      "name": "ECH0_SETTING_ALLOW_REGISTER",
+      "label": "Sign-ups",
+      "description": "Starts Ech0 with sign-ups switched off, so leave it as it is. You can open them later in the settings.",
+      "default": "false",
+      "preset": true
+    }
+  ],
+  "note": "Open <code>http://&lt;your-host&gt;:6277</code> and whoever gets there first sets up the admin account and names the site. Sign-ups start switched off, as anyone who signs up can post on your timeline. To let other people in, open Settings --&gt; System Settings, click the pencil and switch on Allow registration. Each post goes out as public or signed-in only, and comments are on, but they wait for you to approve them. The welcome checklist asks for your site address, so give it the address you open it on. The database, uploads and logs all live in the <code>/app/data</code> volume. The admin dashboard checks GitHub for new versions. Docs: <a href=\"https://www.ech0.app/\" target=\"_blank\">ech0.app</a>"
+}
