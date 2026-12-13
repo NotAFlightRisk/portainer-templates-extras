@@ -1,0 +1,42 @@
+services:
+  mail-archiver:
+    image: s1t5/mailarchiver:latest
+    restart: unless-stopped
+    ports:
+      - "${MAILARCHIVER_PORT:-5005}:5000"
+    environment:
+      ConnectionStrings__DefaultConnection: Host=mail-archiver-db;Database=mailarchiver;Username=mailarchiver;Password=${MAILARCHIVER_DB_PASSWORD:?Set a database password}
+      Authentication__Username: admin
+      Authentication__Password: ${MAILARCHIVER_ADMIN_PASSWORD:?Set an admin password}
+      Security__CredentialEncryptionKey: ${MAILARCHIVER_CREDENTIAL_KEY:?Set an encryption key}
+      TimeZone__DisplayTimeZoneId: ${MAILARCHIVER_TIMEZONE:-Etc/UTC}
+    volumes:
+      - mail-archiver-keys:/app/DataProtection-Keys
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://localhost:5000/Auth/Login || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    depends_on:
+      mail-archiver-db:
+        condition: service_healthy
+
+  mail-archiver-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mailarchiver
+      POSTGRES_USER: mailarchiver
+      POSTGRES_PASSWORD: ${MAILARCHIVER_DB_PASSWORD:?Set a database password}
+    volumes:
+      - mail-archiver-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mailarchiver -d mailarchiver"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mail-archiver-keys:
+  mail-archiver-db:
