@@ -2419,6 +2419,29 @@
     },
     {
       "id": 74,
+      "type": 1,
+      "title": "SnappyMail",
+      "name": "snappymail",
+      "description": "Webmail for reading and sending mail from your own IMAP and SMTP server in the browser, with folders, search, threads, Sieve filters, PGP and more than one account per login. Source: https://github.com/the-djmaze/snappymail",
+      "categories": [
+        "Email"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/the-djmaze/snappymail/master/snappymail/v/0.0.0/static/apple-touch-icon.png",
+      "image": "djmaze/snappymail:latest",
+      "restart_policy": "unless-stopped",
+      "ports": [
+        "8889:8888/tcp"
+      ],
+      "volumes": [
+        {
+          "container": "/var/lib/snappymail"
+        }
+      ],
+      "note": "Open <code>http://&lt;your-host&gt;:8889/?admin</code> first and log in as <code>admin</code>. Its password is made on first start and saved in the volume, so open the container's console in Portainer and run <code>cat /var/lib/snappymail/_data_/_default_/admin_password.txt</code> to read it, then change it from the warning at the top of the admin panel. Under Domains, add your mail domain with its IMAP and SMTP servers, as out of the box the only domains it knows (Gmail, Outlook and the like) are switched off. Then everyone logs in at <code>http://&lt;your-host&gt;:8889</code> with their own email address and mail password. Settings and the admin password live in the <code>/var/lib/snappymail</code> volume, while the mail itself stays on your mail server. Mail passwords go through it, so put it behind a reverse proxy with HTTPS if it's reachable from outside your network. Docs: <a href=\"https://github.com/the-djmaze/snappymail/wiki\" target=\"_blank\">github.com/the-djmaze/snappymail/wiki</a>"
+    },
+    {
+      "id": 75,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -2465,7 +2488,7 @@
       }
     },
     {
-      "id": 75,
+      "id": 76,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -2515,7 +2538,7 @@
       }
     },
     {
-      "id": 76,
+      "id": 77,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -2545,7 +2568,7 @@
       }
     },
     {
-      "id": 77,
+      "id": 78,
       "type": 1,
       "title": "Spoolman",
       "name": "spoolman",
@@ -2568,7 +2591,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:7912</code>. There's no login at all, so anyone who can reach it can see and change your spools - keep it on your own network. Add spools searches your own catalogue plus SpoolmanDB, a public list of filaments the server downloads from GitHub, so most details fill themselves in. Moonraker and the OctoPrint plugin connect to that same address. The database and its nightly backups live in the volume. The page loads its fonts from Google Fonts. Docs: <a href=\"https://github.com/Donkie/Spoolman/wiki\" target=\"_blank\">github.com/Donkie/Spoolman/wiki</a>"
     },
     {
-      "id": 78,
+      "id": 79,
       "type": 1,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -2587,7 +2610,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8095</code>. There's no login, and your tasks are saved in your browser rather than on the server, so set up sync (WebDAV, Dropbox and others) in its settings if you use more than one device. Docs: <a href=\"https://github.com/super-productivity/super-productivity#readme\" target=\"_blank\">github.com/super-productivity/super-productivity</a>"
     },
     {
-      "id": 79,
+      "id": 80,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -2622,7 +2645,7 @@
       }
     },
     {
-      "id": 80,
+      "id": 81,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -2664,7 +2687,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 82,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -2695,7 +2718,7 @@
       }
     },
     {
-      "id": 82,
+      "id": 83,
       "type": 1,
       "title": "Termix",
       "name": "termix",
@@ -2719,7 +2742,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8080</code> and create an account, which becomes the admin. Registration stays open after that, so switch it off in the admin settings unless you want other people signing up. Hosts, keys and the database live in the <code>/app/data</code> volume, and its secrets are generated there on first start. Behind a reverse proxy it needs websockets. It sends a small anonymous usage report once a day, which you can switch off in Admin Settings &gt; Usage Statistics. Docs: <a href=\"https://docs.termix.site\" target=\"_blank\">docs.termix.site</a>"
     },
     {
-      "id": 83,
+      "id": 84,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -2755,7 +2778,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -2797,7 +2820,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 1,
       "title": "TREK",
       "name": "trek",
@@ -2848,7 +2871,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8099</code> and sign in as <code>admin@trek.local</code>. The password's printed in the container's logs on first start, over a thousand lines up, so set Lines to 5000 in Portainer's log view and search for <code>Password:</code>. TREK makes you pick a new one straight away. Anyone who can reach it can register their own account, so switch off Password Registration under Admin --&gt; Security if that's not what you want. Place search, address search and routing go through TREK's own servers at liketrek.com, under a key the install fetches for itself. Add <code>TREK_SERVICES=off</code> and <code>TREK_PLACES_ENABLED=false</code> envs to send nothing there. The database, its encryption key and every upload live in the two volumes. Docs: <a href=\"https://github.com/liketrek/TREK/wiki\" target=\"_blank\">github.com/liketrek/TREK/wiki</a>"
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -2895,7 +2918,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 1,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -2919,7 +2942,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:4873</code> to browse packages, and point npm at it with <code>npm config set registry http://&lt;your-host&gt;:4873/</code>. Anything it doesn't host comes from npmjs and gets cached. There's no admin: <code>npm login --registry http://&lt;your-host&gt;:4873/</code> makes an account the first time, and any account can publish and unpublish any package. Sign-ups stay open and packages can be read without logging in, which is upstream's default and only changes in its config.yaml, so keep it on your own network. Authors with an email get their avatar from Gravatar in the web UI. Accounts, packages, the npmjs cache and the generated token secret live in the volume. Docs: <a href=\"https://www.verdaccio.org/docs/docker\" target=\"_blank\">verdaccio.org</a>"
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -2955,7 +2978,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 90,
       "type": 1,
       "title": "Wallos",
       "name": "wallos",
@@ -2989,7 +3012,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:8282</code> and register. The first account becomes the admin, and sign-ups are closed after that. The database and any logos you upload live in the two volumes. Docs: <a href=\"https://github.com/ellite/wallos#readme\" target=\"_blank\">github.com/ellite/wallos</a>"
     },
     {
-      "id": 90,
+      "id": 91,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -3019,7 +3042,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 92,
       "type": 1,
       "title": "Watcharr",
       "name": "watcharr",
@@ -3043,7 +3066,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:3080</code> and whoever gets there first creates the admin account. Sign-ups stay open after that, so anyone who can reach it can make their own account, until the admin switches off Signup in the face menu at the top right --&gt; Server. Lists, ratings, the server settings and cached posters all live in the <code>/data</code> volume. Movie and show details come from TMDB through the server, with a key that's built in, and games need a Twitch app's credentials (for IGDB) adding on that same Server page. Docs: <a href=\"https://watcharr.app/docs\" target=\"_blank\">watcharr.app/docs</a>"
     },
     {
-      "id": 92,
+      "id": 93,
       "type": 1,
       "title": "WBO",
       "name": "wbo",
@@ -3067,7 +3090,7 @@
       "note": "Open <code>http://&lt;your-host&gt;:5001</code> and pick the public board, a private one with a random name, or type in a name of your own (it then lives at <code>/boards/&lt;name&gt;</code>). There are no accounts, so anyone who can reach it can open any board whose name they know and draw on it. Keep it on your own network, or behind a proxy that asks for a login. Boards are saved as SVG files a couple of seconds after the last change, next to a small moderation database, all in the <code>/opt/app/server-data</code> volume. The download button on the toolbar saves a board as an SVG. For signed links that limit who can open which board, see the JWT part of the docs. Docs: <a href=\"https://github.com/lovasoa/whitebophir#readme\" target=\"_blank\">github.com/lovasoa/whitebophir</a>"
     },
     {
-      "id": 93,
+      "id": 94,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -3104,7 +3127,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 95,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -3155,7 +3178,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 96,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
