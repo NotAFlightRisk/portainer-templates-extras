@@ -1,0 +1,13 @@
+{
+  "title": "evcc",
+  "name": "evcc",
+  "description": "Energy manager for the home that charges your electric car from spare solar or when power's cheapest, and looks after home batteries, heat pumps and smart plugs too. Works with hundreds of chargers, inverters, meters and cars. Source: https://github.com/evcc-io/evcc",
+  "categories": ["Home Automation"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/evcc-io/evcc/master/assets/public/meta/android-chrome-512x512.png",
+  "image": "evcc/evcc:latest",
+  "restart_policy": "unless-stopped",
+  "ports": ["7070:7070/tcp", "8887:8887/tcp"],
+  "volumes": [{ "container": "/root/.evcc" }],
+  "note": "Open <code>http://&lt;your-host&gt;:7070</code> and whoever gets there first sets the admin password. The setup then walks you through your time zone, solar, battery, meter and charger, and restarts itself at the end. If you just want a look around first, pick the demo devices. Without the password, anyone who can reach it can still see your energy use and change the charging mode, so keep it on your own network. Port 8887 is for chargers that connect over OCPP, and they need to be pointed at <code>ws://&lt;your-host&gt;:8887/</code>. Devices in your network aren't suggested from inside a container, so type in their addresses. SMA Home Manager, KEBA and EEBus devices can't reach it this way either, so for those set Network to <code>host</code> before you deploy. Most of the chargers, including OCPP ones, need a paid sponsor token (there's a free trial), and the setup tells you which when you pick one. Your settings and charging history are all in the <code>/root/.evcc</code> volume. Docs: <a href=\"https://docs.evcc.io/en/\" target=\"_blank\">docs.evcc.io</a>"
+}
