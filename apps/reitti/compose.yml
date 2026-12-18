@@ -48,6 +48,11 @@ services:
     restart: unless-stopped
     volumes:
       - tile-cache-data:/var/cache/nginx
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   reitti-data:
