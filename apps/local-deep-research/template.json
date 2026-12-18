@@ -1,7 +1,7 @@
 {
   "title": "Local Deep Research",
   "name": "local-deep-research",
-  "description": "AI research assistant that searches, reads the sources and writes you a cited report, using whichever model you point it at, from a local Ollama to an OpenAI key. Brings its own SearXNG, so no search API key. Source: https://github.com/LearningCircuit/local-deep-research",
+  "description": "AI research assistant that searches, reads the sources and writes you a cited report, using whichever model you point it at, like a local Ollama or an OpenAI key. Brings its own SearXNG, so no search API key. Source: https://github.com/LearningCircuit/local-deep-research",
   "categories": [
     "AI",
     "Productivity"
