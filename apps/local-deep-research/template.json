@@ -1,0 +1,20 @@
+{
+  "title": "Local Deep Research",
+  "name": "local-deep-research",
+  "description": "AI research assistant that searches, reads the sources and writes you a cited report, using whichever model you point it at, like a local Ollama or an OpenAI key. Brings its own SearXNG, so no search API key. Source: https://github.com/LearningCircuit/local-deep-research",
+  "categories": [
+    "AI",
+    "Productivity"
+  ],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/LearningCircuit/local-deep-research/main/src/local_deep_research/web/static/favicon.png",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "LOCAL_DEEP_RESEARCH_PORT",
+      "label": "Host port for the web UI",
+      "default": "5050"
+    }
+  ],
+  "note": "It's a big image (about 1 GB to download and 3 GB on disk), so the first start takes a while. Then open <code>http://&lt;your-host&gt;:5050</code> (or whichever port you picked) and make an account. There's no password reset: each account has its own database, encrypted with its password, so a lost password means a lost account. Anyone who can reach it can sign up, so once you're in, add <code>LOCAL_DEEP_RESEARCH_SIGNUPS</code> set to <code>false</code> to the stack's environment variables and update it. It doesn't come with a model. Under Settings, pick a provider: Ollama or LM Studio on your network (like <code>http://192.168.1.20:11434</code>) or on this machine (<code>http://host.docker.internal:11434</code>), any OpenAI-compatible endpoint, or a key for OpenAI, Anthropic, Gemini, OpenRouter and others. Each account keeps its own settings and keys. Web searches go through the SearXNG that comes with it, so there's no search key to get. Accounts, reports and settings all live in the <code>ldr-data</code> volume. Docs: <a href=\"https://github.com/LearningCircuit/local-deep-research/tree/main/docs\" target=\"_blank\">github.com/LearningCircuit/local-deep-research</a>"
+}
