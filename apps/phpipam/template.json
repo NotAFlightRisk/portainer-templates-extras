@@ -1,0 +1,28 @@
+{
+  "title": "phpIPAM",
+  "name": "phpipam",
+  "description": "IP address management for keeping track of your networks: subnets, VLANs, VRFs and every address in them, with scans that find which hosts are alive, DNS lookups and an API. Source: https://github.com/phpipam/phpipam",
+  "categories": ["Networking", "Tools"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/phpipam/phpipam/master/public/css/images/favicon.png",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "PHPIPAM_DB_PASSWORD",
+      "label": "Database password (required)",
+      "description": "Also the database's root password, which the installer asks for once. Leave out $ signs and quotes, or generate one with: openssl rand -hex 16"
+    },
+    {
+      "name": "PHPIPAM_TZ",
+      "label": "Time zone",
+      "description": "Like Europe/London, for the times on scans and changes.",
+      "default": "Etc/UTC"
+    },
+    {
+      "name": "PHPIPAM_PORT",
+      "label": "Host port for the web UI",
+      "default": "9380"
+    }
+  ],
+  "note": "DRAFT"
+}
