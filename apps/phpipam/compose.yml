@@ -1,0 +1,46 @@
+services:
+  phpipam:
+    image: phpipam/phpipam-www:latest
+    restart: unless-stopped
+    ports:
+      - "${PHPIPAM_PORT:-9380}:80"
+    environment:
+      TZ: ${PHPIPAM_TZ:-Etc/UTC}
+      IPAM_DATABASE_HOST: db
+      IPAM_DATABASE_PASS: ${PHPIPAM_DB_PASSWORD:?Set a database password}
+      IPAM_DATABASE_WEBHOST: "%"
+      IPAM_DISABLE_INSTALLER: ${PHPIPAM_DISABLE_INSTALLER:-false}
+    volumes:
+      - phpipam-logo:/phpipam/public/css/images/logo
+    depends_on:
+      db:
+        condition: service_healthy
+
+  cron:
+    image: phpipam/phpipam-cron:latest
+    restart: unless-stopped
+    environment:
+      TZ: ${PHPIPAM_TZ:-Etc/UTC}
+      IPAM_DATABASE_HOST: db
+      IPAM_DATABASE_PASS: ${PHPIPAM_DB_PASSWORD:?Set a database password}
+      SCAN_INTERVAL: 1h
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${PHPIPAM_DB_PASSWORD:?Set a database password}
+    volumes:
+      - phpipam-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  phpipam-logo:
+  phpipam-db:
