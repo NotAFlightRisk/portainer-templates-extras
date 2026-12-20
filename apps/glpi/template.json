@@ -1,0 +1,22 @@
+{
+  "title": "GLPI",
+  "name": "glpi",
+  "description": "IT asset management and service desk: keep track of computers, software, licences and contracts, and handle tickets, problems and changes with SLAs, a knowledge base and a self-service portal. Source: https://github.com/glpi-project/glpi",
+  "categories": ["Productivity", "Tools"],
+  "platform": "linux",
+  "logo": "https://avatars.githubusercontent.com/u/13361707?s=256",
+  "restart_policy": "unless-stopped",
+  "env": [
+    {
+      "name": "GLPI_DB_PASSWORD",
+      "label": "Database password (required)",
+      "description": "Only used between GLPI and its database, so you won't need it again. Leave out $ signs and quotes, or generate one with: openssl rand -hex 16"
+    },
+    {
+      "name": "GLPI_PORT",
+      "label": "Host port for the web UI",
+      "default": "9280"
+    }
+  ],
+  "note": "DRAFT"
+}
