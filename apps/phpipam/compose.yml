@@ -9,6 +9,7 @@ services:
       IPAM_DATABASE_HOST: db
       IPAM_DATABASE_PASS: ${PHPIPAM_DB_PASSWORD:?Set a database password}
       IPAM_DATABASE_WEBHOST: "%"
+      IPAM_DISABLE_INSTALLER: ${PHPIPAM_DISABLE_INSTALLER:-false}
     volumes:
       - phpipam-logo:/phpipam/public/css/images/logo
     depends_on:
