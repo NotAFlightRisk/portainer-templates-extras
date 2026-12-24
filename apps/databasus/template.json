@@ -1,0 +1,24 @@
+{
+  "title": "Databasus",
+  "name": "databasus",
+  "description": "Scheduled backups for PostgreSQL, MySQL, MariaDB, MongoDB and SQLite, encrypted and kept on local disk, S3, SFTP, a NAS and more, with one-click restores and alerts by email, Telegram, Slack or Discord. Source: https://github.com/databasus/databasus",
+  "categories": ["Backup", "Database"],
+  "platform": "linux",
+  "logo": "https://raw.githubusercontent.com/databasus/databasus/main/assets/logo-square.svg",
+  "image": "databasus/databasus:latest",
+  "restart_policy": "unless-stopped",
+  "ports": ["4005:4005/tcp"],
+  "volumes": [{ "container": "/databasus-data" }],
+  "env": [
+    {
+      "name": "IS_DISABLE_ANONYMOUS_TELEMETRY",
+      "label": "Anonymous usage stats",
+      "description": "Sends the Databasus developers which database, storage and alert types you use, your backup sizes and how many users you have.",
+      "select": [
+        { "text": "Send them", "value": "false", "default": true },
+        { "text": "Don't send them", "value": "true" }
+      ]
+    }
+  ],
+  "note": "Open <code>http://&lt;your-host&gt;:4005</code> and sign up straight away, since the first account runs the whole thing and sign-ups close after that. It then has you save a master key, so put that somewhere other than this server, because without it nobody can read your backups, you included. To back up a database in another container, pick that container's network under Network when you deploy and use its name as the host, or use your server's IP and the port it publishes. Local storage keeps the backups in the same volume as Databasus, so add S3, SFTP or a NAS under Storages if you want them to outlive the server. Your settings, the key and Databasus' own database are in that volume as well. It runs fine over plain http, and the page checks GitHub for new releases. To reset a password, run <code>./main --new-password=\"NewPassword\" --email=\"you@example.com\"</code> in the container's console. Docs: <a href=\"https://databasus.com/installation\" target=\"_blank\">databasus.com</a>"
+}
