@@ -8,9 +8,13 @@ import urllib.request
 from urllib.error import HTTPError, URLError
 
 import yaml
-from build import APPS, REPO_URL, build, report, title_key
+from build import APPS, build, report, title_key
 
 MAIN_LIST = "https://portainer-templates.as93.net/templates.json"
+OUR_REPO = re.compile(
+    r"/NotAFlightRisk/(portainer-templates-extras|selfhosted-templates)\b",
+    re.IGNORECASE,
+)
 LOGO_BYTES = 50_000
 TYPE_SUFFIX = re.compile(r"\s*\((container|stack|swarm|edge)\)$", re.IGNORECASE)
 MANIFESTS = ", ".join(
@@ -128,7 +132,7 @@ def main_list_titles():
     return {
         title_key(TYPE_SUFFIX.sub("", t["title"]))
         for t in json.loads(body)["templates"]
-        if REPO_URL not in t.get("maintainer", "")
+        if not OUR_REPO.search(t.get("maintainer", ""))
     }
 
 
