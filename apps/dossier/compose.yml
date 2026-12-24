@@ -1,0 +1,25 @@
+services:
+  dossier:
+    image: ghcr.io/aientech/dossier:latest
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        hash=/data/.password-$$(printf %s "$$DOSSIER_SECRET$$DOSSIER_PASSWORD" | sha256sum | cut -c1-16)
+        [ -s "$$hash" ] || { rm -f /data/.password-*; printf %s "$$DOSSIER_PASSWORD" | hash-password > "$$hash" 2>/dev/null; }
+        export DOSSIER_PASSWORD="$$(cat "$$hash")"
+        exec ./start.sh
+    ports:
+      - "${DOSSIER_PORT:-3750}:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DATABASE_URL: file:/data/dossier.db
+      DOSSIER_PASSWORD: ${DOSSIER_PASSWORD:?Set a password}
+      DOSSIER_SECRET: ${DOSSIER_SECRET:?Set a secret}
+    volumes:
+      - dossier-data:/data
+
+volumes:
+  dossier-data:
