@@ -63,10 +63,15 @@ class HostErrorTest(unittest.TestCase):
 
 class MainListTest(unittest.TestCase):
     def test_suffixes_are_ignored_and_our_own_copies_are_skipped(self):
+        ours = "https://github.com/NotAFlightRisk"
         main_list = {
             "templates": [
                 {"title": "Ad-Guard Home (container)"},
-                {"title": "Wallos", "maintainer": f"{online.REPO_URL}/"},
+                {
+                    "title": "Wallos",
+                    "maintainer": f"{ours}/portainer-templates-extras/",
+                },
+                {"title": "Etherpad", "maintainer": f"{ours}/selfhosted-templates/"},
             ]
         }
         with mock.patch.object(
