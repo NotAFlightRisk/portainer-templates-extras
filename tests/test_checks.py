@@ -109,10 +109,13 @@ class RulesTest(AppsTest):
         self.assertEqual(self.problems(), [])
 
     def test_a_note_only_has_the_one_placeholder(self):
-        self.add(DETAILS | {"note": "Open {address}"})
-        self.assertEqual(
-            self.problems(), ["{url} is the only placeholder a note can have"]
+        problem = (
+            "{url} is the only placeholder a note can have, and only if web is set"
         )
+        self.add(DETAILS | {"note": "Open {address}"})
+        self.assertEqual(self.problems(), [problem])
+        self.add({key: DETAILS[key] for key in DETAILS.keys() - {"web"}})
+        self.assertEqual(self.problems(), [problem])
 
     def test_what_goes_in_a_setting_has_to_make_sense(self):
         cases = [

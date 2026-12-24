@@ -1,12 +1,14 @@
-"""Checks every app, then writes templates.json from them"""
+"""Checks every app, then builds templates.json and the README's list from them"""
 
 import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 from checks import check
 from model import ROOT, load_all, validator
+from readme import README, fill_in
 from stores import portainer
 
 
@@ -40,29 +42,31 @@ def build(apps):
     return files
 
 
+def write(files, folder):
+    for path, text in files.items():
+        (folder / path).parent.mkdir(parents=True, exist_ok=True)
+        (folder / path).write_text(text)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--check", action="store_true", help="fail if anything is stale"
+    where = parser.add_mutually_exclusive_group()
+    where.add_argument(
+        "--check", action="store_true", help="check it all, but don't write anything"
+    )
+    where.add_argument(
+        "--out", type=Path, help="write it to this folder instead of the repo"
     )
     args = parser.parse_args()
     apps = checked_apps()
     files = build(apps)
-    if not args.check:
-        for path, text in files.items():
-            (ROOT / path).write_text(text)
-        print(f"✓ wrote {len(apps)} apps to {', '.join(files)}")
-        return
-    stale = [
-        path
-        for path, text in files.items()
-        if not (ROOT / path).exists() or (ROOT / path).read_text() != text
-    ]
-    for path in stale:
-        report(path, "out of date, run python3 scripts/build.py and commit it")
-    if stale:
-        sys.exit(1)
-    print(f"✓ {len(apps)} apps, all valid, and templates.json is up to date")
+    if args.out:
+        write(files, args.out)
+    elif not args.check:
+        write(files, ROOT)
+        README.write_text(fill_in(README.read_text(), apps))
+        print("Leave templates.json and the README out of your PR, a bot updates them")
+    print(f"✓ {len(apps)} apps, all fine")
 
 
 if __name__ == "__main__":

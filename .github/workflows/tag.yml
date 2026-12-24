@@ -1,12 +1,14 @@
 name: 🔖 Tag
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'apps/**'
-      - 'scripts/**'
-      - 'templates.json'
+  workflow_call:
+    inputs:
+      sha:
+        type: string
+        required: true
+    secrets:
+      BOT_PRIVATE_KEY:
+        required: false
   workflow_dispatch:
     inputs:
       bump:
@@ -48,8 +50,13 @@ jobs:
       - name: Work out the next version
         id: next
         env:
+          COMMIT: ${{ inputs.sha || github.sha }}
           PART: ${{ inputs.bump || 'patch' }}
         run: |
+          if [ "$PART" = patch ] && [ "$(git tag --points-at "$COMMIT")" ]; then
+            echo "Already tagged" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           latest=$(git tag --list '[0-9]*' | sort -V | tail -n1)
           IFS=. read -r major minor patch <<< "${latest:-0.1.0}"
           case "$PART" in
@@ -62,12 +69,14 @@ jobs:
           echo "feature=$([ "$PART" = patch ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
           echo "### $tag" >> "$GITHUB_STEP_SUMMARY"
       - name: Push it
+        if: steps.next.outputs.tag
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token || github.token }}
           TAG: ${{ steps.next.outputs.tag }}
+          COMMIT: ${{ inputs.sha || github.sha }}
         run: |
           sha=$(gh api "repos/$GITHUB_REPOSITORY/git/tags" -f tag="$TAG" -f message="$TAG" \
-            -f object="$GITHUB_SHA" -f type=commit -q .sha)
+            -f object="$COMMIT" -f type=commit -q .sha)
           gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$sha" --silent
 
   release:

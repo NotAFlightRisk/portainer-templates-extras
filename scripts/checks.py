@@ -35,8 +35,8 @@ def options(app):
 
 def addresses(app):
     """{url} is whatever address the app ends up on, which isn't up to the note"""
-    if set(PLACEHOLDER.findall(app.note)) - {"{url}"}:
-        yield "{url} is the only placeholder a note can have"
+    if set(PLACEHOLDER.findall(app.note)) - ({"{url}"} if app.web else set()):
+        yield "{url} is the only placeholder a note can have, and only if web is set"
     if app.web_port and f"<your-host>:{app.web_port}" in app.note:
         yield f"note has port {app.web_port} in it, write {{url}} for the address instead"
 

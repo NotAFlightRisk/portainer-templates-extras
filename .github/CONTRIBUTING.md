@@ -65,14 +65,16 @@ The bits that trip people up:
 ### 4. Check it, then open a PR
 
 ```bash
-python scripts/build.py          # validates everything, then writes templates.json
+python scripts/build.py --check  # says what's wrong, and where
 python scripts/smoke.py <name>   # starts it in Docker with the defaults and checks it answers
 python scripts/online.py         # logo, image tag, and no clash with the main list
 ```
 
-The build tells you exactly what's wrong and where. Commit your app along with the regenerated `templates.json`, and open a PR titled `feat: add <app>`. The README's list of apps catches up by itself once it's merged. CI runs the same checks, and starts your app for real.
+Then open a PR titled `feat: add <app>` with just your two files in it. CI runs the same checks and starts your app for real, and `templates.json` and the README get updated once it's merged.
 
-If you can, also deploy it from Portainer itself. The generated template always points at this repo's compose file, so to try your own, add it as a Git stack from your fork instead (Stacks --> Add stack --> Repository). Then log in, and check your data survives a redeploy. It's the only test that catches everything.
+If you can, also deploy it from Portainer itself. The template always points at this repo's compose file, so to try your own, add it as a Git stack from your fork instead (Stacks --> Add stack --> Repository). Then log in, and check your data survives a redeploy. It's the only test that catches everything.
+
+To see what the form and note look like, run `python scripts/build.py --out dist`, then `python -m http.server -d dist 8000`, and give Portainer `http://<your-ip>:8000/templates.json` as its App Templates URL.
 
 ---
 

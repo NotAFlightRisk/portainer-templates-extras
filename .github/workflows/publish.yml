@@ -1,0 +1,91 @@
+name: 📡 Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  lists:
+    name: 📡 Update the lists
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      HAS_BOT: ${{ secrets.BOT_PRIVATE_KEY != '' }}
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: bot
+        if: env.HAS_BOT == 'true'
+        with:
+          client-id: Iv23liPIG7E12UlaQMaD
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.14'
+      - run: pip install -r scripts/requirements.txt
+      - name: Commit templates.json and the README
+        id: commit
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token || github.token }}
+          MUTATION: >-
+            mutation($input: CreateCommitOnBranchInput!) {
+              createCommitOnBranch(input: $input) { commit { oid } }
+            }
+        run: |
+          commit() {
+            jq -n --arg repo "$GITHUB_REPOSITORY" --arg head "$(git rev-parse HEAD)" \
+              --rawfile list templates.json --rawfile readme .github/README.md '{
+                query: env.MUTATION,
+                variables: {input: {
+                  branch: {repositoryNameWithOwner: $repo, branchName: "main"},
+                  message: {headline: "chore: update templates.json and the README"},
+                  expectedHeadOid: $head,
+                  fileChanges: {additions: [
+                    {path: "templates.json", contents: ($list | @base64)},
+                    {path: ".github/README.md", contents: ($readme | @base64)}
+                  ]}
+                }}
+              }' | gh api graphql --input - --jq .data.createCommitOnBranch.commit.oid
+          }
+          # main can move while this runs, so have a few goes
+          for _ in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard FETCH_HEAD
+            python scripts/build.py
+            sha=$(git rev-parse HEAD)
+            if git diff --quiet || sha=$(commit); then
+              echo "sha=$sha" >> "$GITHUB_OUTPUT"
+              echo "Published ${sha:0:7}" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          exit 1
+
+  tag:
+    name: 🔖 Tag
+    needs: lists
+    permissions:
+      contents: write
+    uses: ./.github/workflows/tag.yml # zizmor: ignore[self-repository] actionlint can't read $/ yet
+    with:
+      sha: ${{ needs.lists.outputs.sha }}
+    secrets:
+      BOT_PRIVATE_KEY: ${{ secrets.BOT_PRIVATE_KEY }}
