@@ -70,7 +70,7 @@ const fromUs = (main: { title: string; maintainer?: string }[]) =>
 
 async function fetchCatalogue(): Promise<Catalogue> {
   const [ours, main] = await Promise.all([
-    templates(templateUrls.extras),
+    templates(templateUrls.ours),
     // Without the main list nobody gets pointed at it, which is never the wrong advice
     templates(templateUrls.main).catch(() => undefined)
   ]);

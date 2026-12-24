@@ -7,7 +7,7 @@
       title: 'This list',
       links: [
         { label: 'GitHub repo', href: site.repo },
-        { label: 'templates.json', href: templateUrls.extras },
+        { label: 'templates.json', href: templateUrls.ours },
         { label: 'Request an app', href: site.requestApp },
         { label: 'Add one yourself', href: `${site.repo}/blob/main/.github/CONTRIBUTING.md` }
       ]
