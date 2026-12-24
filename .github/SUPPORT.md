@@ -4,7 +4,7 @@ Need a hand? Here's where to go 👇
 
 ## Before you ask
 
-Have a look at the [README](./README.md), especially [Usage](./README.md#usage), and the note on the app's deploy form. Then search [existing issues](https://github.com/NotAFlightRisk/portainer-templates-extras/issues?q=is%3Aissue), because someone's likely hit the same thing.
+Have a look at the [README](./README.md), especially [Usage](./README.md#usage), and the note on the app's deploy form. Then search [existing issues](https://github.com/NotAFlightRisk/selfhosted-templates/issues?q=is%3Aissue), because someone's likely hit the same thing.
 
 ---
 
@@ -12,9 +12,9 @@ Have a look at the [README](./README.md), especially [Usage](./README.md#usage),
 
 | I want to... | Go here |
 | ------------ | ------- |
-| Ask a question or share an idea | [Discussions](https://github.com/NotAFlightRisk/portainer-templates-extras/discussions) |
-| Report a broken template | [Bug report](https://github.com/NotAFlightRisk/portainer-templates-extras/issues/new?template=broken_template.yml) |
-| Request an app | [App request](https://github.com/NotAFlightRisk/portainer-templates-extras/issues/new?template=request_app.yml) |
+| Ask a question or share an idea | [Discussions](https://github.com/NotAFlightRisk/selfhosted-templates/discussions) |
+| Report a broken template | [Bug report](https://github.com/NotAFlightRisk/selfhosted-templates/issues/new?template=broken_template.yml) |
+| Request an app | [App request](https://github.com/NotAFlightRisk/selfhosted-templates/issues/new?template=request_app.yml) |
 | Report a vulnerability | [Security policy](./SECURITY.md) - **not** a public issue |
 | Contribute a change | [Contributing guide](./CONTRIBUTING.md) |
 

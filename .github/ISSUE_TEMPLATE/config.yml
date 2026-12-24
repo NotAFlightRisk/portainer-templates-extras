@@ -5,17 +5,17 @@ blank_issues_enabled: false
 
 contact_links:
   - name: 🔒 Report a Security Vulnerability
-    url: https://github.com/NotAFlightRisk/portainer-templates-extras/security/policy
+    url: https://github.com/NotAFlightRisk/selfhosted-templates/security/policy
     about: Never report vulnerabilities in a public issue. Read our security policy and disclose privately.
 
   - name: 📖 Documentation
-    url: https://github.com/NotAFlightRisk/portainer-templates-extras#readme
+    url: https://github.com/NotAFlightRisk/selfhosted-templates#readme
     about: How to use the templates, and what's in them. Worth checking before filing.
 
   - name: 💬 Questions & Ideas
-    url: https://github.com/NotAFlightRisk/portainer-templates-extras/discussions
+    url: https://github.com/NotAFlightRisk/selfhosted-templates/discussions
     about: Ask a question or share an idea.
 
   - name: 🛠️ Contributing Guide
-    url: https://github.com/NotAFlightRisk/portainer-templates-extras/blob/main/.github/CONTRIBUTING.md
+    url: https://github.com/NotAFlightRisk/selfhosted-templates/blob/main/.github/CONTRIBUTING.md
     about: Want to add an app yourself? Start here.

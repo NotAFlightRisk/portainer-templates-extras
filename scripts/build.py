@@ -14,7 +14,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parent.parent
 APPS = ROOT / "apps"
 OUTPUT = ROOT / "templates.json"
-REPO_URL = "https://github.com/NotAFlightRisk/portainer-templates-extras"
+REPO_URL = "https://github.com/NotAFlightRisk/selfhosted-templates"
 SCHEMA = json.loads((Path(__file__).parent / "schema.json").read_text())
 VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
 TEMPLATE_VALIDATOR = VALIDATOR.evolve(
