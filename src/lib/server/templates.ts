@@ -1,7 +1,7 @@
 import xss from 'xss';
 import { parse } from 'yaml';
 import { withDefaults } from '#lib/install.js';
-import { raw, site, templateUrls } from '#lib/site.js';
+import { raw, templateUrls } from '#lib/site.js';
 import type { App, Card, Stack, Template } from '#lib/types.js';
 
 interface Catalogue {
@@ -58,11 +58,13 @@ export function toApp(template: Template, inMainList: boolean): App {
   };
 }
 
+const ourRepo = /\/NotAFlightRisk\/(portainer-templates-extras|selfhosted-templates)\b/i;
+
 /** Titles the main list took from us, as it stamps each entry with the repo it came from */
 const fromUs = (main: { title: string; maintainer?: string }[]) =>
   new Set(
     main
-      .filter(({ maintainer }) => maintainer?.toLowerCase().startsWith(site.repo.toLowerCase()))
+      .filter(({ maintainer }) => maintainer && ourRepo.test(maintainer))
       .map(({ title }) => squash(title))
   );
 

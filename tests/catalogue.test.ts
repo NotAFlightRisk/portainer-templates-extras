@@ -40,25 +40,28 @@ const fresh = () => {
 };
 
 describe('which apps the main list has', () => {
-  it('counts only entries the main list took from this repo', async () => {
-    fresh();
-    serve(
-      Response.json({
-        templates: [
-          template('Wallos', { maintainer: 'https://github.com/someone-else/templates/' }),
-          template('super-productivity', {
-            maintainer: 'https://github.com/NotAFlightRisk/portainer-templates-extras/'
-          })
-        ]
-      })
-    );
-    const { apps, mainCount } = await catalogue();
-    expect(mainCount).toBe(2);
-    expect(apps.map((app) => [app.title, app.inMainList])).toEqual([
-      ['Super Productivity', true],
-      ['Wallos', false]
-    ]);
-  });
+  it.each(['portainer-templates-extras', 'selfhosted-templates'])(
+    'counts only entries the main list took from this repo, as %s',
+    async (repo) => {
+      fresh();
+      serve(
+        Response.json({
+          templates: [
+            template('Wallos', { maintainer: 'https://github.com/someone-else/templates/' }),
+            template('super-productivity', {
+              maintainer: `https://github.com/NotAFlightRisk/${repo}/`
+            })
+          ]
+        })
+      );
+      const { apps, mainCount } = await catalogue();
+      expect(mainCount).toBe(2);
+      expect(apps.map((app) => [app.title, app.inMainList])).toEqual([
+        ['Super Productivity', true],
+        ['Wallos', false]
+      ]);
+    }
+  );
 
   it('still renders, pointing everyone at this list, when the main list is down', async () => {
     fresh();
