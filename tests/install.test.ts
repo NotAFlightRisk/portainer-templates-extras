@@ -109,7 +109,7 @@ describe('install tabs', () => {
   it('recommends the main list only for apps that are in it', () => {
     const [ours] = installTabs(toApp(etherpad, false), stack);
     const [main] = installTabs(toApp(etherpad, true), stack);
-    expect(ours.code).toContain('NotAFlightRisk/portainer-templates-extras');
+    expect(ours.code).toContain('NotAFlightRisk/selfhosted-templates');
     expect(main.code).toContain('Lissy93/portainer-templates');
   });
 

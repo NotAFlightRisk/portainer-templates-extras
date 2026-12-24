@@ -25,8 +25,8 @@
   );
   const tabs = $derived.by(() => {
     const ours = {
-      ...portainerTab(templateUrls.extras),
-      id: 'extras',
+      ...portainerTab(templateUrls.ours),
+      id: 'ours',
       label: 'these apps',
       note: `All ${total} apps on this page and nothing else. Then open App Templates, pick one and hit Deploy.`
     };
@@ -95,7 +95,7 @@
 </script>
 
 <Seo
-  title="{site.name} - one-click self-hosted apps"
+  title="{site.name} - one-click apps for Portainer"
   description="Tested Portainer templates for {total} self-hosted apps, each with a Docker Compose file. Add one URL to Portainer and deploy with a click."
   {graph}
 />

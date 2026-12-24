@@ -1,15 +1,15 @@
 {
-  "name": "portainer-templates-extras-website",
+  "name": "selfhosted-templates-website",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Website for Portainer Templates Extras, one page per app with ways to install it",
+  "description": "Website for Selfhosted Templates, one page per app with ways to install it",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NotAFlightRisk/portainer-templates-extras.git"
+    "url": "git+https://github.com/NotAFlightRisk/selfhosted-templates.git"
   },
-  "homepage": "https://portainer-templates-extras.peng.ly",
+  "homepage": "https://selfhosted-templates.peng.ly",
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",

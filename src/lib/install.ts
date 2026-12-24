@@ -49,4 +49,4 @@ export function portainerTab(url: string, steps?: string[]): Tab {
 }
 
 export const recommendedUrl = (app: App) =>
-  app.inMainList ? templateUrls.main : templateUrls.extras;
+  app.inMainList ? templateUrls.main : templateUrls.ours;

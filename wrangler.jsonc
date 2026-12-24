@@ -5,5 +5,8 @@
   "compatibility_date": "2026-11-01",
   "assets": { "directory": ".svelte-kit/cloudflare", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  "routes": [{ "pattern": "portainer-templates-extras.peng.ly", "custom_domain": true }]
+  "routes": [
+    { "pattern": "selfhosted-templates.peng.ly", "custom_domain": true },
+    { "pattern": "portainer-templates-extras.peng.ly", "custom_domain": true }
+  ]
 }

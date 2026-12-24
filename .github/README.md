@@ -1,13 +1,13 @@
-<h1 align="center">Portainer Templates Extras: website</h1>
+<h1 align="center">Selfhosted Templates: website</h1>
 <p align="center">
-<i>The site for <a href="https://github.com/NotAFlightRisk/portainer-templates-extras">Portainer Templates Extras</a>, with a page for every app and the ways to install it</i>
+<i>The site for <a href="https://github.com/NotAFlightRisk/selfhosted-templates">Selfhosted Templates</a>, with a page for every app and the ways to install it</i>
 <br />
-<b>🌐 <a href="https://portainer-templates-extras.peng.ly">portainer-templates-extras.peng.ly</a></b><br />
+<b>🌐 <a href="https://selfhosted-templates.peng.ly">selfhosted-templates.peng.ly</a></b><br />
 </p>
 
 ## What's this branch
 
-Just the website. The templates themselves live on [`main`](https://github.com/NotAFlightRisk/portainer-templates-extras), and this branch has none of that history, so the two never get in each others way.
+Just the website. The templates themselves live on [`main`](https://github.com/NotAFlightRisk/selfhosted-templates), and this branch has none of that history, so the two never get in each others way.
 
 The site reads `templates.json` (and each stack's `compose.yml`) straight from `main` when a page is rendered, and nothing's cached for more than an hour. So a new template turns up here by itself within the hour - nothing in this branch needs touching.
 
@@ -20,8 +20,8 @@ For each app it checks whether the [main Portainer Templates list](https://githu
 You'll need [Node](https://nodejs.org/) 22 or newer.
 
 ```bash
-git clone -b website git@github.com:NotAFlightRisk/portainer-templates-extras.git
-cd portainer-templates-extras
+git clone -b website git@github.com:NotAFlightRisk/selfhosted-templates.git
+cd selfhosted-templates
 npm ci
 npm run dev
 ```

@@ -20,7 +20,7 @@ const template = (title: string, extra: object = {}) => ({
 
 const serve = (main: Response | (() => Promise<never>)) =>
   vi.stubGlobal('fetch', (url: string) => {
-    if (url === templateUrls.extras)
+    if (url === templateUrls.ours)
       return Promise.resolve(
         Response.json({ templates: [template('Wallos'), template('Super Productivity')] })
       );

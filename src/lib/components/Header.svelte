@@ -8,7 +8,7 @@
   <div class="frame bar">
     <a class="brand" href="/">
       <Mark />
-      <span>Portainer Templates <b>Extras</b></span>
+      <span>Selfhosted <b>Templates</b></span>
     </a>
     <nav aria-label="Main">
       <a href="/#apps">Apps</a>
