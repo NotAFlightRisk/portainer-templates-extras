@@ -1,35 +1,27 @@
-"""Fills in the README's list of apps from templates.json"""
+"""The README's list of apps"""
 
-import json
 import re
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-TEMPLATES = ROOT / "templates.json"
+from model import ROOT
+
 README = ROOT / ".github" / "README.md"
 APPS_TABLE = re.compile(r"(<!-- apps -->\n).*?(<!-- /apps -->)", re.DOTALL)
 
 
-def apps_table(templates):
-    rows = ["| App | What it is |", "| --- | --- |"]
-    for template in templates:
-        about, _, source = template["description"].rpartition(" Source: ")
-        about = about.replace("|", "\\|")
-        icon = f'<img src="{template["logo"]}" width="16" alt="" />'
-        rows.append(f"| {icon} [{template['title']}]({source}) | {about} |")
+def apps_table(apps):
+    rows = ["| App | What it does |", "| --- | --- |"]
+    for app in apps:
+        icon = f'<img src="{app.logo}" width="16" alt="" />'
+        tagline = app.tagline.replace("|", "\\|")
+        rows.append(f"| {icon} [{app.name}]({app.source}) | {tagline} |")
     return "\n".join(rows) + "\n"
 
 
-def main():
-    templates = json.loads(TEMPLATES.read_text())["templates"]
-    table = apps_table(templates)
-    readme, found = APPS_TABLE.subn(lambda m: m[1] + table + m[2], README.read_text())
+def fill_in(readme, apps):
+    """The README with its table redone, everything else is left alone"""
+    table = apps_table(apps)
+    filled, found = APPS_TABLE.subn(lambda match: match[1] + table + match[2], readme)
     if found != 1:
         sys.exit(f"found {found} <!-- apps --> tables in the README, wanted one")
-    README.write_text(readme)
-    print(f"✓ listed {len(templates)} apps in the README")
-
-
-if __name__ == "__main__":
-    main()
+    return filled

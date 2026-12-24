@@ -19,13 +19,18 @@ jobs:
   check:
     name: ${{ matrix.emoji }} ${{ matrix.label }}
     runs-on: ubuntu-latest
+    env:
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD' }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - label: templates
             emoji: ✅
-            run: python scripts/build.py --check
+            run: python scripts/build.py --out dist
+          - label: names
+            emoji: 🔒
+            run: python scripts/names.py "$BASE"
           - label: tests
             emoji: 🧪
             run: python -m unittest discover -s tests
@@ -38,6 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
@@ -48,7 +54,7 @@ jobs:
       - run: ${{ matrix.run }}
       - name: List what's in the build
         if: matrix.label == 'templates'
-        run: jq -r '.templates[] | "- \(.title)"' templates.json >> "$GITHUB_STEP_SUMMARY"
+        run: jq -r '.templates[] | "- \(.title)"' dist/templates.json >> "$GITHUB_STEP_SUMMARY"
 
   pick:
     name: 🧮 pick
