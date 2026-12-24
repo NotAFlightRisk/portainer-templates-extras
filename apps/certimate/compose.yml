@@ -1,0 +1,14 @@
+services:
+  certimate:
+    image: certimate/certimate:v0.4
+    restart: unless-stopped
+    ports:
+      - "${CERTIMATE_PORT:-8290}:8090"
+    environment:
+      CERTIMATE_ADMIN_USERNAME: ${CERTIMATE_ADMIN_EMAIL:-admin@certimate.fun}
+      CERTIMATE_ADMIN_PASSWORD: ${CERTIMATE_ADMIN_PASSWORD:?Set a password for the admin account}
+    volumes:
+      - certimate-data:/app/pb_data
+
+volumes:
+  certimate-data:
