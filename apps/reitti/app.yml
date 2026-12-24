@@ -1,31 +1,34 @@
 name: Reitti
+tagline: Your own private location history, on a map
 description: >-
   Personal location history, like Google Timeline but on your own server. Feed it from OwnTracks,
   GPSLogger, Home Assistant or a Google Takeout export, and it works out your visits and trips and
   draws them on a map.
 categories: [Productivity, Home Automation]
 source: https://github.com/dedicatedcode/reitti
+docs: https://www.dedicatedcode.com/projects/reitti/
 logo: https://raw.githubusercontent.com/dedicatedcode/reitti/main/src/main/resources/static/img/logo-256x256.png
+
+web:
+  service: reitti
+  port: 8080
 
 settings:
   REITTI_DB_PASSWORD:
     label: Database password
-    help: >-
-      Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or Reitti can't
-      reach its database.
+    help: Keep it the same when you redeploy, or Reitti can't reach its database.
+    secret: hex 32
   REITTI_PORT:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:8130` (or whichever port you picked) and set the admin password straight
-  away, since until then whoever gets there first can. Then feed it locations: Settings -->
-  Integrations has ready-made setups for OwnTracks, GPSLogger and Overland using the API token it
-  makes for you, and Settings --> Import Data takes GPX, GeoJSON and Google Takeout files. Place
-  names come from Paikka (geo.dedicatedcode.com, run by Reitti's makers) and OpenStreetMap's
-  Nominatim, which both get the coordinates of the places you stop at. Switch them off, or add your
-  own Photon or Nominatim, under Settings --> Geocoding. The map pages also load tiles and scripts
-  straight from OpenStreetMap, unpkg.com and openmaptiles.github.io, and Reitti checks
-  static.reitti.dev for updates. The PostGIS image is x86 only, so this won't run on a Raspberry Pi
-  or other ARM box. Your location history lives in the `postgis-data` volume and Reitti's own files
-  in `reitti-data`. Docs:
-  [dedicatedcode.com/projects/reitti](https://www.dedicatedcode.com/projects/reitti/)
+  Open {url} and set the admin password straight away, since until then whoever gets there first
+  can. Then feed it locations: Settings --> Integrations has ready-made setups for OwnTracks,
+  GPSLogger and Overland using the API token it makes for you, and Settings --> Import Data takes
+  GPX, GeoJSON and Google Takeout files. Place names come from Paikka (geo.dedicatedcode.com, run by
+  Reitti's makers) and OpenStreetMap's Nominatim, which both get the coordinates of the places you
+  stop at. Switch them off, or add your own Photon or Nominatim, under Settings --> Geocoding. The
+  map pages also load tiles and scripts straight from OpenStreetMap, unpkg.com and
+  openmaptiles.github.io, and Reitti checks static.reitti.dev for updates. The PostGIS image is x86
+  only, so this won't run on a Raspberry Pi or other ARM box. Your location history lives in the
+  `postgis-data` volume and Reitti's own files in `reitti-data`.

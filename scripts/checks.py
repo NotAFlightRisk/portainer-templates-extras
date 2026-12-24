@@ -3,7 +3,7 @@
 import re
 import string
 
-from model import defaulted, variables
+from model import split_port, variables
 
 TAGGED_IMAGE = re.compile(r"[^\s@]+:(\$\{[^}]+\}|\w[\w.-]{0,127})")
 SECRET_NAME = re.compile(
@@ -11,6 +11,7 @@ SECRET_NAME = re.compile(
 )
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
 RAW_MARKUP = re.compile(r"</?\w[^>]*>|^\s*([-*+>]|#+|1\.) ", re.MULTILINE)
+PLACEHOLDER = re.compile(r"\{\w*\}")
 HOST_ACCESS = {"privileged", "devices", "cap_add"}
 HOST_NAMESPACES = ("network_mode", "pid", "ipc")
 
@@ -32,14 +33,37 @@ def options(app):
             yield f"{setting.name} defaults to {setting.default!r}, which isn't one of its options"
 
 
-def secrets(app):
+def addresses(app):
+    """{url} is whatever address the app ends up on, which isn't up to the note"""
+    if set(PLACEHOLDER.findall(app.note)) - {"{url}"}:
+        yield "{url} is the only placeholder a note can have"
+    if app.web_port and f"<your-host>:{app.web_port}" in app.note:
+        yield f"note has port {app.web_port} in it, write {{url}} for the address instead"
+
+
+def kinds(app):
+    """Platforms that fill a field in themselves have to know what goes in it"""
     for setting in app.settings:
-        if (
-            SECRET_NAME.search(setting.name)
-            and setting.default
-            and not setting.advanced
-        ):
-            yield f"{setting.name} looks like a secret, so it can't have a default"
+        name, secret = setting.name, setting.secret or setting.password
+        if bool(setting.secret) + bool(setting.password) + bool(setting.url) > 1:
+            yield f"{name} can only be one of secret, password and url"
+        elif SECRET_NAME.search(name) and not secret:
+            yield f"{name} looks like a secret, so mark it as a secret or a password"
+        elif setting.required and not (secret or setting.url):
+            yield f"{name} is required, so mark it as a secret, a password or a url"
+        if secret and setting.default and not (setting.advanced and secret == "chosen"):
+            yield f"{name} is a secret, so it can't have a default"
+
+
+def logins(app):
+    settings = {setting.name: setting for setting in app.settings}
+    for key in ("username", "password"):
+        value = app.login.get(key, "")
+        if value.isupper() and value not in settings:
+            yield f"login.{key} is {value}, which isn't in settings"
+    password = settings.get(app.login.get("password"))
+    if password and not password.password:
+        yield f"{password.name} is what people log in with, so mark it as a password"
 
 
 def form(app):
@@ -108,16 +132,15 @@ def host_paths(app):
 def ports(app):
     for name, service in app.services.items():
         for port in service.get("ports") or []:
-            if isinstance(port, dict):
-                yield f'{name} spells a port out, write it like "8080:80"'
-                continue
-            numbers = defaulted(str(port)).split("/")[0].split(":")[-2:]
-            if not all(n.isdigit() and 1 <= int(n) <= 65535 for n in numbers):
+            numbers = [] if isinstance(port, dict) else split_port(port)
+            if len(numbers) != 2:
+                yield f'{name} needs its ports written like "8080:80"'
+            elif not all(n.isdigit() and 1 <= int(n) <= 65535 for n in numbers):
                 yield f"{name} port {port} is out of range"
 
 
 RULES = {
-    "app.yml": [slugs, notes, options, secrets, form],
+    "app.yml": [slugs, notes, addresses, options, kinds, logins, form],
     "compose.yml": [version, images, names, restarts, host_access, host_paths, ports],
 }
 

@@ -1,19 +1,28 @@
 name: Kanboard
+tagline: Kanban boards that stay out of the way
 description: >-
   Kanban project management that stays out of the way, with boards, swimlanes, subtasks, time
   tracking, automatic actions and a plugin system.
 categories: [Project Management, Productivity]
 source: https://github.com/kanboard/kanboard
+docs: https://docs.kanboard.org/v1/admin/docker/
 logo: https://raw.githubusercontent.com/kanboard/kanboard/main/assets/img/adaptive-favicon.svg
+
+web:
+  service: kanboard
+  port: 80
 
 settings:
   KANBOARD_PORT:
     label: Host port for the web UI
 
+login:
+  username: admin
+  password: admin
+
 note: |
-  Open `http://<your-host>:8094` (or whichever port you picked) and sign in as `admin` / `admin`,
-  then change that password straight away under My profile --> Change password, as it's the same on
-  every install. There are no open sign-ups, the admin adds users. Set Settings --> Application URL
-  to the address you use, so links in emails point to the right place. The SQLite database and
-  attachments live in the `kanboard-data` volume, and plugins in `kanboard-plugins`. Docs:
-  [docs.kanboard.org](https://docs.kanboard.org/v1/admin/docker/)
+  Open {url} and sign in as `admin` / `admin`, then change that password straight away under My
+  profile --> Change password, as it's the same on every install. There are no open sign-ups, the
+  admin adds users. Set Settings --> Application URL to the address you use, so links in emails
+  point to the right place. The SQLite database and attachments live in the `kanboard-data` volume,
+  and plugins in `kanboard-plugins`.

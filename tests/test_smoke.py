@@ -18,25 +18,31 @@ class FormValuesTest(AppsTest):
         values = self.values("KEY", {"label": "Key"}, "${KEY:-}")
         self.assertEqual(values, {"THING_PORT": "8080", "KEY": ""})
 
-    def test_required_address_gets_a_real_address_not_the_stand_in(self):
-        values = self.values("THING_URL", {"label": "Address"}, "${THING_URL:?}")
-        self.assertEqual(values["THING_URL"], "http://127.0.0.1:8080")
+    def test_required_addresses_are_where_it_really_is(self):
+        for kind, expected in {
+            "full": "http://127.0.0.1:8080",
+            "host": "127.0.0.1",
+        }.items():
+            with self.subTest(kind=kind):
+                setting = {"label": "Address", "url": kind}
+                values = self.values("THING_URL", setting, "${THING_URL:?}")
+                self.assertEqual(values["THING_URL"], expected)
 
-    def test_required_secret_follows_its_openssl_hint(self):
-        hints = {
-            "openssl rand -hex 32": lambda value: bytes.fromhex(value),
-            "openssl rand -base64 32": lambda value: base64.b64decode(
-                value, validate=True
-            ),
+    def test_required_secrets_follow_their_recipe(self):
+        decoders = {
+            "hex 32": bytes.fromhex,
+            "base64 32": lambda value: base64.b64decode(value, validate=True),
         }
-        for hint, decode in hints.items():
-            with self.subTest(hint=hint):
-                values = self.values("KEY", {"label": "Key", "help": hint}, "${KEY:?}")
+        for recipe, decode in decoders.items():
+            with self.subTest(recipe=recipe):
+                values = self.values(
+                    "KEY", {"label": "Key", "secret": recipe}, "${KEY:?}"
+                )
                 self.assertEqual(len(decode(values["KEY"])), 32)
 
-    def test_required_password_without_a_hint_gets_the_stand_in(self):
-        values = self.values("KEY", {"label": "Key"}, "${KEY:?}")
-        self.assertEqual(values["KEY"], STAND_IN)
+    def test_required_passwords_only_you_know_get_the_stand_in(self):
+        setting = {"label": "Key", "password": "chosen"}
+        self.assertEqual(self.values("KEY", setting, "${KEY:?}")["KEY"], STAND_IN)
 
     def test_compose_only_settings_arent_sent(self):
         advanced = {"label": "Key", "advanced": True}

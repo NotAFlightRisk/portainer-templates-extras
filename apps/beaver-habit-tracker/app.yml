@@ -1,17 +1,22 @@
 name: Beaver Habit Tracker
+tagline: Tick off your habits and see the streaks
 description: >-
   Habit tracker without goals or targets, where you just tick off each day and see the streaks, a
   heatmap per habit, notes on any day, and an API for ticking things off from elsewhere.
 categories: [Productivity]
 source: https://github.com/daya0576/beaverhabits
+docs: https://github.com/daya0576/beaverhabits/wiki
 logo: https://raw.githubusercontent.com/daya0576/beaverhabits/main/statics/images/apple-touch-icon-v4.png
+
+web:
+  service: beaver-habit-tracker
+  port: 8080
 
 settings:
   BEAVER_SECRET:
     label: Login secret
-    help: >-
-      Signs everyone's logins, so keep it secret and don't change it or everyone's logged out.
-      Generate one with: openssl rand -hex 32
+    help: Signs everyone's logins, so keep it secret and don't change it or everyone's logged out.
+    secret: hex 32
   BEAVER_PORT:
     label: Host port for the web UI
   BEAVER_MAX_USERS:
@@ -20,12 +25,9 @@ settings:
     advanced: true
 
 note: |
-  Set the **login secret** before you deploy, since the stack won't start without it
-  (`openssl rand -hex 32` makes a good one). Then open `http://<your-host>:8190` (or whichever port
-  you picked) and register with an email and password. Sign-ups stay open to anyone who can reach
-  it, and each account gets its own habits. Once everyone who needs one has an account, add
+  Open {url} and register with an email and password. Sign-ups stay open to anyone who can reach it,
+  and each account gets its own habits. Once everyone who needs one has an account, add
   `BEAVER_MAX_USERS` to the stack's environment variables with the number of accounts there are now,
   and update the stack, which closes registration. Habits live in a SQLite database in the
   `beaver-habit-tracker-data` volume, and the menu --> Tools --> Export saves them as JSON. Put it
-  behind HTTPS before it goes anywhere near the internet. Docs:
-  [github.com/daya0576/beaverhabits/wiki](https://github.com/daya0576/beaverhabits/wiki)
+  behind HTTPS before it goes anywhere near the internet.

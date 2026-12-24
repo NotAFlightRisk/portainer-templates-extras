@@ -1,11 +1,17 @@
 name: Certimate
+tagline: Get, renew and deploy SSL certificates automatically
 description: >-
   Gets SSL certificates from Let's Encrypt and other CAs, renews them on a schedule and copies them
   to wherever they're used, like servers over SSH, Kubernetes, CDNs and load balancers, all set up
   as visual workflows.
 categories: [Security, Automation]
 source: https://github.com/certimate-go/certimate
+docs: https://docs.certimate.me/en-US/
 logo: https://raw.githubusercontent.com/certimate-go/certimate/main/ui/public/logo.svg
+
+web:
+  service: certimate
+  port: 8090
 
 settings:
   CERTIMATE_ADMIN_EMAIL:
@@ -13,19 +19,20 @@ settings:
     help: You log in with this.
   CERTIMATE_ADMIN_PASSWORD:
     label: Admin password
-    help: >-
-      At least 10 characters, or its login page refuses it. Generate one with: openssl rand -hex 16
+    help: At least 10 characters, or its login page refuses it.
+    password: hex 16
   CERTIMATE_PORT:
     label: Host port for the web UI
 
+login:
+  username: CERTIMATE_ADMIN_EMAIL
+  password: CERTIMATE_ADMIN_PASSWORD
+
 note: |
-  Set the **admin password** before you deploy (at least 10 characters), since the stack won't start
-  without it. Then open `http://<your-host>:8290` (or whichever port you picked) and log in with
-  that and the admin email. Both only count on the first start, so to change them later, go to
-  Settings --> Account. Certificates come from workflows: add your DNS provider's API key under
-  Credentials, then go to Workflows --> Create workflow, pick the standard template and fill in each
-  step. Go for the DNS-01 challenge, since HTTP-01 has to put a file on the website you want the
-  certificate for. Schedules run on UTC, whatever your time zone. Everything's in the
-  `certimate-data` volume, private keys and API keys included, so back it up and keep this off the
-  open internet. The page checks GitHub for new versions. Docs:
-  [docs.certimate.me](https://docs.certimate.me/en-US/)
+  Open {url} and log in with the admin email and password. Both only count on the first start, so to
+  change them later, go to Settings --> Account. Certificates come from workflows: add your DNS
+  provider's API key under Credentials, then go to Workflows --> Create workflow, pick the standard
+  template and fill in each step. Go for the DNS-01 challenge, since HTTP-01 has to put a file on
+  the website you want the certificate for. Schedules run on UTC, whatever your time zone.
+  Everything's in the `certimate-data` volume, private keys and API keys included, so back it up and
+  keep this off the open internet. The page checks GitHub for new versions.

@@ -1,17 +1,21 @@
 name: Super Productivity
+tagline: To-do list with time tracking built in
 description: >-
   To-do list with timeboxing and time tracking built in, and it can pull in issues from Jira, GitHub
   and GitLab.
 categories: [Productivity, Project Management]
 source: https://github.com/super-productivity/super-productivity
+docs: https://github.com/super-productivity/super-productivity#readme
 logo: https://raw.githubusercontent.com/super-productivity/super-productivity/master/src/assets/icons/icon-512x512.png
+
+web:
+  service: super-productivity
+  port: 80
 
 settings:
   SUPER_PRODUCTIVITY_PORT:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:8095` (or whichever port you picked). There's no login, and your tasks
-  are saved in your browser rather than on the server, so set up sync (WebDAV, Dropbox and others)
-  in its settings if you use more than one device. Docs:
-  [github.com/super-productivity/super-productivity](https://github.com/super-productivity/super-productivity#readme)
+  Open {url}. There's no login, and your tasks are saved in your browser rather than on the server,
+  so set up sync (WebDAV, Dropbox and others) in its settings if you use more than one device.

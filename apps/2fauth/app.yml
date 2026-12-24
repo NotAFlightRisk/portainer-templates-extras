@@ -1,33 +1,37 @@
 name: 2FAuth
+tagline: Keep your two-factor codes in one place
 description: >-
   Web app for your two-factor authentication codes, a self-hosted stand-in for Google Authenticator:
   add accounts by scanning or uploading their QR codes, then copy codes from any browser.
 categories: [Security]
 source: https://github.com/Bubka/2FAuth
+docs: https://docs.2fauth.app
 logo: https://raw.githubusercontent.com/Bubka/2FAuth/master/public/favicon_lg.png
+
+web:
+  service: 2fauth
+  port: 8000
 
 settings:
   TWOFAUTH_APP_KEY:
     label: App key
-    help: >-
-      Exactly 32 characters. Generate one with: openssl rand -hex 16. Keep it the same when you
-      redeploy.
+    help: Exactly 32 characters. Keep it the same when you redeploy.
+    secret: hex 16
   TWOFAUTH_PORT:
     label: Host port for the web UI
   TWOFAUTH_URL:
     label: HTTPS address, for passkeys
     help: Like https://2fa.example.com, with no slash at the end.
+    url: full
     advanced: true
 
 note: |
-  Set the **app key** before you deploy (exactly 32 characters, `openssl rand -hex 16` makes one),
-  since the stack won't start without it. Keep it the same from then on, as it signs logins and
-  encrypts your codes if you turn on encryption. Then open `http://<your-host>:8200` (or whichever
-  port you picked) and register: the first account becomes the admin. Anyone who can reach it can
-  register after that, so once you're in, tick Disable registration under Admin panel -->
-  Authentication (the menu under your email). Scanning a QR code with the camera and passkeys both
-  need HTTPS, so behind plain http you'll be uploading QR screenshots and signing in with a
+  Keep the app key the same from then on, as it signs logins and encrypts your codes if you turn on
+  encryption. Then open {url} and register: the first account becomes the admin. Anyone who can
+  reach it can register after that, so once you're in, tick Disable registration under Admin panel
+  --> Authentication (the menu under your email). Scanning a QR code with the camera and passkeys
+  both need HTTPS, so behind plain http you'll be uploading QR screenshots and signing in with a
   password. For passkeys, also add `TWOFAUTH_URL` to the stack's environment variables, set to the
   HTTPS address you open it on, like `https://2fa.example.com` (no slash at the end), or it refuses
   to register them. Everything lives in the `2fauth-data` volume, and since that's every 2FA secret
-  you've got, back it up. Docs: [docs.2fauth.app](https://docs.2fauth.app)
+  you've got, back it up.

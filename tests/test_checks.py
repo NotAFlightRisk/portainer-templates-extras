@@ -15,15 +15,25 @@ BREAKS = {
         COMPOSE,
         "note can only have **bold**, _italics_, `code` and [links](https://...) in it",
     ),
+    "addresses": (
+        {"note": "Open `http://<your-host>:8080`"},
+        COMPOSE,
+        "note has port 8080 in it, write {url} for the address instead",
+    ),
     "options": (
         with_settings(MODE={"label": "Mode", "options": {"a": "A", "b": "B"}}),
         with_env("MODE: ${MODE:-c}"),
         "MODE defaults to 'c', which isn't one of its options",
     ),
-    "secrets": (
+    "kinds": (
         with_settings(ACCESS_AUTH_CODE=KEY),
-        with_env("CODE: ${ACCESS_AUTH_CODE:-letmein}"),
-        "ACCESS_AUTH_CODE looks like a secret, so it can't have a default",
+        with_env("CODE: ${ACCESS_AUTH_CODE:-}"),
+        "ACCESS_AUTH_CODE looks like a secret, so mark it as a secret or a password",
+    ),
+    "logins": (
+        {"login": {"username": "admin", "password": "THING_PASSWORD"}},
+        COMPOSE,
+        "login.password is THING_PASSWORD, which isn't in settings",
     ),
     "form": (
         with_settings(MODE=KEY),
@@ -95,11 +105,47 @@ class RulesTest(AppsTest):
                 self.assertEqual(self.problems(), ["app needs an image with a tag"])
 
     def test_a_note_can_have_angle_brackets_in_code(self):
-        self.add(DETAILS | {"note": "Open `http://<your-host>:8080`"})
+        self.add(DETAILS | {"note": "S3 is on `http://<your-host>:9000`"})
         self.assertEqual(self.problems(), [])
 
+    def test_a_note_only_has_the_one_placeholder(self):
+        self.add(DETAILS | {"note": "Open {address}"})
+        self.assertEqual(
+            self.problems(), ["{url} is the only placeholder a note can have"]
+        )
+
+    def test_what_goes_in_a_setting_has_to_make_sense(self):
+        cases = [
+            ({}, "?", "is required, so mark it as a secret, a password or a url"),
+            (
+                {"secret": "hex 32"},
+                "-letmein",
+                "is a secret, so it can't have a default",
+            ),
+            (
+                {"secret": "hex 32", "url": "full"},
+                "?",
+                "can only be one of secret, password and url",
+            ),
+        ]
+        for kind, value, problem in cases:
+            with self.subTest(kind=kind):
+                self.add(
+                    with_settings(MODE=KEY | kind), with_env(f"A: ${{MODE:{value}}}")
+                )
+                self.assertEqual(self.problems(), [f"MODE {problem}"])
+
+    def test_the_password_for_a_login_isnt_one_nobody_sees(self):
+        details = with_settings(THING_PASS=KEY | {"secret": "hex 16"})
+        login = {"login": {"password": "THING_PASS"}}
+        self.add(details | login, with_env("PASS: ${THING_PASS:?}"))
+        self.assertEqual(
+            self.problems(),
+            ["THING_PASS is what people log in with, so mark it as a password"],
+        )
+
     def test_compose_only_settings_cant_be_required(self):
-        advanced = with_settings(MODE=KEY | {"advanced": True})
+        advanced = with_settings(MODE=KEY | {"advanced": True, "secret": "hex 32"})
         self.add(advanced, with_env("MODE: ${MODE:?}"))
         self.assertEqual(
             self.problems(),
@@ -118,7 +164,7 @@ class RulesTest(AppsTest):
     def test_ports_are_written_the_short_way(self):
         self.add(compose=COMPOSE + "      - { target: 80, published: 8081 }\n")
         self.assertEqual(
-            self.problems(), ['app spells a port out, write it like "8080:80"']
+            self.problems(), ['app needs its ports written like "8080:80"']
         )
 
     def test_a_default_cant_be_another_variable(self):

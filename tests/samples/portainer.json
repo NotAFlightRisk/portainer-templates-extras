@@ -18,12 +18,12 @@
         {
           "name": "ETHERPAD_ADMIN_PASSWORD",
           "label": "Admin password (required)",
-          "description": "For the admin panel at /admin, where you sign in as admin. Generate one with: openssl rand -hex 32"
+          "description": "For the admin panel at /admin, where you sign in as admin. Pick a long one, or generate it with: openssl rand -hex 32"
         },
         {
           "name": "ETHERPAD_DB_PASSWORD",
           "label": "Database password (required)",
-          "description": "Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or Etherpad can't reach its database."
+          "description": "Keep it the same when you redeploy, or Etherpad can't reach its database. Generate one with: openssl rand -hex 32"
         },
         {
           "name": "ETHERPAD_PORT",
@@ -46,7 +46,7 @@
           ]
         }
       ],
-      "note": "Set both <b>passwords</b> before you deploy (<code>openssl rand -hex 32</code> makes good ones), since the stack won't start without them. Then open <code>http://&lt;your-host&gt;:9001</code> (or whichever port you picked) and start a pad. Anyone who can reach it can create and edit pads, so keep it off the open internet or put a login in front of it. The admin panel is at <code>/admin</code>, user <code>admin</code>. Pads are stored in Postgres, in the <code>postgres-data</code> volume. Docs: <a href=\"https://docs.etherpad.org\" target=\"_blank\">docs.etherpad.org</a>",
+      "note": "Fill in the <b>admin password</b> and <b>database password</b> before you deploy, since the stack won't start without them. Open <code>http://&lt;your-host&gt;:9001</code> (or whichever port you picked) and start a pad. Anyone who can reach it can create and edit pads, so keep it off the open internet or put a login in front of it. The admin panel is at <code>/admin</code>, user <code>admin</code>. Pads are stored in Postgres, in the <code>postgres-data</code> volume. Docs: <a href=\"https://docs.etherpad.org\" target=\"_blank\">docs.etherpad.org</a>",
       "repository": {
         "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
         "stackfile": "apps/etherpad/compose.yml"
@@ -69,7 +69,7 @@
         {
           "name": "HOMELABLE_PASSWORD",
           "label": "Password (required)",
-          "description": "What you log in with, as the user admin. Under 72 characters, and leave out $ signs and quotes."
+          "description": "What you log in with, as the user admin. Under 72 characters, and leave out $ signs and quotes. Pick a long one, or generate it with: openssl rand -hex 16"
         },
         {
           "name": "HOMELABLE_SECRET_KEY",
@@ -88,7 +88,7 @@
           "default": "3650"
         }
       ],
-      "note": "Set a <b>password</b> and a <b>secret key</b> before you deploy, since the stack won't start without them (<code>openssl rand -hex 32</code> makes a good key), and set the <b>address</b> to exactly what you'll type into your browser, <code>http://</code> and port included. With the wrong address it all still works, but devices going up or down don't show until you reload the page. Then open <code>http://&lt;your-host&gt;:3650</code> (or whichever port you picked) and log in as <b>admin</b> with that password. To change the password later, edit it in the stack's environment variables and redeploy. The canvas starts off with a made-up demo network, which you can delete. To map your own, click Scan Network, put in your range (like <code>192.168.1.0/24</code>), then add what it finds from Device Inventory. It scans from inside Docker, so it can see the devices on your network but not their MAC addresses, which means that a device whose IP changes shows up as a new one. One-off imports from Proxmox, Unraid, Tailscale and so on ask for their login in the import window, but syncing them on a schedule needs settings that this template leaves out. Floor plan images have to be under 1 MB for now. Everything lives in the <code>homelable-data</code> volume. No analytics, but the page checks GitHub for new versions, and any brand icons you pick load from jsDelivr. Docs: <a href=\"https://github.com/Pouzor/homelable\" target=\"_blank\">github.com/Pouzor/homelable</a>",
+      "note": "Fill in the <b>password</b> and <b>secret key</b> before you deploy, since the stack won't start without them. Set the <b>address</b> to exactly what you'll type into your browser, <code>http://</code> and port included. With the wrong address it all still works, but devices going up or down don't show until you reload the page. Then open <code>http://&lt;your-host&gt;:3650</code> (or whichever port you picked) and log in as <b>admin</b> with your password. To change the password later, edit it in the stack's environment variables and redeploy. The canvas starts off with a made-up demo network, which you can delete. To map your own, click Scan Network, put in your range (like <code>192.168.1.0/24</code>), then add what it finds from Device Inventory. It scans from inside Docker, so it can see the devices on your network but not their MAC addresses, which means that a device whose IP changes shows up as a new one. One-off imports from Proxmox, Unraid, Tailscale and so on ask for their login in the import window, but syncing them on a schedule needs settings that this template leaves out. Floor plan images have to be under 1 MB for now. Everything lives in the <code>homelable-data</code> volume. No analytics, but the page checks GitHub for new versions, and any brand icons you pick load from jsDelivr. Docs: <a href=\"https://github.com/Pouzor/homelable\" target=\"_blank\">github.com/Pouzor/homelable</a>",
       "repository": {
         "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
         "stackfile": "apps/homelable/compose.yml"
@@ -116,7 +116,7 @@
         {
           "name": "RUSTFS_SECRET_KEY",
           "label": "Admin password (secret key) (required)",
-          "description": "Generate one with: openssl rand -hex 16. To change it later, change it here and redeploy."
+          "description": "To change it later, change it here and redeploy. Pick a long one, or generate it with: openssl rand -hex 16"
         },
         {
           "name": "RUSTFS_API_PORT",
@@ -129,7 +129,7 @@
           "default": "9011"
         }
       ],
-      "note": "Set the <b>secret key</b> before you deploy, since the stack won't start without one. Then open the console at <code>http://&lt;your-host&gt;:9011</code> (or whichever port you picked) and log in with the admin user as the account (<code>admin</code> unless you changed it) and the secret key as the key. S3 clients and SDKs go to <code>http://&lt;your-host&gt;:9010</code>, with path-style addressing and region <code>us-east-1</code>. Buckets start private. Rather than hand the admin's keys to other apps, make them their own user under Users. Changing the secret key on the form and redeploying changes the admin's password, and other users carry on as they were. Everything lives in the <code>rustfs-data</code> volume, as a single drive with no redundancy, so back it up like any other data. Docs: <a href=\"https://docs.rustfs.com/installation/docker/\" target=\"_blank\">docs.rustfs.com</a>",
+      "note": "Fill in the <b>admin password (secret key)</b> before you deploy, since the stack won't start without it. Open the console at <code>http://&lt;your-host&gt;:9011</code> (or whichever port you picked) and log in with the admin user as the account (<code>admin</code> unless you changed it) and the secret key as the key. S3 clients and SDKs go to <code>http://&lt;your-host&gt;:9010</code>, with path-style addressing and region <code>us-east-1</code>. Buckets start private. Rather than hand the admin's keys to other apps, make them their own user under Users. Changing the secret key on the form and redeploying changes the admin's password, and other users carry on as they were. Everything lives in the <code>rustfs-data</code> volume, as a single drive with no redundancy, so back it up like any other data. Docs: <a href=\"https://docs.rustfs.com/installation/docker/\" target=\"_blank\">docs.rustfs.com/installation/docker</a>",
       "repository": {
         "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
         "stackfile": "apps/rustfs/compose.yml"

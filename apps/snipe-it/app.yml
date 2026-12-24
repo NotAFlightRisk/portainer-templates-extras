@@ -1,10 +1,16 @@
 name: Snipe-IT
+tagline: Keep track of laptops, licences and who has what
 description: >-
   IT asset manager for keeping track of laptops, licences, accessories and consumables: who has
   what, check-outs and check-ins, audits, maintenance, depreciation and asset tag labels.
 categories: [Productivity, Tools]
 source: https://github.com/grokability/snipe-it
+docs: https://snipe-it.readme.io/docs/docker
 logo: https://raw.githubusercontent.com/grokability/snipe-it/master/public/img/snipe-logo-bug.png
+
+web:
+  service: snipeit
+  port: 80
 
 settings:
   SNIPEIT_URL:
@@ -12,14 +18,14 @@ settings:
     help: >-
       Exactly what you'll type in the browser, port included and no slash at the end, like
       http://192.168.1.20:8300. Every page and link is built from it.
+    url: full
   SNIPEIT_APP_KEY:
     label: App key
-    help: >-
-      Exactly 32 characters. Generate one with: openssl rand -hex 16. Keep it the same when you
-      redeploy.
+    help: Exactly 32 characters. Keep it the same when you redeploy.
+    secret: hex 16
   SNIPEIT_DB_PASSWORD:
     label: Database password
-    help: "Generate one with: openssl rand -hex 16"
+    secret: hex 16
   SNIPEIT_TIMEZONE:
     label: Timezone
     help: For the dates it shows, like Europe/London.
@@ -36,21 +42,20 @@ settings:
     advanced: true
   SNIPEIT_MAIL_PASSWORD:
     label: Mail password
+    password: chosen
     advanced: true
   SNIPEIT_MAIL_FROM:
     label: Address it sends from
     advanced: true
 
 note: |
-  Fill in the **address**, **app key** and **database password** before you deploy, since the stack
-  won't start without them. The address has to be exactly what you'll type in the browser, like
-  `http://192.168.1.20:8300`: the port you're using, and no slash at the end. Snipe-IT builds every
-  page, link and redirect from it, so if it's wrong the front page sends you off to that address
-  instead, and any page you do reach has no styling and buttons that go nowhere. To fix it, change
-  the address in the stack's environment variables and redeploy. Then open the address straight
-  away, as whoever finishes the setup wizard first becomes the admin. There are no sign-ups, the
-  admin adds everyone else under Users. Nothing gets emailed until you add `SNIPEIT_MAIL_HOST`,
-  `SNIPEIT_MAIL_USER`, `SNIPEIT_MAIL_PASSWORD` and `SNIPEIT_MAIL_FROM` (the address it sends from)
-  to the stack's environment variables and update the stack, plus `SNIPEIT_MAIL_PORT` if it isn't
-  587. Uploads and backups live in the `snipeit-data` volume, everything else in `db-data`. Docs:
-  [snipe-it.readme.io](https://snipe-it.readme.io/docs/docker)
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:8300`:
+  the port you're using, and no slash at the end. Snipe-IT builds every page, link and redirect from
+  it, so if it's wrong the front page sends you off to that address instead, and any page you do
+  reach has no styling and buttons that go nowhere. To fix it, change the address in the stack's
+  environment variables and redeploy. Then open the address straight away, as whoever finishes the
+  setup wizard first becomes the admin. There are no sign-ups, the admin adds everyone else under
+  Users. Nothing gets emailed until you add `SNIPEIT_MAIL_HOST`, `SNIPEIT_MAIL_USER`,
+  `SNIPEIT_MAIL_PASSWORD` and `SNIPEIT_MAIL_FROM` (the address it sends from) to the stack's
+  environment variables and update the stack, plus `SNIPEIT_MAIL_PORT` if it isn't 587. Uploads and
+  backups live in the `snipeit-data` volume, everything else in `db-data`.

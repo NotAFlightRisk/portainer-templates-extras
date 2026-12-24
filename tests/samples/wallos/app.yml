@@ -1,10 +1,16 @@
 name: Wallos
+tagline: Keep an eye on your subscriptions
 description: >-
   Subscription tracker for keeping an eye on recurring bills, with stats, multiple currencies and
   reminders before things renew.
 categories: [Finance]
 source: https://github.com/ellite/wallos
+docs: https://github.com/ellite/wallos#readme
 logo: https://raw.githubusercontent.com/ellite/wallos/main/images/icon/android-chrome-512x512.png
+
+web:
+  service: wallos
+  port: 80
 
 settings:
   WALLOS_PORT:
@@ -14,7 +20,5 @@ settings:
     help: Like Europe/London. Used for renewal dates and reminders.
 
 note: |
-  Open `http://<your-host>:8282` (or whichever port you picked) and register. The first account
-  becomes the admin, and sign-ups are closed after that. The database lives in the `wallos-db`
-  volume, and any logos you upload in `wallos-logos`. Docs:
-  [github.com/ellite/wallos](https://github.com/ellite/wallos#readme)
+  Open {url} and register. The first account becomes the admin, and sign-ups are closed after that.
+  The database lives in the `wallos-db` volume, and any logos you upload in `wallos-logos`.

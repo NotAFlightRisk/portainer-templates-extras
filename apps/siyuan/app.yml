@@ -1,26 +1,34 @@
 name: SiYuan
+tagline: Notes made of blocks you can link anywhere
 description: >-
   Note-taking app built from blocks, so any paragraph can be linked, embedded or queried from
   anywhere else. Markdown, backlinks, a graph view and daily notes.
 categories: [Documents, Productivity, Wiki]
 source: https://github.com/siyuan-note/siyuan
+docs: https://github.com/siyuan-note/siyuan#docker-hosting
 logo: https://raw.githubusercontent.com/siyuan-note/siyuan/master/app/src/assets/icon-mac.png
+
+web:
+  service: siyuan
+  port: 6806
 
 settings:
   SIYUAN_ACCESS_AUTH_CODE:
     label: Access code
     help: >-
       What you type in to open your notes, and the only thing between them and anyone who can reach
-      the port. Make it long, or generate one with: openssl rand -hex 16
+      the port.
+    password: hex 16
   SIYUAN_PORT:
     label: Host port for the web UI
   SIYUAN_TZ:
     label: Timezone
     help: Like Europe/London. Daily notes and timestamps use it.
 
+login:
+  password: SIYUAN_ACCESS_AUTH_CODE
+
 note: |
-  Set the **access code** before you deploy, since the stack won't start without one. Then open
-  `http://<your-host>:6806` (or whichever port you picked) and enter it. It takes half a minute or
-  so to start. Every note, asset and setting lives in the `siyuan-workspace` volume. To change the
-  code later, just change it here and redeploy. Docs:
-  [github.com/siyuan-note/siyuan](https://github.com/siyuan-note/siyuan#docker-hosting)
+  Open {url} and enter the access code. It takes half a minute or so to start. Every note, asset and
+  setting lives in the `siyuan-workspace` volume. To change the code later, just change it here and
+  redeploy.

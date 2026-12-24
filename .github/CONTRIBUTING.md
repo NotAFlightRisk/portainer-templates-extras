@@ -30,7 +30,7 @@ The bits that trip people up:
 
 - `image` is the official image with a tag. A major version tag like `:3` is best if they publish one, `:latest` if that's all there is.
 - `restart: unless-stopped` on every service, and no `container_name` or `build`.
-- The host port is a variable, like `"${<APP>_PORT:-8080}:80"`, and the port people open comes first.
+- The host port is a variable, like `"${<APP>_PORT:-8080}:80"`.
 - Every path holding data that has to survive an update gets a volume. Caches and temp folders can be skipped.
 - Named volumes only. A relative bind like `./config` resolves somewhere inside Portainer's own data folder, not this repo, and an absolute one reaches into the host.
 - Optional variables look like `${VAR:-default}`, required ones like `${VAR:?say what's missing}`. A variable that isn't in the compose file never reaches the app, so if your note tells people to add one, map it here too.
@@ -44,15 +44,21 @@ The bits that trip people up:
 `apps/<name>/app.yml` goes next to it, with everything about the app that the compose file doesn't say. Ports, defaults and which settings are required are all read from the compose file, so don't repeat them here.
 
 - `name` is the app's own name, spelt the way the project spells it.
+- `tagline` says what it does in under 80 characters, since that's all some platforms have room for.
 - `description` is one or two plain sentences on what it is (Portainer doesn't render Markdown here).
 - One to three `categories`, from the list in [`scripts/schemas/app.json`](../scripts/schemas/app.json). Portainer's filter matches exact names, so new ones fragment the list.
-- `source` links to its repo. `logo` is the project's own square logo, as an `https` link on its default branch.
+- `source` links to its repo, and `docs` to wherever setting it up is explained. `logo` is the project's own square logo, as an `https` link on its default branch.
+- `web` is the `service` and `port` people open in their browser. That's the port inside the container, so the 80 in `8080:80`. Add a `path` if the front page isn't the place to start.
 - `settings` has an entry for each variable in the compose file, in the order they'll show on the form. They all need a `label`, plus a line of `help` if that doesn't say enough.
 - `options` turns a setting into a dropdown, like `{ "false": "No", "true": "Yes" }`. The default in the compose file has to be one of them.
 - Portainer sends every setting on the form, even the blank ones. If something breaks when it's empty, or hardly anyone will need it, give it `advanced: true` to keep it off the form, and say in the note when to set it.
-- Never give a secret a default.
-- Secrets aside, the only thing worth making someone fill in is the address they'll open the app on, and only for apps that build every link from it or refuse any other address. Name it `<APP>_URL`, make it required in the compose file, and say in the `note` exactly what to type and what breaks if it's wrong.
-- `note` shows on the deploy form. Say which port to open, how the first login works, where the data lives, and link the docs. It's Markdown, but only bold, italics, `code` and links.
+- Anything secret needs to say what makes a good one, so that platforms which can fill it in for you do. Never give it a default.
+  - `secret: hex 32` is for ones nobody ever types in, like a database password. That's what `openssl rand -hex 32` gives you, and `base64 32` works too.
+  - `password: hex 16` is for ones people need to see, like what they log in with, or a token that goes in a URL. If it has to come from somewhere else, like an API key, use `password: chosen`.
+- Secrets aside, the only thing worth making someone fill in is the address they'll open the app on, and only for apps that build every link from it or refuse any other address. Name it `<APP>_URL`, make it required in the compose file, mark it `url: full` (or `url: host` if it's just the host name), and say in the `note` exactly what to type and what breaks if it's wrong.
+- `proxied` is the value a setting needs behind a reverse proxy, like Etherpad's `ETHERPAD_TRUST_PROXY`.
+- `login` is for apps that come with an account. Give the `username` and `password`, or the names of the settings that they're in, and a `path` if you don't log in on the front page.
+- `note` is what people read before they deploy it. Say how the first login works and where the data lives, and write `{url}` for the address it's on. What to fill in, how to make the secrets and the link to the docs all get added for you. It's Markdown, but only bold, italics, `code` and links.
 
 ---
 

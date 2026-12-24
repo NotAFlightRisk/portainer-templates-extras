@@ -1,31 +1,40 @@
 name: SillyTavern
+tagline: Chat with AI characters and write long stories
 description: >-
   Chat frontend for LLMs, built for character roleplay and long-running stories: character cards,
   group chats, lorebooks, prompt presets and extensions, with OpenAI, Claude, Gemini, OpenRouter,
   Ollama, KoboldCpp and plenty more as the backend.
 categories: [AI]
 source: https://github.com/SillyTavern/SillyTavern
+docs: https://docs.sillytavern.app
 logo: https://raw.githubusercontent.com/SillyTavern/SillyTavern/release/public/img/apple-icon-512x512.png
+
+web:
+  service: sillytavern
+  port: 8000
 
 settings:
   SILLYTAVERN_PASSWORD:
     label: Password
-    help: "What your browser will ask for when you open it. Generate one with: openssl rand -hex 16"
+    help: What your browser will ask for when you open it.
+    password: hex 16
   SILLYTAVERN_USERNAME:
     label: Username
   SILLYTAVERN_PORT:
     label: Host port for the web UI
 
+login:
+  username: SILLYTAVERN_USERNAME
+  password: SILLYTAVERN_PASSWORD
+
 note: |
-  Set a **password** before you deploy, since the stack won't start without one. Then open
-  `http://<your-host>:8030` (or whichever port you picked), and your browser will pop up a login box
-  for the username and password. It does nothing until it's connected to a model: click the plug
-  icon at the top (API Connections), pick Chat Completion for OpenAI, Claude, Gemini or OpenRouter,
-  or Text Completion for something like KoboldCpp or Ollama, and paste in the key or the address. A
-  model on your own machine needs its LAN address, like `http://192.168.1.20:11434`, since
-  `localhost` is the container itself. API keys are saved on the server in plain text. Characters,
-  chats, settings and backups live in the `sillytavern-data` volume, extensions installed for
-  everyone in `sillytavern-extensions`, and `config.yaml` in `sillytavern-config`, though the login
-  set here always wins over that file. To change the password, change it on the form and update the
-  stack. Put it behind HTTPS before it goes anywhere near the internet, since basic auth sends the
-  password with every request. Docs: [docs.sillytavern.app](https://docs.sillytavern.app)
+  Open {url}, and your browser will pop up a login box for the username and password. It does
+  nothing until it's connected to a model: click the plug icon at the top (API Connections), pick
+  Chat Completion for OpenAI, Claude, Gemini or OpenRouter, or Text Completion for something like
+  KoboldCpp or Ollama, and paste in the key or the address. A model on your own machine needs its
+  LAN address, like `http://192.168.1.20:11434`, since `localhost` is the container itself. API keys
+  are saved on the server in plain text. Characters, chats, settings and backups live in the
+  `sillytavern-data` volume, extensions installed for everyone in `sillytavern-extensions`, and
+  `config.yaml` in `sillytavern-config`, though the login set here always wins over that file. To
+  change the password, change it on the form and update the stack. Put it behind HTTPS before it
+  goes anywhere near the internet, since basic auth sends the password with every request.

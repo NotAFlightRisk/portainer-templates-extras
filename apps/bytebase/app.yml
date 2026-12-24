@@ -1,24 +1,29 @@
 name: Bytebase
+tagline: Review and roll out database changes as a team
 description: >-
   Database change management for teams. Plan, review and roll out schema changes to Postgres, MySQL
   and 20-odd other databases with a full history, or query them from a web SQL editor.
 categories: [Database, Development]
 source: https://github.com/bytebase/bytebase
+docs: https://docs.bytebase.com/get-started/self-host/deploy-with-docker
 logo: https://raw.githubusercontent.com/bytebase/bytebase/main/frontend/src/assets/logo-icon.svg
+
+web:
+  service: bytebase
+  port: 8080
 
 settings:
   BYTEBASE_DB_PASSWORD:
     label: Database password
     help: >-
-      For Bytebase's own Postgres. Letters and numbers only, since it goes into a database URL.
-      Generate one with: openssl rand -hex 32. Keep it the same when you redeploy.
+      For Bytebase's own Postgres. Letters and numbers only, since it goes into a database URL. Keep
+      it the same when you redeploy.
+    secret: hex 32
   BYTEBASE_PORT:
     label: Host port for the web UI
 
 note: |
-  Set the **database password** before you deploy (`openssl rand -hex 32` makes a good one), since
-  the stack won't start without it. Then open `http://<your-host>:8093` (or whichever port you
-  picked). That page creates the admin, and whoever reaches it first gets to, so do it straight
+  Open {url}. That page creates the admin, and whoever reaches it first gets to, so do it straight
   away. Sign-ups stay open after that (new people join as members), so tick Disallow self-service
   signup under Settings --> General if anyone else can reach it, and set the External URL there to
   the address you actually use. Each time it starts, Bytebase sends the first account's email
@@ -26,5 +31,4 @@ note: |
   Participate in improvement program on that same page. When you add a database, use your host's IP
   rather than `localhost`, which is the Bytebase container itself. The free Community plan covers 20
   users and 10 instances. Bytebase keeps everything in Postgres, in the `postgres-data` volume, and
-  any sample instance you start in `bytebase-data`. Docs:
-  [docs.bytebase.com](https://docs.bytebase.com/get-started/self-host/deploy-with-docker)
+  any sample instance you start in `bytebase-data`.

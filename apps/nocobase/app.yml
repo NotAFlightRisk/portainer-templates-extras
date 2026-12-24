@@ -1,31 +1,39 @@
 name: NocoBase
+tagline: Build internal tools without writing code
 description: >-
   No-code platform for building internal tools and business apps: define your own data tables and
   relations, then build pages, forms, kanbans and calendars on top, with roles, permissions and
   workflows.
 categories: [Database, Productivity]
 source: https://github.com/nocobase/nocobase
+docs: https://docs.nocobase.com
 logo: https://avatars.githubusercontent.com/u/66196787?s=256
+
+web:
+  service: nocobase
+  port: 80
 
 settings:
   NOCOBASE_ADMIN_PASSWORD:
     label: Admin password
     help: For signing in as admin@nocobase.com. Only used on the very first start.
+    password: hex 16
   NOCOBASE_DB_PASSWORD:
     label: Database password
-    help: >-
-      Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or NocoBase can't
-      reach its database.
+    help: Keep it the same when you redeploy, or NocoBase can't reach its database.
+    secret: hex 32
   NOCOBASE_PORT:
     label: Host port for the web UI
 
+login:
+  username: admin@nocobase.com
+  password: NOCOBASE_ADMIN_PASSWORD
+
 note: |
-  Set both **passwords** before you deploy, since the stack won't start without them. The first
-  start installs everything and takes a minute or two (the log shows a few APP_COMMANDING errors
-  while it does, which is normal). Then open `http://<your-host>:13000` (or whichever port you
-  picked) and sign in as `admin@nocobase.com` with your admin password. Changing that password on
-  the form later does nothing, so use Change password in the user menu at the top right instead.
-  Anyone who can reach it can sign up, and new accounts see nothing until you give their role some
-  permissions. To stop sign-ups, untick Allow to sign up under Settings --> Authentication --> basic
-  --> Configure. Uploads and its generated keys live in the `nocobase-storage` volume, everything
-  else in `postgres-data`. Docs: [docs.nocobase.com](https://docs.nocobase.com)
+  The first start installs everything and takes a minute or two (the log shows a few APP_COMMANDING
+  errors while it does, which is normal). Then open {url} and sign in as `admin@nocobase.com` with
+  your admin password. Changing that password on the form later does nothing, so use Change password
+  in the user menu at the top right instead. Anyone who can reach it can sign up, and new accounts
+  see nothing until you give their role some permissions. To stop sign-ups, untick Allow to sign up
+  under Settings --> Authentication --> basic --> Configure. Uploads and its generated keys live in
+  the `nocobase-storage` volume, everything else in `postgres-data`.

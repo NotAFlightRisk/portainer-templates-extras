@@ -23,6 +23,22 @@ class LoadTest(AppsTest):
         app = self.load(details, COMPOSE.replace("thing:1", "thing:${THING_TAG:-2}"))
         self.assertEqual(app.images, ["you/thing:2"])
 
+    def test_the_web_port_is_whichever_one_compose_publishes_it_on(self):
+        compose = COMPOSE.replace("}:8080", "}:80/tcp") + '      - "2222:22"\n'
+        app = self.load(DETAILS | {"web": {"service": "app", "port": 80}}, compose)
+        self.assertEqual(app.web_port, "8080")
+
+    def test_a_web_page_compose_doesnt_have_is_caught(self):
+        self.add(DETAILS | {"web": {"service": "app", "port": 80}}, slug="port")
+        self.add(DETAILS | {"web": {"service": "web", "port": 8080}}, slug="service")
+        self.assertEqual(
+            self.problems(),
+            [
+                "web.port is 80, but app doesn't publish that in compose.yml",
+                "web.service is web, but compose.yml has no service called that",
+            ],
+        )
+
     def test_a_wrapped_note_reads_back_as_whole_paragraphs(self):
         app = self.load(DETAILS | {"note": "One\nline.\n\nAnother.\n"})
         self.assertEqual(app.paragraphs, ["One line.", "Another."])
@@ -91,7 +107,8 @@ class YamlTest(AppsTest):
     def options(self, options):
         setting = f"{{label: Mode, options: {options}}}"
         details = (
-            "{name: Thing, description: A thing., categories: [Tools], note: Hi,"
+            "{name: Thing, tagline: A thing, description: A thing., note: Hi,"
+            " categories: [Tools],"
             " source: 'https://example.com', logo: 'https://example.com/a.png',"
             f" settings: {{THING_PORT: {{label: Port}}, MODE: {setting}}}}}"
         )

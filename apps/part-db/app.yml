@@ -1,31 +1,41 @@
 name: Part-DB
+tagline: Know which drawer every electronic part is in
 description: >-
   Inventory for electronic parts, where you keep track of what's in which drawer, with datasheets,
   footprints, suppliers and prices for each part, projects and their bills of materials, and labels
   with QR codes for your boxes.
 categories: [Productivity]
 source: https://github.com/Part-DB/Part-DB-server
+docs: https://docs.part-db.de/
 logo: https://raw.githubusercontent.com/Part-DB/Part-DB-server/master/public/icon/android-chrome-384x384.png
+
+web:
+  service: part-db
+  port: 80
 
 settings:
   PARTDB_SECRET:
     label: App secret
-    help: "Signs logins and forms, so keep it secret. Generate one with: openssl rand -hex 16"
+    help: Signs logins and forms, so keep it secret.
+    secret: hex 16
   PARTDB_ADMIN_PASSWORD:
     label: Admin password
     help: >-
       The password for the admin user, only read on the very first start. Leave out any $ signs, as
-      Portainer reads them as variables. Generate one with: openssl rand -hex 12
+      they'd be read as variables.
+    password: hex 12
   PARTDB_PORT:
     label: Host port for the web UI
 
+login:
+  username: admin
+  password: PARTDB_ADMIN_PASSWORD
+
 note: |
-  Set the **app secret** and **admin password** before you deploy, since the stack won't start
-  without them. The first start sets up the database, which takes a minute. Then open
-  `http://<your-host>:8280` (or whichever port you picked) and log in as `admin` with that password,
-  and it'll ask you to pick a new one straight away. The password field is only read on that first
-  start, so changing it later does nothing. There are no open sign-ups, and the admin adds everyone
-  else from the sidebar under Tools --> System --> Users. Parts live in a SQLite database in the
-  `part-db-db` volume, with uploaded files in `part-db-media` and `part-db-uploads`, and the
-  database gets backed up into the uploads volume before each update changes it. Docs:
-  [docs.part-db.de](https://docs.part-db.de/)
+  The first start sets up the database, which takes a minute. Then open {url} and log in as `admin`
+  with the admin password, and it'll ask you to pick a new one straight away. The password field is
+  only read on that first start, so changing it later does nothing. There are no open sign-ups, and
+  the admin adds everyone else from the sidebar under Tools --> System --> Users. Parts live in a
+  SQLite database in the `part-db-db` volume, with uploaded files in `part-db-media` and
+  `part-db-uploads`, and the database gets backed up into the uploads volume before each update
+  changes it.

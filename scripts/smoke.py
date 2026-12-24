@@ -2,22 +2,19 @@
 
 import argparse
 import base64
-import json
 import os
-import re
 import secrets
 import subprocess
 import sys
 import time
 import urllib.request
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 
 from build import checked_apps
 from model import APPS
 
 STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
-ADDRESS_NAME = re.compile(r"_URL$")
-OPENSSL_HINT = re.compile(r"openssl rand -(hex|base64) (\d+)")
 
 
 def docker(*args, **kwargs):
@@ -27,45 +24,40 @@ def docker(*args, **kwargs):
 
 
 def stand_in(setting):
-    """What someone following the field's own openssl hint would paste, if it has one"""
-    hint = OPENSSL_HINT.search(setting.help)
-    if not hint:
+    """What somebody would've filled in, made the way the field asks for it"""
+    if not setting.recipe:
         return STAND_IN
-    key = secrets.token_bytes(int(hint[2]))
-    return key.hex() if hint[1] == "hex" else base64.b64encode(key).decode()
+    kind, size = setting.recipe
+    key = secrets.token_bytes(int(size))
+    return key.hex() if kind == "hex" else base64.b64encode(key).decode()
 
 
 def form_value(setting, address):
     if not setting.required:
         return setting.default
-    return address if ADDRESS_NAME.search(setting.name) else stand_in(setting)
+    if setting.url:
+        return address if setting.url == "full" else urlsplit(address).hostname
+    return stand_in(setting)
 
 
-def form_values(app, address="http://localhost"):
+def form_values(app, address):
     """What a deploy with the form left alone sends, standing in for required fields"""
     return {s.name: form_value(s, address) for s in app.settings if not s.advanced}
 
 
-def start(app, name):
+def start(app, name, address):
     """docker compose up with the form's values, the way Portainer deploys a stack"""
-    env = os.environ | form_values(app)
-    compose = ["compose", "-p", name, "-f", str(APPS / app.slug / "compose.yml")]
-    config = json.loads(docker(*compose, "config", "--format", "json", env=env).stdout)
-    ports = [
-        p for service in config["services"].values() for p in service.get("ports", [])
-    ]
-    port = ports[0]["published"] if ports else None
-    env |= form_values(app, f"http://127.0.0.1:{port}")
-    docker(*compose, "up", "-d", env=env)
-    return port
+    path = str(APPS / app.slug / "compose.yml")
+    env = os.environ | form_values(app, address)
+    docker("compose", "-p", name, "-f", path, "up", "-d", env=env)
 
 
-def answers(port, name, timeout):
-    """True once anything answers on the port, False if the app dies or time runs out"""
+def answers(url, name, timeout):
+    """True once anything answers there, False if the app dies or time runs out"""
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         try:
-            urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5)
+            urllib.request.urlopen(url, timeout=5)
             return True
         except HTTPError as err:
             if err.code < 500:
@@ -104,16 +96,17 @@ def tidy(name, prune):
 
 
 def smoke(app, timeout, prune):
-    name = f"smoke-{app.slug}"
+    name, address = f"smoke-{app.slug}", f"http://127.0.0.1:{app.web_port}"
     try:
-        port = start(app, name)
-        if port is None:
-            print(f"✓ {app.name} started, no port to check")
+        start(app, name, address)
+        if not app.web:
+            print(f"✓ {app.name} started, no web page to check")
             return True
-        if answers(port, name, timeout):
-            print(f"✓ {app.name} answers on port {port}")
+        url = address + app.web.get("path", "/")
+        if answers(url, name, timeout):
+            print(f"✓ {app.name} answers on {url}")
             return True
-        print(f"✗ {app.name} never answered on port {port}\n{logs(name)}")
+        print(f"✗ {app.name} never answered on {url}\n{logs(name)}")
         return False
     except subprocess.CalledProcessError as err:
         print(f"✗ {app.name} wouldn't start\n{err.stderr}")

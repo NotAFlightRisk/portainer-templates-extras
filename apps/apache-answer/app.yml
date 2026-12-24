@@ -1,10 +1,16 @@
 name: Apache Answer
+tagline: Q&A site for your community or team
 description: >-
   Question-and-answer site for a community, product forum or team knowledge base, with voting,
   accepted answers, tags, reputation and badges.
 categories: [Social, Wiki]
 source: https://github.com/apache/answer
+docs: https://answer.apache.org/docs
 logo: https://raw.githubusercontent.com/apache/answer-website/main/static/img/head-icon.png
+
+web:
+  service: apache-answer
+  port: 80
 
 settings:
   ANSWER_PORT:
@@ -14,11 +20,10 @@ settings:
     help: Like Europe/London. The site starts on it, and you can change it later in the admin.
 
 note: |
-  Open `http://<your-host>:9080` (or whichever port you picked) from the address you'll actually
-  use, since the setup wizard saves it as the Site URL that links and uploads are built from. On the
-  database step pick **SQLite** (it defaults to MySQL, which isn't there) and leave the file as
-  `/data/answer.db`. The last step creates the admin, and whoever reaches the wizard first gets to,
-  so do it straight away. Sign-ups stay open but need email verification, so new accounts can't post
-  until you set up Admin --> Advanced --> SMTP, or close them under Advanced --> Login. The
-  database, config and uploads all live in the `apache-answer-data` volume. Docs:
-  [answer.apache.org/docs](https://answer.apache.org/docs)
+  Open {url} from the address you'll actually use, since the setup wizard saves it as the Site URL
+  that links and uploads are built from. On the database step pick **SQLite** (it defaults to MySQL,
+  which isn't there) and leave the file as `/data/answer.db`. The last step creates the admin, and
+  whoever reaches the wizard first gets to, so do it straight away. Sign-ups stay open but need
+  email verification, so new accounts can't post until you set up Admin --> Advanced --> SMTP, or
+  close them under Advanced --> Login. The database, config and uploads all live in the
+  `apache-answer-data` volume.

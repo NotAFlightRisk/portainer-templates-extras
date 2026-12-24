@@ -1,28 +1,37 @@
 name: flatnotes
+tagline: Notes app that's just a folder of Markdown files
 description: >-
   Distraction-free notes app with no folders or database, just a folder of markdown files behind
   full-text search, tags, wikilinks and a raw or WYSIWYG editor.
 categories: [Productivity, Documents]
 source: https://github.com/dullage/flatnotes
+docs: https://github.com/dullage/flatnotes/wiki
 logo: https://raw.githubusercontent.com/dullage/flatnotes/develop/client/assets/apple-touch-icon.png
+
+web:
+  service: flatnotes
+  port: 8080
 
 settings:
   FLATNOTES_USERNAME:
     label: Username
   FLATNOTES_PASSWORD:
     label: Password
-    help: What you'll log in with. Anything long and hard to guess.
+    help: What you'll log in with.
+    password: hex 16
   FLATNOTES_SECRET_KEY:
     label: Secret key
-    help: "Signs your logins. Generate one with: openssl rand -hex 32"
+    help: Signs your logins.
+    secret: hex 32
   FLATNOTES_PORT:
     label: Host port for the web UI
 
+login:
+  username: FLATNOTES_USERNAME
+  password: FLATNOTES_PASSWORD
+
 note: |
-  Set the **password** and **secret key** before you deploy (`openssl rand -hex 32` makes a good
-  key), since the stack won't start without them. Then open `http://<your-host>:8780` (or whichever
-  port you picked) and log in with that username and password. It's one account, read fresh on every
-  start, so changing the password here and redeploying changes it, and a new secret key just logs
-  you out. Notes are plain `.md` files in the `flatnotes-data` volume, with uploads in its
-  `attachments` folder and the search index in `.flatnotes`. Docs:
-  [github.com/dullage/flatnotes/wiki](https://github.com/dullage/flatnotes/wiki)
+  Open {url} and log in with the username and password. It's one account, read fresh on every start,
+  so changing the password here and redeploying changes it, and a new secret key just logs you out.
+  Notes are plain `.md` files in the `flatnotes-data` volume, with uploads in its `attachments`
+  folder and the search index in `.flatnotes`.

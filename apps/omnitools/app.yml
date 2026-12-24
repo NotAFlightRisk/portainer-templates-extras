@@ -1,22 +1,26 @@
 name: OmniTools
+tagline: Over a hundred small file and text tools
 description: >-
   Toolbox of over a hundred small utilities for images, PDFs, video, audio, text, JSON, CSV and
   lists, like resizing, compressing, merging, trimming and converting, all run in your browser so
   files never reach the server.
 categories: [Tools, Documents, Media]
 source: https://github.com/iib0011/omni-tools
+docs: https://github.com/iib0011/omni-tools
 logo: https://raw.githubusercontent.com/iib0011/omni-tools/main/public/apple-touch-icon.png
+
+web:
+  service: omnitools
+  port: 80
 
 settings:
   OMNITOOLS_PORT:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:8920` (or whichever port you picked). There's no login and nothing to
-  back up, since every tool works on your files inside the browser. Over plain http from another
-  machine, the video, audio and GIF tools fail and the copy buttons do nothing, because the browser
-  only allows what they need on HTTPS or `localhost`. Everything else, PDFs and images included,
-  works fine, and Download still saves results. Put it behind an HTTPS reverse proxy and they all
-  work. Those video and audio tools fetch ffmpeg from unpkg.com, PDF compression fetches Ghostscript
-  from a CDN, and icons load from api.iconify.design. Docs:
-  [github.com/iib0011/omni-tools](https://github.com/iib0011/omni-tools)
+  Open {url}. There's no login and nothing to back up, since every tool works on your files inside
+  the browser. Over plain http from another machine, the video, audio and GIF tools fail and the
+  copy buttons do nothing, because the browser only allows what they need on HTTPS or `localhost`.
+  Everything else, PDFs and images included, works fine, and Download still saves results. Put it
+  behind an HTTPS reverse proxy and they all work. Those video and audio tools fetch ffmpeg from
+  unpkg.com, PDF compression fetches Ghostscript from a CDN, and icons load from api.iconify.design.

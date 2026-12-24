@@ -1,31 +1,39 @@
 name: Etherpad
+tagline: Write documents together in real time
 description: >-
   Collaborative text editor where everyone types in the same document at once, with history, chat
   and plugins. This one runs on Postgres.
 categories: [Documents, Productivity]
 source: https://github.com/ether/etherpad
+docs: https://docs.etherpad.org
 logo: https://raw.githubusercontent.com/ether/etherpad/develop/admin/public/brand.svg
+
+web:
+  service: etherpad
+  port: 9001
 
 settings:
   ETHERPAD_ADMIN_PASSWORD:
     label: Admin password
-    help: >-
-      For the admin panel at /admin, where you sign in as admin. Generate one with:
-      openssl rand -hex 32
+    help: For the admin panel at /admin, where you sign in as admin.
+    password: hex 32
   ETHERPAD_DB_PASSWORD:
     label: Database password
-    help: >-
-      Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or Etherpad can't
-      reach its database.
+    help: Keep it the same when you redeploy, or Etherpad can't reach its database.
+    secret: hex 32
   ETHERPAD_PORT:
     label: Host port for the web UI
   ETHERPAD_TRUST_PROXY:
     label: Behind a reverse proxy?
     options: { "false": "No", "true": "Yes" }
+    proxied: "true"
+
+login:
+  username: admin
+  password: ETHERPAD_ADMIN_PASSWORD
+  path: /admin
 
 note: |
-  Set both **passwords** before you deploy (`openssl rand -hex 32` makes good ones), since the stack
-  won't start without them. Then open `http://<your-host>:9001` (or whichever port you picked) and
-  start a pad. Anyone who can reach it can create and edit pads, so keep it off the open internet or
-  put a login in front of it. The admin panel is at `/admin`, user `admin`. Pads are stored in
-  Postgres, in the `postgres-data` volume. Docs: [docs.etherpad.org](https://docs.etherpad.org)
+  Open {url} and start a pad. Anyone who can reach it can create and edit pads, so keep it off the
+  open internet or put a login in front of it. The admin panel is at `/admin`, user `admin`. Pads
+  are stored in Postgres, in the `postgres-data` volume.

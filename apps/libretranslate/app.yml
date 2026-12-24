@@ -1,10 +1,16 @@
 name: LibreTranslate
+tagline: Translate text and documents on your own server
 description: >-
   Machine translation server with a page for translating text and documents, plus a JSON API for
   other apps to call. Runs its own models, so nothing you translate leaves the box.
 categories: [Tools, AI]
 source: https://github.com/LibreTranslate/LibreTranslate
+docs: https://docs.libretranslate.com
 logo: https://avatars.githubusercontent.com/u/77352747?s=256
+
+web:
+  service: libretranslate
+  port: 5000
 
 settings:
   LIBRETRANSLATE_LANGUAGES:
@@ -16,11 +22,10 @@ settings:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:5100` (or whichever port you picked). The first start downloads models
-  for the languages you listed, about 900 MB for the default four, so give it a minute or two before
-  the page answers. There are no accounts, so anyone who can reach it can use it and its API
-  (reference at `/docs`). Keep it on your LAN, or see the docs for API keys and rate limits. To add
-  languages later, change the list and update the stack, and the new ones download on the next
-  start. Each start also checks for model updates. The models live in the `libretranslate-models`
-  volume. Codes: [supported languages](https://docs.libretranslate.com/guides/supported_languages/).
-  Docs: [docs.libretranslate.com](https://docs.libretranslate.com)
+  Open {url}. The first start downloads models for the languages you listed, about 900 MB for the
+  default four, so give it a minute or two before the page answers. There are no accounts, so anyone
+  who can reach it can use it and its API (reference at `/docs`). Keep it on your LAN, or see the
+  docs for API keys and rate limits. To add languages later, change the list and update the stack,
+  and the new ones download on the next start. Each start also checks for model updates. The models
+  live in the `libretranslate-models` volume. Codes:
+  [supported languages](https://docs.libretranslate.com/guides/supported_languages/).

@@ -1,11 +1,17 @@
 name: Feishin
+tagline: Web player for Navidrome, Jellyfin and OpenSubsonic
 description: >-
   Music player for a Navidrome, Jellyfin or OpenSubsonic server, with a modern library browser, a
   full-screen player, lyrics, scrobbling and a smart playlist editor for Navidrome, all in the
   browser.
 categories: [Music, Media]
 source: https://github.com/jeffvli/feishin
+docs: https://github.com/jeffvli/feishin#web-and-docker
 logo: https://raw.githubusercontent.com/jeffvli/feishin/development/assets/icons/256x256.png
+
+web:
+  service: feishin
+  port: 9180
 
 settings:
   FEISHIN_PORT:
@@ -25,13 +31,11 @@ settings:
     advanced: true
 
 note: |
-  Open `http://<your-host>:9190` (or whichever port you picked), pick Navidrome, Jellyfin or
-  OpenSubsonic, type your music server's address the way your browser reaches it (like
-  `http://192.168.1.10:4533`), then sign in with your account on that server. Feishin is only the
-  player, so there's nothing to back up here: your servers and settings are saved in the browser,
-  and the music streams straight from your server to it. Open Feishin over https and the server has
-  to be https as well, or the browser blocks it. To set the server for everyone, so they only type a
-  username and password, add `FEISHIN_SERVER_TYPE` (navidrome, jellyfin or subsonic),
-  `FEISHIN_SERVER_URL` and `FEISHIN_SERVER_LOCK` = `true` to the stack's environment variables and
-  update the stack. The page checks GitHub for new Feishin releases. Docs:
-  [github.com/jeffvli/feishin](https://github.com/jeffvli/feishin#web-and-docker)
+  Open {url}, pick Navidrome, Jellyfin or OpenSubsonic, type your music server's address the way
+  your browser reaches it (like `http://192.168.1.10:4533`), then sign in with your account on that
+  server. Feishin is only the player, so there's nothing to back up here: your servers and settings
+  are saved in the browser, and the music streams straight from your server to it. Open Feishin over
+  https and the server has to be https as well, or the browser blocks it. To set the server for
+  everyone, so they only type a username and password, add `FEISHIN_SERVER_TYPE` (navidrome,
+  jellyfin or subsonic), `FEISHIN_SERVER_URL` and `FEISHIN_SERVER_LOCK` = `true` to the stack's
+  environment variables and update the stack. The page checks GitHub for new Feishin releases.

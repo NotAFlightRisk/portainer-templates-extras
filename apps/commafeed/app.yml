@@ -1,18 +1,25 @@
 name: CommaFeed
+tagline: RSS reader in the style of Google Reader
 description: >-
   RSS reader in the style of Google Reader, with four layouts, keyboard shortcuts for nearly
   everything, rules that mark entries as read, OPML import and the Fever and Google Reader APIs for
   mobile apps.
 categories: [Productivity, Social]
 source: https://github.com/Athou/commafeed
+docs: https://athou.github.io/commafeed/documentation
 logo: https://raw.githubusercontent.com/Athou/commafeed/master/commafeed-client/src/assets/logo.svg
+
+web:
+  service: commafeed
+  port: 8082
 
 settings:
   COMMAFEED_SESSION_KEY:
     label: Session key
     help: >-
-      Keeps you logged in when it restarts. At least 16 characters, generate one with:
-      openssl rand -hex 16. Leave it blank and every restart or update logs everyone out.
+      Keeps you logged in when it restarts. At least 16 characters. Leave it blank and every restart
+      or update logs everyone out.
+    secret: hex 16
   COMMAFEED_PORT:
     label: Host port for the web UI
   COMMAFEED_BLOCK_LOCAL_ADDRESSES:
@@ -20,12 +27,10 @@ settings:
     advanced: true
 
 note: |
-  Open `http://<your-host>:8082` (or whichever port you picked) and the first page creates the admin
-  account. There's no setup code, so do it straight after deploying. Sign-ups are off, so the admin
-  adds everyone else from the user menu --> Manage users. It won't subscribe to feeds on private
-  addresses, so for one on your own network add `COMMAFEED_BLOCK_LOCAL_ADDRESSES` = `false` to the
-  stack's environment variables and update the stack, but only if you trust everyone using it.
-  Mobile apps log in with your username and an API key, which you make at the bottom of Settings -->
-  Profile, where the Fever and Google Reader addresses are too. Everything lives in an H2 database,
-  in the `commafeed-data` volume. Docs:
-  [athou.github.io/commafeed](https://athou.github.io/commafeed/documentation)
+  Open {url} and the first page creates the admin account. There's no setup code, so do it straight
+  after deploying. Sign-ups are off, so the admin adds everyone else from the user menu --> Manage
+  users. It won't subscribe to feeds on private addresses, so for one on your own network add
+  `COMMAFEED_BLOCK_LOCAL_ADDRESSES` = `false` to the stack's environment variables and update the
+  stack, but only if you trust everyone using it. Mobile apps log in with your username and an API
+  key, which you make at the bottom of Settings --> Profile, where the Fever and Google Reader
+  addresses are too. Everything lives in an H2 database, in the `commafeed-data` volume.
