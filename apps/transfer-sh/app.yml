@@ -42,5 +42,6 @@ note: |
   with one can download without logging in. Add `-H "Max-Downloads: 1"` or `-H "Max-Days: 5"` to the
   curl for a link that stops working. Files stay until you delete them unless you set the days
   field, and an expired link's file only goes once that clean-up runs. Everything lives in the
-  `transfer-sh-data` volume, so it survives updates, and changing the password on the form and
-  redeploying swaps it. The page loads GitHub's star buttons and repo stats, nothing else.
+  `transfer-sh-data` volume, so it survives updates. To change the password, edit it in the stack's
+  environment variables and redeploy. The page loads GitHub's star buttons and repo stats, nothing
+  else.

@@ -34,7 +34,7 @@ login:
 
 note: |
   The first start takes a couple of minutes, then open {url} and sign in as `langflow` with your
-  admin password. Changing that password on the form later does nothing. Add your AI provider's key
+  admin password. Changing `LANGFLOW_ADMIN_PASSWORD` later does nothing. Add your AI provider's key
   under Settings --> Model Providers (Ollama works too). The sign-up link makes accounts that stay
   locked until an admin switches them on, and the open-source version only does that through its
   API, so treat it as a one-person app. Any account can run its own Python on the server, so only

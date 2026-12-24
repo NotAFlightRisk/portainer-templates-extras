@@ -33,5 +33,5 @@ note: |
   download link works for anyone who has it, no password needed unless you set one on that upload
   under Settings. Uploads last a week by default, and anything still there after 75 days is deleted
   whatever was picked. If you set an admin password, `/admin` lists every upload with its size and
-  downloads. Files live as plain files in the `psitransfer-data` volume, so they survive updates.
-  Changing either password on the form and redeploying swaps it.
+  downloads. Files live as plain files in the `psitransfer-data` volume, so they survive updates. To
+  change either password, edit it in the stack's environment variables and redeploy.

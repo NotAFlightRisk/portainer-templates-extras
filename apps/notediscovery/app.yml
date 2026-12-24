@@ -34,5 +34,5 @@ note: |
   volume, with uploads in an `_attachments` folder beside each note and note templates in
   `_templates`. Settings --> Your notes --> Download gets the lot as a zip. The share button on a
   note makes a link that lets anyone who has it read that one note without logging in. To change the
-  password, change it on the form and update the stack. Put it behind HTTPS before it goes anywhere
-  near the internet, since the password is sent as plain text otherwise.
+  password, edit it in the stack's environment variables and redeploy. Put it behind HTTPS before it
+  goes anywhere near the internet, since the password is sent as plain text otherwise.

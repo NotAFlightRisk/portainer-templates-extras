@@ -31,7 +31,7 @@ login:
   password: FLATNOTES_PASSWORD
 
 note: |
-  Open {url} and log in with the username and password. It's one account, read fresh on every start,
-  so changing the password here and redeploying changes it, and a new secret key just logs you out.
-  Notes are plain `.md` files in the `flatnotes-data` volume, with uploads in its `attachments`
-  folder and the search index in `.flatnotes`.
+  Open {url} and log in with the username and password. It's one account, read fresh on every start.
+  To change the password, edit it in the stack's environment variables and redeploy. A new secret
+  key just logs you out. Notes are plain `.md` files in the `flatnotes-data` volume, with uploads in
+  its `attachments` folder and the search index in `.flatnotes`.
