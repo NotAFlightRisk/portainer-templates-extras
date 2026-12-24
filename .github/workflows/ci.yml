@@ -50,21 +50,18 @@ jobs:
         if: matrix.label == 'templates'
         run: jq -r '.templates[] | "- \(.title)"' templates.json >> "$GITHUB_STEP_SUMMARY"
 
-  smoke:
-    name: 🚀 smoke
+  pick:
+    name: 🧮 pick
     runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.changed.outputs.groups }}
+      parts: ${{ steps.changed.outputs.parts }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: '3.14'
-          cache: pip
-          cache-dependency-path: scripts/requirements.txt
-      - run: pip install -r scripts/requirements.txt
-      - name: Work out which apps to start
+      - name: Share the changed apps out, 20 to a runner
         id: changed
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -76,13 +73,48 @@ jobs:
           else
             apps=$(git diff --name-only "$BASE" HEAD -- apps | cut -d/ -f2 | sort -u)
           fi
-          existing=$(for app in $apps; do if [ -d "apps/$app" ]; then echo "$app"; fi; done)
-          echo "apps=$(paste -sd ' ' <<< "$existing")" >> "$GITHUB_OUTPUT"
+          groups=$(for app in $apps; do if [ -d "apps/$app" ]; then echo "$app"; fi; done \
+            | jq -Rnc '[inputs] | [range(0; length; 20) as $from | .[$from:$from + 20] | join(" ")]')
+          echo "groups=$groups" >> "$GITHUB_OUTPUT"
+          echo "parts=$(jq -c keys <<< "$groups")" >> "$GITHUB_OUTPUT"
+
+  start:
+    name: 🐳 start
+    needs: pick
+    if: needs.pick.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJson(needs.pick.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt
       - name: Start them with their defaults
-        if: steps.changed.outputs.apps != ''
         env:
-          APPS: ${{ steps.changed.outputs.apps }}
+          APPS: ${{ fromJson(needs.pick.outputs.groups)[matrix.part] }}
         run: |
           set -o pipefail
           read -ra apps <<< "$APPS"
           python scripts/smoke.py --prune "${apps[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  smoke:
+    name: 🚀 smoke
+    needs: [pick, start]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check they all came up
+        env:
+          PICKED: ${{ needs.pick.result }}
+          STARTED: ${{ needs.start.result }}
+        run: |
+          echo "pick: $PICKED, start: $STARTED"
+          [ "$PICKED" = success ] && [[ "$STARTED" =~ ^(success|skipped)$ ]]
