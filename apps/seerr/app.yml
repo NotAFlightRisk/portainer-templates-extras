@@ -1,0 +1,20 @@
+name: Seerr
+description: >-
+  Request manager for Jellyfin, Plex and Emby, where people ask for films and shows and Sonarr and
+  Radarr fetch them. It's the merged successor to Overseerr and Jellyseerr.
+categories: [Media]
+source: https://github.com/seerr-team/seerr
+logo: https://raw.githubusercontent.com/seerr-team/seerr/develop/public/android-chrome-512x512.png
+
+settings:
+  SEERR_PORT:
+    label: Host port for the web UI
+  SEERR_TZ:
+    label: Timezone
+    help: Like Europe/London
+
+note: |
+  Open `http://<your-host>:5055` (or whichever port you picked) and the setup wizard walks you
+  through connecting your media server, then Sonarr and Radarr. Settings and the request database
+  live in the `seerr-config` volume. Coming from Overseerr or Jellyseerr? Seerr can take over their
+  config, see the [docs](https://docs.seerr.dev) for how.

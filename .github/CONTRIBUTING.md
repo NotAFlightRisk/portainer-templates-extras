@@ -39,20 +39,20 @@ The bits that trip people up:
 
 ---
 
-### 3. Write the template
+### 3. Write the details
 
-`apps/<name>/template.json` goes next to it, and has the app's details, the deploy form and a note. Leave out `id`, `type` and `repository`, the build fills those in.
+`apps/<name>/app.yml` goes next to it, with everything about the app that the compose file doesn't say. Ports, defaults and which settings are required are all read from the compose file, so don't repeat them here.
 
-- `title` is the app's own name, spelt the way the project spells it. `name` matches the folder.
-- `description` is one or two plain sentences (Portainer doesn't render Markdown or HTML here), ending with `Source: https://github.com/...`.
-- One to three `categories`, from the list in [`scripts/schema.json`](../scripts/schema.json). Portainer's filter matches exact names, so new ones fragment the list.
-- `logo` is the project's own square logo, as an `https` link on its default branch.
-- Each `env` entry is a field on the form, and fills in the `${VARIABLE}` with the same name in the compose file. The defaults have to match.
-- Every `env` entry has a `label`, and every value is a string, `"8080"` not `8080`. One wrong type and Portainer refuses to load the whole list, not just your app.
-- Portainer sends every variable you list, even blank ones. Don't list anything that breaks when it's empty, and never give a secret a default.
-- Secrets aside, the only thing worth making someone fill in is the address they'll open the app on, and only for apps that build every link from it or refuse any other address. Name it `<APP>_URL`, give it no default, make it required in the compose file, and say in the `note` exactly what to type and what breaks if it's wrong.
-- A `select` needs exactly one option with `"default": true`, or Portainer sends nothing.
-- `note` shows on the deploy form. Say which port to open, how the first login works, where the data lives, and link the docs. It takes basic HTML, so write `&lt;` for `<`.
+- `name` is the app's own name, spelt the way the project spells it.
+- `description` is one or two plain sentences on what it is (Portainer doesn't render Markdown here).
+- One to three `categories`, from the list in [`scripts/schemas/app.json`](../scripts/schemas/app.json). Portainer's filter matches exact names, so new ones fragment the list.
+- `source` links to its repo. `logo` is the project's own square logo, as an `https` link on its default branch.
+- `settings` has an entry for each variable in the compose file, in the order they'll show on the form. They all need a `label`, plus a line of `help` if that doesn't say enough.
+- `options` turns a setting into a dropdown, like `{ "false": "No", "true": "Yes" }`. The default in the compose file has to be one of them.
+- Portainer sends every setting on the form, even the blank ones. If something breaks when it's empty, or hardly anyone will need it, give it `advanced: true` to keep it off the form, and say in the note when to set it.
+- Never give a secret a default.
+- Secrets aside, the only thing worth making someone fill in is the address they'll open the app on, and only for apps that build every link from it or refuse any other address. Name it `<APP>_URL`, make it required in the compose file, and say in the `note` exactly what to type and what breaks if it's wrong.
+- `note` shows on the deploy form. Say which port to open, how the first login works, where the data lives, and link the docs. It's Markdown, but only bold, italics, `code` and links.
 
 ---
 

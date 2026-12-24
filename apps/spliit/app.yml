@@ -1,0 +1,28 @@
+name: Spliit
+description: >-
+  Expense splitter for trips, flatmates and nights out, tracking who paid for what in a shared group
+  and working out who owes who, with no accounts needed, just a link to the group. Handles several
+  currencies, categories and uneven splits.
+categories: [Finance]
+source: https://github.com/spliit-app/spliit
+logo: https://raw.githubusercontent.com/spliit-app/spliit/main/public/logo.svg
+
+settings:
+  SPLIIT_DB_PASSWORD:
+    label: Database password
+    help: >-
+      Letters and numbers only, since it goes into a database URL. Generate one with:
+      openssl rand -hex 32. Keep it the same when you redeploy, or Spliit can't reach its database.
+  SPLIIT_PORT:
+    label: Host port for the web UI
+
+note: |
+  Set the **database password** before you deploy (`openssl rand -hex 32` makes a good one), since
+  the stack won't start without it, and keep it the same when you redeploy. Then open
+  `http://<your-host>:3800` (or whichever port you picked) and create a group. There are no
+  accounts: anyone who can reach it can make a group, and anyone with a group's link can see and
+  edit it, so share links with care and keep it off the open internet unless you mean to. Groups
+  you've opened are listed in your browser, not on the server, so bookmark or save the link.
+  Converting an expense from another currency asks api.frankfurter.dev for the rate, and the
+  currency picker loads flags from flagcdn.com. Everything lives in Postgres, in the `postgres-data`
+  volume. Docs: [github.com/spliit-app/spliit](https://github.com/spliit-app/spliit#readme)

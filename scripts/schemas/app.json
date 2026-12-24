@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "app.yml, everything about an app that its compose.yml doesn't say",
+  "type": "object",
+  "required": ["name", "description", "categories", "source", "logo", "note"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "$ref": "#/$defs/text" },
+    "description": { "$ref": "#/$defs/text", "maxLength": 250 },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "AI", "Analytics", "Automation", "Backup", "Books", "Chat", "CMS", "Cloud",
+          "Dashboard", "Database", "Development", "DNS", "Documents", "Downloaders", "Email",
+          "File Sharing", "Finance", "Games", "Home Automation", "Media", "Messaging",
+          "Monitoring", "Music", "Networking", "Photos", "Productivity", "Project Management",
+          "Proxy", "Remote Desktop", "Security", "Social", "Storage", "Tools", "Video", "VPN",
+          "Web", "Wiki"
+        ]
+      }
+    },
+    "source": { "$ref": "#/$defs/link" },
+    "logo": { "$ref": "#/$defs/link" },
+    "settings": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+      "additionalProperties": { "$ref": "#/$defs/setting" }
+    },
+    "note": { "$ref": "#/$defs/text" }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "link": { "type": "string", "format": "uri", "pattern": "^https://\\S+$" },
+    "setting": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "help": { "$ref": "#/$defs/text" },
+        "options": {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": { "$ref": "#/$defs/text" }
+        },
+        "advanced": { "const": true }
+      }
+    }
+  }
+}

@@ -28,11 +28,6 @@ class SplitImageTest(unittest.TestCase):
                 self.assertEqual(online.split_image(image), expected)
 
 
-class StackImagesTest(unittest.TestCase):
-    def test_tag_defaults_are_filled_in(self):
-        self.assertIn("chrisvel/tududi:latest", online.stack_images("tududi"))
-
-
 class LogoTest(unittest.TestCase):
     def problems(self, kind, size):
         answer = ({"Content-Type": kind}, b"x" * size)

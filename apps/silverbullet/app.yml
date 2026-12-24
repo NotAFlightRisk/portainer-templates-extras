@@ -1,0 +1,27 @@
+name: SilverBullet
+description: >-
+  Notes app for Markdown pages you can program, with two-way links, tasks, queries over everything
+  you've written and Lua scripting for your own commands and widgets.
+categories: [Documents, Productivity, Wiki]
+source: https://github.com/silverbulletmd/silverbullet
+logo: https://raw.githubusercontent.com/silverbulletmd/silverbullet/main/client/images/logo.png
+
+settings:
+  SILVERBULLET_PORT:
+    label: Host port for the web UI
+  SILVERBULLET_TAG:
+    label: Image tag
+    help: latest has the Runtime API, which needs Chromium.
+    advanced: true
+
+note: |
+  Open `http://<your-host>:3300` (or whichever port you picked) and the setup wizard asks for an
+  admin account, then your first space (at `/notes` by default). There's no setup code, so whoever
+  gets there first owns the server - do it straight after deploying, and from the address you'll
+  actually use, since the admin dashboard always sends you back there (change it under Admin -->
+  Server). Over plain http on anything but localhost it runs online-only, so no offline use, local
+  encryption or single sign-on. Put it behind an HTTPS proxy to get those back. Accounts, settings
+  and every page (as plain Markdown files) live in the `silverbullet-data` volume. This is the slim
+  image, so if you want the Runtime API, which needs Chromium, add `SILVERBULLET_TAG` = `latest` to
+  the stack's environment variables and update the stack. Docs:
+  [docs.silverbullet.md](https://docs.silverbullet.md/Install)

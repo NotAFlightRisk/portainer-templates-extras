@@ -1,0 +1,170 @@
+{
+  "version": "3",
+  "templates": [
+    {
+      "id": 1,
+      "type": 3,
+      "title": "Etherpad",
+      "name": "etherpad",
+      "description": "Collaborative text editor where everyone types in the same document at once, with history, chat and plugins. This one runs on Postgres. Source: https://github.com/ether/etherpad",
+      "categories": [
+        "Documents",
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/ether/etherpad/develop/admin/public/brand.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "ETHERPAD_ADMIN_PASSWORD",
+          "label": "Admin password (required)",
+          "description": "For the admin panel at /admin, where you sign in as admin. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "ETHERPAD_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or Etherpad can't reach its database."
+        },
+        {
+          "name": "ETHERPAD_PORT",
+          "label": "Host port for the web UI",
+          "default": "9001"
+        },
+        {
+          "name": "ETHERPAD_TRUST_PROXY",
+          "label": "Behind a reverse proxy?",
+          "select": [
+            {
+              "text": "No",
+              "value": "false",
+              "default": true
+            },
+            {
+              "text": "Yes",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "note": "Set both <b>passwords</b> before you deploy (<code>openssl rand -hex 32</code> makes good ones), since the stack won't start without them. Then open <code>http://&lt;your-host&gt;:9001</code> (or whichever port you picked) and start a pad. Anyone who can reach it can create and edit pads, so keep it off the open internet or put a login in front of it. The admin panel is at <code>/admin</code>, user <code>admin</code>. Pads are stored in Postgres, in the <code>postgres-data</code> volume. Docs: <a href=\"https://docs.etherpad.org\" target=\"_blank\">docs.etherpad.org</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/etherpad/compose.yml"
+      }
+    },
+    {
+      "id": 2,
+      "type": 3,
+      "title": "Homelable",
+      "name": "homelable",
+      "description": "Network diagram for your homelab: scan for devices, arrange them on a canvas with the links between them, and see live which are up. Imports from Proxmox, UniFi, Unraid, Tailscale and more. Source: https://github.com/Pouzor/homelable",
+      "categories": [
+        "Networking",
+        "Monitoring"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/Pouzor/homelable/main/docs/logo/icon-512.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "HOMELABLE_PASSWORD",
+          "label": "Password (required)",
+          "description": "What you log in with, as the user admin. Under 72 characters, and leave out $ signs and quotes."
+        },
+        {
+          "name": "HOMELABLE_SECRET_KEY",
+          "label": "Secret key (required)",
+          "description": "Signs the logins. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "HOMELABLE_URL",
+          "label": "Address you open it on",
+          "description": "Like http://192.168.1.50:3650. Live status updates only go to this address, so anywhere else you have to reload the page to see what has gone up or down.",
+          "default": "http://localhost:3650"
+        },
+        {
+          "name": "HOMELABLE_PORT",
+          "label": "Host port for the web UI",
+          "default": "3650"
+        }
+      ],
+      "note": "Set a <b>password</b> and a <b>secret key</b> before you deploy, since the stack won't start without them (<code>openssl rand -hex 32</code> makes a good key), and set the <b>address</b> to exactly what you'll type into your browser, <code>http://</code> and port included. With the wrong address it all still works, but devices going up or down don't show until you reload the page. Then open <code>http://&lt;your-host&gt;:3650</code> (or whichever port you picked) and log in as <b>admin</b> with that password. To change the password later, edit it in the stack's environment variables and redeploy. The canvas starts off with a made-up demo network, which you can delete. To map your own, click Scan Network, put in your range (like <code>192.168.1.0/24</code>), then add what it finds from Device Inventory. It scans from inside Docker, so it can see the devices on your network but not their MAC addresses, which means that a device whose IP changes shows up as a new one. One-off imports from Proxmox, Unraid, Tailscale and so on ask for their login in the import window, but syncing them on a schedule needs settings that this template leaves out. Floor plan images have to be under 1 MB for now. Everything lives in the <code>homelable-data</code> volume. No analytics, but the page checks GitHub for new versions, and any brand icons you pick load from jsDelivr. Docs: <a href=\"https://github.com/Pouzor/homelable\" target=\"_blank\">github.com/Pouzor/homelable</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/homelable/compose.yml"
+      }
+    },
+    {
+      "id": 3,
+      "type": 3,
+      "title": "RustFS",
+      "name": "rustfs",
+      "description": "S3-compatible object storage written in Rust, an open-source alternative to MinIO, with a web console for browsing buckets and managing users, policies and access keys. Source: https://github.com/rustfs/rustfs",
+      "categories": [
+        "Storage",
+        "Cloud"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/rustfs/console/main/app/icon.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "RUSTFS_ADMIN_USER",
+          "label": "Admin user (access key)",
+          "default": "admin"
+        },
+        {
+          "name": "RUSTFS_SECRET_KEY",
+          "label": "Admin password (secret key) (required)",
+          "description": "Generate one with: openssl rand -hex 16. To change it later, change it here and redeploy."
+        },
+        {
+          "name": "RUSTFS_API_PORT",
+          "label": "Host port for the S3 API",
+          "default": "9010"
+        },
+        {
+          "name": "RUSTFS_CONSOLE_PORT",
+          "label": "Host port for the web console",
+          "default": "9011"
+        }
+      ],
+      "note": "Set the <b>secret key</b> before you deploy, since the stack won't start without one. Then open the console at <code>http://&lt;your-host&gt;:9011</code> (or whichever port you picked) and log in with the admin user as the account (<code>admin</code> unless you changed it) and the secret key as the key. S3 clients and SDKs go to <code>http://&lt;your-host&gt;:9010</code>, with path-style addressing and region <code>us-east-1</code>. Buckets start private. Rather than hand the admin's keys to other apps, make them their own user under Users. Changing the secret key on the form and redeploying changes the admin's password, and other users carry on as they were. Everything lives in the <code>rustfs-data</code> volume, as a single drive with no redundancy, so back it up like any other data. Docs: <a href=\"https://docs.rustfs.com/installation/docker/\" target=\"_blank\">docs.rustfs.com</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/rustfs/compose.yml"
+      }
+    },
+    {
+      "id": 4,
+      "type": 3,
+      "title": "Wallos",
+      "name": "wallos",
+      "description": "Subscription tracker for keeping an eye on recurring bills, with stats, multiple currencies and reminders before things renew. Source: https://github.com/ellite/wallos",
+      "categories": [
+        "Finance"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/ellite/wallos/main/images/icon/android-chrome-512x512.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "WALLOS_PORT",
+          "label": "Host port for the web UI",
+          "default": "8282"
+        },
+        {
+          "name": "WALLOS_TZ",
+          "label": "Timezone",
+          "description": "Like Europe/London. Used for renewal dates and reminders.",
+          "default": "UTC"
+        }
+      ],
+      "note": "Open <code>http://&lt;your-host&gt;:8282</code> (or whichever port you picked) and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the <code>wallos-db</code> volume, and any logos you upload in <code>wallos-logos</code>. Docs: <a href=\"https://github.com/ellite/wallos#readme\" target=\"_blank\">github.com/ellite/wallos</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/wallos/compose.yml"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+name: Langflow
+description: >-
+  Visual builder for AI agents and workflows: drag together models, prompts, tools, vector stores
+  and MCP servers on a canvas, chat with the result in a playground, then call it as an API or serve
+  it as an MCP server.
+categories: [AI, Automation, Development]
+source: https://github.com/langflow-ai/langflow
+logo: https://raw.githubusercontent.com/langflow-ai/langflow/main/src/frontend/src/assets/LangflowLogoColor.svg
+
+settings:
+  LANGFLOW_ADMIN_PASSWORD:
+    label: Admin password
+    help: For signing in as langflow. Only used to create the account on the very first start.
+  LANGFLOW_DB_PASSWORD:
+    label: Database password
+    help: >-
+      Letters and numbers only, since it goes into a database URL. Generate one with:
+      openssl rand -hex 32
+  LANGFLOW_PORT:
+    label: Host port for the web UI
+  LANGFLOW_TELEMETRY_OFF:
+    label: Turn off telemetry
+    advanced: true
+
+note: |
+  Set both **passwords** before you deploy, since the stack won't start without them. The first
+  start takes a couple of minutes, then open `http://<your-host>:7860` (or whichever port you
+  picked) and sign in as `langflow` with your admin password. Changing that password on the form
+  later does nothing. Add your AI provider's key under Settings --> Model Providers (Ollama works
+  too). The sign-up link makes accounts that stay locked until an admin switches them on, and the
+  open-source version only does that through its API, so treat it as a one-person app. Any account
+  can run its own Python on the server, so only switch on people you trust. Langflow sends anonymous
+  usage stats to its makers. To stop it, add `LANGFLOW_TELEMETRY_OFF` set to `true` to the stack's
+  environment variables and redeploy. Uploaded files and its generated keys live in the
+  `langflow-data` volume, your flows and settings in `postgres-data`. Docs:
+  [docs.langflow.org](https://docs.langflow.org/deployment-docker)
