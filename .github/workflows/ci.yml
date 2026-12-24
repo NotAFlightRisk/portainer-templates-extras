@@ -55,6 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       groups: ${{ steps.changed.outputs.groups }}
+      parts: ${{ steps.changed.outputs.parts }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -73,19 +74,19 @@ jobs:
             apps=$(git diff --name-only "$BASE" HEAD -- apps | cut -d/ -f2 | sort -u)
           fi
           groups=$(for app in $apps; do if [ -d "apps/$app" ]; then echo "$app"; fi; done \
-            | jq -Rnc '[inputs] | [range(0; length; 20) as $from | .[$from:$from + 20]]
-              | to_entries | map({part: (.key + 1), apps: (.value | join(" "))})')
+            | jq -Rnc '[inputs] | [range(0; length; 20) as $from | .[$from:$from + 20] | join(" ")]')
           echo "groups=$groups" >> "$GITHUB_OUTPUT"
+          echo "parts=$(jq -c keys <<< "$groups")" >> "$GITHUB_OUTPUT"
 
   start:
-    name: 🐳 start ${{ matrix.part }}
+    name: 🐳 start
     needs: pick
-    if: needs.pick.outputs.groups != '[]'
+    if: needs.pick.outputs.parts != '[]'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJson(needs.pick.outputs.groups) }}
+        part: ${{ fromJson(needs.pick.outputs.parts) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -98,7 +99,7 @@ jobs:
       - run: pip install -r scripts/requirements.txt
       - name: Start them with their defaults
         env:
-          APPS: ${{ matrix.apps }}
+          APPS: ${{ fromJson(needs.pick.outputs.groups)[matrix.part] }}
         run: |
           set -o pipefail
           read -ra apps <<< "$APPS"
