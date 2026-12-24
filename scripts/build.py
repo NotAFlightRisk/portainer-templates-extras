@@ -95,6 +95,12 @@ def volume_source(volume):
     return volume.split(":")[0] if isinstance(volume, str) and ":" in volume else ""
 
 
+def in_range(port):
+    """Whether a port mapping is all real port numbers, once its defaults are filled in"""
+    numbers = COMPOSE_VAR.sub(r"\3", str(port)).split("/")[0].split(":")[-2:]
+    return all(number.isdigit() and 1 <= int(number) <= 65535 for number in numbers)
+
+
 def service_problems(name, service):
     if not isinstance(service, dict):
         return [f"{name} is empty"]
@@ -116,6 +122,11 @@ def service_problems(name, service):
         for v in service.get("volumes") or []
     ):
         found.append(f"{name} binds a host path, use a named volume")
+    found += [
+        f"{name} port {port} is out of range"
+        for port in service.get("ports") or []
+        if not isinstance(port, dict) and not in_range(port)
+    ]
     return found
 
 

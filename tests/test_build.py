@@ -207,6 +207,14 @@ class BuildTest(unittest.TestCase):
             ],
         )
 
+    def test_out_of_range_port_is_caught(self):
+        env = [{"name": "THING_PORT", "label": "Port", "default": "99999"}]
+        compose = COMPOSE.replace(":-8080", ":-99999")
+        self.add("thing", TEMPLATE | {"env": env}, compose)
+        self.assertEqual(
+            self.problems(), ["app port ${THING_PORT:-99999}:8080 is out of range"]
+        )
+
     def test_empty_service_is_reported_not_raised(self):
         self.add("thing", TEMPLATE, COMPOSE + "  worker:\n")
         self.assertIn("worker is empty", self.problems())

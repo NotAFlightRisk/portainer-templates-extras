@@ -4,9 +4,10 @@ services:
     restart: unless-stopped
     ports:
       - "${OPENGIST_PORT:-6157}:6157"
-      - "${OPENGIST_SSH_PORT:-2222}:2222"
+      - "${OPENGIST_SSH_PORT:-2222}:${OPENGIST_SSH_PORT:-2222}"
     environment:
       OG_EXTERNAL_URL: ${OPENGIST_URL:-}
+      OG_SSH_PORT: ${OPENGIST_SSH_PORT:-2222}
     volumes:
       - opengist-opengist:/opengist
 
