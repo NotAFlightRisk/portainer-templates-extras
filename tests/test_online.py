@@ -57,6 +57,7 @@ class HostErrorTest(unittest.TestCase):
 
     def test_a_struggling_host_warns_and_a_missing_file_fails(self):
         self.assertEqual(self.counts(503), [(0, 1), (0, 1)])
+        self.assertEqual(self.counts(429), [(0, 1), (0, 1)])
         self.assertEqual(self.counts(404), [(1, 0), (1, 0)])
 
 
