@@ -5,7 +5,7 @@ import { catalogue, shortPort } from '../src/lib/server/templates.ts';
 import { templateUrls } from '../src/lib/site.ts';
 
 const template = (title: string, extra: object = {}) => ({
-  type: 1,
+  type: 3,
   title,
   name: title.toLowerCase(),
   description: `${title}. Source: https://example.com/${title}`,
@@ -14,7 +14,7 @@ const template = (title: string, extra: object = {}) => ({
   logo: 'https://example.com/logo.png',
   note: 'Hi',
   restart_policy: 'unless-stopped',
-  image: 'x/y:1',
+  repository: { url: 'https://github.com/x/y', stackfile: 'apps/x/compose.yml' },
   ...extra
 });
 
@@ -92,6 +92,14 @@ describe('the port a browser opens', () => {
 });
 
 describe('.env file', () => {
+  it('fills in the default, from a dropdown too', () => {
+    const select = [
+      { text: 'Fast', value: 'fast' },
+      { text: 'Slow', value: 'slow', default: true }
+    ];
+    expect(envFile([{ name: 'MODE', label: 'Mode', select }])).toBe('# Mode\nMODE=slow');
+  });
+
   it('quotes values compose would otherwise split, comment out or expand', () => {
     const lines = envFile([
       { name: 'A', label: 'A', default: 'plain-1.0' },

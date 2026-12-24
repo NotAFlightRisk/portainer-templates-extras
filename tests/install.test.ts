@@ -1,45 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { parse, stringify } from 'yaml';
+import { stringify } from 'yaml';
 import { hostPort, withDefaults } from '../src/lib/install.ts';
 import { dockerRun } from '../src/lib/server/docker-run.ts';
-import { composeFile, envFile, installTabs } from '../src/lib/server/install.ts';
+import { envFile, installTabs } from '../src/lib/server/install.ts';
 import { readStack, toApp } from '../src/lib/server/templates.ts';
 import type { Tab, Template } from '../src/lib/types.ts';
 
-const wallos: Template = {
-  type: 1,
-  title: 'Wallos',
-  name: 'wallos',
-  description: 'Subscription tracker. Source: https://github.com/ellite/wallos',
-  categories: ['Finance'],
-  platform: 'linux',
-  logo: 'https://example.com/wallos.png',
-  note: 'Open it on <code>8282</code>',
-  restart_policy: 'no',
-  image: 'bellamy/wallos:latest',
-  ports: ['8282:80/tcp', '5353:53/udp'],
-  volumes: [{ container: '/var/www/html/db' }, { container: '/srv/db' }, { container: '/' }],
-  env: [
-    { name: 'TZ', label: 'Timezone', default: 'Europe/London' },
-    {
-      name: 'MODE',
-      label: 'Mode',
-      select: [
-        { text: 'Fast', value: 'fast' },
-        { text: 'Slow', value: 'slow', default: true }
-      ]
-    }
-  ]
-};
-
 const etherpad: Template = {
-  ...wallos,
   type: 3,
   title: 'Etherpad',
   name: 'etherpad',
-  image: undefined,
-  ports: undefined,
-  volumes: undefined,
+  description: 'Collaborative text editor. Source: https://github.com/ether/etherpad',
+  categories: ['Documents'],
+  platform: 'linux',
+  logo: 'https://example.com/logo.svg',
+  note: 'Open it on <code>9001</code>',
+  restart_policy: 'unless-stopped',
   repository: { url: 'https://github.com/x/y', stackfile: 'apps/etherpad/compose.yml' },
   env: [
     { name: 'ADMIN_PASSWORD', label: 'Admin password (required)' },
@@ -50,26 +26,6 @@ const etherpad: Template = {
     { name: 'PORT', label: 'Port', default: '9001' }
   ]
 };
-
-describe('compose file for a container', () => {
-  const file = parse(composeFile(wallos), { version: '1.1' });
-  const service = file.services.wallos;
-
-  it('keeps every setting as a string, so compose reads it the way Portainer would', () => {
-    expect(service.restart).toBe('no');
-    expect(service.ports).toEqual(['8282:80', '5353:53/udp']);
-    expect(service.environment).toEqual({ TZ: '${TZ:-Europe/London}', MODE: '${MODE:-slow}' });
-  });
-
-  it('names each volume after the app and declares it', () => {
-    expect(service.volumes).toEqual([
-      'wallos-db:/var/www/html/db',
-      'wallos-db-2:/srv/db',
-      'wallos-data:/'
-    ]);
-    expect(Object.keys(file.volumes)).toEqual(['wallos-db', 'wallos-db-2', 'wallos-data']);
-  });
-});
 
 describe('docker run', () => {
   const service = {
@@ -151,9 +107,8 @@ describe('install tabs', () => {
   const stack = readStack(`${one}\n  db:\n    image: postgres:18`);
 
   it('recommends the main list only for apps that are in it', () => {
-    const wallosStack = readStack(composeFile(wallos));
-    const [ours] = installTabs(toApp(wallos, false), wallosStack);
-    const [main] = installTabs(toApp(wallos, true), wallosStack);
+    const [ours] = installTabs(toApp(etherpad, false), stack);
+    const [main] = installTabs(toApp(etherpad, true), stack);
     expect(ours.code).toContain('NotAFlightRisk/portainer-templates-extras');
     expect(main.code).toContain('Lissy93/portainer-templates');
   });

@@ -1,42 +1,7 @@
-import { stringify } from 'yaml';
 import { envDefault, portainerTab, recommendedUrl, requiredEnv, webPort } from '#lib/install.js';
 import { dockerRun, shellSafe } from '#lib/server/docker-run.js';
 import { raw } from '#lib/site.js';
-import type { App, Env, Stack, Tab, Template } from '#lib/types.js';
-
-/** Named volumes for a container, like wallos-db, since Portainer's own names are random */
-function volumeNames({ name: slug, volumes }: Template) {
-  const taken = new Set<string>();
-  return volumes?.map(({ container }) => {
-    const last = container.split('/').filter(Boolean).at(-1) ?? 'data';
-    const base = `${slug}-${last.replace(/[^\w.-]/g, '-')}`;
-    let name = base;
-    for (let n = 2; taken.has(name); n++) name = `${base}-${n}`;
-    taken.add(name);
-    return name;
-  });
-}
-
-/** The compose file for a template that's only a container, so everything else just reads stacks */
-export function composeFile(template: Template) {
-  const { name, image, restart_policy: restart, ports, volumes, env } = template;
-  const names = volumeNames(template);
-  const service = {
-    image,
-    restart,
-    ports: ports?.map((mapping) => mapping.replace(/\/tcp$/, '')),
-    environment:
-      env &&
-      Object.fromEntries(env.map((item) => [item.name, `\${${item.name}:-${envDefault(item)}}`])),
-    volumes: names?.map((volume, i) => `${volume}:${volumes?.[i].container}`)
-  };
-  const file = {
-    services: { [name]: service },
-    volumes: names && Object.fromEntries(names.map((volume) => [volume, null]))
-  };
-  // YAML 1.1 quoting keeps compose from reading 8080:80 as a number, or "no" as false
-  return stringify(file, { version: '1.1', nullStr: '' });
-}
+import type { App, Env, Stack, Tab } from '#lib/types.js';
 
 /** Quoted only when compose's dotenv parser would otherwise eat a space, # or $ */
 const dotenv = (value: string) => {
@@ -108,7 +73,7 @@ export function installTabs(app: App, stack: Stack): Tab[] {
           lang: 'shell',
           code: [
             `mkdir ${slug} && cd ${slug}`,
-            `curl -fsSL -o compose.yml ${raw}/${template.repository?.stackfile}`,
+            `curl -fsSL -o compose.yml ${raw}/${template.repository.stackfile}`,
             ...(envs.length ? ['# save the .env tab here as .env first'] : []),
             'docker compose up -d'
           ].join('\n'),

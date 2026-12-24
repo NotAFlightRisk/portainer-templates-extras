@@ -3,13 +3,12 @@ export interface Env {
   label: string;
   description?: string;
   default?: string;
-  preset?: boolean;
   select?: { text: string; value: string; default?: boolean }[];
 }
 
 /** One entry in a Portainer v3 templates.json */
 export interface Template {
-  type: 1 | 3;
+  type: 3;
   title: string;
   name: string;
   description: string;
@@ -18,11 +17,8 @@ export interface Template {
   logo: string;
   note: string;
   restart_policy: string;
-  image?: string;
-  ports?: string[];
-  volumes?: { container: string }[];
   env?: Env[];
-  repository?: { url: string; stackfile: string };
+  repository: { url: string; stackfile: string };
 }
 
 export interface Card {
