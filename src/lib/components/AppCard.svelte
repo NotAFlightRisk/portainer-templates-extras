@@ -5,9 +5,8 @@
   let { app }: { app: Card } = $props();
 </script>
 
-<article class={['card', app.kind]}>
+<article class="card">
   <div class="logo"><AppLogo src={app.logo} title={app.title} /></div>
-  <span class={['badge', app.kind === 'stack' && 'stack']}>{app.kind}</span>
   <h3><a href="/{app.slug}">{app.title}</a></h3>
   <p class="blurb">{app.blurb}</p>
   <p class="categories">{app.categories.join(' / ')}</p>
@@ -17,13 +16,12 @@
   .card {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr auto;
     grid-template-rows: auto auto 1fr auto;
     grid-template-areas:
-      'logo badge'
-      'title title'
-      'blurb blurb'
-      'categories categories';
+      'logo'
+      'title'
+      'blurb'
+      'categories';
     gap: var(--space-s);
     padding: var(--space-l);
     border: 1px solid var(--line-soft);
@@ -32,12 +30,6 @@
     transition:
       background-color 0.25s var(--ease-out),
       border-color 0.25s var(--ease-out);
-
-    --edge: var(--accent);
-
-    &.stack {
-      --edge: var(--stack);
-    }
 
     &:hover,
     &:focus-within {
@@ -50,12 +42,12 @@
     }
 
     @media (max-width: 40rem) {
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto 1fr;
       grid-template-rows: auto;
       grid-template-areas:
-        'logo title badge'
-        'blurb blurb blurb'
-        'categories categories categories';
+        'logo title'
+        'blurb blurb'
+        'categories categories';
       align-items: center;
       column-gap: var(--space-m);
       padding: var(--space-m);
@@ -72,12 +64,6 @@
     margin-bottom: var(--space-2xs);
   }
 
-  .badge {
-    grid-area: badge;
-    align-self: start;
-    justify-self: end;
-  }
-
   h3 {
     grid-area: title;
     font-size: var(--text-xl);
@@ -89,7 +75,7 @@
       width: 2.5rem;
       height: 1px;
       margin-top: var(--space-s);
-      background: var(--edge);
+      background: var(--accent);
       transform-origin: left;
       transition: scale 0.35s var(--ease-out);
     }

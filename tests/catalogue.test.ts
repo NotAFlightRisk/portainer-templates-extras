@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { webPort } from '../src/lib/install.ts';
 import { envFile } from '../src/lib/server/install.ts';
-import { catalogue, shortPort, toApp } from '../src/lib/server/templates.ts';
+import { catalogue, shortPort } from '../src/lib/server/templates.ts';
 import { templateUrls } from '../src/lib/site.ts';
-import type { Template } from '../src/lib/types.ts';
 
 const template = (title: string, extra: object = {}) => ({
   type: 1,
@@ -71,17 +70,17 @@ describe('which apps the main list has', () => {
 });
 
 describe('the port a browser opens', () => {
-  const app = (ports: string[]) => toApp(template('X', { ports }) as Template, false);
-
   it('skips UDP and ports with no host side', () => {
-    const stack = {
-      compose: '',
-      services: [{ name: 'x', ports: ['53:53/udp', '8080', '${WEB:-3000}:3000'] }],
-      images: []
-    };
-    expect(webPort(app([]), stack)).toBe('3000');
-    expect(webPort(app(['53:53/udp', '8282:80/tcp']))).toBe('8282');
-    expect(webPort(app(['53:53/udp']))).toBeUndefined();
+    const open = (...ports: string[]) =>
+      webPort({
+        compose: '',
+        services: [{ name: 'x', ports, volumes: [] }],
+        images: [],
+        volumes: []
+      });
+    expect(open('53:53/udp', '8080', '${WEB:-3000}:3000')).toBe('3000');
+    expect(open('53:53/udp', '8282:80/tcp')).toBe('8282');
+    expect(open('53:53/udp')).toBeUndefined();
   });
 
   it('reads compose long syntax as the short one', () => {
