@@ -111,7 +111,7 @@ def logo_problems(url):
         headers, body = fetch(url)
     except (HTTPError, URLError) as err:
         problem = f"logo {url} failed ({err})"
-        if isinstance(err, HTTPError) and err.code >= 500:
+        if isinstance(err, HTTPError) and (err.code == 429 or err.code >= 500):
             return [], [f"{problem}, so not checked"]
         return [problem], []
     kind = headers.get("Content-Type", "")
