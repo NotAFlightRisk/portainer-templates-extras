@@ -1,10 +1,16 @@
 name: Kaneo
+tagline: Project boards for small teams, with a backlog and Gantt charts
 description: >-
   Project management for small teams: kanban boards, a backlog, Gantt charts, labels, time tracking
   and GitHub, GitLab or Gitea issue sync, in workspaces you invite people into.
 categories: [Project Management, Productivity]
 source: https://github.com/usekaneo/kaneo
+docs: https://kaneo.app/docs
 logo: https://raw.githubusercontent.com/usekaneo/kaneo/main/apps/web/public/favicon.svg
+
+web:
+  service: kaneo
+  port: 5173
 
 settings:
   KANEO_URL:
@@ -12,16 +18,15 @@ settings:
     help: >-
       Exactly what you'll type in the browser, port included and no slash at the end, like
       http://192.168.1.20:5173.
+    url: full
   KANEO_SECRET:
     label: Secret key
-    help: >-
-      Signs everyone's logins. Generate one with: openssl rand -hex 32. Keep it the same when you
-      redeploy.
+    help: Signs everyone's logins. Keep it the same when you redeploy.
+    secret: hex 32
   KANEO_DB_PASSWORD:
     label: Database password
-    help: >-
-      Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or Kaneo can't
-      reach its database.
+    help: Keep it the same when you redeploy, or Kaneo can't reach its database.
+    secret: hex 32
   KANEO_PORT:
     label: Host port for the web UI
   KANEO_DISABLE_REGISTRATION:
@@ -29,22 +34,20 @@ settings:
     advanced: true
   KANEO_NOTIFICATION_KEY:
     label: Key for personal notifications
-    help: Needed for ntfy, Gotify and webhooks. openssl rand -hex 32 makes a good one.
+    help: Needed for ntfy, Gotify and webhooks.
+    secret: hex 32
     advanced: true
 
 note: |
-  Fill in the **address**, **secret key** and **database password** before you deploy, since the
-  stack won't start without them (`openssl rand -hex 32` makes a good secret and password), and keep
-  the last two the same when you redeploy. The address has to be exactly what you'll type in the
-  browser, like `http://192.168.1.20:5173`: the port you're using, and no slash at the end. Your
-  browser reaches Kaneo through that address, so if it's wrong every page just says _Something went
-  wrong!_. To fix it, change the address in the stack's environment variables and redeploy. Then
-  open it straight away, as the first account made becomes the instance admin. After that anyone who
-  can reach it can sign up, or carry on as a guest, and get a workspace of their own (they can't see
-  yours), so once your people are in, add `KANEO_DISABLE_REGISTRATION` set to `true` to the stack's
-  environment variables and redeploy. Invite people from the sidebar: with no email set up you get a
-  link to send them, and it still works with sign-ups closed. Personal ntfy, Gotify and webhook
-  notifications need a `KANEO_NOTIFICATION_KEY` (another `openssl rand -hex 32`) added the same way.
-  File uploads in tasks and comments need S3-compatible storage, which this stack doesn't include.
-  Everything else lives in Postgres, in the `postgres-data` volume. Docs:
-  [kaneo.app/docs](https://kaneo.app/docs)
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:5173`:
+  the port you're using, and no slash at the end. Your browser reaches Kaneo through that address,
+  so if it's wrong every page just says _Something went wrong!_. To fix it, change the address in
+  the stack's environment variables and redeploy. Then open it straight away, as the first account
+  made becomes the instance admin. After that anyone who can reach it can sign up, or carry on as a
+  guest, and get a workspace of their own (they can't see yours), so once your people are in, add
+  `KANEO_DISABLE_REGISTRATION` set to `true` to the stack's environment variables and redeploy.
+  Invite people from the sidebar: with no email set up you get a link to send them, and it still
+  works with sign-ups closed. Personal ntfy, Gotify and webhook notifications need a
+  `KANEO_NOTIFICATION_KEY` (another `openssl rand -hex 32`) added the same way. File uploads in
+  tasks and comments need S3-compatible storage, which this stack doesn't include. Everything else
+  lives in Postgres, in the `postgres-data` volume.

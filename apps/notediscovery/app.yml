@@ -1,34 +1,38 @@
 name: NoteDiscovery
+tagline: Markdown notes with links, tags and a graph view
 description: >-
   Markdown notes app that keeps everything as plain files in folders. Full-text search, wiki-style
   links with backlinks and a graph view, tags, templates, drawings, Mermaid and maths, themes, and
   read-only share links for single notes.
 categories: [Productivity, Documents]
 source: https://github.com/gamosoft/NoteDiscovery
+docs: https://github.com/gamosoft/NoteDiscovery/tree/main/documentation
 logo: https://raw.githubusercontent.com/gamosoft/NoteDiscovery/main/frontend/logo.svg
+
+web:
+  service: notediscovery
+  port: 8000
 
 settings:
   NOTEDISCOVERY_PASSWORD:
     label: Password
-    help: >-
-      What you'll log in with. Anything long and hard to guess, or generate one with:
-      openssl rand -hex 16
+    help: What you'll log in with.
+    password: hex 16
   NOTEDISCOVERY_SECRET_KEY:
     label: Session secret
-    help: >-
-      Signs the login cookie, so keep it secret and don't change it or everyone's logged out.
-      Generate one with: openssl rand -hex 32
+    help: Signs the login cookie, so keep it secret and don't change it or everyone's logged out.
+    secret: hex 32
   NOTEDISCOVERY_PORT:
     label: Host port for the web UI
 
+login:
+  password: NOTEDISCOVERY_PASSWORD
+
 note: |
-  Set the **password** and the **session secret** before you deploy, since the stack won't start
-  without both (`openssl rand -hex 32` makes a good secret). Then open `http://<your-host>:8020` (or
-  whichever port you picked) and log in with the password. There's one password and no user
-  accounts, so anyone you give it to sees all the same notes. Notes are plain markdown files in the
-  `notediscovery-data` volume, with uploads in an `_attachments` folder beside each note and note
-  templates in `_templates`. Settings --> Your notes --> Download gets the lot as a zip. The share
-  button on a note makes a link that lets anyone who has it read that one note without logging in.
-  To change the password, change it on the form and update the stack. Put it behind HTTPS before it
-  goes anywhere near the internet, since the password is sent as plain text otherwise. Docs:
-  [github.com/gamosoft/NoteDiscovery](https://github.com/gamosoft/NoteDiscovery/tree/main/documentation)
+  Open {url} and log in with the password. There's one password and no user accounts, so anyone you
+  give it to sees all the same notes. Notes are plain markdown files in the `notediscovery-data`
+  volume, with uploads in an `_attachments` folder beside each note and note templates in
+  `_templates`. Settings --> Your notes --> Download gets the lot as a zip. The share button on a
+  note makes a link that lets anyone who has it read that one note without logging in. To change the
+  password, change it on the form and update the stack. Put it behind HTTPS before it goes anywhere
+  near the internet, since the password is sent as plain text otherwise.

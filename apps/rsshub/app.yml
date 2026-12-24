@@ -1,10 +1,16 @@
 name: RSSHub
+tagline: RSS feeds for thousands of sites without one
 description: >-
   RSS feed maker for thousands of sites that don't have a feed of their own, like GitHub issues,
   news sites, forums and shops.
 categories: [Web, Tools]
 source: https://github.com/DIYgod/RSSHub
+docs: https://docs.rsshub.app
 logo: https://raw.githubusercontent.com/DIYgod/RSSHub/master/public/logo.png
+
+web:
+  service: rsshub
+  port: 1200
 
 settings:
   RSSHUB_ACCESS_KEY:
@@ -12,6 +18,7 @@ settings:
     help: >-
       Optional. Set one and every feed url needs it, like /hackernews?key=yourkey. Leave blank and
       anyone who can reach it can use it.
+    password: hex 16
   RSSHUB_PORT:
     label: Host port for the web UI
   RSSHUB_TAG:
@@ -20,8 +27,8 @@ settings:
     advanced: true
 
 note: |
-  Open `http://<your-host>:1200` (or whichever port you picked) to check it's up, then add feeds to
-  your reader as paths on it, like `/github/issue/DIYgod/RSSHub`. Every route is listed in the
-  [docs](https://docs.rsshub.app). There's no login, so set an access key if it faces the internet.
-  Nothing to back up, feeds are cached in memory. Some routes need a browser, and for those add
-  `RSSHUB_TAG` = `chromium-bundled` to the stack's environment variables and update the stack.
+  Open {url} to check it's up, then add feeds to your reader as paths on it, like
+  `/github/issue/DIYgod/RSSHub`. Every route is listed in the docs. There's no login, so set an
+  access key if it faces the internet. Nothing to back up, feeds are cached in memory. Some routes
+  need a browser, and for those add `RSSHUB_TAG` = `chromium-bundled` to the stack's environment
+  variables and update the stack.

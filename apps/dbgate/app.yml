@@ -1,25 +1,34 @@
 name: DbGate
+tagline: Browse and edit all your databases in one place
 description: >-
   Database manager in the browser for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, MongoDB, Redis
   and more: browse and edit tables, write queries, compare schemas, draw diagrams and import or
   export data.
 categories: [Database, Development, Tools]
 source: https://github.com/dbgate/dbgate
+docs: https://docs.dbgate.io/env-variables/
 logo: https://raw.githubusercontent.com/dbgate/dbgate/master/app/icons/128x128.png
+
+web:
+  service: dbgate
+  port: 3000
 
 settings:
   DBGATE_PASSWORD:
     label: Password
     help: For logging in as admin. DbGate has no login at all without one, hence required.
+    password: hex 16
   DBGATE_PORT:
     label: Host port for the web UI
 
+login:
+  username: admin
+  password: DBGATE_PASSWORD
+
 note: |
-  Set a **password** before you deploy, since the stack won't start without one. Then open
-  `http://<your-host>:3600` (or whichever port you picked) and log in as `admin`. Each browser gets
-  asked once about anonymous usage analytics, which stay off unless you say yes. Add your databases
-  with New Connection, and use `dockerhost` as the server for one published on the Docker host
-  itself. A restart logs you out, nothing else is lost. Saved connections, queries and uploads live
-  in the `dbgate-data` volume. Whenever someone opens it, DbGate's server also asks dbgate.cloud for
-  new shared scripts and a premium advert, mentioning which kinds of database you use. Docs:
-  [docs.dbgate.io](https://docs.dbgate.io/env-variables/)
+  Open {url} and log in as `admin`. Each browser gets asked once about anonymous usage analytics,
+  which stay off unless you say yes. Add your databases with New Connection, and use `dockerhost` as
+  the server for one published on the Docker host itself. A restart logs you out, nothing else is
+  lost. Saved connections, queries and uploads live in the `dbgate-data` volume. Whenever someone
+  opens it, DbGate's server also asks dbgate.cloud for new shared scripts and a premium advert,
+  mentioning which kinds of database you use.

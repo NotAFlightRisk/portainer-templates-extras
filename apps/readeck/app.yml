@@ -1,19 +1,25 @@
 name: Readeck
+tagline: Save web pages to read later
 description: >-
   Read-it-later app that saves the full text and images of web pages, with highlights, labels,
   collections, full-text search and e-book export.
 categories: [Productivity, Books]
 source: https://codeberg.org/readeck/readeck
+docs: https://readeck.org/en/docs/
 logo: https://codeberg.org/readeck/readeck/raw/branch/main/web/media/logo-square.svg
+
+web:
+  service: readeck
+  port: 8000
 
 settings:
   READECK_PORT:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:8097` (or whichever port you picked) and create your account. Whoever
-  gets there first becomes the admin, and there are no open sign-ups after that, the admin adds
-  users under Settings --> Users. The [browser extension](https://readeck.org/en/extension) saves
-  pages in one click. Readeck won't fetch pages on private addresses, so links to things on your LAN
-  save without their content. The settings, generated secret key, SQLite database and every saved
-  page live in the `readeck-readeck` volume. Docs: [readeck.org](https://readeck.org/en/docs/)
+  Open {url} and create your account. Whoever gets there first becomes the admin, and there are no
+  open sign-ups after that, the admin adds users under Settings --> Users. The
+  [browser extension](https://readeck.org/en/extension) saves pages in one click. Readeck won't
+  fetch pages on private addresses, so links to things on your LAN save without their content. The
+  settings, generated secret key, SQLite database and every saved page live in the `readeck-readeck`
+  volume.

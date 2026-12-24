@@ -1,10 +1,16 @@
 name: tududi
+tagline: Organise life into areas, projects and tasks
 description: >-
   Task manager for organising your life into areas, projects and tasks, with notes, tags, recurring
   tasks, Today and Upcoming views, and CalDAV sync with your other apps.
 categories: [Productivity, Project Management]
 source: https://github.com/chrisvel/tududi
+docs: https://docs.tududi.com
 logo: https://raw.githubusercontent.com/chrisvel/tududi/main/public/apple-touch-icon.png
+
+web:
+  service: tududi
+  port: 3002
 
 settings:
   TUDUDI_EMAIL:
@@ -12,16 +18,15 @@ settings:
     help: What you'll log in with. Doesn't need to be a real address.
   TUDUDI_PASSWORD:
     label: Admin password
-    help: Anything long and hard to guess.
+    password: hex 16
   TUDUDI_SESSION_SECRET:
     label: Session secret
-    help: >-
-      Signs logins and encrypts saved notification settings. Generate one with: openssl rand -hex 64
+    help: Signs logins and encrypts saved notification settings.
+    secret: hex 64
   TUDUDI_DB_PASSWORD:
     label: Database password
-    help: >-
-      Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or tududi can't
-      reach its database.
+    help: Keep it the same when you redeploy, or tududi can't reach its database.
+    secret: hex 32
   TUDUDI_PORT:
     label: Host port for the web UI
   TUDUDI_VERSION:
@@ -32,19 +37,21 @@ settings:
     help: Set it to true once you've downloaded a backup of it.
     advanced: true
 
+login:
+  username: TUDUDI_EMAIL
+  password: TUDUDI_PASSWORD
+
 note: |
-  Set the **admin password**, **session secret** and **database password** before you deploy
-  (`openssl rand -hex 64` and `openssl rand -hex 32` make good secrets), since the stack won't start
-  without them. Then open `http://<your-host>:3002` (or whichever port you picked) and log in with
-  that email and password. The welcome page you land on first plays an intro video from YouTube.
-  Sign-ups are off, so add other people from Access in the sidebar. The account is only made on the
-  first start: changing the password here later does nothing (change it in your profile instead),
-  and changing the email makes a second admin. Tasks, notes and settings live in PostgreSQL in
-  `postgres-data`, attachments in `tududi-uploads` and backups in `tududi-backups`. Coming from an
-  older version of this template? tududi 2 dropped SQLite, so it won't start while your old data's
-  still in `tududi-db`, and nothing in there gets touched. To move it across, add `TUDUDI_VERSION` =
-  `1.15.1` to the stack's environment variables and redeploy, then on Backup & Restore make a backup
-  and download it. Next swap `TUDUDI_VERSION` for `TUDUDI_SQLITE_MOVED` = `true`, redeploy, and
-  import that file on the same page. Keep the same admin email and session secret throughout. Their
+  Open {url} and log in with the admin email and password. The welcome page you land on first plays
+  an intro video from YouTube. Sign-ups are off, so add other people from Access in the sidebar. The
+  account is only made on the first start: changing the password here later does nothing (change it
+  in your profile instead), and changing the email makes a second admin. Tasks, notes and settings
+  live in PostgreSQL in `postgres-data`, attachments in `tududi-uploads` and backups in
+  `tududi-backups`. Coming from an older version of this template? tududi 2 dropped SQLite, so it
+  won't start while your old data's still in `tududi-db`, and nothing in there gets touched. To move
+  it across, add `TUDUDI_VERSION` = `1.15.1` to the stack's environment variables and redeploy, then
+  on Backup & Restore make a backup and download it. Next swap `TUDUDI_VERSION` for
+  `TUDUDI_SQLITE_MOVED` = `true`, redeploy, and import that file on the same page. Keep the same
+  admin email and session secret throughout. Their
   [moving guide](https://github.com/chrisvel/tududi/blob/main/docs/30-moving-to-postgres.md) has the
-  details. Docs: [docs.tududi.com](https://docs.tududi.com)
+  details.

@@ -2,10 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "app.yml, everything about an app that its compose.yml doesn't say",
   "type": "object",
-  "required": ["name", "description", "categories", "source", "logo", "note"],
+  "required": ["name", "tagline", "description", "categories", "source", "logo", "note"],
   "additionalProperties": false,
   "properties": {
     "name": { "$ref": "#/$defs/text" },
+    "tagline": { "type": "string", "pattern": "^\\S.*[^\\s.]$", "maxLength": 79 },
     "description": { "$ref": "#/$defs/text", "maxLength": 250 },
     "categories": {
       "type": "array",
@@ -24,17 +25,39 @@
       }
     },
     "source": { "$ref": "#/$defs/link" },
+    "docs": { "$ref": "#/$defs/link" },
     "logo": { "$ref": "#/$defs/link" },
+    "web": {
+      "type": "object",
+      "required": ["service", "port"],
+      "additionalProperties": false,
+      "properties": {
+        "service": { "$ref": "#/$defs/text" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "path": { "$ref": "#/$defs/path" }
+      }
+    },
     "settings": {
       "type": "object",
       "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
       "additionalProperties": { "$ref": "#/$defs/setting" }
+    },
+    "login": {
+      "type": "object",
+      "anyOf": [{ "required": ["username"] }, { "required": ["password"] }],
+      "additionalProperties": false,
+      "properties": {
+        "username": { "$ref": "#/$defs/text" },
+        "password": { "$ref": "#/$defs/text" },
+        "path": { "$ref": "#/$defs/path" }
+      }
     },
     "note": { "$ref": "#/$defs/text" }
   },
   "$defs": {
     "text": { "type": "string", "pattern": "\\S" },
     "link": { "type": "string", "format": "uri", "pattern": "^https://\\S+$" },
+    "path": { "type": "string", "pattern": "^/\\S+$" },
     "setting": {
       "type": "object",
       "required": ["label"],
@@ -47,6 +70,10 @@
           "minProperties": 2,
           "additionalProperties": { "$ref": "#/$defs/text" }
         },
+        "secret": { "type": "string", "pattern": "^(hex|base64) [1-9]\\d*$" },
+        "password": { "type": "string", "pattern": "^((hex|base64) [1-9]\\d*|chosen)$" },
+        "url": { "enum": ["full", "host"] },
+        "proxied": { "$ref": "#/$defs/text" },
         "advanced": { "const": true }
       }
     }

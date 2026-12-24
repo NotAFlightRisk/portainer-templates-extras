@@ -1,22 +1,29 @@
 name: Password Pusher
+tagline: Share passwords as links that expire
 description: >-
   Share passwords, text, files and links as a link that expires after a set number of views or days,
   so they don't sit in someone's chat history or inbox forever.
 categories: [Security, File Sharing]
 source: https://github.com/pglombardo/PasswordPusher
+docs: https://docs.pwpush.com
 logo: https://raw.githubusercontent.com/pglombardo/PasswordPusher/master/app/assets/images/android-icon-192x192.png
+
+web:
+  service: password-pusher
+  port: 5100
 
 settings:
   PWPUSH_MASTER_KEY:
     label: Master key
     help: >-
-      Encrypts the text of every push. Exactly 64 hex characters, so generate it with:
-      openssl rand -hex 32. Keep it the same when you redeploy, or older pushes can't be opened.
+      Encrypts the text of every push. Exactly 64 hex characters. Keep it the same when you
+      redeploy, or older pushes can't be opened.
+    secret: hex 32
   PWPUSH_SECRET_KEY_BASE:
     label: Login key
     help: >-
-      Keeps people logged in through a restart. Generate one with: openssl rand -hex 64. Leave it
-      blank and every restart logs everyone out.
+      Keeps people logged in through a restart. Leave it blank and every restart logs everyone out.
+    secret: hex 64
   PWPUSH_PORT:
     label: Host port for the web UI
   PWPUSH_ANONYMOUS:
@@ -27,11 +34,9 @@ settings:
     advanced: true
 
 note: |
-  Set the **master key** before you deploy (`openssl rand -hex 32` makes one), since the stack won't
-  start without it. Then open `http://<your-host>:5150` (or whichever port you picked), which goes
-  straight to a first-run page for the admin account. It wants a boot code from the container's
-  logs: search them for _Boot Code_. After that, anyone who can reach it can push without an
-  account, and sign up for one too. To stop either, add `PWPUSH_ANONYMOUS` = `false` or
-  `PWPUSH_DISABLE_SIGNUPS` = `true` to the stack's environment variables and redeploy. Pushes, files
-  and accounts live in the `pwpush-storage` volume. Text is encrypted with the master key there, but
-  uploaded files are kept as they are. Docs: [docs.pwpush.com](https://docs.pwpush.com)
+  Open {url}, which goes straight to a first-run page for the admin account. It wants a boot code
+  from the container's logs: search them for _Boot Code_. After that, anyone who can reach it can
+  push without an account, and sign up for one too. To stop either, add `PWPUSH_ANONYMOUS` = `false`
+  or `PWPUSH_DISABLE_SIGNUPS` = `true` to the stack's environment variables and redeploy. Pushes,
+  files and accounts live in the `pwpush-storage` volume. Text is encrypted with the master key
+  there, but uploaded files are kept as they are.

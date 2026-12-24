@@ -1,18 +1,23 @@
 name: BentoPDF
+tagline: Merge, split, convert and edit PDFs in your browser
 description: >-
   PDF toolkit that runs in your browser, so files never leave your machine. Merge, split, compress,
   convert, sign and edit.
 categories: [Documents, Tools]
 source: https://github.com/alam00000/bentopdf
+docs: https://github.com/alam00000/bentopdf#readme
 logo: https://raw.githubusercontent.com/alam00000/bentopdf/main/public/images/favicon-512x512.png
+
+web:
+  service: bentopdf
+  port: 8080
 
 settings:
   BENTOPDF_PORT:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:8090` (or whichever port you picked). There's no login and nothing to
-  back up, since every PDF is processed in your browser rather than on the server. Converting Word,
-  Excel or PowerPoint files needs it served over HTTPS though (or opened as `localhost` on the same
-  machine), as browsers block the bit it relies on over plain http. Docs:
-  [github.com/alam00000/bentopdf](https://github.com/alam00000/bentopdf#readme)
+  Open {url}. There's no login and nothing to back up, since every PDF is processed in your browser
+  rather than on the server. Converting Word, Excel or PowerPoint files needs it served over HTTPS
+  though (or opened as `localhost` on the same machine), as browsers block the bit it relies on over
+  plain http.

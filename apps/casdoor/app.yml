@@ -1,31 +1,41 @@
 name: Casdoor
+tagline: One login for all your other apps
 description: >-
   Identity and single sign-on server, so your other apps can share one login over OAuth 2, OIDC,
   SAML or CAS, with a web UI for users, organisations, apps, MFA and social logins.
 categories: [Security]
 source: https://github.com/casdoor/casdoor
+docs: https://casdoor.org/docs/overview
 logo: https://avatars.githubusercontent.com/u/72992104?s=256
+
+web:
+  service: casdoor
+  port: 8000
 
 settings:
   CASDOOR_ADMIN_PASSWORD:
     label: Admin password
     help: For the built-in admin account. Only used the very first time it starts.
+    password: hex 16
   CASDOOR_DB_PASSWORD:
     label: Database password
     help: >-
-      Letters and numbers only, since it goes into a database connection string. Generate one with:
-      openssl rand -hex 32. Keep it the same when you redeploy, or Casdoor can't reach its database.
+      Letters and numbers only, since it goes into a database connection string. Keep it the same
+      when you redeploy, or Casdoor can't reach its database.
+    secret: hex 32
   CASDOOR_PORT:
     label: Host port for the web UI
 
+login:
+  username: admin
+  password: CASDOOR_ADMIN_PASSWORD
+
 note: |
-  Set the **admin password** and **database password** before you deploy, since the stack won't
-  start without them. Then open `http://<your-host>:8800` (or whichever port you picked) and log in
-  as `admin` with that password. It's only read on the very first start, so change it later from the
-  admin's own account page, not here. Everyone in the built-in organisation is an admin, so put your
-  users in an organisation of their own, and give each app that should log in through Casdoor an
-  application with its redirect URL. Apps find it at `/.well-known/openid-configuration`, and
-  Casdoor names itself after whatever address they reach it on, so keep that the same everywhere. An
-  update signs everyone out of Casdoor itself, as its sessions live in the container. Logos and
-  pictures on its pages load from cdn.casbin.org. Users, apps and settings live in Postgres, in the
-  `postgres-data` volume. Docs: [casdoor.org/docs](https://casdoor.org/docs/overview)
+  Open {url} and log in as `admin` with the admin password. It's only read on the very first start,
+  so change it later from the admin's own account page, not here. Everyone in the built-in
+  organisation is an admin, so put your users in an organisation of their own, and give each app
+  that should log in through Casdoor an application with its redirect URL. Apps find it at
+  `/.well-known/openid-configuration`, and Casdoor names itself after whatever address they reach it
+  on, so keep that the same everywhere. An update signs everyone out of Casdoor itself, as its
+  sessions live in the container. Logos and pictures on its pages load from cdn.casbin.org. Users,
+  apps and settings live in Postgres, in the `postgres-data` volume.

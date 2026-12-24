@@ -13,12 +13,14 @@ from model import load_all
 
 DETAILS = {
     "name": "Thing",
-    "description": "Does a thing.",
+    "tagline": "Does a thing",
+    "description": "Does a thing, and does it well.",
     "categories": ["Tools"],
     "source": "https://github.com/you/thing",
     "logo": "https://example.com/logo.png",
+    "web": {"service": "app", "port": 8080},
     "settings": {"THING_PORT": {"label": "Port"}},
-    "note": "Open port 8080",
+    "note": "Open {url}",
 }
 
 COMPOSE = """services:

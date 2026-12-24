@@ -1,10 +1,17 @@
 name: YOURLS
+tagline: Make your own short links, with click stats
 description: >-
   URL shortener you run yourself: short links on your own address with custom keywords, click stats
   with referrers and countries, bookmarklets and an API for making links from scripts.
 categories: [Web, Tools]
 source: https://github.com/YOURLS/YOURLS
+docs: https://yourls.org/docs
 logo: https://raw.githubusercontent.com/YOURLS/YOURLS/master/images/favicon.svg
+
+web:
+  service: yourls
+  port: 8080
+  path: /admin
 
 settings:
   YOURLS_URL:
@@ -12,34 +19,41 @@ settings:
     help: >-
       Exactly what you'll type in the browser, port included, all lowercase and no slash at the end,
       like http://192.168.1.20:8400. Every short link and admin page is built from it.
+    url: full
   YOURLS_ADMIN_USER:
     label: Admin username
   YOURLS_ADMIN_PASSWORD:
     label: Admin password
     help: What you'll log in to the admin area with.
+    password: hex 16
   YOURLS_DB_PASSWORD:
     label: Database password
-    help: "Generate one with: openssl rand -hex 16"
+    secret: hex 16
   YOURLS_COOKIE_KEY:
     label: Cookie key
     help: >-
-      Keeps you logged in, and your API signature token the same, across updates. Generate one with:
-      openssl rand -hex 32. Left blank, both change every time it's updated.
+      Keeps you logged in, and your API signature token the same, across updates. Left blank, both
+      change every time it's updated.
+    secret: hex 32
   YOURLS_PORT:
     label: Host port
 
+login:
+  username: YOURLS_ADMIN_USER
+  password: YOURLS_ADMIN_PASSWORD
+  path: /admin
+
 note: |
-  Fill in the **address**, **admin password** and **database password** before you deploy, since the
-  stack won't start without them. The address has to be exactly what you'll type in the browser,
-  like `http://192.168.1.20:8400`: the port you're using, all lowercase, and no slash at the end.
-  YOURLS builds every short link, page and button from it, so if it's wrong `/admin` sends you off
-  to that address to install, any page you do reach has no styling and won't shorten anything, and
-  short links point at the wrong place. To fix it, change the address in the stack's environment
-  variables and redeploy. Then open `/admin` on that address (the bare address just says Forbidden,
-  that's normal), click _Install YOURLS_ once to set up the database, and log in with the admin
-  username and password from the form. The login lives in the stack's environment variables, so
-  that's where you change the password. The install adds three sample links to yourls.org, delete
-  them if you like. Short links are public, and so are their stats pages (add a `+` to any short
-  link), which load their charts and site icons from Google. For scripts, use the signature token
-  under Tools rather than your password, and set a cookie key so the token survives updates. Links
-  and stats live in the `db-data` volume. Docs: [yourls.org/docs](https://yourls.org/docs)
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:8400`:
+  the port you're using, all lowercase, and no slash at the end. YOURLS builds every short link,
+  page and button from it, so if it's wrong `/admin` sends you off to that address to install, any
+  page you do reach has no styling and won't shorten anything, and short links point at the wrong
+  place. To fix it, change the address in the stack's environment variables and redeploy. Then open
+  `/admin` on that address (the bare address just says Forbidden, that's normal), click _Install
+  YOURLS_ once to set up the database, and log in with the admin username and password from the
+  form. The login lives in the stack's environment variables, so that's where you change the
+  password. The install adds three sample links to yourls.org, delete them if you like. Short links
+  are public, and so are their stats pages (add a `+` to any short link), which load their charts
+  and site icons from Google. For scripts, use the signature token under Tools rather than your
+  password, and set a cookie key so the token survives updates. Links and stats live in the
+  `db-data` volume.

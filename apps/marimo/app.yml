@@ -1,31 +1,37 @@
 name: marimo
+tagline: Python notebooks where every cell stays up to date
 description: >-
   Python notebooks saved as plain .py files, where running a cell reruns everything that depends on
   it, with SQL cells, interactive widgets and a dataframe explorer built in. pandas, Polars, DuckDB
   and Altair come installed.
 categories: [Development, Tools]
 source: https://github.com/marimo-team/marimo
+docs: https://docs.marimo.io
 logo: https://raw.githubusercontent.com/marimo-team/marimo/main/frontend/public/apple-touch-icon.png
+
+web:
+  service: marimo
+  port: 8080
 
 settings:
   MARIMO_PASSWORD:
     label: Password
-    help: >-
-      What you'll log in with. Anything long and hard to guess, or generate one with:
-      openssl rand -hex 16
+    help: What you'll log in with.
+    password: hex 16
   MARIMO_SESSION_SECRET:
     label: Session secret
-    help: >-
-      Keeps you logged in across restarts and updates. Generate one with: openssl rand -hex 32. Left
-      blank, every restart logs you out.
+    help: Keeps you logged in across restarts and updates. Left blank, every restart logs you out.
+    secret: hex 32
   MARIMO_PORT:
     label: Host port for the web UI
 
+login:
+  password: MARIMO_PASSWORD
+
 note: |
-  Set the **password** before you deploy, since the stack won't start without one. Then open
-  `http://<your-host>:2718` (or whichever port you picked) and log in with it. The home page lists
-  every notebook in the `marimo-notebooks` volume, marimo's tutorials included, and new ones save
-  there as plain `.py` files. Your settings live in `marimo-home`. Packages you add from inside a
-  notebook go into the container rather than a volume, so they're gone after an update and you'll
-  need to install them again. Whoever logs in can run any Python on the server, so keep it off the
-  open internet unless it's behind HTTPS. Docs: [docs.marimo.io](https://docs.marimo.io)
+  Open {url} and log in with the password. The home page lists every notebook in the
+  `marimo-notebooks` volume, marimo's tutorials included, and new ones save there as plain `.py`
+  files. Your settings live in `marimo-home`. Packages you add from inside a notebook go into the
+  container rather than a volume, so they're gone after an update and you'll need to install them
+  again. Whoever logs in can run any Python on the server, so keep it off the open internet unless
+  it's behind HTTPS.

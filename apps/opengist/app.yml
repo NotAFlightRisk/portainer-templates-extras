@@ -1,10 +1,16 @@
 name: Opengist
+tagline: Pastebin where every snippet is a Git repo
 description: >-
   Pastebin built on Git, like GitHub Gist: every snippet is a repo you can clone, push to and fork,
   with syntax highlighting, Markdown, embeds, search, and public, unlisted or private gists.
 categories: [Development, Tools]
 source: https://github.com/thomiceli/opengist
+docs: https://opengist.io/docs
 logo: https://raw.githubusercontent.com/thomiceli/opengist/master/public/img/opengist.svg
+
+web:
+  service: opengist
+  port: 6157
 
 settings:
   OPENGIST_PORT:
@@ -14,16 +20,16 @@ settings:
   OPENGIST_URL:
     label: HTTPS address, for passkeys
     help: Like https://gist.example.com.
+    url: full
     advanced: true
 
 note: |
-  Open `http://<your-host>:6157` (or whichever port you picked) and register. The first account
-  becomes the admin and sign-ups stay open after it, so once everyone's in, tick Disable signup
-  under Admin --> Configuration (invitations still work). Public gists can be read without logging
-  in unless you tick Require login there too. Every gist is a Git repo: clone and push over http, or
-  over SSH once you've added a key under Settings. Anyone who adds an email gets their avatar from
-  Gravatar, which the same admin page can turn off. Behind an HTTPS proxy, add `OPENGIST_URL` (like
-  `https://gist.example.com`) to the stack's environment variables and update the stack, so the
-  login cookie is Secure and passkeys work. The SQLite database, every gist's repo, the search index
-  and the generated secret key live in the `opengist-opengist` volume. Docs:
-  [opengist.io](https://opengist.io/docs)
+  Open {url} and register. The first account becomes the admin and sign-ups stay open after it, so
+  once everyone's in, tick Disable signup under Admin --> Configuration (invitations still work).
+  Public gists can be read without logging in unless you tick Require login there too. Every gist is
+  a Git repo: clone and push over http, or over SSH once you've added a key under Settings. Anyone
+  who adds an email gets their avatar from Gravatar, which the same admin page can turn off. Behind
+  an HTTPS proxy, add `OPENGIST_URL` (like `https://gist.example.com`) to the stack's environment
+  variables and update the stack, so the login cookie is Secure and passkeys work. The SQLite
+  database, every gist's repo, the search index and the generated secret key live in the
+  `opengist-opengist` volume.

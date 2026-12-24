@@ -1,19 +1,24 @@
 name: Cloudreve
+tagline: Your own cloud drive, with share links and WebDAV
 description: >-
   Cloud drive for your own files, with share links, WebDAV, previews for documents, photos and
   video, and offline downloads.
 categories: [Cloud, File Sharing, Storage]
 source: https://github.com/cloudreve/cloudreve
+docs: https://docs.cloudreve.org/en/
 logo: https://raw.githubusercontent.com/cloudreve/frontend/master/public/static/img/logo512.png
+
+web:
+  service: cloudreve
+  port: 5212
 
 settings:
   CLOUDREVE_PORT:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:5212` (or whichever port you picked) and sign up. The first account
-  becomes the admin, and sign-ups stay open after that, so turn them off under Admin panel -->
-  Settings --> User session if it's just you. Open the Admin panel from the address you'll actually
-  use, too. It offers to save that as the Site URL, and until you say yes, download and share links
-  point at localhost. The database, settings and every uploaded file live in the `cloudreve-data`
-  volume. Docs: [docs.cloudreve.org](https://docs.cloudreve.org/en/)
+  Open {url} and sign up. The first account becomes the admin, and sign-ups stay open after that, so
+  turn them off under Admin panel --> Settings --> User session if it's just you. Open the Admin
+  panel from the address you'll actually use, too. It offers to save that as the Site URL, and until
+  you say yes, download and share links point at localhost. The database, settings and every
+  uploaded file live in the `cloudreve-data` volume.

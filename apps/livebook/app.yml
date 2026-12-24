@@ -1,30 +1,36 @@
 name: Livebook
+tagline: Interactive Elixir notebooks, saved as Markdown
 description: >-
   Interactive Elixir notebooks saved as plain Markdown, with charts, tables, maps and forms built
   in, plus a way to turn a notebook into a small web app. Pulls in any Hex package from inside a
   notebook.
 categories: [Development, Tools]
 source: https://github.com/livebook-dev/livebook
+docs: https://hexdocs.pm/livebook
 logo: https://raw.githubusercontent.com/livebook-dev/livebook/main/assets/public/images/logo.png
+
+web:
+  service: livebook
+  port: 8080
 
 settings:
   LIVEBOOK_PASSWORD:
     label: Password
-    help: "What you'll log in with, 12 characters or more. Generate one with: openssl rand -hex 16"
+    help: What you'll log in with, 12 characters or more.
+    password: hex 16
   LIVEBOOK_SECRET_KEY_BASE:
     label: Secret key
-    help: >-
-      Signs your login, so it survives restarts and updates. Generate one with:
-      openssl rand -base64 48
+    help: Signs your login, so it survives restarts and updates.
+    secret: base64 48
   LIVEBOOK_PORT:
     label: Host port for the web UI
 
+login:
+  password: LIVEBOOK_PASSWORD
+
 note: |
-  Set the **password** and **secret key** before you deploy, since the stack won't start without
-  both. Then open `http://<your-host>:8590` (or whichever port you picked) and log in. Charts and
-  widgets load from port **8591** on the same host, so keep that one open too - it's fixed, and
-  changing it breaks every output. Notebooks save to the `livebook-notebooks` volume (`/data` in the
-  file picker), and settings live in `livebook-config`. Packages you pull in with `Mix.install`
-  download again after an update, which is normal. Whoever logs in can run any code on the server,
-  so keep it off the open internet unless it's behind HTTPS. Docs:
-  [hexdocs.pm/livebook](https://hexdocs.pm/livebook)
+  Open {url} and log in. Charts and widgets load from port **8591** on the same host, so keep that
+  one open too - it's fixed, and changing it breaks every output. Notebooks save to the
+  `livebook-notebooks` volume (`/data` in the file picker), and settings live in `livebook-config`.
+  Packages you pull in with `Mix.install` download again after an update, which is normal. Whoever
+  logs in can run any code on the server, so keep it off the open internet unless it's behind HTTPS.

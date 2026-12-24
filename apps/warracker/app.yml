@@ -1,30 +1,34 @@
 name: Warracker
+tagline: Never lose a receipt or miss a warranty
 description: >-
   Warranty tracker for keeping receipts, manuals and serial numbers with each thing you've bought,
   and seeing what's about to run out, with reminders through Apprise or email and sharing between
   users.
 categories: [Productivity]
 source: https://github.com/sassanix/Warracker
+docs: https://github.com/sassanix/Warracker
 logo: https://raw.githubusercontent.com/sassanix/Warracker/main/frontend/img/favicon-512x512.png
+
+web:
+  service: warracker
+  port: 80
 
 settings:
   WARRACKER_DB_PASSWORD:
     label: Database password
     help: >-
       Only used between Warracker and its database, and the database keeps the first one, so don't
-      change it later. Generate one with: openssl rand -hex 32
+      change it later.
+    secret: hex 32
   WARRACKER_PORT:
     label: Host port for the web UI
 
 note: |
-  Set the **database password** before you deploy, since the stack won't start without it
-  (`openssl rand -hex 32` makes a good one). Then open `http://<your-host>:8005` (or whichever port
-  you picked) and register, and the first account becomes the admin. It can show a 502 for the first
+  Open {url} and register, and the first account becomes the admin. It can show a 502 for the first
   minute while the backend starts. Sign-ups stay open to anyone who can reach it until the admin
   switches off Registration Enabled under Settings --> Site Settings. Warranties live in the
   `warracker-db` volume, and receipts, manuals and photos in `warracker-uploads`, along with the
   login secret it makes on first start. Reminders can go to Discord, Telegram and the like through
   Apprise, which the admin sets up in the settings, while email reminders need SMTP settings that
   this template leaves out. No analytics, and the only thing it fetches from elsewhere is the About
-  page checking GitHub for new versions. Docs:
-  [github.com/sassanix/Warracker](https://github.com/sassanix/Warracker)
+  page checking GitHub for new versions.

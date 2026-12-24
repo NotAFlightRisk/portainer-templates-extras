@@ -1,18 +1,23 @@
 name: Termix
+tagline: SSH terminal and server manager in the browser
 description: >-
   SSH terminal and server manager in the browser, with saved hosts, tunnels and a file editor.
 categories: [Tools, Networking]
 source: https://github.com/Termix-SSH/Termix
+docs: https://docs.termix.site
 logo: https://raw.githubusercontent.com/Termix-SSH/Termix/main/public/icon.svg
+
+web:
+  service: termix
+  port: 8080
 
 settings:
   TERMIX_PORT:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:8080` (or whichever port you picked) and create an account, which becomes
-  the admin. Registration stays open after that, so switch it off in the admin settings unless you
-  want other people signing up. Hosts, keys and the database live in the `termix-data` volume, and
-  its secrets are generated there on first start. Behind a reverse proxy it needs websockets. It
-  sends a small anonymous usage report once a day, which you can switch off in Admin Settings >
-  Usage Statistics. Docs: [docs.termix.site](https://docs.termix.site)
+  Open {url} and create an account, which becomes the admin. Registration stays open after that, so
+  switch it off in the admin settings unless you want other people signing up. Hosts, keys and the
+  database live in the `termix-data` volume, and its secrets are generated there on first start.
+  Behind a reverse proxy it needs websockets. It sends a small anonymous usage report once a day,
+  which you can switch off in Admin Settings > Usage Statistics.

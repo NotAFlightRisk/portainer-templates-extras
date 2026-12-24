@@ -1,11 +1,17 @@
 name: Databasus
+tagline: Scheduled database backups, with one-click restores
 description: >-
   Scheduled backups for PostgreSQL, MySQL, MariaDB, MongoDB and SQLite, encrypted and kept on local
   disk, S3, SFTP, a NAS and more, with one-click restores and alerts by email, Telegram, Slack or
   Discord.
 categories: [Backup, Database]
 source: https://github.com/databasus/databasus
+docs: https://databasus.com/installation
 logo: https://raw.githubusercontent.com/databasus/databasus/main/assets/logo-square.svg
+
+web:
+  service: databasus
+  port: 4005
 
 settings:
   DATABASUS_TELEMETRY_OFF:
@@ -18,15 +24,14 @@ settings:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:4005` (or whichever port you picked) and sign up straight away, since the
-  first account runs the whole thing and sign-ups close after that. It then has you save a master
-  key, so put that somewhere other than this server, because without it nobody can read your
-  backups, you included. To back up a database in another container, use your server's IP and the
-  port it publishes. If it doesn't publish one, open the Databasus container in Portainer, join it
-  to that container's network and use the container's name as the host (you'll need to join it again
-  whenever you update the stack). Local storage keeps the backups in the same volume as Databasus
-  (`databasus-databasus-data`), so add S3, SFTP or a NAS under Storages if you want them to outlive
-  the server. Your settings, the key and Databasus' own database are in that volume as well. It runs
-  fine over plain http, and the page checks GitHub for new releases. To reset a password, run
-  `./main --new-password="NewPassword" --email="you@example.com"` in the container's console. Docs:
-  [databasus.com](https://databasus.com/installation)
+  Open {url} and sign up straight away, since the first account runs the whole thing and sign-ups
+  close after that. It then has you save a master key, so put that somewhere other than this server,
+  because without it nobody can read your backups, you included. To back up a database in another
+  container, use your server's IP and the port it publishes. If it doesn't publish one, join the
+  Databasus container to that container's network and use the container's name as the host (you'll
+  need to join it again whenever you update the stack). Local storage keeps the backups in the same
+  volume as Databasus (`databasus-databasus-data`), so add S3, SFTP or a NAS under Storages if you
+  want them to outlive the server. Your settings, the key and Databasus' own database are in that
+  volume as well. It runs fine over plain http, and the page checks GitHub for new releases. To
+  reset a password, run `./main --new-password="NewPassword" --email="you@example.com"` in the
+  container's console.

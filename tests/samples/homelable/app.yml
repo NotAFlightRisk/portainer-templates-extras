@@ -1,10 +1,16 @@
 name: Homelable
+tagline: Live map of everything on your home network
 description: >-
   Network diagram for your homelab: scan for devices, arrange them on a canvas with the links
   between them, and see live which are up. Imports from Proxmox, UniFi, Unraid, Tailscale and more.
 categories: [Networking, Monitoring]
 source: https://github.com/Pouzor/homelable
+docs: https://github.com/Pouzor/homelable
 logo: https://raw.githubusercontent.com/Pouzor/homelable/main/docs/logo/icon-512.svg
+
+web:
+  service: homelable
+  port: 80
 
 settings:
   HOMELABLE_PASSWORD:
@@ -12,30 +18,34 @@ settings:
     help: >-
       What you log in with, as the user admin. Under 72 characters, and leave out $ signs and
       quotes.
+    password: hex 16
   HOMELABLE_SECRET_KEY:
     label: Secret key
-    help: "Signs the logins. Generate one with: openssl rand -hex 32"
+    help: Signs the logins.
+    secret: hex 32
   HOMELABLE_URL:
     label: Address you open it on
     help: >-
       Like http://192.168.1.50:3650. Live status updates only go to this address, so anywhere else
       you have to reload the page to see what has gone up or down.
+    url: full
   HOMELABLE_PORT:
     label: Host port for the web UI
 
+login:
+  username: admin
+  password: HOMELABLE_PASSWORD
+
 note: |
-  Set a **password** and a **secret key** before you deploy, since the stack won't start without
-  them (`openssl rand -hex 32` makes a good key), and set the **address** to exactly what you'll
-  type into your browser, `http://` and port included. With the wrong address it all still works,
-  but devices going up or down don't show until you reload the page. Then open
-  `http://<your-host>:3650` (or whichever port you picked) and log in as **admin** with that
-  password. To change the password later, edit it in the stack's environment variables and redeploy.
-  The canvas starts off with a made-up demo network, which you can delete. To map your own, click
-  Scan Network, put in your range (like `192.168.1.0/24`), then add what it finds from Device
-  Inventory. It scans from inside Docker, so it can see the devices on your network but not their
-  MAC addresses, which means that a device whose IP changes shows up as a new one. One-off imports
-  from Proxmox, Unraid, Tailscale and so on ask for their login in the import window, but syncing
-  them on a schedule needs settings that this template leaves out. Floor plan images have to be
-  under 1 MB for now. Everything lives in the `homelable-data` volume. No analytics, but the page
-  checks GitHub for new versions, and any brand icons you pick load from jsDelivr. Docs:
-  [github.com/Pouzor/homelable](https://github.com/Pouzor/homelable)
+  Set the **address** to exactly what you'll type into your browser, `http://` and port included.
+  With the wrong address it all still works, but devices going up or down don't show until you
+  reload the page. Then open {url} and log in as **admin** with your password. To change the
+  password later, edit it in the stack's environment variables and redeploy. The canvas starts off
+  with a made-up demo network, which you can delete. To map your own, click Scan Network, put in
+  your range (like `192.168.1.0/24`), then add what it finds from Device Inventory. It scans from
+  inside Docker, so it can see the devices on your network but not their MAC addresses, which means
+  that a device whose IP changes shows up as a new one. One-off imports from Proxmox, Unraid,
+  Tailscale and so on ask for their login in the import window, but syncing them on a schedule needs
+  settings that this template leaves out. Floor plan images have to be under 1 MB for now.
+  Everything lives in the `homelable-data` volume. No analytics, but the page checks GitHub for new
+  versions, and any brand icons you pick load from jsDelivr.

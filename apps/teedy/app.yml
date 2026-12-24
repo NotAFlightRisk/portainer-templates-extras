@@ -1,29 +1,36 @@
 name: Teedy
+tagline: Tag, search and share your scanned documents
 description: >-
   Document management for scans and everyday files: tag them, search inside them (text in images and
   PDFs gets read too), keep old versions and share a document by link.
 categories: [Documents, Productivity]
 source: https://github.com/sismics/docs
+docs: https://github.com/sismics/docs#readme
 logo: https://raw.githubusercontent.com/sismics/docs/master/docs-web/src/main/webapp/src/img/icons/icon-384x384.png
+
+web:
+  service: teedy
+  port: 8080
 
 settings:
   TEEDY_DB_PASSWORD:
     label: Database password
-    help: >-
-      Only used between Teedy and its database, so you won't need it again. Leave out $ signs, or
-      generate one with: openssl rand -hex 16
+    help: Only used between Teedy and its database, so you won't need it again. Leave out $ signs.
+    secret: hex 16
   TEEDY_PORT:
     label: Host port for the web UI
 
+login:
+  username: admin
+  password: admin
+
 note: |
-  Set the **database password** before you deploy, since the stack won't start without one. Then
-  open `http://<your-host>:8077` (or whichever port you picked) and log in as **admin** with the
-  password **admin**. Change it straight away under Settings --> User account, as until you do,
-  anyone who can reach the page can log in as admin. There are no sign-ups, so add people under
-  Settings --> Users. Files dropped on Quick upload wait there until you tick them and click Add to
-  new document, or you can start from Add a document. Text in images and PDFs is read in the
-  background, so it turns up in search a few seconds later. A document's Share button makes a link
-  that works without logging in. Files are stored encrypted in the `teedy-data` volume and
-  everything else in `teedy-db`, so back up both. The Give us a feedback tab sends whatever you type
-  to api.teedy.io, and nothing else leaves your server. The image is amd64 only, so it won't run on
-  a Raspberry Pi. Docs: [github.com/sismics/docs](https://github.com/sismics/docs#readme)
+  Open {url} and log in as **admin** with the password **admin**. Change it straight away under
+  Settings --> User account, as until you do, anyone who can reach the page can log in as admin.
+  There are no sign-ups, so add people under Settings --> Users. Files dropped on Quick upload wait
+  there until you tick them and click Add to new document, or you can start from Add a document.
+  Text in images and PDFs is read in the background, so it turns up in search a few seconds later. A
+  document's Share button makes a link that works without logging in. Files are stored encrypted in
+  the `teedy-data` volume and everything else in `teedy-db`, so back up both. The Give us a feedback
+  tab sends whatever you type to api.teedy.io, and nothing else leaves your server. The image is
+  amd64 only, so it won't run on a Raspberry Pi.

@@ -1,23 +1,29 @@
 name: Sure
+tagline: Your whole net worth in one place
 description: >-
   Personal finance app for keeping your whole net worth in one place, with accounts, investments,
   budgets, transaction rules, CSV imports and reports, plus an optional AI assistant. A community
   fork of Maybe Finance.
 categories: [Finance]
 source: https://github.com/we-promise/sure
+docs: https://github.com/we-promise/sure/blob/main/docs/hosting/docker.md
 logo: https://raw.githubusercontent.com/we-promise/sure/main/public/android-chrome-512x512.png
+
+web:
+  service: sure
+  port: 3000
 
 settings:
   SURE_SECRET_KEY_BASE:
     label: Secret key base
     help: >-
-      Signs logins and encrypts saved bank and API credentials. Generate one with:
-      openssl rand -hex 64. Keep it the same when you redeploy, or saved credentials can't be read.
+      Signs logins and encrypts saved bank and API credentials. Keep it the same when you redeploy,
+      or saved credentials can't be read.
+    secret: hex 64
   SURE_DB_PASSWORD:
     label: Database password
-    help: >-
-      Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or Sure can't
-      reach its database.
+    help: Keep it the same when you redeploy, or Sure can't reach its database.
+    secret: hex 32
   SURE_PORT:
     label: Host port for the web UI
   SURE_ONBOARDING:
@@ -26,10 +32,7 @@ settings:
     advanced: true
 
 note: |
-  Fill in both **secrets** before you deploy, since the stack won't start without them
-  (`openssl rand -hex 64` for the key base, `openssl rand -hex 32` for the database), and keep them
-  the same on every redeploy - the key base also encrypts saved bank and API credentials. Give it a
-  minute on first start while it sets up the database, then open it on port 3400 and pick "create
+  Give it a minute on first start while it sets up the database, then open {url} and pick "create
   your account". The first account becomes the super admin. Sign-ups stay open after that, and
   everyone else gets their own separate household, so close them under Settings --> Self-Hosting -->
   Onboarding, or add `SURE_ONBOARDING` = `closed` (or `invite_only`) to the stack's environment
@@ -37,5 +40,4 @@ note: |
   switch both to Yahoo Finance (no key) on the same page, and the AI assistant wants an
   OpenAI-compatible key there too. Bank syncing is optional. A worker container runs imports, syncs
   and the scheduled jobs. Your data lives in Postgres, in the `postgres-data` volume, and uploads in
-  `sure-storage`. Docs:
-  [self-hosting with Docker](https://github.com/we-promise/sure/blob/main/docs/hosting/docker.md)
+  `sure-storage`.

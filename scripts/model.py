@@ -69,13 +69,24 @@ class Setting:
     label: str
     help: str = ""
     options: dict = field(default_factory=dict)
+    secret: str = ""
+    password: str = ""
+    url: str = ""
+    proxied: str = ""
     advanced: bool = False
+
+    @property
+    def recipe(self):
+        """What openssl rand needs to make one, or None if it has to come from a person"""
+        made = self.secret or self.password
+        return made.split() if made and made != "chosen" else None
 
 
 @dataclass(frozen=True)
 class App:
     slug: str
     name: str
+    tagline: str
     description: str
     categories: list
     source: str
@@ -83,6 +94,9 @@ class App:
     note: str
     settings: list
     compose: dict
+    docs: str = ""
+    web: dict = field(default_factory=dict)
+    login: dict = field(default_factory=dict)
 
     @property
     def services(self):
@@ -91,6 +105,13 @@ class App:
     @property
     def images(self):
         return [defaulted(service["image"]) for service in self.services.values()]
+
+    @property
+    def web_port(self):
+        """The host port the web UI is on until somebody changes it, None if it hasn't got one"""
+        if not self.web:
+            return None
+        return published(self.services[self.web["service"]])[self.web["port"]]
 
     @property
     def paragraphs(self):
@@ -124,6 +145,17 @@ def variables(compose):
 def defaulted(text):
     """Compose text with every variable swapped for its default"""
     return VARIABLE.sub(lambda m: m[3] if m[2] in ("-", ":-") else "", text)
+
+
+def split_port(port):
+    """['8080', '80'] for "${APP_PORT:-8080}:80/tcp", with the defaults filled in"""
+    return defaulted(str(port)).split("/")[0].split(":")[-2:]
+
+
+def published(service):
+    """{container port: host port} for everything a service opens up"""
+    pairs = [split_port(port) for port in service.get("ports") or []]
+    return {int(pair[1]): pair[0] for pair in pairs if pair[1:] and pair[1].isdigit()}
 
 
 def read(path):
@@ -190,10 +222,24 @@ def join(details, compose):
     return settings, problems
 
 
+def web_problems(web, services):
+    if not web:
+        return []
+    service, port = web["service"], web["port"]
+    if service not in services:
+        return [f"web.service is {service}, but compose.yml has no service called that"]
+    if port not in published(services[service]):
+        return [
+            f"web.port is {port}, but {service} doesn't publish that in compose.yml"
+        ]
+    return []
+
+
 def load(folder):
     details = read_details(folder / "app.yml")
     compose = read_compose(folder / "compose.yml")
     settings, problems = join(details, compose)
+    problems += web_problems(details.get("web"), compose["services"])
     if problems:
         raise Broken(folder / "app.yml", problems)
     return App(slug=folder.name, compose=compose, **(details | {"settings": settings}))

@@ -1,20 +1,26 @@
 name: Ech0
+tagline: Personal microblog for short posts and photos
 description: >-
   Personal microblog for short posts, photos, music and links on one timeline, with tags, comments
   you approve, posts kept to signed-in users if you like, and an RSS feed.
 categories: [Social, Productivity]
 source: https://github.com/lin-snow/Ech0
+docs: https://www.ech0.app/
 logo: https://raw.githubusercontent.com/lin-snow/Ech0/main/web/public/android-chrome-512x512.png
+
+web:
+  service: ech0
+  port: 6277
 
 settings:
   ECH0_PORT:
     label: Host port for the web UI
 
 note: |
-  Open `http://<your-host>:6277` (or whichever port you picked) and whoever gets there first sets up
-  the admin account and names the site. Sign-ups start switched off, as anyone who signs up can post
-  on your timeline. To let other people in, open Settings --> System Settings, click the pencil and
-  switch on Allow registration. Each post goes out as public or signed-in only, and comments are on,
-  but they wait for you to approve them. The welcome checklist asks for your site address, so give
-  it the address you open it on. The database, uploads and logs all live in the `ech0-data` volume.
-  The admin dashboard checks GitHub for new versions. Docs: [ech0.app](https://www.ech0.app/)
+  Open {url} and whoever gets there first sets up the admin account and names the site. Sign-ups
+  start switched off, as anyone who signs up can post on your timeline. To let other people in, open
+  Settings --> System Settings, click the pencil and switch on Allow registration. Each post goes
+  out as public or signed-in only, and comments are on, but they wait for you to approve them. The
+  welcome checklist asks for your site address, so give it the address you open it on. The database,
+  uploads and logs all live in the `ech0-data` volume. The admin dashboard checks GitHub for new
+  versions.
