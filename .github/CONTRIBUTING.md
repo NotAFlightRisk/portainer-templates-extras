@@ -74,7 +74,7 @@ Then open a PR titled `feat: add <app>` with just your two files in it. CI runs 
 
 If you can, also deploy it from Portainer itself. The template always points at this repo's compose file, so to try your own, add it as a Git stack from your fork instead (Stacks --> Add stack --> Repository). Then log in, and check your data survives a redeploy. It's the only test that catches everything.
 
-To see what the form and note look like, run `python scripts/build.py --out dist`, then `python -m http.server -d dist 8000`, and give Portainer `http://<your-ip>:8000/templates.json` as its App Templates URL.
+To see what the form and note look like, run `python scripts/build.py --out dist`, then `python -m http.server -d dist 8765`, and give Portainer `http://<your-ip>:8765/templates.json` as its App Templates URL.
 
 ---
 
