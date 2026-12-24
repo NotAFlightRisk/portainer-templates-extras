@@ -12,13 +12,12 @@ APPS_TABLE = re.compile(r"(<!-- apps -->\n).*?(<!-- /apps -->)", re.DOTALL)
 
 
 def apps_table(templates):
-    rows = ["| App | Type | What it is |", "| --- | --- | --- |"]
+    rows = ["| App | What it is |", "| --- | --- |"]
     for template in templates:
         about, _, source = template["description"].rpartition(" Source: ")
-        kind = "stack" if template["type"] == 3 else "container"
         about = about.replace("|", "\\|")
         icon = f'<img src="{template["logo"]}" width="16" alt="" />'
-        rows.append(f"| {icon} [{template['title']}]({source}) | {kind} | {about} |")
+        rows.append(f"| {icon} [{template['title']}]({source}) | {about} |")
     return "\n".join(rows) + "\n"
 
 

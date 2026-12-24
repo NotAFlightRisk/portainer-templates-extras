@@ -1,0 +1,6 @@
+services:
+  bentopdf:
+    image: ghcr.io/alam00000/bentopdf-simple:latest
+    restart: unless-stopped
+    ports:
+      - "${BENTOPDF_PORT:-8090}:8080"

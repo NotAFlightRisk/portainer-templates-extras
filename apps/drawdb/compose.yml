@@ -1,0 +1,6 @@
+services:
+  drawdb:
+    image: ghcr.io/drawdb-io/drawdb:latest
+    restart: unless-stopped
+    ports:
+      - "${DRAWDB_PORT:-8098}:80"

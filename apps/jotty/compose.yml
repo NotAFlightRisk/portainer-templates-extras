@@ -1,0 +1,15 @@
+services:
+  jotty:
+    image: ghcr.io/fccview/jotty:latest
+    restart: unless-stopped
+    ports:
+      - "${JOTTY_PORT:-1122}:3000"
+    environment:
+      HTTPS: ${JOTTY_HTTPS:-false}
+    volumes:
+      - jotty-data:/app/data
+      - jotty-config:/app/config
+
+volumes:
+  jotty-data:
+  jotty-config:

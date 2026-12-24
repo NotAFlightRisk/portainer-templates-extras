@@ -1,0 +1,8 @@
+services:
+  rss-bridge:
+    image: rssbridge/rss-bridge:latest
+    restart: unless-stopped
+    ports:
+      - "${RSSBRIDGE_PORT:-3150}:80"
+    environment:
+      RSSBRIDGE_authentication_token: ${RSSBRIDGE_TOKEN:-}

@@ -1,0 +1,6 @@
+services:
+  super-productivity:
+    image: johannesjo/super-productivity:latest
+    restart: unless-stopped
+    ports:
+      - "${SUPER_PRODUCTIVITY_PORT:-8095}:80"

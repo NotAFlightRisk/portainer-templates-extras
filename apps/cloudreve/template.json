@@ -5,9 +5,13 @@
   "categories": ["Cloud", "File Sharing", "Storage"],
   "platform": "linux",
   "logo": "https://raw.githubusercontent.com/cloudreve/frontend/master/public/static/img/logo512.png",
-  "image": "cloudreve/cloudreve:v4",
   "restart_policy": "unless-stopped",
-  "ports": ["5212:5212/tcp"],
-  "volumes": [{ "container": "/cloudreve/data" }],
-  "note": "Open <code>http://&lt;your-host&gt;:5212</code> and sign up. The first account becomes the admin, and sign-ups stay open after that, so turn them off under Admin panel --&gt; Settings --&gt; User session if it's just you. Open the Admin panel from the address you'll actually use, too. It offers to save that as the Site URL, and until you say yes, download and share links point at localhost. The database, settings and every uploaded file live in the volume. Docs: <a href=\"https://docs.cloudreve.org/en/\" target=\"_blank\">docs.cloudreve.org</a>"
+  "env": [
+    {
+      "name": "CLOUDREVE_PORT",
+      "label": "Host port for the web UI",
+      "default": "5212"
+    }
+  ],
+  "note": "Open <code>http://&lt;your-host&gt;:5212</code> (or whichever port you picked) and sign up. The first account becomes the admin, and sign-ups stay open after that, so turn them off under Admin panel --&gt; Settings --&gt; User session if it's just you. Open the Admin panel from the address you'll actually use, too. It offers to save that as the Site URL, and until you say yes, download and share links point at localhost. The database, settings and every uploaded file live in the <code>cloudreve-data</code> volume. Docs: <a href=\"https://docs.cloudreve.org/en/\" target=\"_blank\">docs.cloudreve.org</a>"
 }

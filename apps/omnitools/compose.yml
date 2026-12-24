@@ -1,0 +1,6 @@
+services:
+  omnitools:
+    image: iib0011/omni-tools:latest
+    restart: unless-stopped
+    ports:
+      - "${OMNITOOLS_PORT:-8920}:80"

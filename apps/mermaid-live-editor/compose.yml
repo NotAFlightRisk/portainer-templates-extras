@@ -1,0 +1,6 @@
+services:
+  mermaid-live-editor:
+    image: ghcr.io/mermaid-js/mermaid-live-editor:latest
+    restart: unless-stopped
+    ports:
+      - "${MERMAID_PORT:-8980}:8080"

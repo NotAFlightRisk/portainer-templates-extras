@@ -6,25 +6,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from build import build
+from build import REPO_URL, build, env_default
 
-CONTAINER = {
+TEMPLATE = {
     "title": "Thing",
     "name": "thing",
     "description": "Does a thing. Source: https://github.com/you/thing",
     "categories": ["Tools"],
     "platform": "linux",
     "logo": "https://example.com/logo.png",
-    "image": "you/thing:1",
     "restart_policy": "unless-stopped",
-    "ports": ["8080:8080/tcp"],
-    "note": "Open port 8080",
-}
-
-STACK = {
-    key: value for key, value in CONTAINER.items() if key not in ("image", "ports")
-} | {
     "env": [{"name": "THING_PORT", "label": "Port", "default": "8080"}],
+    "note": "Open port 8080",
 }
 
 COMPOSE = """services:
@@ -36,6 +29,15 @@ COMPOSE = """services:
 """
 
 
+def with_env(*env):
+    """The template and compose file with these fields added, matching defaults and all"""
+    values = "".join(
+        f"      {v['name']}: ${{{v['name']}:-{env_default(v)}}}\n" for v in env
+    )
+    template = TEMPLATE | {"env": [*TEMPLATE["env"], *env]}
+    return template, f"{COMPOSE}    environment:\n{values}"
+
+
 class BuildTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -44,84 +46,87 @@ class BuildTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def add(self, slug, template, compose=None):
+    def add(self, slug, template, compose=COMPOSE):
         folder = self.apps / slug
         folder.mkdir()
         text = template if isinstance(template, str) else json.dumps(template)
         (folder / "template.json").write_text(text)
-        if compose is not None:
-            (folder / "compose.yml").write_text(compose)
+        (folder / "compose.yml").write_text(compose)
 
     def problems(self):
         return [message for _, message in build(self.apps)[1]]
 
-    def test_container_builds_clean_with_an_id_and_type(self):
-        self.add("thing", CONTAINER)
+    def test_app_builds_clean_and_points_portainer_at_its_compose_file(self):
+        self.add("thing", TEMPLATE)
         output, problems = build(self.apps)
         self.assertEqual(problems, [])
         self.assertEqual(output["version"], "3")
-        self.assertEqual(output["templates"][0], {"id": 1, "type": 1, **CONTAINER})
-
-    def test_stack_points_portainer_at_its_compose_file(self):
-        self.add("thing", STACK, COMPOSE)
-        output, problems = build(self.apps)
-        self.assertEqual(problems, [])
-        self.assertEqual(output["templates"][0]["type"], 3)
+        repository = {"url": REPO_URL, "stackfile": "apps/thing/compose.yml"}
         self.assertEqual(
-            output["templates"][0]["repository"]["stackfile"], "apps/thing/compose.yml"
+            output["templates"][0],
+            {"id": 1, "type": 3, **TEMPLATE, "repository": repository},
+        )
+
+    def test_app_without_a_compose_file_is_caught(self):
+        self.add("thing", TEMPLATE)
+        (self.apps / "thing" / "compose.yml").unlink()
+        self.assertEqual(
+            build(self.apps)[1], [("apps/thing/compose.yml", "is missing")]
         )
 
     def test_ids_follow_title_order(self):
-        self.add("zed", CONTAINER | {"title": "Zed", "name": "zed"})
-        self.add("able", CONTAINER | {"title": "able", "name": "able"})
+        self.add("zed", TEMPLATE | {"title": "Zed", "name": "zed"})
+        self.add("able", TEMPLATE | {"title": "able", "name": "able"})
         titles = [(t["id"], t["title"]) for t in build(self.apps)[0]["templates"]]
         self.assertEqual(titles, [(1, "able"), (2, "Zed")])
 
     def test_number_where_portainer_wants_a_string_is_caught(self):
         self.add(
             "thing",
-            CONTAINER | {"env": [{"name": "PORT", "label": "Port", "default": 8080}]},
+            TEMPLATE | {"env": [{"name": "PORT", "label": "Port", "default": 8080}]},
         )
         self.assertIn("$.env[0].default: 8080 is not of type 'string'", self.problems())
 
-    def test_untagged_image_and_host_ip_port_are_caught(self):
-        self.add(
-            "thing",
-            CONTAINER | {"image": "you/thing", "ports": ["127.0.0.1:80:80/tcp"]},
-        )
-        problems = " ".join(self.problems())
-        self.assertIn("$.image", problems)
-        self.assertIn("$.ports[0]", problems)
+    def test_every_image_needs_a_tag(self):
+        images = ["you/thing", "localhost:5000/thing", "you/thing@sha256:abc"]
+        for index, image in enumerate(images):
+            name = f"thing{index}"
+            template = TEMPLATE | {"title": name, "name": name}
+            self.add(name, template, COMPOSE.replace("you/thing:1", image))
+        self.assertEqual(self.problems(), ["app needs an image with a tag"] * 3)
 
     def test_select_needs_exactly_one_default(self):
         options = [{"text": "A", "value": "a"}, {"text": "B", "value": "b"}]
         self.add(
-            "thing",
-            CONTAINER | {"env": [{"name": "MODE", "label": "Mode", "select": options}]},
+            "thing", *with_env({"name": "MODE", "label": "Mode", "select": options})
         )
         self.assertEqual(
             self.problems(), ["env MODE needs exactly one select option marked default"]
         )
 
     def test_build_owned_keys_are_refused(self):
-        self.add("thing", CONTAINER | {"id": 7})
+        self.add("thing", TEMPLATE | {"id": 7})
         self.assertEqual(self.problems(), ["leave id out, the build fills them in"])
+
+    def test_container_template_keys_are_pointed_at_compose(self):
+        self.add("thing", TEMPLATE | {"image": "you/thing:1", "ports": ["80:80/tcp"]})
+        self.assertEqual(self.problems(), ["put image, ports in compose.yml instead"])
 
     def test_broken_json_is_reported_not_raised(self):
         self.add("thing", '{"title": ')
         self.assertEqual(len(self.problems()), 1)
 
     def test_titles_that_only_differ_by_case_and_punctuation_clash(self):
-        self.add("thing", CONTAINER)
-        self.add("thing-two", CONTAINER | {"title": "THING!", "name": "thing-two"})
+        self.add("thing", TEMPLATE)
+        self.add("thing-two", TEMPLATE | {"title": "THING!", "name": "thing-two"})
         self.assertEqual(self.problems(), ["same title as apps/thing"])
 
-    def test_stack_env_and_compose_have_to_agree(self):
+    def test_env_and_compose_have_to_agree(self):
         compose = COMPOSE.replace("${THING_PORT:-8080}", "${THING_PORT:-9090}")
         compose += "    environment:\n      SECRET: ${THING_SECRET:?set it}\n"
         compose += "      TOKEN: $THING_TOKEN\n      EXTRA: ${THING_EXTRA:+on}\n"
-        env = STACK["env"] + [{"name": "THING_UNUSED", "label": "Unused"}]
-        self.add("thing", STACK | {"env": env}, compose)
+        env = TEMPLATE["env"] + [{"name": "THING_UNUSED", "label": "Unused"}]
+        self.add("thing", TEMPLATE | {"env": env}, compose)
         self.assertEqual(
             sorted(self.problems()),
             [
@@ -135,8 +140,8 @@ class BuildTest(unittest.TestCase):
     def test_variables_portainer_always_sends_need_the_colon(self):
         compose = COMPOSE.replace("${THING_PORT:-8080}", "${THING_PORT-8080}")
         compose += "    environment:\n      SECRET: ${THING_SECRET?set it}\n"
-        env = STACK["env"] + [{"name": "THING_SECRET", "label": "Secret"}]
-        self.add("thing", STACK | {"env": env}, compose)
+        env = TEMPLATE["env"] + [{"name": "THING_SECRET", "label": "Secret"}]
+        self.add("thing", TEMPLATE | {"env": env}, compose)
         self.assertEqual(
             sorted(self.problems()),
             [
@@ -146,28 +151,27 @@ class BuildTest(unittest.TestCase):
         )
 
     def test_variable_only_in_a_comment_is_unused(self):
-        env = STACK["env"] + [{"name": "THING_UNUSED", "label": "Unused"}]
-        self.add("thing", STACK | {"env": env}, COMPOSE + "    # ${THING_UNUSED}\n")
+        env = TEMPLATE["env"] + [{"name": "THING_UNUSED", "label": "Unused"}]
+        self.add("thing", TEMPLATE | {"env": env}, COMPOSE + "    # ${THING_UNUSED}\n")
         self.assertEqual(self.problems(), ["never uses env THING_UNUSED"])
 
-    def test_stack_that_portainer_would_mangle_is_caught(self):
+    def test_compose_that_portainer_would_mangle_is_caught(self):
         compose = COMPOSE.replace("restart: unless-stopped", "container_name: thing")
         compose += "    volumes:\n      - ./data:/data\n"
-        self.add("thing", STACK | {"image": "you/thing:1"}, compose)
+        self.add("thing", TEMPLATE, compose)
         self.assertEqual(
             sorted(self.problems()),
             [
                 "app binds a host path, use a named volume",
                 "app needs restart: unless-stopped",
                 "app sets container_name, so the stack could only run once",
-                "image goes in compose.yml for a stack",
             ],
         )
 
-    def test_stack_reaching_into_the_host_is_refused(self):
+    def test_reaching_into_the_host_is_refused(self):
         compose = COMPOSE + "    privileged: true\n    network_mode: host\n"
         compose += "    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n"
-        self.add("thing", STACK, compose)
+        self.add("thing", TEMPLATE, compose)
         self.assertEqual(
             sorted(self.problems()),
             [
@@ -176,20 +180,9 @@ class BuildTest(unittest.TestCase):
             ],
         )
 
-    def test_container_reaching_into_the_host_is_refused(self):
-        socket = {"container": "/var/run/docker.sock", "bind": "/var/run/docker.sock"}
-        self.add("thing", CONTAINER | {"privileged": True, "volumes": [socket]})
-        self.assertEqual(
-            sorted(self.problems()),
-            [
-                "is privileged, which hands it the whole host",
-                "mounts the Docker socket, which is root on the host",
-            ],
-        )
-
     def test_secrets_never_get_a_default(self):
-        env = [{"name": "DB_PASSWORD", "label": "Password", "default": "changeme"}]
-        self.add("thing", CONTAINER | {"env": env})
+        password = {"name": "DB_PASSWORD", "label": "Password", "default": "changeme"}
+        self.add("thing", *with_env(password))
         self.assertEqual(
             self.problems(),
             ["env DB_PASSWORD looks like a secret, so it can't have a default"],
@@ -205,7 +198,7 @@ class BuildTest(unittest.TestCase):
             {"name": "UPLOAD_PASS", "label": "Password", "default": "x"},
             {"name": "ACCESS_AUTH_CODE", "label": "Code", "default": "x"},
         ]
-        self.add("thing", CONTAINER | {"env": env})
+        self.add("thing", *with_env(*env))
         self.assertEqual(
             sorted(self.problems()),
             [
@@ -215,11 +208,15 @@ class BuildTest(unittest.TestCase):
         )
 
     def test_out_of_range_port_is_caught(self):
-        self.add("thing", CONTAINER | {"ports": ["99999:80/tcp"]})
-        self.assertEqual(self.problems(), ["port 99999:80/tcp is out of range"])
+        env = [{"name": "THING_PORT", "label": "Port", "default": "99999"}]
+        compose = COMPOSE.replace(":-8080", ":-99999")
+        self.add("thing", TEMPLATE | {"env": env}, compose)
+        self.assertEqual(
+            self.problems(), ["app port ${THING_PORT:-99999}:8080 is out of range"]
+        )
 
     def test_empty_service_is_reported_not_raised(self):
-        self.add("thing", STACK, COMPOSE + "  worker:\n")
+        self.add("thing", TEMPLATE, COMPOSE + "  worker:\n")
         self.assertIn("worker is empty", self.problems())
 
 

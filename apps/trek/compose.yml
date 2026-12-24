@@ -1,0 +1,18 @@
+services:
+  trek:
+    image: mauriceboe/trek:5
+    restart: unless-stopped
+    ports:
+      - "${TREK_PORT:-8099}:3000"
+    environment:
+      COOKIE_SECURE: ${TREK_SECURE_COOKIES:-false}
+      TREK_SERVICES: ${TREK_SERVICES:-auto}
+      TREK_PLACES_ENABLED: ${TREK_PLACES_ENABLED:-true}
+      TZ: ${TREK_TZ:-UTC}
+    volumes:
+      - trek-data:/app/data
+      - trek-uploads:/app/uploads
+
+volumes:
+  trek-data:
+  trek-uploads:

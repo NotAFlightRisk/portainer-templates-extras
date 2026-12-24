@@ -5,17 +5,19 @@
   "categories": ["Productivity", "Finance"],
   "platform": "linux",
   "logo": "https://raw.githubusercontent.com/hargata/lubelog/main/wwwroot/defaults/lubelogger_icon_192.png",
-  "image": "ghcr.io/hargata/lubelogger:latest",
   "restart_policy": "unless-stopped",
-  "ports": ["8180:8080/tcp"],
-  "volumes": [{ "container": "/App/data" }, { "container": "/root/.aspnet/DataProtection-Keys" }],
   "env": [
     {
-      "name": "LUBELOGGER_LOCALE_OVERRIDE",
+      "name": "LUBELOGGER_LOCALE",
       "label": "Locale",
       "description": "Sets the currency, number and date format, like en-GB or de-DE.",
       "default": "en-US"
+    },
+    {
+      "name": "LUBELOGGER_PORT",
+      "label": "Host port for the web UI",
+      "default": "8180"
     }
   ],
-  "note": "Open <code>http://&lt;your-host&gt;:8180</code>. There's no login out of the box, so anyone who can reach it can see and change everything until you turn one on under Settings --&gt; Admin --&gt; Enable Authentication, which sets up the root account. Vehicles, records, uploaded receipts and settings live in the first volume, and the second keeps everyone logged in across updates. The server checks GitHub for new versions and its sponsor list. Docs: <a href=\"https://docs.lubelogger.com\" target=\"_blank\">docs.lubelogger.com</a>"
+  "note": "Open <code>http://&lt;your-host&gt;:8180</code> (or whichever port you picked). There's no login out of the box, so anyone who can reach it can see and change everything until you turn one on under Settings --&gt; Admin --&gt; Enable Authentication, which sets up the root account. Vehicles, records, uploaded receipts and settings live in the <code>lubelogger-data</code> volume, and <code>lubelogger-DataProtection-Keys</code> keeps everyone logged in across updates. The server checks GitHub for new versions and its sponsor list. Docs: <a href=\"https://docs.lubelogger.com\" target=\"_blank\">docs.lubelogger.com</a>"
 }

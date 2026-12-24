@@ -6,7 +6,6 @@ import json
 import os
 import re
 import secrets
-import shlex
 import subprocess
 import sys
 import time
@@ -37,7 +36,7 @@ def stand_in(var):
 
 
 def required(compose):
-    """Fields Portainer won't leave blank, which only stacks have (compose's ${VAR:?})"""
+    """Fields the stack won't start without (compose's ${VAR:?})"""
     return {name for name, op, _ in compose_vars(yaml.safe_load(compose)) if op == ":?"}
 
 
@@ -54,33 +53,9 @@ def form_values(template, needed, address="http://localhost"):
     }
 
 
-def start_container(template, name):
-    """docker run with what Portainer builds from a container template, on a random host port"""
-    args = ["run", "-d", "--name", name]
-    for port in template.get("ports", []):
-        args += ["-p", f"127.0.0.1::{port.split(':', 1)[1]}"]
-    for volume in template.get("volumes", []):
-        mount = (
-            f"{volume['bind']}:{volume['container']}"
-            if "bind" in volume
-            else volume["container"]
-        )
-        args += ["-v", mount + (":ro" if volume.get("readonly") else "")]
-    for key, value in form_values(template, set()).items():
-        args += ["-e", f"{key}={value}"]
-    if template.get("privileged"):
-        args.append("--privileged")
-    args.append(template["image"])
-    docker(*args, *shlex.split(template.get("command", "")))
-    if not template.get("ports"):
-        return None
-    target = template["ports"][0].split(":", 1)[1]
-    return docker("port", name, target).stdout.splitlines()[0].rsplit(":", 1)[1]
-
-
-def start_stack(slug, template, name):
+def start(template, name):
     """docker compose up with the form's values, the way Portainer deploys a stack"""
-    path = APPS / slug / "compose.yml"
+    path = APPS / template["name"] / "compose.yml"
     needed = required(path.read_text())
     env = os.environ | form_values(template, needed)
     compose = ["compose", "-p", name, "-f", str(path)]
@@ -115,11 +90,9 @@ def answers(port, name, timeout):
     return False
 
 
-def logs(name, is_stack):
-    where = ["compose", "-p", name] if is_stack else []
-    command = ["docker", *where, "logs", "--tail", "40", *([] if is_stack else [name])]
+def logs(name):
     return subprocess.run(
-        command,
+        ["docker", "compose", "-p", name, "logs", "--tail", "40"],
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -127,11 +100,12 @@ def logs(name, is_stack):
     ).stdout
 
 
-def tidy(name, is_stack, prune):
-    command = (
-        ["compose", "-p", name, "down", "-v"] if is_stack else ["rm", "-f", "-v", name]
+def tidy(name, prune):
+    subprocess.run(
+        ["docker", "compose", "-p", name, "down", "-v"],
+        capture_output=True,
+        check=False,
     )
-    subprocess.run(["docker", *command], capture_output=True, check=False)
     if prune:
         subprocess.run(
             ["docker", "image", "prune", "-af"], capture_output=True, check=False
@@ -139,29 +113,22 @@ def tidy(name, is_stack, prune):
 
 
 def smoke(template, timeout, prune):
-    slug, is_stack = template["name"], template["type"] == 3
-    name = f"smoke-{slug}"
+    name = f"smoke-{template['name']}"
     try:
-        port = (
-            start_stack(slug, template, name)
-            if is_stack
-            else start_container(template, name)
-        )
+        port = start(template, name)
         if port is None:
             print(f"✓ {template['title']} started, no port to check")
             return True
         if answers(port, name, timeout):
             print(f"✓ {template['title']} answers on port {port}")
             return True
-        print(
-            f"✗ {template['title']} never answered on port {port}\n{logs(name, is_stack)}"
-        )
+        print(f"✗ {template['title']} never answered on port {port}\n{logs(name)}")
         return False
     except subprocess.CalledProcessError as err:
         print(f"✗ {template['title']} wouldn't start\n{err.stderr}")
         return False
     finally:
-        tidy(name, is_stack, prune)
+        tidy(name, prune)
 
 
 def main():

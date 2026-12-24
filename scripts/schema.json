@@ -10,17 +10,16 @@
   },
   "$defs": {
     "text": { "type": "string", "minLength": 1 },
-    "path": { "type": "string", "pattern": "^/" },
     "template": {
       "type": "object",
       "required": [
         "id", "type", "title", "name", "description", "categories",
-        "platform", "logo", "note", "restart_policy"
+        "platform", "logo", "note", "restart_policy", "repository"
       ],
       "additionalProperties": false,
       "properties": {
         "id": { "type": "integer", "minimum": 1 },
-        "type": { "enum": [1, 3] },
+        "type": { "const": 3 },
         "title": { "$ref": "#/$defs/text" },
         "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
         "description": {
@@ -47,7 +46,6 @@
         "platform": { "enum": ["linux", "windows"] },
         "logo": { "type": "string", "format": "uri", "pattern": "^https://" },
         "note": { "$ref": "#/$defs/text" },
-        "image": { "type": "string", "pattern": "^[^\\s@]+:[\\w][\\w.-]{0,127}$" },
         "repository": {
           "type": "object",
           "required": ["url", "stackfile"],
@@ -58,24 +56,6 @@
           }
         },
         "restart_policy": { "enum": ["unless-stopped", "always", "on-failure", "no"] },
-        "ports": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^\\d{1,5}:\\d{1,5}/(tcp|udp)$" }
-        },
-        "volumes": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["container"],
-            "additionalProperties": false,
-            "properties": {
-              "container": { "$ref": "#/$defs/path" },
-              "bind": { "$ref": "#/$defs/path" },
-              "readonly": { "type": "boolean" }
-            }
-          }
-        },
         "env": {
           "type": "array",
           "items": {
@@ -87,7 +67,6 @@
               "label": { "$ref": "#/$defs/text" },
               "description": { "$ref": "#/$defs/text" },
               "default": { "type": "string" },
-              "preset": { "type": "boolean" },
               "select": {
                 "type": "array",
                 "minItems": 2,
@@ -102,19 +81,11 @@
                   }
                 }
               }
-            },
-            "dependentRequired": { "preset": ["default"] }
+            }
           }
         },
-        "command": { "$ref": "#/$defs/text" },
-        "hostname": { "$ref": "#/$defs/text" },
-        "privileged": { "type": "boolean" },
-        "interactive": { "type": "boolean" },
         "administrator_only": { "type": "boolean" }
-      },
-      "if": { "properties": { "type": { "const": 3 } } },
-      "then": { "required": ["repository"] },
-      "else": { "required": ["image"] }
+      }
     }
   }
 }

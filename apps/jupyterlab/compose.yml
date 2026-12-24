@@ -1,0 +1,11 @@
+services:
+  jupyterlab:
+    image: quay.io/jupyter/scipy-notebook:latest
+    restart: unless-stopped
+    ports:
+      - "${JUPYTERLAB_PORT:-8888}:8888"
+    volumes:
+      - jupyterlab-jovyan:/home/jovyan
+
+volumes:
+  jupyterlab-jovyan:

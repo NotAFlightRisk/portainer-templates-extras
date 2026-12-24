@@ -1,0 +1,11 @@
+services:
+  termix:
+    image: ghcr.io/lukegus/termix:latest
+    restart: unless-stopped
+    ports:
+      - "${TERMIX_PORT:-8080}:8080"
+    volumes:
+      - termix-data:/app/data
+
+volumes:
+  termix-data:

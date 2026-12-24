@@ -1,0 +1,8 @@
+services:
+  rsshub:
+    image: diygod/rsshub:${RSSHUB_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "${RSSHUB_PORT:-1200}:1200"
+    environment:
+      ACCESS_KEY: ${RSSHUB_ACCESS_KEY:-}

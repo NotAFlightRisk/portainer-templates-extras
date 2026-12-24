@@ -137,7 +137,7 @@ Or browse them on the [website](https://portainer-templates-extras.peng.ly), whi
 
 ## Adding an app
 
-Each app is one JSON file in `apps/<name>/template.json`, plus a `compose.yml` next to it if it needs more than one container. The build fills in the rest. The [contributing guide](CONTRIBUTING.md) has the details, or just [request an app](https://github.com/NotAFlightRisk/portainer-templates-extras/issues/new?template=request_app.yml) if you'd rather someone else wrote it.
+Each app is two files in `apps/<name>`: a `compose.yml` that runs it, and a `template.json` with its details, deploy form and note. The build does the rest. The [contributing guide](CONTRIBUTING.md) has the details, or just [request an app](https://github.com/NotAFlightRisk/portainer-templates-extras/issues/new?template=request_app.yml) if you'd rather someone else wrote it.
 
 ---
 

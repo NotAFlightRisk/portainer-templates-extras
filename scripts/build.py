@@ -21,10 +21,10 @@ TEMPLATE_VALIDATOR = VALIDATOR.evolve(
     schema={"$ref": "#/$defs/template", "$defs": SCHEMA["$defs"]}
 )
 BUILD_KEYS = {"id", "type", "repository"}
-STACK_KEYS_FOR_COMPOSE = {"image", "ports", "volumes"}
+COMPOSE_KEYS = {"image", "ports", "volumes"}
 HOST_ACCESS = {"privileged", "devices", "cap_add"}
 HOST_NAMESPACES = ("network_mode", "pid", "ipc")
-DOCKER_SOCKET = "/var/run/docker.sock"
+TAGGED_IMAGE = re.compile(r"[^\s@]+:(\$\{[^}]+\}|\w[\w.-]{0,127})")
 SECRET_NAME = re.compile(
     r"PASSW(OR)?D|SECRET|TOKEN|AUTH_CODE|(^|_)(KEY|PASS)$", re.IGNORECASE
 )
@@ -49,8 +49,9 @@ def read_app(folder):
     owned = sorted(BUILD_KEYS & source.keys())
     if owned:
         raise ValueError(f"leave {', '.join(owned)} out, the build fills them in")
-    if not (folder / "compose.yml").exists():
-        return {"type": 1, **source}
+    misplaced = sorted(COMPOSE_KEYS & source.keys())
+    if misplaced:
+        raise ValueError(f"put {', '.join(misplaced)} in compose.yml instead")
     stackfile = f"apps/{folder.name}/compose.yml"
     return {
         "type": 3,
@@ -88,26 +89,16 @@ def env_problems(env):
     return found
 
 
-def container_problems(template):
-    """Port and host access rules for a single container"""
-    found = [
-        f"port {port} is out of range"
-        for port in template.get("ports", [])
-        if not all(1 <= int(n) <= 65535 for n in port.split("/")[0].split(":"))
-    ]
-    if template.get("privileged"):
-        found.append("is privileged, which hands it the whole host")
-    if any(
-        volume.get("bind") == DOCKER_SOCKET for volume in template.get("volumes", [])
-    ):
-        found.append("mounts the Docker socket, which is root on the host")
-    return found
-
-
 def volume_source(volume):
     if isinstance(volume, dict):
         return str(volume.get("source", ""))
     return volume.split(":")[0] if isinstance(volume, str) and ":" in volume else ""
+
+
+def in_range(port):
+    """Whether a port mapping is all real port numbers, once its defaults are filled in"""
+    numbers = COMPOSE_VAR.sub(r"\3", str(port)).split("/")[0].split(":")[-2:]
+    return all(number.isdigit() and 1 <= int(number) <= 65535 for number in numbers)
 
 
 def service_problems(name, service):
@@ -116,6 +107,8 @@ def service_problems(name, service):
     found = []
     if "build" in service:
         found.append(f"{name} uses build, Portainer needs a published image")
+    elif not TAGGED_IMAGE.fullmatch(str(service.get("image"))):
+        found.append(f"{name} needs an image with a tag")
     if "container_name" in service:
         found.append(f"{name} sets container_name, so the stack could only run once")
     if service.get("restart") != "unless-stopped":
@@ -129,6 +122,11 @@ def service_problems(name, service):
         for v in service.get("volumes") or []
     ):
         found.append(f"{name} binds a host path, use a named volume")
+    found += [
+        f"{name} port {port} is out of range"
+        for port in service.get("ports") or []
+        if not isinstance(port, dict) and not in_range(port)
+    ]
     return found
 
 
@@ -188,15 +186,11 @@ def app_problems(folder, template):
     found = env_problems(template.get("env", []))
     if template["name"] != folder.name:
         found.append(f"name should match the folder name, {folder.name}")
-    compose = folder / "compose.yml"
-    if not compose.exists():
-        return [(where, problem) for problem in found + container_problems(template)]
-    found += [
-        f"{key} goes in compose.yml for a stack"
-        for key in sorted(STACK_KEYS_FOR_COMPOSE & template.keys())
-    ]
     try:
-        stack = compose_problems(compose.read_text(), template.get("env", []))
+        compose = (folder / "compose.yml").read_text()
+        stack = compose_problems(compose, template.get("env", []))
+    except FileNotFoundError:
+        stack = ["is missing"]
     except yaml.YAMLError as err:
         stack = [f"is not valid YAML ({err})"]
     stack_where = f"apps/{folder.name}/compose.yml"

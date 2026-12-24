@@ -5,9 +5,13 @@
   "categories": ["Tools", "Networking"],
   "platform": "linux",
   "logo": "https://raw.githubusercontent.com/Termix-SSH/Termix/main/public/icon.svg",
-  "image": "ghcr.io/lukegus/termix:latest",
   "restart_policy": "unless-stopped",
-  "ports": ["8080:8080/tcp"],
-  "volumes": [{ "container": "/app/data" }],
-  "note": "Open <code>http://&lt;your-host&gt;:8080</code> and create an account, which becomes the admin. Registration stays open after that, so switch it off in the admin settings unless you want other people signing up. Hosts, keys and the database live in the <code>/app/data</code> volume, and its secrets are generated there on first start. Behind a reverse proxy it needs websockets. It sends a small anonymous usage report once a day, which you can switch off in Admin Settings &gt; Usage Statistics. Docs: <a href=\"https://docs.termix.site\" target=\"_blank\">docs.termix.site</a>"
+  "env": [
+    {
+      "name": "TERMIX_PORT",
+      "label": "Host port for the web UI",
+      "default": "8080"
+    }
+  ],
+  "note": "Open <code>http://&lt;your-host&gt;:8080</code> (or whichever port you picked) and create an account, which becomes the admin. Registration stays open after that, so switch it off in the admin settings unless you want other people signing up. Hosts, keys and the database live in the <code>termix-data</code> volume, and its secrets are generated there on first start. Behind a reverse proxy it needs websockets. It sends a small anonymous usage report once a day, which you can switch off in Admin Settings &gt; Usage Statistics. Docs: <a href=\"https://docs.termix.site\" target=\"_blank\">docs.termix.site</a>"
 }

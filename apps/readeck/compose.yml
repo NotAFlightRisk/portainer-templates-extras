@@ -1,0 +1,11 @@
+services:
+  readeck:
+    image: codeberg.org/readeck/readeck:latest
+    restart: unless-stopped
+    ports:
+      - "${READECK_PORT:-8097}:8000"
+    volumes:
+      - readeck-readeck:/readeck
+
+volumes:
+  readeck-readeck:

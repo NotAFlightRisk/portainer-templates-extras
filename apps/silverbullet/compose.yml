@@ -1,0 +1,11 @@
+services:
+  silverbullet:
+    image: ghcr.io/silverbulletmd/silverbullet:${SILVERBULLET_TAG:-latest-slim}
+    restart: unless-stopped
+    ports:
+      - "${SILVERBULLET_PORT:-3300}:3000"
+    volumes:
+      - silverbullet-data:/data
+
+volumes:
+  silverbullet-data:

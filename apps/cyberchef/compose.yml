@@ -1,0 +1,6 @@
+services:
+  cyberchef:
+    image: ghcr.io/gchq/cyberchef:11
+    restart: unless-stopped
+    ports:
+      - "${CYBERCHEF_PORT:-8088}:8080"

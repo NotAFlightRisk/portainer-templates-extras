@@ -1,0 +1,11 @@
+services:
+  wbo:
+    image: lovasoa/wbo:latest
+    restart: unless-stopped
+    ports:
+      - "${WBO_PORT:-5001}:80"
+    volumes:
+      - wbo-server-data:/opt/app/server-data
+
+volumes:
+  wbo-server-data:
