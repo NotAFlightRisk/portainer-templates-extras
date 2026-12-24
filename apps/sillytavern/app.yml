@@ -36,5 +36,6 @@ note: |
   are saved on the server in plain text. Characters, chats, settings and backups live in the
   `sillytavern-data` volume, extensions installed for everyone in `sillytavern-extensions`, and
   `config.yaml` in `sillytavern-config`, though the login set here always wins over that file. To
-  change the password, change it on the form and update the stack. Put it behind HTTPS before it
-  goes anywhere near the internet, since basic auth sends the password with every request.
+  change the password, edit it in the stack's environment variables and redeploy. Put it behind
+  HTTPS before it goes anywhere near the internet, since basic auth sends the password with every
+  request.
