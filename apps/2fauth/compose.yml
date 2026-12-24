@@ -6,7 +6,7 @@ services:
       - "${TWOFAUTH_PORT:-8200}:8000"
     environment:
       APP_KEY: ${TWOFAUTH_APP_KEY:?Set an app key of exactly 32 characters}
-      APP_URL: ""
+      APP_URL: ${TWOFAUTH_URL:-}
       ENFORCE_EMAIL_VERIFICATION: "false"
     volumes:
       - 2fauth-data:/2fauth
