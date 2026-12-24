@@ -1,7 +1,6 @@
 import xss from 'xss';
 import { parse } from 'yaml';
 import { withDefaults } from '#lib/install.js';
-import { composeFile } from '#lib/server/install.js';
 import { raw, site, templateUrls } from '#lib/site.js';
 import type { App, Card, Stack, Template } from '#lib/types.js';
 
@@ -52,7 +51,7 @@ export function toApp(template: Template, inMainList: boolean): App {
     blurb: blurb ?? template.description,
     logo: template.logo,
     categories: template.categories,
-    source: source ?? template.repository?.url ?? '',
+    source: source ?? template.repository.url,
     note: tidy(template.note),
     inMainList,
     template
@@ -60,7 +59,7 @@ export function toApp(template: Template, inMainList: boolean): App {
 }
 
 /** Titles the main list took from us, as it stamps each entry with the repo it came from */
-const fromUs = (main: (Template & { maintainer?: string })[]) =>
+const fromUs = (main: { title: string; maintainer?: string }[]) =>
   new Set(
     main
       .filter(({ maintainer }) => maintainer?.toLowerCase().startsWith(site.repo.toLowerCase()))
@@ -135,8 +134,4 @@ export function readStack(compose: string): Stack {
 }
 
 export const stack = async ({ template }: App) =>
-  readStack(
-    template.repository
-      ? await (await get(`${raw}/${template.repository.stackfile}`)).text()
-      : composeFile(template)
-  );
+  readStack(await (await get(`${raw}/${template.repository.stackfile}`)).text());
