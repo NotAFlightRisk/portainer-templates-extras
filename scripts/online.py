@@ -1,4 +1,4 @@
-"""Checks the bits of each template that live elsewhere: logos, images and the main list"""
+"""Checks the bits of each app that live elsewhere: logos, images and the main list"""
 
 import json
 import re
@@ -7,8 +7,8 @@ import urllib.parse
 import urllib.request
 from urllib.error import HTTPError, URLError
 
-import yaml
-from build import APPS, build, report, title_key
+from build import checked_apps, report
+from checks import title_key
 
 MAIN_LIST = "https://portainer-templates.as93.net/templates.json"
 OUR_REPO = re.compile(
@@ -136,38 +136,30 @@ def main_list_titles():
     }
 
 
-def stack_images(slug):
-    services = yaml.safe_load((APPS / slug / "compose.yml").read_text())["services"]
-    return [re.sub(r"\$\{\w+:-([^}]*)\}", r"\1", s["image"]) for s in services.values()]
-
-
 def main():
-    output, problems = build()
-    if problems:
-        sys.exit("fix what python3 scripts/build.py reports first")
+    apps = checked_apps()
     theirs = main_list_titles()
     errors = warnings = 0
-    for template in output["templates"]:
-        slug = template["name"]
-        found, noted = logo_problems(template["logo"])
-        if title_key(template["title"]) in theirs:
+    for app in apps:
+        found, noted = logo_problems(app.logo)
+        if title_key(app.name) in theirs:
             found.append(
-                f"{template['title']} is already in the main list, so ours would be dropped"
+                f"{app.name} is already in the main list, so ours would be dropped"
             )
-        for image in stack_images(slug):
+        for image in app.images:
             image_errors, image_warnings = image_problems(image)
             found += image_errors
             noted += image_warnings
         for message in found:
-            report(f"apps/{slug}/template.json", message)
+            report(f"apps/{app.slug}/app.yml", message)
         for message in noted:
-            print(f"⚠ apps/{slug}: {message}")
+            print(f"⚠ apps/{app.slug}: {message}")
         errors += len(found)
         warnings += len(noted)
-        print(f"{'✗' if found else '✓'} {template['title']}")
+        print(f"{'✗' if found else '✓'} {app.name}")
     if errors:
         sys.exit(f"{errors} problems, {warnings} warnings")
-    print(f"✓ {len(output['templates'])} templates checked, {warnings} warnings")
+    print(f"✓ {len(apps)} apps checked, {warnings} warnings")
 
 
 if __name__ == "__main__":

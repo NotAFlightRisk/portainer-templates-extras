@@ -1,234 +1,13 @@
-"""Builds templates.json from apps/, and refuses to write anything Portainer would choke on"""
+"""Checks every app, then writes templates.json from them"""
 
 import argparse
 import json
 import os
-import re
-import string
 import sys
-from pathlib import Path
 
-import yaml
-from jsonschema import Draft202012Validator, FormatChecker
-
-ROOT = Path(__file__).resolve().parent.parent
-APPS = ROOT / "apps"
-OUTPUT = ROOT / "templates.json"
-REPO_URL = "https://github.com/NotAFlightRisk/selfhosted-templates"
-SCHEMA = json.loads((Path(__file__).parent / "schema.json").read_text())
-VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
-TEMPLATE_VALIDATOR = VALIDATOR.evolve(
-    schema={"$ref": "#/$defs/template", "$defs": SCHEMA["$defs"]}
-)
-BUILD_KEYS = {"id", "type", "repository"}
-COMPOSE_KEYS = {"image", "ports", "volumes"}
-HOST_ACCESS = {"privileged", "devices", "cap_add"}
-HOST_NAMESPACES = ("network_mode", "pid", "ipc")
-TAGGED_IMAGE = re.compile(r"[^\s@]+:(\$\{[^}]+\}|\w[\w.-]{0,127})")
-SECRET_NAME = re.compile(
-    r"PASSW(OR)?D|SECRET|TOKEN|AUTH_CODE|(^|_)(KEY|PASS)$", re.IGNORECASE
-)
-NAME = r"[A-Za-z_][A-Za-z0-9_]*"
-COMPOSE_VAR = re.compile(rf"(?<!\$)\$(?:\{{({NAME})(?:(:?[-?+])([^}}]*))?\}}|({NAME}))")
-
-
-def title_key(title):
-    """Same squashing the main list dedupes on, so a clash here is a clash there"""
-    return (
-        title.translate(str.maketrans("", "", string.punctuation))
-        .replace(" ", "")
-        .lower()
-    )
-
-
-def read_app(folder):
-    """An app's template, with the bits the build owns filled in"""
-    source = json.loads((folder / "template.json").read_text())
-    if not isinstance(source, dict):
-        raise TypeError("template.json must hold one template object")
-    owned = sorted(BUILD_KEYS & source.keys())
-    if owned:
-        raise ValueError(f"leave {', '.join(owned)} out, the build fills them in")
-    misplaced = sorted(COMPOSE_KEYS & source.keys())
-    if misplaced:
-        raise ValueError(f"put {', '.join(misplaced)} in compose.yml instead")
-    stackfile = f"apps/{folder.name}/compose.yml"
-    return {
-        "type": 3,
-        **source,
-        "repository": {"url": REPO_URL, "stackfile": stackfile},
-    }
-
-
-def env_default(var):
-    picked = [
-        option["value"] for option in var.get("select", []) if option.get("default")
-    ]
-    return picked[0] if picked else var.get("default", "")
-
-
-def env_problems(env):
-    """Env rules the schema can't express"""
-    names = [var["name"] for var in env]
-    found = [
-        f"env {name} is listed twice"
-        for name in sorted(set(names))
-        if names.count(name) > 1
-    ]
-    for var in env:
-        name = var["name"]
-        if "select" in var and "default" in var:
-            found.append(f"env {name} has a select and a default, pick one")
-        if (
-            "select" in var
-            and sum(o.get("default") is True for o in var["select"]) != 1
-        ):
-            found.append(f"env {name} needs exactly one select option marked default")
-        if SECRET_NAME.search(name) and env_default(var):
-            found.append(f"env {name} looks like a secret, so it can't have a default")
-    return found
-
-
-def volume_source(volume):
-    if isinstance(volume, dict):
-        return str(volume.get("source", ""))
-    return volume.split(":")[0] if isinstance(volume, str) and ":" in volume else ""
-
-
-def in_range(port):
-    """Whether a port mapping is all real port numbers, once its defaults are filled in"""
-    numbers = COMPOSE_VAR.sub(r"\3", str(port)).split("/")[0].split(":")[-2:]
-    return all(number.isdigit() and 1 <= int(number) <= 65535 for number in numbers)
-
-
-def service_problems(name, service):
-    if not isinstance(service, dict):
-        return [f"{name} is empty"]
-    found = []
-    if "build" in service:
-        found.append(f"{name} uses build, Portainer needs a published image")
-    elif not TAGGED_IMAGE.fullmatch(str(service.get("image"))):
-        found.append(f"{name} needs an image with a tag")
-    if "container_name" in service:
-        found.append(f"{name} sets container_name, so the stack could only run once")
-    if service.get("restart") != "unless-stopped":
-        found.append(f"{name} needs restart: unless-stopped")
-    risky = sorted(HOST_ACCESS & service.keys())
-    risky += [key for key in HOST_NAMESPACES if service.get(key) == "host"]
-    if risky:
-        found.append(f"{name} asks for host access ({', '.join(risky)})")
-    if any(
-        volume_source(v).startswith((".", "~", "/"))
-        for v in service.get("volumes") or []
-    ):
-        found.append(f"{name} binds a host path, use a named volume")
-    found += [
-        f"{name} port {port} is out of range"
-        for port in service.get("ports") or []
-        if not isinstance(port, dict) and not in_range(port)
-    ]
-    return found
-
-
-def strings(node):
-    """Every string in a parsed compose file, so a variable in a comment doesn't count"""
-    if isinstance(node, dict):
-        return [text for value in node.values() for text in strings(value)]
-    if isinstance(node, list):
-        return [text for item in node for text in strings(item)]
-    return [node] if isinstance(node, str) else []
-
-
-def compose_vars(compose):
-    """(name, operator, value) for every variable a parsed compose file uses"""
-    return [
-        (braced or bare, op, value)
-        for text in strings(compose)
-        for braced, op, value, bare in COMPOSE_VAR.findall(text)
-    ]
-
-
-def compose_problems(text, env):
-    """Things that make a stack fail in Portainer, fail quietly, or reach into the host"""
-    compose = yaml.safe_load(text)
-    services = compose.get("services") if isinstance(compose, dict) else None
-    if not isinstance(services, dict) or not services:
-        return ["no services"]
-    found = ["has a top-level version key, drop it"] if "version" in compose else []
-    for name, service in services.items():
-        found += service_problems(name, service)
-    defaults = {var["name"]: env_default(var) for var in env}
-    used = set()
-    for name, op, value in compose_vars(compose):
-        used.add(name)
-        if name not in defaults and op not in ("-", ":-", "+", ":+"):
-            found.append(f"needs ${{{name}}} but the template has no env for it")
-        if name in defaults and op in ("-", "?", "+"):
-            found.append(
-                f"Portainer sends {name} even when it's blank, so use ${{{name}:{op}...}}"
-            )
-        if name in defaults and op in ("-", ":-") and value != defaults[name]:
-            found.append(
-                f"defaults {name} to {value!r} but the template says {defaults[name]!r}"
-            )
-    found += [f"never uses env {name}" for name in defaults if name not in used]
-    return sorted(set(found))
-
-
-def app_problems(folder, template):
-    """Everything wrong with one assembled template, as (file, problem)"""
-    where = f"apps/{folder.name}/template.json"
-    errors = [
-        f"{e.json_path}: {e.message}" for e in TEMPLATE_VALIDATOR.iter_errors(template)
-    ]
-    if errors:
-        return [(where, error) for error in errors]
-    found = env_problems(template.get("env", []))
-    if template["name"] != folder.name:
-        found.append(f"name should match the folder name, {folder.name}")
-    try:
-        compose = (folder / "compose.yml").read_text()
-        stack = compose_problems(compose, template.get("env", []))
-    except FileNotFoundError:
-        stack = ["is missing"]
-    except yaml.YAMLError as err:
-        stack = [f"is not valid YAML ({err})"]
-    stack_where = f"apps/{folder.name}/compose.yml"
-    return [(where, problem) for problem in found] + [(stack_where, p) for p in stack]
-
-
-def build(apps=APPS):
-    """templates.json's contents, plus a (file, problem) for everything wrong on the way"""
-    found, problems = [], []
-    for folder in sorted(path for path in apps.iterdir() if path.is_dir()):
-        try:
-            found.append((folder, read_app(folder)))
-        except (OSError, TypeError, ValueError) as err:
-            problems.append((f"apps/{folder.name}/template.json", str(err)))
-    found.sort(key=lambda app: str(app[1].get("title", "")).lower())
-    templates, titles = [], {}
-    for index, (folder, template) in enumerate(found, start=1):
-        template = {"id": index, **template}
-        problems += app_problems(folder, template)
-        clash = titles.setdefault(
-            title_key(str(template.get("title", ""))), folder.name
-        )
-        if clash != folder.name:
-            problems.append(
-                (f"apps/{folder.name}/template.json", f"same title as apps/{clash}")
-            )
-        templates.append(template)
-    output = {"version": "3", "templates": templates}
-    if not problems:
-        problems = [
-            ("templates.json", error.message) for error in VALIDATOR.iter_errors(output)
-        ]
-    return output, problems
-
-
-def generated(output):
-    """Every file the build writes, and what it should hold"""
-    return {OUTPUT: json.dumps(output, indent=2, ensure_ascii=False) + "\n"}
+from checks import check
+from model import ROOT, load_all, validator
+from stores import portainer
 
 
 def report(where, message):
@@ -238,33 +17,52 @@ def report(where, message):
         print(f"✗ {where}: {message}")
 
 
+def checked_apps():
+    """Every app, or a list of what needs fixing and a non-zero exit"""
+    apps, problems = load_all()
+    problems += check(apps)
+    for where, message in problems:
+        report(where, message)
+    if problems:
+        sys.exit(f"{len(problems)} problems to fix first")
+    return apps
+
+
+def build(apps):
+    """{path: text} for everything we generate, as long as Portainer would take it"""
+    files = portainer.files(apps)
+    output = json.loads(files["templates.json"])
+    errors = [*validator("portainer.json").iter_errors(output)]
+    for error in errors:
+        report("templates.json", f"{error.json_path}: {error.message}")
+    if errors:
+        sys.exit("Portainer would refuse this list")
+    return files
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check", action="store_true", help="fail if anything is stale"
     )
     args = parser.parse_args()
-    output, problems = build()
-    for where, message in problems:
-        report(where, message)
-    if problems:
-        sys.exit(f"{len(problems)} problems, nothing written")
-    files = generated(output)
-    count = len(output["templates"])
+    apps = checked_apps()
+    files = build(apps)
     if not args.check:
         for path, text in files.items():
-            path.write_text(text)
-        print(f"✓ wrote {count} templates to templates.json")
+            (ROOT / path).write_text(text)
+        print(f"✓ wrote {len(apps)} apps to {', '.join(files)}")
         return
-    stale = [p for p, text in files.items() if not p.exists() or p.read_text() != text]
+    stale = [
+        path
+        for path, text in files.items()
+        if not (ROOT / path).exists() or (ROOT / path).read_text() != text
+    ]
     for path in stale:
-        report(
-            path.relative_to(ROOT),
-            "out of date, run python3 scripts/build.py and commit it",
-        )
+        report(path, "out of date, run python3 scripts/build.py and commit it")
     if stale:
         sys.exit(1)
-    print(f"✓ {count} templates, all valid, and everything generated is up to date")
+    print(f"✓ {len(apps)} apps, all valid, and templates.json is up to date")
 
 
 if __name__ == "__main__":

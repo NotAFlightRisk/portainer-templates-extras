@@ -1,0 +1,45 @@
+name: Tolgee
+description: >-
+  Localisation platform for translating your app's strings, with in-context editing, machine
+  translation, screenshots, comments, import and export in most formats, and a CLI and SDKs to sync
+  with your code.
+categories: [Development, Productivity]
+source: https://github.com/tolgee/tolgee-platform
+logo: https://raw.githubusercontent.com/tolgee/tolgee-platform/main/webapp/public/favicon.svg
+
+settings:
+  TOLGEE_ADMIN_PASSWORD:
+    label: Admin password
+    help: >-
+      Password for the admin account, which logs in with the username admin. Generate one with:
+      openssl rand -hex 16.
+  TOLGEE_DB_PASSWORD:
+    label: Database password
+    help: >-
+      Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or Tolgee can't
+      reach its database.
+  TOLGEE_PORT:
+    label: Host port for the web UI
+  TOLGEE_SIGNUPS:
+    label: Let people sign up
+    advanced: true
+  TOLGEE_TELEMETRY:
+    label: Send Tolgee usage counts
+    advanced: true
+  TOLGEE_DEEPL_KEY:
+    label: DeepL key, for machine translation
+    advanced: true
+
+note: |
+  Fill in the **admin password** and **database password** before you deploy, since the stack won't
+  start without them (`openssl rand -hex 16` and `openssl rand -hex 32`). Give it a minute or so on
+  first start, then open it on port 8085 and log in as `admin` with your password - the login box
+  asks for an email, but `admin` works. There's a demo project to poke at. Sign-ups are closed, so
+  invite people from a project's Members page, which hands you a link to send them. To open
+  sign-ups, add `TOLGEE_SIGNUPS` = `true` to the stack's environment variables and redeploy. Once a
+  day it sends Tolgee a count of your projects, languages, translations and users; add
+  `TOLGEE_TELEMETRY` = `false` the same way to stop that. Translations live in Postgres (the
+  `postgres-data` volume), screenshots and avatars in `tolgee-data`. Some features, like tasks,
+  glossaries, webhooks and SSO, need a paid licence, and machine translation wants your own key: add
+  `TOLGEE_DEEPL_KEY` the same way for DeepL. Docs:
+  [docs.tolgee.io](https://docs.tolgee.io/platform/self_hosting/running_with_docker)

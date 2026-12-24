@@ -1,0 +1,55 @@
+name: SparkyFitness
+description: >-
+  Fitness tracker for food, exercise, water, sleep, fasting, mood and body measurements, with goals,
+  long-term reports and family sharing, plus sync from phone health apps, Fitbit, Strava and more.
+categories: [Productivity]
+source: https://github.com/CodeWithCJ/SparkyFitness
+logo: https://raw.githubusercontent.com/CodeWithCJ/SparkyFitness/main/custom_components/sparkyfitness/brand/icon.png
+
+settings:
+  SPARKYFITNESS_URL:
+    label: Address you'll open it on
+    help: >-
+      Exactly what you'll type in the browser, port included and no slash at the end, like
+      http://192.168.1.20:3004.
+  SPARKYFITNESS_ENCRYPTION_KEY:
+    label: Encryption key
+    help: >-
+      Encrypts the API keys you save for food databases and AI. Exactly 64 hex characters, so
+      generate it with: openssl rand -hex 32. Never change it.
+  SPARKYFITNESS_AUTH_SECRET:
+    label: Auth secret
+    help: >-
+      Signs logins and encrypts two-factor secrets. Generate one with: openssl rand -base64 32.
+      Never change it.
+  SPARKYFITNESS_DB_PASSWORD:
+    label: Database password
+    help: >-
+      Generate one with: openssl rand -hex 32. Keep it the same when you redeploy, or SparkyFitness
+      can't reach its database.
+  SPARKYFITNESS_ADMIN_EMAIL:
+    label: Admin email
+    help: Whoever signs up with this email gets the admin panel.
+  SPARKYFITNESS_PORT:
+    label: Host port for the web UI
+  SPARKYFITNESS_DISABLE_SIGNUP:
+    label: Turn off sign-ups
+    advanced: true
+
+note: |
+  Fill in the **address**, **encryption key**, **auth secret** and **database password** before you
+  deploy, since the stack won't start without them. The address has to be exactly what you'll type
+  in the browser, like `http://192.168.1.20:3004`: the port you're using, and no slash at the end.
+  SparkyFitness only accepts logins from that address, so if it's wrong the page still loads but
+  signing up or logging in fails with _Invalid origin_. To fix it, change the address in the stack's
+  environment variables and redeploy. Don't change the encryption key or auth secret once it's
+  running: a new key can't read the API keys you've saved, and a new secret logs everyone out and
+  locks out anyone using two-factor. The first start takes a minute or so. Then open it and sign up,
+  with the admin email if you set one, since that account gets the admin panel. Anyone who can reach
+  it can sign up too, so once everyone's in, add `SPARKYFITNESS_DISABLE_SIGNUP` = `true` to the
+  stack's environment variables and redeploy. Food search works straight away through Open Food
+  Facts and a few other free databases. The server fetches news from the project's GitHub, and
+  checks there for new releases unless you turn off _Check for New Releases_ in the admin panel.
+  Everything you log lives in Postgres, in the `sparkyfitness-db` volume, with photos in
+  `sparkyfitness-uploads` and backups from the admin panel in `sparkyfitness-backup`. Docs:
+  [codewithcj.github.io/SparkyFitness](https://codewithcj.github.io/SparkyFitness/)

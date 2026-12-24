@@ -1,0 +1,39 @@
+name: Open Notebook
+description: >-
+  Research notebook along the lines of NotebookLM: gather PDFs, web pages, videos and notes into
+  notebooks, then chat with them, search them and turn them into summaries or podcasts, with OpenAI,
+  Anthropic or a local Ollama.
+categories: [AI, Documents, Productivity]
+source: https://github.com/lfnovo/open-notebook
+logo: https://raw.githubusercontent.com/lfnovo/open-notebook/main/logo.png
+
+settings:
+  OPEN_NOTEBOOK_PASSWORD:
+    label: Login password
+    help: "What you'll type on the login page. Generate one with: openssl rand -hex 16"
+  OPEN_NOTEBOOK_ENCRYPTION_KEY:
+    label: Encryption key
+    help: >-
+      Encrypts the AI provider keys you save in the app. Generate one with: openssl rand -hex 32.
+      Keep it the same when you redeploy, or the saved keys can't be read.
+  OPEN_NOTEBOOK_DB_PASSWORD:
+    label: Database password
+    help: >-
+      For the bundled SurrealDB. Generate one with: openssl rand -hex 16. Keep it the same when you
+      redeploy.
+  OPEN_NOTEBOOK_PORT:
+    label: Host port for the web UI
+
+note: |
+  Fill in the **login password**, **encryption key** and **database password** before you deploy,
+  since the stack won't start without them, and keep the last two the same on every redeploy. Then
+  open `http://<your-host>:8502` (or whichever port you picked) and log in with that password. There
+  are no separate accounts, so everyone shares it. It does nothing until it has a model: go to
+  Manage --> Models, click Add Configuration on a provider (an OpenAI, Anthropic or Google key, or
+  Ollama at your machine's LAN address, like `http://192.168.1.20:11434`, since `localhost` is the
+  container itself), add its models with the Models button, then hit Auto-assign Defaults so it has
+  a chat model and an embedding model. Keys are stored encrypted with your encryption key.
+  Everything goes through that one port, so a reverse proxy only needs to forward it. Uploaded files
+  live in the `open-notebook-data` volume, and notebooks, notes and settings in SurrealDB
+  (`surrealdb-data`). The server checks GitHub for new versions now and then. Docs:
+  [open-notebook.ai](https://www.open-notebook.ai)

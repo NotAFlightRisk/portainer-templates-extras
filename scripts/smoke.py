@@ -12,8 +12,8 @@ import time
 import urllib.request
 from urllib.error import HTTPError, URLError
 
-import yaml
-from build import APPS, build, compose_vars, env_default
+from build import checked_apps
+from model import APPS
 
 STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
 ADDRESS_NAME = re.compile(r"_URL$")
@@ -26,45 +26,36 @@ def docker(*args, **kwargs):
     )
 
 
-def stand_in(var):
+def stand_in(setting):
     """What someone following the field's own openssl hint would paste, if it has one"""
-    hint = OPENSSL_HINT.search(var.get("description", ""))
+    hint = OPENSSL_HINT.search(setting.help)
     if not hint:
         return STAND_IN
     key = secrets.token_bytes(int(hint[2]))
     return key.hex() if hint[1] == "hex" else base64.b64encode(key).decode()
 
 
-def required(compose):
-    """Fields the stack won't start without (compose's ${VAR:?})"""
-    return {name for name, op, _ in compose_vars(yaml.safe_load(compose)) if op == ":?"}
+def form_value(setting, address):
+    if not setting.required:
+        return setting.default
+    return address if ADDRESS_NAME.search(setting.name) else stand_in(setting)
 
 
-def form_value(var, needed, address):
-    if var["name"] not in needed or env_default(var):
-        return env_default(var)
-    return address if ADDRESS_NAME.search(var["name"]) else stand_in(var)
-
-
-def form_values(template, needed, address="http://localhost"):
+def form_values(app, address="http://localhost"):
     """What a deploy with the form left alone sends, standing in for required fields"""
-    return {
-        var["name"]: form_value(var, needed, address) for var in template.get("env", [])
-    }
+    return {s.name: form_value(s, address) for s in app.settings if not s.advanced}
 
 
-def start(template, name):
+def start(app, name):
     """docker compose up with the form's values, the way Portainer deploys a stack"""
-    path = APPS / template["name"] / "compose.yml"
-    needed = required(path.read_text())
-    env = os.environ | form_values(template, needed)
-    compose = ["compose", "-p", name, "-f", str(path)]
+    env = os.environ | form_values(app)
+    compose = ["compose", "-p", name, "-f", str(APPS / app.slug / "compose.yml")]
     config = json.loads(docker(*compose, "config", "--format", "json", env=env).stdout)
     ports = [
         p for service in config["services"].values() for p in service.get("ports", [])
     ]
     port = ports[0]["published"] if ports else None
-    env |= form_values(template, needed, f"http://127.0.0.1:{port}")
+    env |= form_values(app, f"http://127.0.0.1:{port}")
     docker(*compose, "up", "-d", env=env)
     return port
 
@@ -112,20 +103,20 @@ def tidy(name, prune):
         )
 
 
-def smoke(template, timeout, prune):
-    name = f"smoke-{template['name']}"
+def smoke(app, timeout, prune):
+    name = f"smoke-{app.slug}"
     try:
-        port = start(template, name)
+        port = start(app, name)
         if port is None:
-            print(f"✓ {template['title']} started, no port to check")
+            print(f"✓ {app.name} started, no port to check")
             return True
         if answers(port, name, timeout):
-            print(f"✓ {template['title']} answers on port {port}")
+            print(f"✓ {app.name} answers on port {port}")
             return True
-        print(f"✗ {template['title']} never answered on port {port}\n{logs(name)}")
+        print(f"✗ {app.name} never answered on port {port}\n{logs(name)}")
         return False
     except subprocess.CalledProcessError as err:
-        print(f"✗ {template['title']} wouldn't start\n{err.stderr}")
+        print(f"✗ {app.name} wouldn't start\n{err.stderr}")
         return False
     finally:
         tidy(name, prune)
@@ -143,14 +134,11 @@ def main():
         help="delete every unused Docker image after each app, so a full run fits on CI",
     )
     args = parser.parse_args()
-    output, problems = build()
-    if problems:
-        sys.exit("fix what python3 scripts/build.py reports first")
-    picked = [t for t in output["templates"] if not args.apps or t["name"] in args.apps]
-    unknown = set(args.apps) - {t["name"] for t in picked}
+    picked = [app for app in checked_apps() if not args.apps or app.slug in args.apps]
+    unknown = set(args.apps) - {app.slug for app in picked}
     if unknown:
         sys.exit(f"no such app: {', '.join(sorted(unknown))}")
-    failed = [t["title"] for t in picked if not smoke(t, args.timeout, args.prune)]
+    failed = [app.name for app in picked if not smoke(app, args.timeout, args.prune)]
     if failed:
         sys.exit(f"{len(failed)} didn't come up: {', '.join(failed)}")
 

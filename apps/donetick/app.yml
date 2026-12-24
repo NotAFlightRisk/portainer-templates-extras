@@ -1,0 +1,31 @@
+name: Donetick
+description: >-
+  Chore and task tracker for households, with natural-language scheduling, assignee rotation,
+  subtasks, points and rewards, labels, NFC tags and a calendar feed.
+categories: [Productivity, Home Automation]
+source: https://github.com/donetick/donetick
+logo: https://raw.githubusercontent.com/donetick/donetick/develop/assets/icon.png
+
+settings:
+  DONETICK_URL:
+    label: Address
+    help: >-
+      Where you'll open it, like http://192.168.1.10:2021. The calendar feed link is built from
+      this.
+  DONETICK_PORT:
+    label: Host port for the web UI
+  DONETICK_DISABLE_SIGNUP:
+    label: Turn off sign-ups
+    advanced: true
+
+note: |
+  Open `http://<your-host>:2021` (or whichever port you picked) and click Create one. Sign-ups stay
+  open: everyone makes their own account, then asks to join your circle with the code under Settings
+  --> Circle Settings, where you accept them. Once everyone's in, add `DONETICK_DISABLE_SIGNUP` =
+  `true` to the stack's environment variables and update the stack. Crash reports and usage
+  analytics stay off unless you tick them on the screen after signing up. Photo attachments and
+  avatars need S3-compatible storage set up as their storage docs say, and uploads fail without it.
+  The phone apps only connect over HTTPS with a real certificate, so they need a proxy in front. The
+  SQLite database lives in the `donetick-donetick-data` volume, and the generated login secret and
+  settings (`selfhosted.yaml`) in `donetick-config`. Docs:
+  [docs.donetick.com](https://docs.donetick.com/getting-started/)

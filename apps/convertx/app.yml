@@ -1,0 +1,34 @@
+name: ConvertX
+description: >-
+  File converter for over a thousand formats, covering images, documents, audio, video and ebooks.
+categories: [Tools, Documents]
+source: https://github.com/C4illin/ConvertX
+logo: https://raw.githubusercontent.com/C4illin/ConvertX/main/public/apple-touch-icon.png
+
+settings:
+  CONVERTX_HTTP_ALLOWED:
+    label: Opening it over plain http?
+    help: >-
+      ConvertX only sends its login cookie over HTTPS unless this is on. Switch it off once it's
+      behind a reverse proxy with HTTPS.
+    options: { "true": "Yes, plain http", "false": "No, it's behind HTTPS" }
+  CONVERTX_AUTO_DELETE_HOURS:
+    label: Delete converted files after (hours)
+  CONVERTX_PORT:
+    label: Host port for the web UI
+  CONVERTX_TZ:
+    label: Timezone
+    help: Like Europe/London
+  JWT_SECRET:
+    label: Login signing key
+    help: Keeps people logged in when it restarts. openssl rand -hex 32 makes a good one.
+    advanced: true
+
+note: |
+  Open `http://<your-host>:3000` (or whichever port you picked) and create your account straight
+  away, since the first visitor gets it and sign-ups close after that. Uploads and the database live
+  in the `convertx-data` volume. It's a big image (LibreOffice, TeX and Calibre are all in there),
+  so the first pull takes a while. You'll be logged out whenever it restarts, unless you add
+  `JWT_SECRET` to the stack's environment variables, set to a long random string
+  (`openssl rand -hex 32`), and update the stack. Docs:
+  [github.com/C4illin/ConvertX](https://github.com/C4illin/ConvertX#readme)
