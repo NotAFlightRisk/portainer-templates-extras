@@ -22,7 +22,6 @@ describe('toApp', () => {
   it('splits the source link off the description', () => {
     expect(app.blurb).toBe('Collaborative text editor.');
     expect(app.source).toBe('https://github.com/ether/etherpad');
-    expect(app.kind).toBe('stack');
   });
 
   it('keeps the formatting in a note and drops anything that runs code', () => {
@@ -63,7 +62,7 @@ describe('highlight', () => {
 });
 
 describe('readStack', () => {
-  const { services, images } = readStack(
+  const { services, images, volumes } = readStack(
     [
       'x-app: &app',
       '  image: example/app:${APP_VERSION:-2}',
@@ -74,7 +73,9 @@ describe('readStack', () => {
       '  worker:',
       '    <<: *app',
       '  db:',
-      '    image: postgres:18'
+      '    image: postgres:18',
+      '    volumes: [app-db:/data, { type: volume, source: app-wal, target: /wal }]',
+      'volumes: { app-db: , app-wal: }'
     ].join('\n')
   );
 
@@ -88,5 +89,10 @@ describe('readStack', () => {
 
   it('lists an image two services share once', () => {
     expect(images).toEqual(['example/app:2', 'postgres:18']);
+  });
+
+  it('reads volumes in either spelling', () => {
+    expect(services[2].volumes).toEqual(['app-db:/data', 'app-wal:/wal']);
+    expect(volumes).toEqual(['app-db', 'app-wal']);
   });
 });

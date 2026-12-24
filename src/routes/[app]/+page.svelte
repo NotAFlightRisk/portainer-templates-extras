@@ -4,15 +4,14 @@
   import Icon from '#lib/components/Icon.svelte';
   import Install from '#lib/components/Install.svelte';
   import Seo from '#lib/components/Seo.svelte';
-  import { envDefault, hostPort, volumeNames, withDefaults } from '#lib/install.js';
+  import { envDefault, hostPort, withDefaults } from '#lib/install.js';
   import { site } from '#lib/site.js';
 
   let { data } = $props();
 
   const app = $derived(data.app);
-  const template = $derived(app.template);
-  const env = $derived(template.env ?? []);
-  const volumes = $derived(template.volumes ?? []);
+  const env = $derived(app.template.env ?? []);
+  const oneCommand = $derived(data.tabs.some(({ label }) => label === 'docker run'));
   const files = $derived(`${site.repo}/tree/main/apps/${app.slug}`);
   const report = $derived(
     `${site.repo}/issues/new?template=broken_template.yml&title=${encodeURIComponent(`[Broken]: ${app.title}`)}`
@@ -49,7 +48,7 @@
 <Seo
   title="{app.title}: Portainer template and Docker Compose file"
   description={clip(
-    `Install ${app.title} with Portainer, Docker Compose or docker run. ${app.blurb}`
+    `Install ${app.title} with Portainer${oneCommand ? ', Docker Compose or docker run' : ' or Docker Compose'}. ${app.blurb}`
   )}
   {graph}
 />
@@ -67,10 +66,7 @@
         <AppLogo src={app.logo} title={app.title} size={56} eager />
         <div class="title">
           <h1>{app.title}</h1>
-          <p class="tags">
-            <span class={['badge', app.kind === 'stack' && 'stack']}>{app.kind}</span>
-            <span>{app.categories.join(' / ')}</span>
-          </p>
+          <p class="categories">{app.categories.join(' / ')}</p>
         </div>
       </header>
       <p class="lead">{app.blurb}</p>
@@ -107,9 +103,7 @@
         <section>
           <h2>Settings</h2>
           <p>
-            What the Portainer form asks for. With compose they go in
-            {#if app.kind === 'stack'}the <code>.env</code> file{:else}the environment block{/if}
-            instead.
+            What the Portainer form asks for. With compose they go in the <code>.env</code> file instead.
           </p>
           <div class="table">
             <table>
@@ -150,7 +144,7 @@
         </section>
       {/if}
 
-      {#if app.kind === 'stack'}
+      {#if data.services.length > 1}
         <section>
           <h2>Services</h2>
           <p>The containers this stack runs, with ports as they come out of the box.</p>
@@ -192,19 +186,16 @@
                 <tr><th scope="col">On your server</th><th scope="col">In the container</th></tr>
               </thead>
               <tbody>
-                {#each template.ports ?? [] as mapping (mapping)}
+                {#each data.services[0].ports as mapping (mapping)}
                   <tr>
                     <td><code>{hostPort(mapping)}</code></td>
                     <td data-label="In the container"><code>{mapping.split(':').at(-1)}</code></td>
                   </tr>
                 {/each}
-                {#each volumes as volume, i (volume.container)}
+                {#each data.services[0].volumes as volume (volume)}
                   <tr>
-                    <td><code>{volumeNames(app.slug, volumes)[i]}</code></td>
-                    <td data-label="In the container">
-                      <code>{volume.container}</code>
-                      {#if volume.readonly}<em>read only</em>{/if}
-                    </td>
+                    <td><code>{volume.split(':')[0]}</code></td>
+                    <td data-label="In the container"><code>{volume.split(':')[1]}</code></td>
                   </tr>
                 {/each}
               </tbody>
@@ -218,12 +209,6 @@
       <h2 id="facts">At a glance</h2>
       <dl>
         <div>
-          <dt>Type</dt>
-          <dd>
-            {app.kind === 'stack' ? `Stack of ${data.services.length}` : 'Single container'}
-          </dd>
-        </div>
-        <div>
           <dt>{data.images.length > 1 ? 'Images' : 'Image'}</dt>
           {#each data.images as image (image)}
             <dd><code>{image}</code></dd>
@@ -235,10 +220,10 @@
             <dd><code>http://&lt;your-server&gt;:{data.port}</code></dd>
           </div>
         {/if}
-        {#if volumes.length}
+        {#if data.volumes}
           <div>
             <dt>Data</dt>
-            <dd>{volumes.length} {volumes.length === 1 ? 'volume' : 'volumes'}</dd>
+            <dd>{data.volumes} {data.volumes === 1 ? 'volume' : 'volumes'}</dd>
           </div>
         {/if}
         <div>
@@ -360,11 +345,7 @@
     overflow-wrap: anywhere;
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-s);
+  .categories {
     color: var(--text-faint);
     font-size: var(--text-s);
   }

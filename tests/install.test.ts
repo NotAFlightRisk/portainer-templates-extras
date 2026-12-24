@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { parse } from 'yaml';
-import { hostPort, volumeNames, withDefaults } from '../src/lib/install.ts';
-import { composeFile, dockerRun, envFile, installTabs } from '../src/lib/server/install.ts';
-import { toApp } from '../src/lib/server/templates.ts';
-import type { Template } from '../src/lib/types.ts';
+import { parse, stringify } from 'yaml';
+import { hostPort, withDefaults } from '../src/lib/install.ts';
+import { dockerRun } from '../src/lib/server/docker-run.ts';
+import { composeFile, envFile, installTabs } from '../src/lib/server/install.ts';
+import { readStack, toApp } from '../src/lib/server/templates.ts';
+import type { Tab, Template } from '../src/lib/types.ts';
 
 const wallos: Template = {
   type: 1,
@@ -20,7 +21,6 @@ const wallos: Template = {
   volumes: [{ container: '/var/www/html/db' }, { container: '/srv/db' }, { container: '/' }],
   env: [
     { name: 'TZ', label: 'Timezone', default: 'Europe/London' },
-    { name: 'GREETING', label: 'Greeting', default: "it's a 'test'" },
     {
       name: 'MODE',
       label: 'Mode',
@@ -58,11 +58,7 @@ describe('compose file for a container', () => {
   it('keeps every setting as a string, so compose reads it the way Portainer would', () => {
     expect(service.restart).toBe('no');
     expect(service.ports).toEqual(['8282:80', '5353:53/udp']);
-    expect(service.environment).toEqual({
-      TZ: 'Europe/London',
-      GREETING: "it's a 'test'",
-      MODE: 'slow'
-    });
+    expect(service.environment).toEqual({ TZ: '${TZ:-Europe/London}', MODE: '${MODE:-slow}' });
   });
 
   it('names each volume after the app and declares it', () => {
@@ -73,30 +69,56 @@ describe('compose file for a container', () => {
     ]);
     expect(Object.keys(file.volumes)).toEqual(['wallos-db', 'wallos-db-2', 'wallos-data']);
   });
-
-  it('leaves bind mounts as host paths and out of the volumes list', () => {
-    const bound = parse(
-      composeFile({ ...wallos, volumes: [{ container: '/data', bind: '/srv/x', readonly: true }] })
-    );
-    expect(bound.services.wallos.volumes).toEqual(['/srv/x:/data:ro']);
-    expect(bound.volumes).toBeUndefined();
-  });
 });
 
 describe('docker run', () => {
-  const command = dockerRun(wallos);
+  const service = {
+    image: 'etherpad/etherpad:3',
+    restart: 'unless-stopped',
+    init: true,
+    user: '1000:1000',
+    entrypoint: ['sh', '-c'],
+    command: ['echo "$$HOME" && exec run', "it's"],
+    ports: ['${PORT:-9001}:9001'],
+    environment: {
+      DB_USER: '${DB_USER:-etherpad}',
+      TITLE: '${TITLE:-}',
+      LOGIN: 'admin:${ADMIN_PASSWORD:?Set a password}$$',
+      SIGNUPS: '${SIGNUPS:-on or off}',
+      ONLY_IF_SET: null
+    },
+    volumes: ['etherpad-data:/data'],
+    healthcheck: { test: ['CMD', 'true'] }
+  };
+  const run = (extra = {}, others = {}) => {
+    const compose = stringify({ services: { etherpad: { ...service, ...extra }, ...others } });
+    return dockerRun(toApp(etherpad, false), readStack(compose));
+  };
 
-  it('quotes values the shell would otherwise split or eat', () => {
-    expect(command).toContain(`-e 'GREETING=it'\\''s a '\\''test'\\'''`);
-    expect(command).toContain('-e TZ=Europe/London');
+  it('has a flag for everything in the compose file, with the defaults filled in', () => {
+    expect(run()?.split(' \\\n  ')).toEqual([
+      "ADMIN_PASSWORD=''\ndocker run -d",
+      '--name etherpad',
+      '--restart unless-stopped',
+      '--init',
+      '--user 1000:1000',
+      '--entrypoint sh',
+      '-p 9001:9001',
+      '-e DB_USER=etherpad',
+      '-e TITLE=',
+      '-e "LOGIN=admin:${ADMIN_PASSWORD:?}\\$"',
+      "-e 'SIGNUPS=on or off'",
+      '-v etherpad-data:/data',
+      `etherpad/etherpad:3 -c 'echo "$HOME" && exec run' 'it'\\''s'`
+    ]);
   });
 
-  it('ends with the image, one flag per line', () => {
-    const lines = command.split(' \\\n  ');
-    expect(lines[0]).toBe('docker run -d');
-    expect(lines.at(-1)).toBe('bellamy/wallos:latest');
-    expect(lines).toContain('-p 8282:80');
-    expect(lines).toContain('-v wallos-db:/var/www/html/db');
+  it("isn't offered when it would leave something out", () => {
+    expect(run({ shm_size: '1gb' })).toBeUndefined();
+    expect(run({ command: 'serve "two words"' })).toBeUndefined();
+    expect(run({ environment: ['DB_USER=etherpad'] })).toBeUndefined();
+    expect(run({ ports: [{ target: 80, published: 80, host_ip: '127.0.0.1' }] })).toBeUndefined();
+    expect(run({}, { db: { image: 'postgres:18' } })).toBeUndefined();
   });
 });
 
@@ -111,34 +133,27 @@ describe('ports', () => {
   it('blanks variables with no default, like an empty .env does', () => {
     expect(withDefaults('${A:?set it} ${B} ${C-x} ${D:+y}')).toBe('  x ');
   });
-
-  it('dedupes volume names that end the same way', () => {
-    expect(volumeNames('app', [{ container: '/a/data' }, { container: '/b/data' }])).toEqual([
-      'app-data',
-      'app-data-2'
-    ]);
-  });
 });
 
 describe('install tabs', () => {
-  const stack = {
-    compose: [
-      'services:',
-      '  etherpad:',
-      '    environment:',
-      '      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set a password}',
-      '      API_KEY: ${API_KEY:?}',
-      '      TITLE: ${TITLE:-}',
-      '      NOTE: ${NOTE?}',
-      '      DB_USER: ${DB_USER:?}'
-    ].join('\n'),
-    services: [{ name: 'etherpad', image: 'etherpad/etherpad:3', ports: ['${PORT:-9001}:9001'] }],
-    images: ['etherpad/etherpad:3']
-  };
+  const one = [
+    'services:',
+    '  etherpad:',
+    '    image: etherpad/etherpad:3',
+    '    ports: ["${PORT:-9001}:9001"]',
+    '    environment:',
+    '      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set a password}',
+    '      API_KEY: ${API_KEY:?}',
+    '      TITLE: ${TITLE:-}',
+    '      NOTE: ${NOTE?}',
+    '      DB_USER: ${DB_USER:?}'
+  ].join('\n');
+  const stack = readStack(`${one}\n  db:\n    image: postgres:18`);
 
   it('recommends the main list only for apps that are in it', () => {
-    const [ours] = installTabs(toApp(wallos, false));
-    const [main] = installTabs(toApp(wallos, true));
+    const wallosStack = readStack(composeFile(wallos));
+    const [ours] = installTabs(toApp(wallos, false), wallosStack);
+    const [main] = installTabs(toApp(wallos, true), wallosStack);
     expect(ours.code).toContain('NotAFlightRisk/portainer-templates-extras');
     expect(main.code).toContain('Lissy93/portainer-templates');
   });
@@ -151,10 +166,16 @@ describe('install tabs', () => {
     expect(portainer.steps?.[2]).toContain('`http://<your-server>:9001` in a browser');
   });
 
-  it('gives a stack its .env file and the commands to fetch the compose file', () => {
-    const tabs = installTabs(toApp(etherpad, false), stack);
-    expect(tabs.map((tab) => tab.id)).toEqual(['portainer', 'compose', 'env', 'run']);
+  it('ends on docker run for one service, and the commands to fetch the file for more', () => {
+    const labels = (tabs: Tab[]) => tabs.map(({ label }) => label);
+    const single = installTabs(toApp(etherpad, false), readStack(one));
+    expect(labels(single)).toEqual(['Portainer', 'compose.yml', '.env', 'docker run']);
+    const several = installTabs(toApp(etherpad, false), stack);
+    expect(labels(several)).toEqual(['Portainer', 'compose.yml', '.env', 'terminal']);
+    expect(several.at(-1)?.code).toContain('/apps/etherpad/compose.yml');
+  });
+
+  it('leaves a gap in the .env file for anything without a default', () => {
     expect(envFile(etherpad.env ?? [])).toContain('# Admin password (required)\nADMIN_PASSWORD=');
-    expect(tabs.at(-1)?.code).toContain('/apps/etherpad/compose.yml');
   });
 });

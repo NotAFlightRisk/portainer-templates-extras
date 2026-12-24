@@ -10,7 +10,7 @@ export async function load({ params, setHeaders }) {
   const app = apps.find(({ slug }) => slug === params.app);
   if (!app) error(404, "That app isn't in the list");
 
-  const stack = app.kind === 'stack' ? await fetchStack(app) : undefined;
+  const stack = await fetchStack(app);
   const shared = (other: App) => other.categories.filter((c) => app.categories.includes(c)).length;
   const related = apps
     .filter((other) => other !== app)
@@ -21,9 +21,10 @@ export async function load({ params, setHeaders }) {
     app,
     mainCount,
     tabs: installTabs(app, stack),
-    services: stack?.services ?? [],
-    port: webPort(app, stack),
-    images: stack?.images ?? [app.template.image],
+    services: stack.services,
+    volumes: stack.volumes.length,
+    port: webPort(stack),
+    images: stack.images,
     required: requiredEnv(app, stack).map(({ name }) => name),
     related: related.map(toCard)
   };

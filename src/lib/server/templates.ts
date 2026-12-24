@@ -1,6 +1,7 @@
 import xss from 'xss';
 import { parse } from 'yaml';
 import { withDefaults } from '#lib/install.js';
+import { composeFile } from '#lib/server/install.js';
 import { raw, site, templateUrls } from '#lib/site.js';
 import type { App, Card, Stack, Template } from '#lib/types.js';
 
@@ -11,6 +12,7 @@ interface Catalogue {
 
 type ComposePort =
   string | number | { target: number; published?: string | number; protocol?: string };
+type ComposeVolume = string | { source?: string; target: string };
 
 const freshFor = 10 * 60_000;
 let cached: { at: number; catalogue: Promise<Catalogue> } | undefined;
@@ -50,7 +52,6 @@ export function toApp(template: Template, inMainList: boolean): App {
     blurb: blurb ?? template.description,
     logo: template.logo,
     categories: template.categories,
-    kind: template.type === 3 ? 'stack' : 'container',
     source: source ?? template.repository?.url ?? '',
     note: tidy(template.note),
     inMainList,
@@ -93,37 +94,49 @@ export function catalogue() {
   return cached.catalogue;
 }
 
-export const toCard = ({ slug, title, blurb, logo, categories, kind }: App): Card => ({
+export const toCard = ({ slug, title, blurb, logo, categories }: App): Card => ({
   slug,
   title,
   blurb,
   logo,
-  categories,
-  kind
+  categories
 });
+
+const mapped = (...sides: (string | number | undefined)[]) =>
+  sides.filter((side) => side !== undefined).join(':');
 
 /** Compose's long port syntax as the short one, so `{ target: 80, published: 8080 }` is 8080:80 */
 export const shortPort = (port: ComposePort) => {
   if (typeof port !== 'object') return String(port);
-  const mapping = [port.published, port.target].filter((part) => part !== undefined).join(':');
+  const mapping = mapped(port.published, port.target);
   return port.protocol && port.protocol !== 'tcp' ? `${mapping}/${port.protocol}` : mapping;
 };
 
+const shortVolume = (volume: ComposeVolume) =>
+  typeof volume === 'string' ? volume : mapped(volume.source, volume.target);
+
 export function readStack(compose: string): Stack {
-  const { services } = parse(compose, { merge: true }) as {
-    services: Record<string, { image?: string; ports?: ComposePort[] }>;
+  const { services, volumes } = parse(compose, { merge: true }) as {
+    services: Record<string, { image?: string; ports?: ComposePort[]; volumes?: ComposeVolume[] }>;
+    volumes?: Record<string, unknown>;
   };
   const list = Object.entries(services).map(([name, service]) => ({
     name,
     image: service.image && withDefaults(service.image),
-    ports: (service.ports ?? []).map(shortPort)
+    ports: (service.ports ?? []).map(shortPort),
+    volumes: (service.volumes ?? []).map(shortVolume)
   }));
   return {
     compose,
     services: list,
-    images: [...new Set(list.flatMap(({ image }) => image ?? []))]
+    images: [...new Set(list.flatMap(({ image }) => image ?? []))],
+    volumes: Object.keys(volumes ?? {})
   };
 }
 
-export const stack = async (app: App) =>
-  readStack(await (await get(`${raw}/${app.template.repository?.stackfile}`)).text());
+export const stack = async ({ template }: App) =>
+  readStack(
+    template.repository
+      ? await (await get(`${raw}/${template.repository.stackfile}`)).text()
+      : composeFile(template)
+  );

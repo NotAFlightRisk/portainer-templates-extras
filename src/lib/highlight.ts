@@ -20,7 +20,8 @@ const rules: Record<Lang, [RegExp, string][]> = {
   env: [[/^\w+(?==)/, 'key']],
   shell: [
     [/^[\w-]+/, 'key'],
-    [/(?<=\s)--?[\w-]+/g, 'flag']
+    [/(?<=\s)--?[\w-]+/g, 'flag'],
+    [/\$\{[^}]*\}/g, 'var']
   ],
   text: []
 };

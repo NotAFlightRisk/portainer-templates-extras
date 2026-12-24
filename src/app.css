@@ -16,7 +16,6 @@
   --canvas: #0b1118;
   --surface: #0f1820;
   --surface-raised: #142029;
-  --surface-hover: #182733;
   --line: #22374a;
   --line-soft: rgb(34 55 74 / 0.6);
   --text: #fff;
@@ -25,9 +24,7 @@
   --accent: #2ec1fa;
   --accent-hover: #74d7fd;
   --accent-ink: #031119;
-  --accent-soft: rgb(46 193 250 / 0.12);
-  --stack: #e879f9;
-  --stack-soft: rgb(232 121 249 / 0.12);
+  --accent-alt: #e879f9;
   --syntax-flag: #34d399;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -223,22 +220,6 @@ main {
   & svg {
     width: 1rem;
     height: 1rem;
-  }
-}
-
-.badge {
-  display: inline-flex;
-  padding: 0.15rem 0.6rem;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font: 600 var(--text-xs) / 1.5 var(--font-sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-
-  &.stack {
-    background: var(--stack-soft);
-    color: var(--stack);
   }
 }
 

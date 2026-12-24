@@ -6,7 +6,7 @@
   import Seo from '#lib/components/Seo.svelte';
   import { portainerTab } from '#lib/install.js';
   import { moreApps, site, templateUrls } from '#lib/site.js';
-  import type { Card, Kind } from '#lib/types.js';
+  import type { Card } from '#lib/types.js';
   import type { Snapshot } from './$types';
 
   let { data } = $props();
@@ -40,19 +40,13 @@
   });
 
   let query = $state('');
-  let kind: Kind | 'all' = $state('all');
   let category = $state('');
 
-  export const snapshot: Snapshot<{ query: string; kind: Kind | 'all'; category: string }> = {
-    capture: () => ({ query, kind, category }),
-    restore: (saved) => ({ query, kind, category } = saved)
+  export const snapshot: Snapshot<{ query: string; category: string }> = {
+    capture: () => ({ query, category }),
+    restore: (saved) => ({ query, category } = saved)
   };
 
-  const kinds = [
-    { value: 'all', label: 'All' },
-    { value: 'container', label: 'Containers' },
-    { value: 'stack', label: 'Stacks' }
-  ];
   const categories = $derived([...new Set(data.apps.flatMap((app) => app.categories))].sort());
   const words = $derived(query.toLowerCase().split(/\s+/).filter(Boolean));
   const matches = (app: Card) => {
@@ -60,12 +54,7 @@
     return words.every((word) => text.includes(word));
   };
   const shown = $derived(
-    data.apps.filter(
-      (app) =>
-        (kind === 'all' || app.kind === kind) &&
-        (!category || app.categories.includes(category)) &&
-        matches(app)
-    )
+    data.apps.filter((app) => (!category || app.categories.includes(category)) && matches(app))
   );
 
   const strip = 14;
@@ -80,7 +69,7 @@
     },
     {
       title: 'Deploy it',
-      text: "Most work with the form as it comes. Stacks with a database want a password first, and each app's page here says what to fill in and where its data lives."
+      text: "Most work with the form as it comes. Some want a password first, and each app's page here says what to fill in and where its data lives."
     }
   ];
 
@@ -107,7 +96,7 @@
 
 <Seo
   title="{site.name} - one-click self-hosted apps"
-  description="Tested Portainer templates for {total} self-hosted apps, each with a Docker Compose file and a docker run command. Add one URL to Portainer and deploy with a click."
+  description="Tested Portainer templates for {total} self-hosted apps, each with a Docker Compose file. Add one URL to Portainer and deploy with a click."
   {graph}
 />
 
@@ -165,15 +154,6 @@
         <span class="visually-hidden">Search apps</span>
         <input type="search" bind:value={query} placeholder="Search by name or what it does" />
       </label>
-      <fieldset class="kinds">
-        <legend class="visually-hidden">Type</legend>
-        {#each kinds as option (option.value)}
-          <label>
-            <input type="radio" name="kind" value={option.value} bind:group={kind} />
-            {option.label}
-          </label>
-        {/each}
-      </fieldset>
       <label class="category">
         <span class="visually-hidden">Category</span>
         <select bind:value={category}>
@@ -208,7 +188,10 @@
   <div class="frame section">
     <div class="section-head">
       <h2>From URL to running app</h2>
-      <p>No Portainer? Every app's page has a compose file and a docker run command as well.</p>
+      <p>
+        No Portainer? Every app's page has its compose file as well, and a docker run command if
+        it's a single container.
+      </p>
     </div>
     <ol class="steps">
       {#each steps as step, i (step.title)}
@@ -232,11 +215,11 @@
       </p>
       <a class="arrow-link" href={site.mainList}>See the main list <Icon name="arrow" /></a>
     </article>
-    <article class="path stack">
+    <article class="path alt">
       <h2>Missing an app?</h2>
       <p>
-        Ask for it, or add it yourself. Each app is one JSON file, and CI checks it starts before it
-        goes in.
+        Ask for it, or add it yourself. Each app is a compose file and a bit of JSON, and CI checks
+        it starts before it goes in.
       </p>
       <div class="links">
         <a class="arrow-link" href={site.requestApp}>Request an app <Icon name="arrow" /></a>
@@ -422,43 +405,14 @@
     }
   }
 
-  .kinds {
-    display: flex;
-    margin: 0;
-    padding: var(--space-2xs);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-
-    & label {
-      padding: var(--space-xs) var(--space-m);
-      border-radius: var(--radius-pill);
-      color: var(--text-muted);
-      font-size: var(--text-s);
-      font-weight: 600;
-      cursor: pointer;
-      transition:
-        background-color 0.2s var(--ease-out),
-        color 0.2s var(--ease-out);
-
-      &:has(:checked) {
-        background: var(--surface-hover);
-        color: var(--text);
-      }
-
-      &:has(:focus-visible) {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-    }
-
-    & input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
+  .category {
+    @media (max-width: 40rem) {
+      flex: 1;
     }
   }
 
   .category select {
+    width: 100%;
     height: 100%;
     padding: var(--space-s) var(--space-xl) var(--space-s) var(--space-m);
     border: 1px solid var(--line);
@@ -551,11 +505,11 @@
     border-radius: var(--radius-l);
     background: var(--surface);
 
-    &.stack {
-      border-color: var(--stack);
+    &.alt {
+      border-color: var(--accent-alt);
 
       & .arrow-link {
-        color: var(--stack);
+        color: var(--accent-alt);
       }
     }
 

@@ -211,7 +211,7 @@
     }
 
     & :global(.var) {
-      color: var(--stack);
+      color: var(--accent-alt);
     }
 
     & :global(.flag) {
