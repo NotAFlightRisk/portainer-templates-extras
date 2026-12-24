@@ -5,20 +5,19 @@
   "categories": ["Finance"],
   "platform": "linux",
   "logo": "https://raw.githubusercontent.com/ellite/wallos/main/images/icon/android-chrome-512x512.png",
-  "image": "bellamy/wallos:latest",
   "restart_policy": "unless-stopped",
-  "ports": ["8282:80/tcp"],
-  "volumes": [
-    { "container": "/var/www/html/db" },
-    { "container": "/var/www/html/images/uploads/logos" }
-  ],
   "env": [
     {
-      "name": "TZ",
+      "name": "WALLOS_PORT",
+      "label": "Host port for the web UI",
+      "default": "8282"
+    },
+    {
+      "name": "WALLOS_TZ",
       "label": "Timezone",
       "description": "Like Europe/London. Used for renewal dates and reminders.",
       "default": "UTC"
     }
   ],
-  "note": "Open <code>http://&lt;your-host&gt;:8282</code> and register. The first account becomes the admin, and sign-ups are closed after that. The database and any logos you upload live in the two volumes. Docs: <a href=\"https://github.com/ellite/wallos#readme\" target=\"_blank\">github.com/ellite/wallos</a>"
+  "note": "Open <code>http://&lt;your-host&gt;:8282</code> (or whichever port you picked) and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the <code>wallos-db</code> volume, and any logos you upload in <code>wallos-logos</code>. Docs: <a href=\"https://github.com/ellite/wallos#readme\" target=\"_blank\">github.com/ellite/wallos</a>"
 }

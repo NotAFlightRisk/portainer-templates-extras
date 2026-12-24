@@ -1,0 +1,11 @@
+services:
+  spoolman:
+    image: ghcr.io/donkie/spoolman:latest
+    restart: unless-stopped
+    ports:
+      - "${SPOOLMAN_PORT:-7912}:8000"
+    volumes:
+      - spoolman-spoolman:/home/app/.local/share/spoolman
+
+volumes:
+  spoolman-spoolman:

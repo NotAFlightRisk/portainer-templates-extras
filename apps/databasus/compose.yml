@@ -1,0 +1,13 @@
+services:
+  databasus:
+    image: databasus/databasus:latest
+    restart: unless-stopped
+    ports:
+      - "${DATABASUS_PORT:-4005}:4005"
+    environment:
+      IS_DISABLE_ANONYMOUS_TELEMETRY: ${DATABASUS_TELEMETRY_OFF:-false}
+    volumes:
+      - databasus-databasus-data:/databasus-data
+
+volumes:
+  databasus-databasus-data:

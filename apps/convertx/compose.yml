@@ -1,0 +1,16 @@
+services:
+  convertx:
+    image: ghcr.io/c4illin/convertx:latest
+    restart: unless-stopped
+    ports:
+      - "${CONVERTX_PORT:-3000}:3000"
+    environment:
+      HTTP_ALLOWED: ${CONVERTX_HTTP_ALLOWED:-true}
+      AUTO_DELETE_EVERY_N_HOURS: ${CONVERTX_AUTO_DELETE_HOURS:-24}
+      JWT_SECRET:
+      TZ: ${CONVERTX_TZ:-UTC}
+    volumes:
+      - convertx-data:/app/data
+
+volumes:
+  convertx-data:

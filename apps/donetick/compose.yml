@@ -1,0 +1,17 @@
+services:
+  donetick:
+    image: donetick/donetick:latest
+    restart: unless-stopped
+    ports:
+      - "${DONETICK_PORT:-2021}:2021"
+    environment:
+      DT_SQLITE_PATH: /donetick-data/donetick.db
+      DT_SERVER_PUBLIC_HOST: ${DONETICK_URL:-http://localhost:2021}
+      DONETICK_DISABLE_SIGNUP: ${DONETICK_DISABLE_SIGNUP:-false}
+    volumes:
+      - donetick-donetick-data:/donetick-data
+      - donetick-config:/config
+
+volumes:
+  donetick-donetick-data:
+  donetick-config:

@@ -1,0 +1,13 @@
+services:
+  apache-answer:
+    image: apache/answer:latest
+    restart: unless-stopped
+    ports:
+      - "${ANSWER_PORT:-9080}:80"
+    environment:
+      TZ: ${ANSWER_TZ:-UTC}
+    volumes:
+      - apache-answer-data:/data
+
+volumes:
+  apache-answer-data:

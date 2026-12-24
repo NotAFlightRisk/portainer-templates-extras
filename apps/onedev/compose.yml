@@ -1,0 +1,14 @@
+services:
+  onedev:
+    image: 1dev/server:17
+    restart: unless-stopped
+    ports:
+      - "${ONEDEV_PORT:-6610}:6610"
+      - "${ONEDEV_SSH_PORT:-6611}:6611"
+    environment:
+      max_memory_percent: ${ONEDEV_MAX_MEMORY_PERCENT:-50}
+    volumes:
+      - onedev-onedev:/opt/onedev
+
+volumes:
+  onedev-onedev:

@@ -5,9 +5,13 @@
   "categories": ["Development", "Tools"],
   "platform": "linux",
   "logo": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/ui-components/style/icons/jupyter/jupyter.svg",
-  "image": "quay.io/jupyter/scipy-notebook:latest",
   "restart_policy": "unless-stopped",
-  "ports": ["8888:8888/tcp"],
-  "volumes": [{ "container": "/home/jovyan" }],
-  "note": "Open <code>http://&lt;your-host&gt;:8888</code>. It asks for a token, which is in the container's logs (the link ending <code>/lab?token=...</code>). Put that token and a new password into Setup a Password underneath, and you'll log in with the password from then on - otherwise the token changes on every restart. Whoever logs in gets a terminal inside the container, so keep it off the open internet unless it's behind HTTPS. Your notebooks, settings, password and anything you <code>pip install --user</code> live in the home folder volume. A plain <code>pip install</code> goes into the image and is gone after an update. Docs: <a href=\"https://jupyter-docker-stacks.readthedocs.io\" target=\"_blank\">jupyter-docker-stacks.readthedocs.io</a>"
+  "env": [
+    {
+      "name": "JUPYTERLAB_PORT",
+      "label": "Host port for the web UI",
+      "default": "8888"
+    }
+  ],
+  "note": "Open <code>http://&lt;your-host&gt;:8888</code> (or whichever port you picked). It asks for a token, which is in the container's logs (the link ending <code>/lab?token=...</code>). Put that token and a new password into Setup a Password underneath, and you'll log in with the password from then on - otherwise the token changes on every restart. Whoever logs in gets a terminal inside the container, so keep it off the open internet unless it's behind HTTPS. Your notebooks, settings, password and anything you <code>pip install --user</code> live in the home folder, which is the <code>jupyterlab-jovyan</code> volume. A plain <code>pip install</code> goes into the image and is gone after an update. Docs: <a href=\"https://jupyter-docker-stacks.readthedocs.io\" target=\"_blank\">jupyter-docker-stacks.readthedocs.io</a>"
 }

@@ -1,0 +1,8 @@
+services:
+  plantuml-server:
+    image: plantuml/plantuml-server:jetty
+    restart: unless-stopped
+    ports:
+      - "${PLANTUML_PORT:-8380}:8080"
+    environment:
+      PLANTUML_LIMIT_SIZE: ${PLANTUML_LIMIT_SIZE:-4096}

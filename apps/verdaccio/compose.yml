@@ -1,0 +1,11 @@
+services:
+  verdaccio:
+    image: verdaccio/verdaccio:7
+    restart: unless-stopped
+    ports:
+      - "${VERDACCIO_PORT:-4873}:4873"
+    volumes:
+      - verdaccio-storage:/verdaccio/storage
+
+volumes:
+  verdaccio-storage:

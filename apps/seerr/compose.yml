@@ -1,0 +1,13 @@
+services:
+  seerr:
+    image: ghcr.io/seerr-team/seerr:v3
+    restart: unless-stopped
+    ports:
+      - "${SEERR_PORT:-5055}:5055"
+    environment:
+      TZ: ${SEERR_TZ:-UTC}
+    volumes:
+      - seerr-config:/app/config
+
+volumes:
+  seerr-config:

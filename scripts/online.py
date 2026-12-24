@@ -150,8 +150,7 @@ def main():
             found.append(
                 f"{template['title']} is already in the main list, so ours would be dropped"
             )
-        images = stack_images(slug) if template["type"] == 3 else [template["image"]]
-        for image in images:
+        for image in stack_images(slug):
             image_errors, image_warnings = image_problems(image)
             found += image_errors
             noted += image_warnings

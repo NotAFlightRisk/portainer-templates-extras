@@ -1,0 +1,11 @@
+services:
+  paperless-ai:
+    image: clusterzx/paperless-ai:latest
+    restart: unless-stopped
+    ports:
+      - "${PAPERLESS_AI_PORT:-3900}:3000"
+    volumes:
+      - paperless-ai-data:/app/data
+
+volumes:
+  paperless-ai-data:

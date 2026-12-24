@@ -1,0 +1,13 @@
+services:
+  maintainerr:
+    image: ghcr.io/maintainerr/maintainerr:3
+    restart: unless-stopped
+    ports:
+      - "${MAINTAINERR_PORT:-6246}:6246"
+    environment:
+      TZ: ${MAINTAINERR_TZ:-UTC}
+    volumes:
+      - maintainerr-data:/opt/data
+
+volumes:
+  maintainerr-data:

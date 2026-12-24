@@ -48,12 +48,7 @@ jobs:
       - run: ${{ matrix.run }}
       - name: List what's in the build
         if: matrix.label == 'templates'
-        run: |
-          {
-            echo "| Template | Type |"
-            echo "| --- | --- |"
-            jq -r '.templates[] | "| \(.title) | \(if .type == 3 then "stack" else "container" end) |"' templates.json
-          } >> "$GITHUB_STEP_SUMMARY"
+        run: jq -r '.templates[] | "- \(.title)"' templates.json >> "$GITHUB_STEP_SUMMARY"
 
   smoke:
     name: 🚀 smoke

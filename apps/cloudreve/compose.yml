@@ -1,0 +1,11 @@
+services:
+  cloudreve:
+    image: cloudreve/cloudreve:v4
+    restart: unless-stopped
+    ports:
+      - "${CLOUDREVE_PORT:-5212}:5212"
+    volumes:
+      - cloudreve-data:/cloudreve/data
+
+volumes:
+  cloudreve-data:
