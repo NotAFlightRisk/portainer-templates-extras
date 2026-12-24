@@ -19,7 +19,7 @@ Only `main` gets fixed, so check the latest `templates.json` before reporting an
 
 Acceptable channels:
 
-1. **GitHub** (preferred) - open an [advisory](https://github.com/NotAFlightRisk/portainer-templates-extras/security/advisories/new) from the Security tab
+1. **GitHub** (preferred) - open an [advisory](https://github.com/NotAFlightRisk/selfhosted-templates/security/advisories/new) from the Security tab
 2. **Email** - [security@peng.ly](mailto:security@peng.ly) (PGP: [`A8431F9F332FB0CD`](https://github.com/NotAFlightRisk.gpg))
 
 Include the type of issue, the affected version and file paths, steps to reproduce, a PoC if you've got one, and what an attacker could actually achieve with it.

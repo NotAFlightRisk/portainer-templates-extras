@@ -8,8 +8,8 @@ New apps, fixes to existing templates and tweaks to the scripts are all welcome.
 ## Ways to contribute
 
 - 📦 **Add an app** - see below, it's two small files
-- 🙋 **Request an app** - open a [request](https://github.com/NotAFlightRisk/portainer-templates-extras/issues/new?template=request_app.yml) and someone else can write it
-- 🐛 **Report a broken template** - open a [bug report](https://github.com/NotAFlightRisk/portainer-templates-extras/issues/new?template=broken_template.yml)
+- 🙋 **Request an app** - open a [request](https://github.com/NotAFlightRisk/selfhosted-templates/issues/new?template=request_app.yml) and someone else can write it
+- 🐛 **Report a broken template** - open a [bug report](https://github.com/NotAFlightRisk/selfhosted-templates/issues/new?template=broken_template.yml)
 - 🔒 **Report a vulnerability** - please *don't* open a public issue, see [SECURITY.md](./SECURITY.md)
 
 ---

@@ -1,8 +1,8 @@
-<h1 align="center">Portainer Templates Extras</h1>
+<h1 align="center">Selfhosted Templates</h1>
 <p align="center">
 <i>One-click Portainer templates for self-hosted apps that aren't in the usual lists (yet)</i>
 <br />
-<b>📋 <a href="https://raw.githubusercontent.com/NotAFlightRisk/portainer-templates-extras/main/templates.json">templates.json</a></b><br />
+<b>📋 <a href="https://raw.githubusercontent.com/NotAFlightRisk/selfhosted-templates/main/templates.json">templates.json</a></b><br />
 </p>
 
 
@@ -128,16 +128,16 @@ The main [Portainer Templates](https://portainer-templates.as93.net) list pulls 
 Ours is for when you only want these, or want the newest ones before the main list picks them up. In Portainer, head to Settings --> App Templates, paste this in as the URL, and save:
 
 ```
-https://raw.githubusercontent.com/NotAFlightRisk/portainer-templates-extras/main/templates.json
+https://raw.githubusercontent.com/NotAFlightRisk/selfhosted-templates/main/templates.json
 ```
 
-Or browse them on the [website](https://portainer-templates-extras.peng.ly), which has install steps for each app.
+Or browse them on the [website](https://selfhosted-templates.peng.ly), which has install steps for each app.
 
 ---
 
 ## Adding an app
 
-Each app is two files in `apps/<name>`: a `compose.yml` that runs it, and a `template.json` with its details, deploy form and note. The build does the rest. The [contributing guide](CONTRIBUTING.md) has the details, or just [request an app](https://github.com/NotAFlightRisk/portainer-templates-extras/issues/new?template=request_app.yml) if you'd rather someone else wrote it.
+Each app is two files in `apps/<name>`: a `compose.yml` that runs it, and a `template.json` with its details, deploy form and note. The build does the rest. The [contributing guide](CONTRIBUTING.md) has the details, or just [request an app](https://github.com/NotAFlightRisk/selfhosted-templates/issues/new?template=request_app.yml) if you'd rather someone else wrote it.
 
 ---
 
@@ -146,8 +146,8 @@ Each app is two files in `apps/<name>`: a `compose.yml` that runs it, and a `tem
 You'll need [Python](https://www.python.org/) 3.10 or newer, and [Docker](https://docs.docker.com/get-docker/) for the smoke test.
 
 ```bash
-git clone git@github.com:NotAFlightRisk/portainer-templates-extras.git
-cd portainer-templates-extras
+git clone git@github.com:NotAFlightRisk/selfhosted-templates.git
+cd selfhosted-templates
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r scripts/requirements.txt
 ```
@@ -170,7 +170,7 @@ CI runs the build check, the tests, the online checks and `ruff`, and smoke test
 
 ##### Contributors
 
-[![contributors badge](https://readme-contribs.as93.net/contributors/NotAFlightRisk/portainer-templates-extras?shape=squircle)](https://github.com/NotAFlightRisk/portainer-templates-extras/graphs/contributors)
+[![contributors badge](https://readme-contribs.as93.net/contributors/NotAFlightRisk/selfhosted-templates?shape=squircle)](https://github.com/NotAFlightRisk/selfhosted-templates/graphs/contributors)
 
 The apps themselves belong to their authors, and each template links back to its source
 

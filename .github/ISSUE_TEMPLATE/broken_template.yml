@@ -56,5 +56,5 @@ body:
       options:
         - label: I've searched existing issues for duplicates
           required: true
-        - label: I agree to follow this project's [Code of Conduct](https://github.com/NotAFlightRisk/portainer-templates-extras/blob/main/.github/CODE_OF_CONDUCT.md)
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/NotAFlightRisk/selfhosted-templates/blob/main/.github/CODE_OF_CONDUCT.md)
           required: true
