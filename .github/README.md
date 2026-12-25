@@ -12,13 +12,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 125 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 125 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 125 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 125 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 126 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 126 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 126 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 126 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
 | [CapRover](https://selfhosted-templates.peng.ly/caprover) | 120 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 124 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 124 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 125 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 125 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 54 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 54 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -176,6 +176,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/umami-software/umami/master/public/apple-touch-icon.png" width="16" alt="" /> [Umami](https://github.com/umami-software/umami) | Privacy-friendly website stats, without the cookies | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/louislam/uptime-kuma/master/public/icon.svg" width="16" alt="" /> [Uptime Kuma](https://github.com/louislam/uptime-kuma) | Get told when a website or server goes down |  |
 | <img src="https://raw.githubusercontent.com/verdaccio/verdaccio/master/packages/ui-components/src/components/Logo/img/logo.svg" width="16" alt="" /> [Verdaccio](https://github.com/verdaccio/verdaccio) | Private npm registry and cache |  |
+| <img src="https://raw.githubusercontent.com/go-vikunja/vikunja/main/frontend/public/images/icons/android-chrome-512x512.png" width="16" alt="" /> [Vikunja](https://github.com/go-vikunja/vikunja) | To-do lists and projects, on your own or with other people | CapRover, ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/muety/wakapi/master/static/assets/images/icon-192x192.png" width="16" alt="" /> [Wakapi](https://github.com/muety/wakapi) | See how long you spend coding, and on what | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/ellite/wallos/main/images/icon/android-chrome-512x512.png" width="16" alt="" /> [Wallos](https://github.com/ellite/wallos) | Keep an eye on your subscriptions |  |
 | <img src="https://raw.githubusercontent.com/sassanix/Warracker/main/frontend/img/favicon-512x512.png" width="16" alt="" /> [Warracker](https://github.com/sassanix/Warracker) | Never lose a receipt or miss a warranty | ZimaOS, CasaOS |

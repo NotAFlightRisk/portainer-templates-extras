@@ -4087,6 +4087,42 @@
     {
       "id": 118,
       "type": 3,
+      "title": "Vikunja",
+      "name": "vikunja",
+      "description": "Task manager with lists, kanban boards, Gantt charts and tables. Has due dates, reminders, repeating tasks, labels, attachments and teams, works with CalDAV apps, and can import from TickTick, WeKan and Planka. Source: https://github.com/go-vikunja/vikunja",
+      "categories": [
+        "Productivity",
+        "Project Management"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/go-vikunja/vikunja/main/frontend/public/images/icons/android-chrome-512x512.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "VIKUNJA_SECRET",
+          "label": "Secret (required)",
+          "description": "Signs the logins. Changing it logs everyone out. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "VIKUNJA_ADDRESS",
+          "label": "Address you'll open it on",
+          "description": "Like https://tasks.example.com. Share links and emails need it, but Vikunja then only works on that address, so leave it blank if you're not sure yet."
+        },
+        {
+          "name": "VIKUNJA_PORT",
+          "label": "Host port for the web UI",
+          "default": "3456"
+        }
+      ],
+      "note": "Fill in the <b>secret</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:3456</code> (or whichever port you picked) and create an account. There's no admin, so everyone who signs up gets the same kind of account, and only sees what's theirs or shared with them. Sign-ups stay open, so once you've all got one, add <code>VIKUNJA_SIGNUPS</code> to the stack's environment variables, set to <code>false</code>.<br><br>Links for sharing a project with someone who hasn't got an account only work once you've filled in the address. The desktop app needs that too, along with <code>VIKUNJA_CORS_ENABLE</code> set to <code>true</code>.<br><br>Reminders show up under the bell at the top. To get them by email too, set <code>VIKUNJA_MAILER_ENABLED</code> to <code>true</code>, and add <code>VIKUNJA_MAILER_HOST</code>, <code>VIKUNJA_MAILER_USERNAME</code>, <code>VIKUNJA_MAILER_PASSWORD</code> and <code>VIKUNJA_MAILER_FROMEMAIL</code>. It uses port 587, unless you set <code>VIKUNJA_MAILER_PORT</code>. New accounts then have to confirm their email address before they can log in.<br><br>Everything's in the <code>vikunja-data</code> volume, attachments included. It works fine over plain http. Docs: <a href=\"https://vikunja.io/docs\" target=\"_blank\">vikunja.io/docs</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/vikunja/compose.yml"
+      }
+    },
+    {
+      "id": 119,
+      "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
       "description": "Coding time tracker that works with the WakaTime editor plugins. Point them at your own server and get stats per project, language, editor and machine, plus badges you can put in a README. Source: https://github.com/muety/wakapi",
@@ -4121,7 +4157,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -4152,7 +4188,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -4182,7 +4218,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -4208,7 +4244,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -4234,7 +4270,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -4271,7 +4307,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -4322,7 +4358,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
