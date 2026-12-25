@@ -1,0 +1,87 @@
+name: 🧩 Platforms
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/platforms.yml
+      - scripts/browser.py
+      - scripts/keepsakes.py
+      - scripts/platforms/**
+      - scripts/rewrite.py
+      - scripts/stores/**
+      - scripts/try_on.py
+  schedule:
+    - cron: '47 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Use what's on the site, not what's in this branch
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platforms-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pick:
+    name: 🧮 which platforms
+    runs-on: ubuntu-latest
+    outputs:
+      platforms: ${{ steps.changed.outputs.platforms }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pick the ones this changes, or all of them if it's something they share
+        id: changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed() { [ -z "$BASE" ] || ! git diff --quiet "$BASE" HEAD -- "$@"; }
+          shared=(.github/workflows/platforms.yml
+            scripts/{browser,keepsakes,platforms/__init__,rewrite,stores/compose,try_on}.py)
+          platforms=$(for file in scripts/platforms/[a-z]*.py; do
+            name=$(basename "$file" .py)
+            if changed "${shared[@]}" "$file" "scripts/stores/$name.py"; then echo "$name"; fi
+          done | jq -Rnc '[inputs]')
+          echo "platforms=$platforms" | tee -a "$GITHUB_OUTPUT"
+
+  install:
+    name: 🧩 ${{ matrix.platform }}
+    needs: pick
+    if: needs.pick.outputs.platforms != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJson(needs.pick.outputs.platforms) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt
+      - name: Install some apps on it, update them and look for their data
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          LIVE: ${{ (github.event_name == 'schedule' || inputs.live) && '--live' || '' }}
+        run: python scripts/try_on.py "$PLATFORM" ${LIVE:+"$LIVE"}
+      - name: Show what everything was up to
+        if: failure()
+        run: |
+          sudo ss -tulnp
+          docker ps -a
+          for name in $(docker ps -a --format '{{.Names}}'); do
+            echo "::group::$name"
+            docker logs --tail 60 "$name" 2>&1
+            echo "::endgroup::"
+          done
