@@ -1,0 +1,13 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-certimate_certimate_1
+      APP_PORT: 8090
+  certimate:
+    image: certimate/certimate:v0.4@sha256:1d3c1acf5d34378328add7c1061d452972dd9cbd5cbd7376018f19f5fd90db03
+    restart: unless-stopped
+    environment:
+      CERTIMATE_ADMIN_USERNAME: admin@certimate.fun
+      CERTIMATE_ADMIN_PASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/certimate-data:/app/pb_data

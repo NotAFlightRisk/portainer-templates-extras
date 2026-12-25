@@ -1,0 +1,37 @@
+manifestVersion: 1.1
+id: selfhosted-sure
+name: Sure
+tagline: Your whole net worth in one place
+icon: https://raw.githubusercontent.com/we-promise/sure/main/public/android-chrome-512x512.png
+category: finance
+version: stable-06d4297
+port: 23400
+path: ''
+description: |-
+  Personal finance app for keeping your whole net worth in one place, with accounts, investments, budgets, transaction rules, CSV imports and reports, plus an optional AI assistant. A community fork of Maybe Finance.
+
+  Give it a minute on first start while it sets up the database, then open `http://umbrel.local:23400` and pick "create your account". The first account becomes the super admin. Sign-ups stay open after that, and everyone else gets their own separate household, so close them under Settings --> Self-Hosting --> Onboarding, or add `ONBOARDING_STATE` = `closed` (or `invite_only`) to its environment variables and redeploy. Exchange rates and share prices come from Twelve Data with a free key, or switch both to Yahoo Finance (no key) on the same page, and the AI assistant wants an OpenAI-compatible key there too. Bank syncing is optional. A worker container runs imports, syncs and the scheduled jobs. Your data lives in Postgres, in the `postgres-data` volume, and uploads in `sure-storage`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/we-promise/sure/blob/main/docs/hosting/docker.md
+developer: we-promise
+website: https://selfhosted-templates.peng.ly/sure
+repo: https://github.com/we-promise/sure
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: ONBOARDING_STATE
+    services:
+      - sure
+      - worker
+    default: open
+    note: Who can sign up.
+    options:
+      - open
+      - invite_only
+      - closed

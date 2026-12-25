@@ -1,0 +1,24 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-marimo_marimo_1
+      APP_PORT: 8080
+  marimo:
+    image: ghcr.io/marimo-team/marimo:latest-data@sha256:6c0aed2ec6a6bcfa7c93a49ed0994f690a23bd15ece585df1aa433b4fdc570b8
+    restart: unless-stopped
+    command:
+      - marimo
+      - -q
+      - edit
+      - --token-password
+      - ${APP_PASSWORD}
+      - --port
+      - '8080'
+      - --host
+      - 0.0.0.0
+      - --headless
+    environment:
+      MARIMO_SESSION_SECRET: ${MARIMO_SESSION_SECRET}
+    volumes:
+      - ${APP_DATA_DIR}/data/marimo-notebooks:/app
+      - ${APP_DATA_DIR}/data/marimo-home:/home/appuser

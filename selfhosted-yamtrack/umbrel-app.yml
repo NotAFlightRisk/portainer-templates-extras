@@ -1,0 +1,37 @@
+manifestVersion: 1.1
+id: selfhosted-yamtrack
+name: Yamtrack
+tagline: Track films, shows, games, books and anime
+icon: https://raw.githubusercontent.com/FuzzyGrim/Yamtrack/dev/src/static/favicon/android-chrome-512x512.png
+category: media
+version: latest-7d6e195
+port: 28700
+path: ''
+description: |-
+  Media tracker for films, TV, anime, manga, games, books, comics and board games, with ratings, progress, a calendar of upcoming releases and imports from Trakt, Simkl, AniList, IMDb and more.
+
+  Open `http://umbrel.local:28700` and sign up - there's no admin, every account is its own tracker, and sign-ups stay open to anyone who can reach it. To close them, add `REGISTRATION` = `false` to its environment variables and redeploy. Search works straight away using Yamtrack's own shared API keys, but the games, books and comics ones are rate limited, so add your own if you use those a lot (see the docs). Posters load from TMDB and the other sources in your browser. Settings --> Import takes your history from Trakt, Simkl, AniList, IMDb, Goodreads, Steam and more, and Settings --> Integrations hooks it up to Jellyfin, Plex or Emby. Everything you track lives in the `yamtrack-db` volume (SQLite).
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://fuzzygrim.github.io/Yamtrack/
+developer: FuzzyGrim
+website: https://selfhosted-templates.peng.ly/yamtrack
+repo: https://github.com/FuzzyGrim/Yamtrack
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - yamtrack
+    default: UTC
+    note: Timezone. For the release calendar and when things count as watched, like Europe/London.
+  - name: REGISTRATION
+    services:
+      - yamtrack
+    default: 'true'
+    note: Let people sign up.

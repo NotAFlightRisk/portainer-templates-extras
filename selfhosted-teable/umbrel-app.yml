@@ -1,0 +1,39 @@
+manifestVersion: 1.1
+id: selfhosted-teable
+name: Teable
+tagline: Spreadsheet-style database, like Airtable
+icon: https://raw.githubusercontent.com/teableio/teable/develop/apps/nextjs-app/public/images/favicon/favicon.svg
+category: developer
+version: latest-e32d794
+port: 23500
+path: ''
+description: |-
+  Spreadsheet-style database in the vein of Airtable, built on Postgres: grid, kanban, calendar, gallery and form views, file attachments, formulas, real-time collaboration and an API.
+
+  The first start sets up the database and takes a couple of minutes, then open `http://umbrel.local:23500`. The first account you sign up becomes the admin. Anyone who can reach it can sign up after that, so once you're in, switch off Allow creating new accounts under System Admin --> Instance settings. Set the address field to wherever you'll open it, or invite links will point at localhost. Teable's image sends a small daily usage report to Teable (your instance ID, how many people are active, and a rough count of spaces and bases). To stop it, add `TELEMETRY_REPORT_DISABLED` set to `true` to its environment variables and redeploy. AI features and enterprise extras need a paid licence, everything else is free. Attachments live in the `teable-data` volume, logins in `teable-cache`, and your tables in `postgres-data`.
+
+  `PUBLIC_ORIGIN` starts out as `http://umbrel.local:23500`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://help.teable.ai/en/deploy/docker
+developer: teableio
+website: https://selfhosted-templates.peng.ly/teable
+repo: https://github.com/teableio/teable
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: PUBLIC_ORIGIN
+    services:
+      - teable
+    default: http://umbrel.local:23500
+    note: Address you'll open it on. Like http://192.168.1.10:3500. Invite links and profile pictures point here, so they break on any other address.
+  - name: TELEMETRY_REPORT_DISABLED
+    services:
+      - teable
+    default: 'false'
+    note: Turn off telemetry.

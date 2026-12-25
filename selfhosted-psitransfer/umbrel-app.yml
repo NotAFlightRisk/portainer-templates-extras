@@ -1,0 +1,40 @@
+manifestVersion: 1.1
+id: selfhosted-psitransfer
+name: PsiTransfer
+tagline: Send big files with a link that expires
+icon: https://avatars.githubusercontent.com/u/1191572?s=256
+category: files
+version: v2-b0ace95
+port: 23030
+path: ''
+description: |-
+  File sharing in the WeTransfer mould: drop in files, pick how long they last, and send the link. Big uploads resume after a dropped connection, downloads come as single files, zip or tar.gz, and links can be one-time or password protected.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:23030`, enter the upload password, drop in some files, pick a retention and hit Upload. The download link works for anyone who has it, no password needed unless you set one on that upload under Settings. Uploads last a week by default, and anything still there after 75 days is deleted whatever was picked. If you set an admin password, `/admin` lists every upload with its size and downloads. Files live as plain files in the `psitransfer-data` volume, so they survive updates. To change either password, edit it in its environment variables and redeploy.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/psi-4ward/psitransfer/blob/master/docs/configuration.md
+developer: psi-4ward
+website: https://selfhosted-templates.peng.ly/psitransfer
+repo: https://github.com/psi-4ward/psitransfer
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: PSITRANSFER_UPLOAD_PASS
+    services:
+      - psitransfer
+    default: made by Umbrel
+    note: Upload password. Anyone uploading needs this, so strangers can't fill your disk. Downloads don't.
+  - name: PSITRANSFER_ADMIN_PASS
+    services:
+      - psitransfer
+    default: ''
+    note: Admin password (optional). Turns on the /admin page, which lists every upload. Leave blank to keep it off.

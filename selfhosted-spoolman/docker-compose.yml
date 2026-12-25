@@ -1,0 +1,10 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-spoolman_spoolman_1
+      APP_PORT: 8000
+  spoolman:
+    image: ghcr.io/donkie/spoolman:latest@sha256:1ebb4f6a62c2e72a07f18b07ebfdbd96322f5bc2eb72570af3088f68d7c393b1
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/spoolman-spoolman:/home/app/.local/share/spoolman

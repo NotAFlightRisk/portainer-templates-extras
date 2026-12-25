@@ -1,0 +1,15 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-donetick_donetick_1
+      APP_PORT: 2021
+  donetick:
+    image: donetick/donetick:latest@sha256:2a9bc9ef5e874d74351b8711d2950bb4cd7df83ab24cf6cbab5f97b1450a5673
+    restart: unless-stopped
+    environment:
+      DT_SQLITE_PATH: /donetick-data/donetick.db
+      DT_SERVER_PUBLIC_HOST: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      DONETICK_DISABLE_SIGNUP: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/donetick-donetick-data:/donetick-data
+      - ${APP_DATA_DIR}/data/donetick-config:/config

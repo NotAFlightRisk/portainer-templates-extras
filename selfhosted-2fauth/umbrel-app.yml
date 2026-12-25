@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-2fauth
+name: 2FAuth
+tagline: Keep your two-factor codes in one place
+icon: https://raw.githubusercontent.com/Bubka/2FAuth/master/public/favicon_lg.png
+category: files
+version: 10-20f6320
+port: 28200
+path: ''
+description: |-
+  Web app for your two-factor authentication codes, a self-hosted stand-in for Google Authenticator: add accounts by scanning or uploading their QR codes, then copy codes from any browser.
+
+  Keep the app key the same from then on, as it signs logins and encrypts your codes if you turn on encryption. Then open `http://umbrel.local:28200` and register: the first account becomes the admin. Anyone who can reach it can register after that, so once you're in, tick Disable registration under Admin panel --> Authentication (the menu under your email). Scanning a QR code with the camera and passkeys both need HTTPS, so behind plain http you'll be uploading QR screenshots and signing in with a password. For passkeys, also add `APP_URL` to its environment variables, set to the HTTPS address you open it on, like `https://2fa.example.com` (no slash at the end), or it refuses to register them. Everything lives in the `2fauth-data` volume, and since that's every 2FA secret you've got, back it up.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.2fauth.app
+developer: Bubka
+website: https://selfhosted-templates.peng.ly/2fauth
+repo: https://github.com/Bubka/2FAuth
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: APP_URL
+    services:
+      - 2fauth
+    default: ''
+    note: HTTPS address, for passkeys. Like https://2fa.example.com, with no slash at the end.

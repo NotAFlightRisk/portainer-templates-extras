@@ -1,0 +1,42 @@
+manifestVersion: 1.1
+id: selfhosted-nogon
+name: Nogon
+tagline: Search everything you've read on the web
+icon: https://raw.githubusercontent.com/asciimoo/nogon/master/webui/app/static/logo.png
+category: files
+version: latest-5ec69e0
+port: 24433
+path: ''
+description: |-
+  Search engine for your own browsing history, formerly Hister. A browser extension sends every page you visit to it, and you search the full text of everything you've read, with previews, rules for what gets kept and an MCP server for AI tools.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The address has to be exactly what you type in the browser, like `http://192.168.1.20:4433`, with the same port as the host port field. Get it wrong and the page still loads, but search just says "Cannot connect to Nogon", so fix the address and update the stack. Then open it and sign in with the token as the password. To fill it, install the Nogon extension for [Firefox](https://addons.mozilla.org/en-US/firefox/addon/nogon/) or [Chrome](https://chromewebstore.google.com/detail/nogon/cciilamhchpmbdnniabclekddabkifhb) and give it the same address and token. Pages are only indexed from then on, and importing your old history is done with the `nogon import browser` command. Everything, the index and settings included, lives in the `nogon-data` volume.
+
+  `NOGON__SERVER__BASE_URL` starts out as `http://umbrel.local:24433`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://nogon.eu/docs
+developer: asciimoo
+website: https://selfhosted-templates.peng.ly/nogon
+repo: https://github.com/asciimoo/nogon
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: NOGON__APP__ACCESS_TOKEN
+    services:
+      - nogon
+    default: made by Umbrel
+    note: Access token. What you'll log in with, and what the browser extension sends.
+  - name: NOGON__SERVER__BASE_URL
+    services:
+      - nogon
+    default: http://umbrel.local:24433
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:4433

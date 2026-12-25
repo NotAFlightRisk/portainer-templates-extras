@@ -1,0 +1,12 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-maintainerr_maintainerr_1
+      APP_PORT: 6246
+  maintainerr:
+    image: ghcr.io/maintainerr/maintainerr:3@sha256:89dc965ed21a531b30580219ba3b9903bcc201427f8abf2efc5ff2b2ffec4e2f
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+    volumes:
+      - ${APP_DATA_DIR}/data/maintainerr-data:/opt/data

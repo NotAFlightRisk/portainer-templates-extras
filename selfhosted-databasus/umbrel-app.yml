@@ -1,0 +1,35 @@
+manifestVersion: 1.1
+id: selfhosted-databasus
+name: Databasus
+tagline: Scheduled database backups, with one-click restores
+icon: https://raw.githubusercontent.com/databasus/databasus/main/assets/logo-square.svg
+category: developer
+version: latest-e92a760
+port: 24005
+path: ''
+description: |-
+  Scheduled backups for PostgreSQL, MySQL, MariaDB, MongoDB and SQLite, encrypted and kept on local disk, S3, SFTP, a NAS and more, with one-click restores and alerts by email, Telegram, Slack or Discord.
+
+  Open `http://umbrel.local:24005` and sign up straight away, since the first account runs the whole thing and sign-ups close after that. It then has you save a master key, so put that somewhere other than this server, because without it nobody can read your backups, you included. To back up a database in another container, use your server's IP and the port it publishes. If it doesn't publish one, join the Databasus container to that container's network and use the container's name as the host (you'll need to join it again whenever you update the stack). Local storage keeps the backups in the same volume as Databasus (`databasus-databasus-data`), so add S3, SFTP or a NAS under Storages if you want them to outlive the server. Your settings, the key and Databasus' own database are in that volume as well. It runs fine over plain http, and the page checks GitHub for new releases. To reset a password, run `./main --new-password="NewPassword" --email="you@example.com"` in the container's console.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://databasus.com/installation
+developer: databasus
+website: https://selfhosted-templates.peng.ly/databasus
+repo: https://github.com/databasus/databasus
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: IS_DISABLE_ANONYMOUS_TELEMETRY
+    services:
+      - databasus
+    default: 'false'
+    note: Anonymous usage stats. Sends the Databasus developers which database, storage and alert types you use, your backup sizes and how many users you have.
+    options:
+      - 'false'
+      - 'true'

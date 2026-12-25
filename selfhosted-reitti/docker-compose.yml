@@ -1,0 +1,84 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-reitti_reitti_1
+      APP_PORT: 8080
+  reitti:
+    image: dedicatedcode/reitti:5@sha256:bd2b768ea1401f7bab755fd254144efc77bddb0c80163fe8f1aab13bf9a16939
+    restart: unless-stopped
+    environment:
+      POSTGIS_HOST: selfhosted-reitti-postgis
+      POSTGIS_PASSWORD: ${REITTI_DB_PASSWORD}
+      REDIS_HOST: selfhosted-reitti-redis
+      TILES_CACHE: http://selfhosted-reitti-tile-cache
+    volumes:
+      - ${APP_DATA_DIR}/data/reitti-data:/data
+    depends_on:
+      postgis:
+        condition: service_healthy
+        restart: true
+      redis:
+        condition: service_healthy
+      tile-cache:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-reitti-reitti
+  postgis:
+    image: postgis/postgis:17-3.5-alpine@sha256:894f570c0cf0664ed5576a8fd5d5bfb8fb1b19d592885b686c3a88c8bd90c41f
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: reitti
+      POSTGRES_PASSWORD: ${REITTI_DB_PASSWORD}
+      POSTGRES_DB: reittidb
+    volumes:
+      - ${APP_DATA_DIR}/data/postgis-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U reitti -d reittidb
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-reitti-postgis
+  redis:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/redis-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-reitti-redis
+  tile-cache:
+    image: dedicatedcode/reitti-tile-cache:5@sha256:e132c113b2a623e908a2e95f9e3d4d464a8366d75bedf3c17597800f20b38634
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/tile-cache-data:/var/cache/nginx
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fs
+        - -o
+        - /dev/null
+        - http://localhost/health
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-reitti-tile-cache

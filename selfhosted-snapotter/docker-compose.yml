@@ -1,0 +1,68 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-snapotter_snapotter_1
+      APP_PORT: 1349
+  snapotter:
+    image: snapotter/snapotter:2@sha256:98d34cf54e4063a475cd24f8b45d9948ea35e3cd96760124f698e3bd04f21819
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://snapotter_app:${SNAPOTTER_DB_PASSWORD}@selfhosted-snapotter-postgres:5432/snapotter
+      DATABASE_MIGRATION_URL: postgres://snapotter:${SNAPOTTER_DB_PASSWORD}@selfhosted-snapotter-postgres:5432/snapotter
+      REDIS_URL: redis://selfhosted-snapotter-redis:6379
+    volumes:
+      - ${APP_DATA_DIR}/data/snapotter-data:/data
+      - ${APP_DATA_DIR}/data/snapotter-workspace:/tmp/workspace
+    shm_size: 2gb
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-snapotter-snapotter
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: snapotter
+      POSTGRES_USER: snapotter
+      POSTGRES_PASSWORD: ${SNAPOTTER_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U snapotter -d snapotter
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-snapotter-postgres
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --maxmemory-policy
+      - noeviction
+      - --appendonly
+      - 'yes'
+    volumes:
+      - ${APP_DATA_DIR}/data/redis-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-snapotter-redis

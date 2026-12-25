@@ -1,0 +1,35 @@
+manifestVersion: 1.1
+id: selfhosted-dossier
+name: Dossier
+tagline: Track job applications, with a CV and letter for each
+icon: https://raw.githubusercontent.com/AienTech/dossier/main/src/app/icon.svg
+category: ai
+version: latest-2c34962
+port: 23750
+path: ''
+description: |-
+  Job application tracker that writes a resume and cover letter to match each posting, with a local AI model or your own API key. It also searches job boards, scores how well you fit, and shows where each application is up to.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:23750` and sign in with the password, there's no username as it's made for one person. A setup guide walks you through picking an AI, importing your resume and choosing where to look for jobs, and you can skip any of it: tracking applications works without an AI. For Ollama on the same machine, use `http://host.docker.internal:11434` as the server address, and have Ollama listen on more than localhost. With a hosted AI, your profile and the postings go to that provider. Connecting Gmail or Google Calendar needs Dossier to be on a domain with HTTPS, as Google won't accept a plain IP address. To change the password later, edit it in its environment variables and redeploy. Keep the secret the same, or you'll have to enter your API keys again. Everything lives in the `dossier-data` volume, including a backup made each night. It asks before sending any usage stats, but it does check GitHub for new versions and the project's own server for notices.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/AienTech/dossier/wiki
+developer: AienTech
+website: https://selfhosted-templates.peng.ly/dossier
+repo: https://github.com/AienTech/dossier
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: DOSSIER_PASSWORD
+    services:
+      - dossier
+    default: made by Umbrel
+    note: Password. What you sign in with. Make it a long one, and leave out $ signs and quotes.

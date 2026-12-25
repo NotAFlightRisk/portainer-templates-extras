@@ -1,0 +1,43 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-halo_halo_1
+      APP_PORT: 8090
+  halo:
+    image: halohub/halo:2@sha256:394132be9231b0a12c44c91a3394b97016e8a449a50cb8af810f18ec1f0a7f36
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      SPRING_R2DBC_URL: r2dbc:pool:postgresql://selfhosted-halo-postgres/halo
+      SPRING_R2DBC_USERNAME: halo
+      SPRING_R2DBC_PASSWORD: ${HALO_DB_PASSWORD}
+      SPRING_SQL_INIT_PLATFORM: postgresql
+    volumes:
+      - ${APP_DATA_DIR}/data/halo-data:/root/.halo2
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-halo-halo
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: halo
+      POSTGRES_USER: halo
+      POSTGRES_PASSWORD: ${HALO_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U halo -d halo
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-halo-postgres

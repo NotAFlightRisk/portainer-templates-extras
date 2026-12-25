@@ -1,0 +1,13 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-wallos_wallos_1
+      APP_PORT: 80
+  wallos:
+    image: bellamy/wallos:latest@sha256:2bafb54e0068af7a7841a4d88769c485ae6d155c4b7fcfcf3f1086dfb6621842
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+    volumes:
+      - ${APP_DATA_DIR}/data/wallos-db:/var/www/html/db
+      - ${APP_DATA_DIR}/data/wallos-logos:/var/www/html/images/uploads/logos

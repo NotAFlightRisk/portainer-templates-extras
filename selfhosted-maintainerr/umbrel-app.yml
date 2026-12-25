@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-maintainerr
+name: Maintainerr
+tagline: Clear out films and shows nobody watches
+icon: https://raw.githubusercontent.com/Maintainerr/Maintainerr/development/apps/ui/public/logo.png
+category: media
+version: 3-a91fe7d
+port: 26246
+path: ''
+description: |-
+  Library tidier for Plex, Jellyfin and Emby. You write rules like "nobody's watched it in six months", it gathers what matches into a leaving-soon collection, then has Sonarr and Radarr delete it once the grace period's up.
+
+  Open `http://umbrel.local:26246` and pick your media server, then add Sonarr, Radarr and Seerr under Services if you use them. There's no login at all, so anyone who can reach it can change your rules and delete your media - keep it on your own network, or behind a proxy that asks for a password. Each rule's collection waits out a grace period (30 days unless you change it) before anything's deleted, so you can check what it caught first. The database and logs live in the `maintainerr-data` volume. It sends an anonymous usage report once a week, on until you switch it off under Settings --> About --> Telemetry.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.maintainerr.info
+developer: Maintainerr
+website: https://selfhosted-templates.peng.ly/maintainerr
+repo: https://github.com/Maintainerr/Maintainerr
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - maintainerr
+    default: UTC
+    note: Timezone. Like Europe/London, for when the rules run

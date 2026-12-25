@@ -1,0 +1,39 @@
+manifestVersion: 1.1
+id: selfhosted-kaneo
+name: Kaneo
+tagline: Project boards for small teams, with a backlog and Gantt charts
+icon: https://raw.githubusercontent.com/usekaneo/kaneo/main/apps/web/public/favicon.svg
+category: files
+version: 2-60b5150
+port: 25173
+path: ''
+description: |-
+  Project management for small teams: kanban boards, a backlog, Gantt charts, labels, time tracking and GitHub, GitLab or Gitea issue sync, in workspaces you invite people into.
+
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:5173`: the port you're using, and no slash at the end. Your browser reaches Kaneo through that address, so if it's wrong every page just says _Something went wrong!_. To fix it, change the address in its environment variables and redeploy. Then open it straight away, as the first account made becomes the instance admin. After that anyone who can reach it can sign up, or carry on as a guest, and get a workspace of their own (they can't see yours), so once your people are in, add `DISABLE_REGISTRATION` set to `true` to its environment variables and redeploy. Invite people from the sidebar: with no email set up you get a link to send them, and it still works with sign-ups closed. Personal ntfy, Gotify and webhook notifications need a `NOTIFICATION_SECRET_ENCRYPTION_KEY` in its environment variables, so add one if it isn't there yet (`openssl rand -hex 32`). File uploads in tasks and comments need S3-compatible storage, which this stack doesn't include. Everything else lives in Postgres, in the `postgres-data` volume.
+
+  `KANEO_CLIENT_URL` starts out as `http://umbrel.local:25173`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://kaneo.app/docs
+developer: usekaneo
+website: https://selfhosted-templates.peng.ly/kaneo
+repo: https://github.com/usekaneo/kaneo
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: KANEO_CLIENT_URL
+    services:
+      - kaneo
+    default: http://umbrel.local:25173
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:5173.
+  - name: DISABLE_REGISTRATION
+    services:
+      - kaneo
+    default: 'false'
+    note: Turn off sign-ups.

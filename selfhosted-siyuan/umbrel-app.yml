@@ -1,0 +1,40 @@
+manifestVersion: 1.1
+id: selfhosted-siyuan
+name: SiYuan
+tagline: Notes made of blocks you can link anywhere
+icon: https://raw.githubusercontent.com/siyuan-note/siyuan/master/app/src/assets/icon-mac.png
+category: files
+version: latest-9214159
+port: 26806
+path: ''
+description: |-
+  Note-taking app built from blocks, so any paragraph can be linked, embedded or queried from anywhere else. Markdown, backlinks, a graph view and daily notes.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:26806` and enter the access code. It takes half a minute or so to start. Every note, asset and setting lives in the `siyuan-workspace` volume. To change the code later, just change it here and redeploy.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/siyuan-note/siyuan#docker-hosting
+developer: siyuan-note
+website: https://selfhosted-templates.peng.ly/siyuan
+repo: https://github.com/siyuan-note/siyuan
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: SIYUAN_ACCESS_AUTH_CODE
+    services:
+      - siyuan
+    default: made by Umbrel
+    note: Access code. What you type in to open your notes, and the only thing between them and anyone who can reach the port.
+  - name: TZ
+    services:
+      - siyuan
+    default: UTC
+    note: Timezone. Like Europe/London. Daily notes and timestamps use it.

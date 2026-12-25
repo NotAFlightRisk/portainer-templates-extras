@@ -1,0 +1,48 @@
+manifestVersion: 1.1
+id: selfhosted-yourls
+name: YOURLS
+tagline: Make your own short links, with click stats
+icon: https://raw.githubusercontent.com/YOURLS/YOURLS/master/images/favicon.svg
+category: files
+version: 1-14621a6
+port: 28400
+path: /admin
+description: |-
+  URL shortener you run yourself: short links on your own address with custom keywords, click stats with referrers and countries, bookmarklets and an API for making links from scripts.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:8400`: the port you're using, all lowercase, and no slash at the end. YOURLS builds every short link, page and button from it, so if it's wrong `/admin` sends you off to that address to install, any page you do reach has no styling and won't shorten anything, and short links point at the wrong place. To fix it, change the address in its environment variables and redeploy. Then open `/admin` on that address (the bare address just says Forbidden, that's normal), click _Install YOURLS_ once to set up the database, and log in with the admin username and password you set. The login lives in its environment variables, so that's where you change the password. The install adds three sample links to yourls.org, delete them if you like. Short links are public, and so are their stats pages (add a `+` to any short link), which load their charts and site icons from Google. For scripts, use the signature token under Tools rather than your password, and set a cookie key so the token survives updates. Links and stats live in the `db-data` volume.
+
+  `YOURLS_SITE` starts out as `http://umbrel.local:28400`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://yourls.org/docs
+developer: YOURLS
+website: https://selfhosted-templates.peng.ly/yourls
+repo: https://github.com/YOURLS/YOURLS
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: YOURLS_SITE
+    services:
+      - yourls
+    default: http://umbrel.local:28400
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included, all lowercase and no slash at the end, like http://192.168.1.20:8400. Every short link and admin page is built from it.
+  - name: YOURLS_USER
+    services:
+      - yourls
+    default: admin
+    note: Admin username.
+  - name: YOURLS_PASS
+    services:
+      - yourls
+    default: made by Umbrel
+    note: Admin password. What you'll log in to the admin area with.

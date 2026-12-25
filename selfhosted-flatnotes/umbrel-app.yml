@@ -1,0 +1,41 @@
+manifestVersion: 1.1
+id: selfhosted-flatnotes
+name: flatnotes
+tagline: Notes app that's just a folder of Markdown files
+icon: https://raw.githubusercontent.com/dullage/flatnotes/develop/client/assets/apple-touch-icon.png
+category: files
+version: v5-1c7e0c0
+port: 28780
+path: ''
+description: |-
+  Distraction-free notes app with no folders or database, just a folder of markdown files behind full-text search, tags, wikilinks and a raw or WYSIWYG editor.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28780` and log in with the username and password. It's one account, read fresh on every start. To change the password, edit it in its environment variables and redeploy. A new secret key just logs you out. Notes are plain `.md` files in the `flatnotes-data` volume, with uploads in its `attachments` folder and the search index in `.flatnotes`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/dullage/flatnotes/wiki
+developer: dullage
+website: https://selfhosted-templates.peng.ly/flatnotes
+repo: https://github.com/dullage/flatnotes
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: FLATNOTES_USERNAME
+    services:
+      - flatnotes
+    default: admin
+    note: Username.
+  - name: FLATNOTES_PASSWORD
+    services:
+      - flatnotes
+    default: made by Umbrel
+    note: Password. What you'll log in with.

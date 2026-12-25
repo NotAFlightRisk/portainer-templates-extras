@@ -1,0 +1,10 @@
+#!/bin/sh
+# Umbrel owns every folder, and these need to be somebody else's
+set -eu
+give() {
+  folder="${APP_DATA_ROOT:-$APP_DATA_DIR/data}/$1"
+  mkdir -p "$folder"
+  [ "$(stat -c %u:%g "$folder")" = "$2" ] || chown -R "$2" "$folder"
+}
+give etherpad-var 5001:0
+give etherpad-plugins 5001:0

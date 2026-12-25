@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-jupyterlab
+name: JupyterLab
+tagline: Python notebooks for poking at data
+icon: https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/ui-components/style/icons/jupyter/jupyter.svg
+category: developer
+version: latest-dd7d45f
+port: 28888
+path: ''
+description: |-
+  Python notebooks in the browser for poking at data and plotting it, with a terminal alongside. It's Jupyter's scipy-notebook image, so pandas, NumPy, matplotlib and scikit-learn come installed.
+
+  Open `http://umbrel.local:28888`. It asks for a token, which is in the container's logs (the link ending `/lab?token=...`). Put that token and a new password into Setup a Password underneath, and you'll log in with the password from then on - otherwise the token changes on every restart. Whoever logs in gets a terminal inside the container, so keep it off the open internet unless it's behind HTTPS. Your notebooks, settings, password and anything you `pip install --user` live in the home folder, which is the `jupyterlab-jovyan` volume. A plain `pip install` goes into the image and is gone after an update.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://jupyter-docker-stacks.readthedocs.io
+developer: jupyter
+website: https://selfhosted-templates.peng.ly/jupyterlab
+repo: https://github.com/jupyter/docker-stacks
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

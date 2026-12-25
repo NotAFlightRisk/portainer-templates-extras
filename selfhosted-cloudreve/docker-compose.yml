@@ -1,0 +1,10 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-cloudreve_cloudreve_1
+      APP_PORT: 5212
+  cloudreve:
+    image: cloudreve/cloudreve:v4@sha256:a71c51548f8c6795cd4d9a7a069768a3ffccf7494003bd05594f683a25232deb
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/cloudreve-data:/cloudreve/data

@@ -1,0 +1,38 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-spliit_spliit_1
+      APP_PORT: 3000
+  spliit:
+    image: ghcr.io/spliit-app/spliit:latest@sha256:cfaf0f84ef4f11cd3e4c46329039a0f1f51a7d7bf8cc218bf7c1b366e58a99f1
+    restart: unless-stopped
+    environment:
+      POSTGRES_PRISMA_URL: postgresql://spliit:${SPLIIT_DB_PASSWORD}@selfhosted-spliit-postgres:5432/spliit
+      POSTGRES_URL_NON_POOLING: postgresql://spliit:${SPLIIT_DB_PASSWORD}@selfhosted-spliit-postgres:5432/spliit
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-spliit-spliit
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: spliit
+      POSTGRES_USER: spliit
+      POSTGRES_PASSWORD: ${SPLIIT_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U spliit -d spliit
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-spliit-postgres

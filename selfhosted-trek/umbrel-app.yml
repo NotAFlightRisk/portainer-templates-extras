@@ -1,0 +1,51 @@
+manifestVersion: 1.1
+id: selfhosted-trek
+name: TREK
+tagline: Plan trips together on a map
+icon: https://raw.githubusercontent.com/liketrek/TREK/main/client/public/icons/icon.svg
+category: files
+version: 5-102b987
+port: 28099
+path: ''
+description: |-
+  Trip planner for working out each day of a holiday on a map, with bookings, budgets, packing lists and live editing with whoever's coming along.
+
+  Open `http://umbrel.local:28099` and sign in as `admin@trek.local`. The password's printed in the container's logs on first start, over a thousand lines up, so have it show the last 5000 and search for `Password:`. TREK makes you pick a new one straight away. Anyone who can reach it can register their own account, so switch off Password Registration under Admin --> Security if that's not what you want. Place search, address search and routing go through TREK's own servers at liketrek.com, under a key the install fetches for itself. To send nothing there, add `TREK_SERVICES` = `off` and `TREK_PLACES_ENABLED` = `false` to its environment variables and update the stack. The database and its encryption key live in the `trek-data` volume, and every upload in `trek-uploads`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/liketrek/TREK/wiki
+developer: liketrek
+website: https://selfhosted-templates.peng.ly/trek
+repo: https://github.com/liketrek/TREK
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin@trek.local
+storage:
+  dataRoot: data
+environment:
+  - name: COOKIE_SECURE
+    services:
+      - trek
+    default: 'false'
+    note: Opening it over plain http? TREK only sends its login cookie over HTTPS unless this is on. Switch it off once it's behind a reverse proxy with HTTPS.
+    options:
+      - 'false'
+      - 'true'
+  - name: TZ
+    services:
+      - trek
+    default: UTC
+    note: Timezone. Like Europe/London. Reminders and scheduled jobs run on it.
+  - name: TREK_SERVICES
+    services:
+      - trek
+    default: auto
+    note: TREK's own servers. Used for address search and routing. off stops that.
+  - name: TREK_PLACES_ENABLED
+    services:
+      - trek
+    default: 'true'
+    note: Place search.

@@ -1,0 +1,36 @@
+manifestVersion: 1.1
+id: selfhosted-dbgate
+name: DbGate
+tagline: Browse and edit all your databases in one place
+icon: https://raw.githubusercontent.com/dbgate/dbgate/master/app/icons/128x128.png
+category: developer
+version: latest-924f512
+port: 23600
+path: ''
+description: |-
+  Database manager in the browser for PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, MongoDB, Redis and more: browse and edit tables, write queries, compare schemas, draw diagrams and import or export data.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:23600` and log in as `admin`. Each browser gets asked once about anonymous usage analytics, which stay off unless you say yes. Add your databases with New Connection, and use `dockerhost` as the server for one published on the Docker host itself. A restart logs you out, nothing else is lost. Saved connections, queries and uploads live in the `dbgate-data` volume. Whenever someone opens it, DbGate's server also asks dbgate.cloud for new shared scripts and a premium advert, mentioning which kinds of database you use.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.dbgate.io/env-variables/
+developer: dbgate
+website: https://selfhosted-templates.peng.ly/dbgate
+repo: https://github.com/dbgate/dbgate
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: PASSWORD
+    services:
+      - dbgate
+    default: made by Umbrel
+    note: Password. For logging in as admin. DbGate has no login at all without one, hence required.

@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-wallos
+name: Wallos
+tagline: Keep an eye on your subscriptions
+icon: https://raw.githubusercontent.com/ellite/wallos/main/images/icon/android-chrome-512x512.png
+category: finance
+version: latest-a0ee197
+port: 28282
+path: ''
+description: |-
+  Subscription tracker for keeping an eye on recurring bills, with stats, multiple currencies and reminders before things renew.
+
+  Open `http://umbrel.local:28282` and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the `wallos-db` volume, and any logos you upload in `wallos-logos`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/ellite/wallos#readme
+developer: ellite
+website: https://selfhosted-templates.peng.ly/wallos
+repo: https://github.com/ellite/wallos
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - wallos
+    default: UTC
+    note: Timezone. Like Europe/London. Used for renewal dates and reminders.

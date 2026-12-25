@@ -1,0 +1,48 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-tududi_tududi_1
+      APP_PORT: 3002
+  tududi:
+    image: chrisvel/tududi:latest@sha256:d165e61db5b5cc6abf0e04954b8b71396fe2b49fd34caf03b9e0482dd3e17b57
+    restart: unless-stopped
+    environment:
+      TUDUDI_USER_EMAIL: admin@example.com
+      TUDUDI_USER_PASSWORD: ${APP_PASSWORD}
+      TUDUDI_SESSION_SECRET: ${TUDUDI_SESSION_SECRET}
+      DB_HOST: selfhosted-tududi-postgres
+      DB_NAME: tududi
+      DB_USER: tududi
+      DB_PASSWORD: ${TUDUDI_DB_PASSWORD}
+      TUDUDI_ALLOW_DIALECT_SWITCH: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/tududi-db:/app/db
+      - ${APP_DATA_DIR}/data/tududi-uploads:/app/uploads
+      - ${APP_DATA_DIR}/data/tududi-backups:/app/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-tududi-tududi
+  postgres:
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tududi
+      POSTGRES_USER: tududi
+      POSTGRES_PASSWORD: ${TUDUDI_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U tududi -d tududi
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-tududi-postgres

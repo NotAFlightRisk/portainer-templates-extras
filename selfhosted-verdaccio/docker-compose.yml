@@ -1,0 +1,10 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-verdaccio_verdaccio_1
+      APP_PORT: 4873
+  verdaccio:
+    image: verdaccio/verdaccio:7@sha256:246ec50392b5c89f78fd1b8670d047d264ee1ea392963b1b970309e57ece8b5a
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/verdaccio-storage:/verdaccio/storage

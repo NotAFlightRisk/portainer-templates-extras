@@ -1,0 +1,8 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-omnitools_omnitools_1
+      APP_PORT: 80
+  omnitools:
+    image: iib0011/omni-tools:latest@sha256:1163e7de66830e3de6a1ec6ae89b7eba1d5a4e1bcbaf36d44752086b8aa930b1
+    restart: unless-stopped

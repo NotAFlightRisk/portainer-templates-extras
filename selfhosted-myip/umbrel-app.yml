@@ -1,0 +1,34 @@
+manifestVersion: 1.1
+id: selfhosted-myip
+name: MyIP
+tagline: Check your IP, DNS leaks and connection speed
+icon: https://raw.githubusercontent.com/jason5ng32/MyIP/main/public/logos/ios-logo-512.png
+category: networking
+version: latest-d983d4e
+port: 18966
+path: ''
+description: |-
+  IP toolbox for checking your own connection: your IPv4 and IPv6 addresses and where they look like they are, which sites you can reach, WebRTC and DNS leak tests, a speed test, and lookups for MTR, DNS records and whois.
+
+  The host is just that part of the address, like `192.168.1.20` or `myip.example.com`, with no `http://` and no port. MyIP's server only answers lookups for pages opened on a host it knows (plus localhost), so if it's missing or wrong the page loads but your IP cards sit there loading forever. To fix it, change it in its environment variables and redeploy. More than one host goes in as a list with commas and no spaces, like `192.168.1.20,myip.example.com`, since a space quietly breaks the host after it. Then open `http://umbrel.local:18966`. There's no login and nothing stored. Checking your connection is the whole point, so the page talks to lots of outside services: its makers' ipcheck.ing probes, IP lookup services (through the server), leak-test servers and the sites in the connectivity test.
+
+  `ALLOWED_DOMAINS` starts out as `umbrel.local`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/jason5ng32/MyIP#readme
+developer: jason5ng32
+website: https://selfhosted-templates.peng.ly/myip
+repo: https://github.com/jason5ng32/MyIP
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: ALLOWED_DOMAINS
+    services:
+      - myip
+    default: umbrel.local
+    note: Host name or IP you'll open it on. Just the host, no http:// and no port, like 192.168.1.20 or myip.example.com. For several, use commas and no spaces.

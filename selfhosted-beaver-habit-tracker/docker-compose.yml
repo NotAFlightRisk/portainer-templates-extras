@@ -1,0 +1,15 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-beaver-habit-tracker_beaver-habit-tracker_1
+      APP_PORT: 8080
+  beaver-habit-tracker:
+    image: daya0576/beaverhabits:latest@sha256:64d1a5e59d80c1715e2e6c1613c3b423705025ef64503de6ccb3a5fb9700ecac
+    restart: unless-stopped
+    user: root
+    environment:
+      JWT_SECRET: ${BEAVER_SECRET}
+      NICEGUI_STORAGE_SECRET: ${BEAVER_SECRET}
+      MAX_USER_COUNT: '-1'
+    volumes:
+      - ${APP_DATA_DIR}/data/beaver-habit-tracker-data:/app/.user

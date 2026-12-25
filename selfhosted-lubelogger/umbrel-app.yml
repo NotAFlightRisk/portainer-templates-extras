@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-lubelogger
+name: LubeLogger
+tagline: Log your car's fuel, services and repairs
+icon: https://raw.githubusercontent.com/hargata/lubelog/main/wwwroot/defaults/lubelogger_icon_192.png
+category: finance
+version: latest-3ebfbd5
+port: 28180
+path: ''
+description: |-
+  Vehicle maintenance and fuel tracker: log services, repairs, fuel-ups, taxes and odometer readings for each car, attach receipts, and get reminders when something's due.
+
+  Open `http://umbrel.local:28180`. There's no login out of the box, so anyone who can reach it can see and change everything until you turn one on under Settings --> Admin --> Enable Authentication, which sets up the root account. Vehicles, records, uploaded receipts and settings live in the `lubelogger-data` volume, and `lubelogger-DataProtection-Keys` keeps everyone logged in across updates. The server checks GitHub for new versions and its sponsor list.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.lubelogger.com
+developer: hargata
+website: https://selfhosted-templates.peng.ly/lubelogger
+repo: https://github.com/hargata/lubelog
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: LUBELOGGER_LOCALE_OVERRIDE
+    services:
+      - lubelogger
+    default: en-US
+    note: Locale. Sets the currency, number and date format, like en-GB or de-DE.

@@ -1,0 +1,48 @@
+manifestVersion: 1.1
+id: selfhosted-tududi
+name: tududi
+tagline: Organise life into areas, projects and tasks
+icon: https://raw.githubusercontent.com/chrisvel/tududi/main/public/apple-touch-icon.png
+category: files
+version: latest-c87018f
+port: 23002
+path: ''
+description: |-
+  Task manager for organising your life into areas, projects and tasks, with notes, tags, recurring tasks, Today and Upcoming views, and CalDAV sync with your other apps.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:23002` and log in with the admin email and password. The welcome page you land on first plays an intro video from YouTube. Sign-ups are off, so add other people from Access in the sidebar. The account is only made on the first start: changing the password here later does nothing (change it in your profile instead), and changing the email makes a second admin. Tasks, notes and settings live in PostgreSQL in `postgres-data`, attachments in `tududi-uploads` and backups in `tududi-backups`. Coming from an older version of this template? tududi 2 dropped SQLite, so it won't start while your old data's still in `tududi-db`, and nothing in there gets touched. To move it across, add `TUDUDI_VERSION` = `1.15.1` to its environment variables and redeploy, then on Backup & Restore make a backup and download it. Next swap `TUDUDI_VERSION` for `TUDUDI_ALLOW_DIALECT_SWITCH` = `true`, redeploy, and import that file on the same page. Keep the same admin email and session secret throughout. Their [moving guide](https://github.com/chrisvel/tududi/blob/main/docs/30-moving-to-postgres.md) has the details.
+
+  `TUDUDI_VERSION` can't be changed on Umbrel, so skip that bit.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.tududi.com
+developer: chrisvel
+website: https://selfhosted-templates.peng.ly/tududi
+repo: https://github.com/chrisvel/tududi
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin@example.com
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: TUDUDI_USER_EMAIL
+    services:
+      - tududi
+    default: admin@example.com
+    note: Admin email. What you'll log in with. Doesn't need to be a real address.
+  - name: TUDUDI_USER_PASSWORD
+    services:
+      - tududi
+    default: made by Umbrel
+    note: Admin password.
+  - name: TUDUDI_ALLOW_DIALECT_SWITCH
+    services:
+      - tududi
+    default: 'false'
+    note: Old SQLite data has been moved. Set it to true once you've downloaded a backup of it.

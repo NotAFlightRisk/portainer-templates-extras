@@ -1,0 +1,50 @@
+manifestVersion: 1.1
+id: selfhosted-convertx
+name: ConvertX
+tagline: Convert files between over a thousand formats
+icon: https://raw.githubusercontent.com/C4illin/ConvertX/main/public/apple-touch-icon.png
+category: files
+version: latest-aaf84ec
+port: 23000
+path: ''
+description: |-
+  File converter for over a thousand formats, covering images, documents, audio, video and ebooks.
+
+  Open `http://umbrel.local:23000` and create your account straight away, since the first visitor gets it and sign-ups close after that. Uploads and the database live in the `convertx-data` volume. It's a big image (LibreOffice, TeX and Calibre are all in there), so the first pull takes a while. If there's no `JWT_SECRET` in its environment variables, you'll be logged out whenever it restarts, so add one if you need to (`openssl rand -hex 32`).
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/C4illin/ConvertX#readme
+developer: C4illin
+website: https://selfhosted-templates.peng.ly/convertx
+repo: https://github.com/C4illin/ConvertX
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: HTTP_ALLOWED
+    services:
+      - convertx
+    default: 'true'
+    note: Opening it over plain http? ConvertX only sends its login cookie over HTTPS unless this is on. Switch it off once it's behind a reverse proxy with HTTPS.
+    options:
+      - 'true'
+      - 'false'
+  - name: AUTO_DELETE_EVERY_N_HOURS
+    services:
+      - convertx
+    default: '24'
+    note: Delete converted files after (hours).
+  - name: TZ
+    services:
+      - convertx
+    default: UTC
+    note: Timezone. Like Europe/London
+  - name: JWT_SECRET
+    services:
+      - convertx
+    default: ''
+    note: Login signing key. Keeps people logged in when it restarts.

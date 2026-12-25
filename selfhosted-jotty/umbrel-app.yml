@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-jotty
+name: jotty·page
+tagline: Checklists and notes, saved as Markdown files
+icon: https://raw.githubusercontent.com/fccview/jotty/main/public/app-icons/android-chrome-512x512.png
+category: files
+version: latest-6d5d490
+port: 21122
+path: ''
+description: |-
+  Checklists and notes app that keeps everything as plain Markdown files, with kanban boards, sharing between users, optional note encryption and a mobile-friendly PWA.
+
+  Open `http://umbrel.local:21122` and you'll land on a setup page, where whoever gets there first creates the admin account. There are no open sign-ups after that, the admin adds everyone else from the user menu under Settings --> Admin Dashboard --> Users. Checklists and notes are plain Markdown files in the `jotty-data` volume, with users and sessions alongside them, and themes and custom CSS are in `jotty-config`, so everything survives updates. It runs fine over plain http. If you put it behind an HTTPS proxy, add `HTTPS` = `true` to its environment variables and update the stack, so the login cookie is marked secure. No analytics, but the server checks GitHub for new releases, which you can switch off with Notify me of new updates under Admin Dashboard --> App preferences.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/fccview/jotty/tree/main/howto
+developer: fccview
+website: https://selfhosted-templates.peng.ly/jotty
+repo: https://github.com/fccview/jotty
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: HTTPS
+    services:
+      - jotty
+    default: 'false'
+    note: Behind an HTTPS proxy. Marks the login cookie as secure.

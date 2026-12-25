@@ -1,0 +1,12 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-evcc_evcc_1
+      APP_PORT: 7070
+  evcc:
+    image: evcc/evcc:latest@sha256:4ab9d053d1628fa7df7f4be1b564554596482e6069b613f9b0205a07b30958f6
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/evcc-.evcc:/root/.evcc
+    ports:
+      - 8887:8887

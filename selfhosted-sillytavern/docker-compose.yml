@@ -1,0 +1,28 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-sillytavern_sillytavern_1
+      APP_PORT: 8000
+  sillytavern:
+    image: ghcr.io/sillytavern/sillytavern:latest@sha256:fc2541b2407b435ba8d6cdb0a547fe99872ccd7a0adb3d66a5f2a6fc75dd6bfb
+    restart: unless-stopped
+    environment:
+      SILLYTAVERN_WHITELISTMODE: 'false'
+      SILLYTAVERN_BASICAUTHMODE: 'true'
+      SILLYTAVERN_BASICAUTHUSER_USERNAME: user
+      SILLYTAVERN_BASICAUTHUSER_PASSWORD: ${APP_PASSWORD}
+      SILLYTAVERN_HEARTBEATINTERVAL: '30'
+    volumes:
+      - ${APP_DATA_DIR}/data/sillytavern-config:/home/node/app/config
+      - ${APP_DATA_DIR}/data/sillytavern-data:/home/node/app/data
+      - ${APP_DATA_DIR}/data/sillytavern-plugins:/home/node/app/plugins
+      - ${APP_DATA_DIR}/data/sillytavern-extensions:/home/node/app/public/scripts/extensions/third-party
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - src/healthcheck.js
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3

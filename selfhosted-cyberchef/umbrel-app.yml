@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-cyberchef
+name: CyberChef
+tagline: Encode, decode and pick apart data in your browser
+icon: https://raw.githubusercontent.com/gchq/CyberChef/master/src/web/static/images/logo/cyberchef_512.png
+category: developer
+version: 11-8dc5249
+port: 28088
+path: ''
+description: |-
+  Web app for encoding, decoding, encrypting, compressing and picking apart data, by chaining hundreds of small operations into a recipe.
+
+  Open `http://umbrel.local:28088`. There's no login and nothing to back up, since every recipe runs in your browser and your data never reaches the server. Recipes live in the URL, so bookmark or share that to keep one.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://github.com/gchq/CyberChef/wiki
+developer: gchq
+website: https://selfhosted-templates.peng.ly/cyberchef
+repo: https://github.com/gchq/CyberChef
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

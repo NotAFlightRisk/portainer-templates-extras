@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-termix
+name: Termix
+tagline: SSH terminal and server manager in the browser
+icon: https://raw.githubusercontent.com/Termix-SSH/Termix/main/public/icon.svg
+category: networking
+version: latest-55b738b
+port: 28080
+path: ''
+description: |-
+  SSH terminal and server manager in the browser, with saved hosts, tunnels and a file editor.
+
+  Open `http://umbrel.local:28080` and create an account, which becomes the admin. Registration stays open after that, so switch it off in the admin settings unless you want other people signing up. Hosts, keys and the database live in the `termix-data` volume, and its secrets are generated there on first start. Behind a reverse proxy it needs websockets. It sends a small anonymous usage report once a day, which you can switch off in Admin Settings > Usage Statistics.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://docs.termix.site
+developer: Termix-SSH
+website: https://selfhosted-templates.peng.ly/termix
+repo: https://github.com/Termix-SSH/Termix
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

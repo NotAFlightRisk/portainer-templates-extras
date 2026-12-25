@@ -1,0 +1,11 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-kanboard_kanboard_1
+      APP_PORT: 80
+  kanboard:
+    image: kanboard/kanboard:latest@sha256:b6f8947d588fdb71e2bd7bca22cd9f07ca8b04366265fa20b81ca41b2cd628ce
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/kanboard-data:/var/www/app/data
+      - ${APP_DATA_DIR}/data/kanboard-plugins:/var/www/app/plugins

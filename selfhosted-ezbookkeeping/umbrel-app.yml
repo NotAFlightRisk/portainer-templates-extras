@@ -1,0 +1,39 @@
+manifestVersion: 1.1
+id: selfhosted-ezbookkeeping
+name: ezBookkeeping
+tagline: Log what you spend and earn, on any device
+icon: https://raw.githubusercontent.com/mayswind/ezbookkeeping/main/public/touchicon.png
+category: finance
+version: latest-59c951b
+port: 28100
+path: ''
+description: |-
+  Personal finance app for logging what you spend and earn across accounts and currencies, with receipt photos, scheduled transactions and charts. Imports bank statement files, GnuCash and Firefly III, and installs on a phone like an app.
+
+  Put the address you'll actually type in the browser in the address field, or receipt photos won't load. Then open `http://umbrel.local:28100` and create an account. Tick Use Preset Transaction Categories on the second step, or you start with none. Every account gets its own separate books, but sign-ups stay open, so once you've made yours add `EBK_USER_ENABLE_REGISTER` = `false` to its environment variables and update the stack. Exchange rates come from the European Central Bank, and maps load from OpenStreetMap. Everything lives in Postgres, in the `postgres-data` volume, with receipt photos and avatars in `ezbookkeeping-storage`.
+
+  `EBK_SERVER_ROOT_URL` starts out as `http://umbrel.local:28100/`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://ezbookkeeping.mayswind.net
+developer: mayswind
+website: https://selfhosted-templates.peng.ly/ezbookkeeping
+repo: https://github.com/mayswind/ezbookkeeping
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: EBK_SERVER_ROOT_URL
+    services:
+      - ezbookkeeping
+    default: http://umbrel.local:28100/
+    note: Address you'll open it on. Like http://192.168.1.10:8100/. Receipt photos, profile pictures and the phone QR code all point here, so they break on any other address.
+  - name: EBK_USER_ENABLE_REGISTER
+    services:
+      - ezbookkeeping
+    default: 'true'
+    note: Let people sign up.

@@ -1,0 +1,14 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-notediscovery_notediscovery_1
+      APP_PORT: 8000
+  notediscovery:
+    image: ghcr.io/gamosoft/notediscovery:latest@sha256:40b9573a4ee08df9c7a251b7b48c2a30a2ddf2cc1d49fa4e1b28d166a199ccfe
+    restart: unless-stopped
+    environment:
+      AUTHENTICATION_ENABLED: 'true'
+      AUTHENTICATION_PASSWORD: ${APP_PASSWORD}
+      AUTHENTICATION_SECRET_KEY: ${NOTEDISCOVERY_SECRET_KEY}
+    volumes:
+      - ${APP_DATA_DIR}/data/notediscovery-data:/app/data

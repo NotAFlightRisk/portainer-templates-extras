@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-seerr
+name: Seerr
+tagline: Let people request films and shows
+icon: https://raw.githubusercontent.com/seerr-team/seerr/develop/public/android-chrome-512x512.png
+category: media
+version: v3-20a3ac2
+port: 25055
+path: ''
+description: |-
+  Request manager for Jellyfin, Plex and Emby, where people ask for films and shows and Sonarr and Radarr fetch them. It's the merged successor to Overseerr and Jellyseerr.
+
+  Open `http://umbrel.local:25055` and the setup wizard walks you through connecting your media server, then Sonarr and Radarr. Settings and the request database live in the `seerr-config` volume. Coming from Overseerr or Jellyseerr? Seerr can take over their config, see the docs for how.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.seerr.dev
+developer: seerr-team
+website: https://selfhosted-templates.peng.ly/seerr
+repo: https://github.com/seerr-team/seerr
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - seerr
+    default: UTC
+    note: Timezone. Like Europe/London

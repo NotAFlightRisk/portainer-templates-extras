@@ -1,0 +1,17 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-livebook_livebook_1
+      APP_PORT: 8080
+  livebook:
+    image: ghcr.io/livebook-dev/livebook:latest@sha256:26386588f9c77a75a5405e4e895ee1bbce95b0f63fc5a09f71426753d5d51cf7
+    restart: unless-stopped
+    environment:
+      LIVEBOOK_PASSWORD: ${APP_PASSWORD}
+      LIVEBOOK_SECRET_KEY_BASE: ${LIVEBOOK_SECRET_KEY_BASE}
+      LIVEBOOK_IFRAME_PORT: '8591'
+    volumes:
+      - ${APP_DATA_DIR}/data/livebook-notebooks:/data
+      - ${APP_DATA_DIR}/data/livebook-config:/home/livebook/.local/share/livebook
+    ports:
+      - 8591:8591

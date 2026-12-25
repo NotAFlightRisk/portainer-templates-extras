@@ -1,0 +1,36 @@
+manifestVersion: 1.1
+id: selfhosted-part-db
+name: Part-DB
+tagline: Know which drawer every electronic part is in
+icon: https://raw.githubusercontent.com/Part-DB/Part-DB-server/master/public/icon/android-chrome-384x384.png
+category: files
+version: latest-cfd026c
+port: 28280
+path: ''
+description: |-
+  Inventory for electronic parts, where you keep track of what's in which drawer, with datasheets, footprints, suppliers and prices for each part, projects and their bills of materials, and labels with QR codes for your boxes.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The first start sets up the database, which takes a minute. Then open `http://umbrel.local:28280` and log in as `admin` with the admin password, and it'll ask you to pick a new one straight away. The password field is only read on that first start, so changing it later does nothing. There are no open sign-ups, and the admin adds everyone else from the sidebar under Tools --> System --> Users. Parts live in a SQLite database in the `part-db-db` volume, with uploaded files in `part-db-media` and `part-db-uploads`, and the database gets backed up into the uploads volume before each update changes it.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.part-db.de/
+developer: Part-DB
+website: https://selfhosted-templates.peng.ly/part-db
+repo: https://github.com/Part-DB/Part-DB-server
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: INITIAL_ADMIN_PW
+    services:
+      - part-db
+    default: made by Umbrel
+    note: Admin password. The password for the admin user, only read on the very first start. Leave out any $ signs, as they'd be read as variables.

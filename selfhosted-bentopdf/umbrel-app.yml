@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-bentopdf
+name: BentoPDF
+tagline: Merge, split, convert and edit PDFs in your browser
+icon: https://raw.githubusercontent.com/alam00000/bentopdf/main/public/images/favicon-512x512.png
+category: files
+version: latest-31b4052
+port: 28090
+path: ''
+description: |-
+  PDF toolkit that runs in your browser, so files never leave your machine. Merge, split, compress, convert, sign and edit.
+
+  Open `http://umbrel.local:28090`. There's no login and nothing to back up, since every PDF is processed in your browser rather than on the server. Converting Word, Excel or PowerPoint files needs it served over HTTPS though (or opened as `localhost` on the same machine), as browsers block the bit it relies on over plain http.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://github.com/alam00000/bentopdf#readme
+developer: alam00000
+website: https://selfhosted-templates.peng.ly/bentopdf
+repo: https://github.com/alam00000/bentopdf
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

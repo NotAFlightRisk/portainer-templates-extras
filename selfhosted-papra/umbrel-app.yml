@@ -1,0 +1,39 @@
+manifestVersion: 1.1
+id: selfhosted-papra
+name: Papra
+tagline: Archive for receipts, contracts and other paperwork
+icon: https://avatars.githubusercontent.com/u/193336953?s=256
+category: files
+version: latest-2dcd0a7
+port: 21221
+path: ''
+description: |-
+  Document archive for receipts, contracts, payslips and all the other paperwork you need to keep: upload them, search their text (scans included), and tag them by hand or with rules, in separate organisations for home and work.
+
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:1221`: the port you're using, and no slash at the end. Papra only accepts logins from that address, so if it's wrong the page still loads but signing up or logging in fails with _Invalid callbackURL_. To fix it, change the address in its environment variables and redeploy. The first account you make is the admin, and sign-ups stay open after that. To close them, add `AUTH_IS_REGISTRATION_ENABLED` set to `false` to its environment variables and redeploy. Documents and the database live in the `papra-data` volume.
+
+  `APP_BASE_URL` starts out as `http://umbrel.local:21221`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.papra.app/self-hosting/configuration/
+developer: papra-hq
+website: https://selfhosted-templates.peng.ly/papra
+repo: https://github.com/papra-hq/papra
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: APP_BASE_URL
+    services:
+      - papra
+    default: http://umbrel.local:21221
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:1221.
+  - name: AUTH_IS_REGISTRATION_ENABLED
+    services:
+      - papra
+    default: 'true'
+    note: Let people sign up.

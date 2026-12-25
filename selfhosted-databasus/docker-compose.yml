@@ -1,0 +1,12 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-databasus_databasus_1
+      APP_PORT: 4005
+  databasus:
+    image: databasus/databasus:latest@sha256:79d99dca0e8a74e3ea341f5e97bcb0806eaf8853c6efdf82ec62d656a4a9590b
+    restart: unless-stopped
+    environment:
+      IS_DISABLE_ANONYMOUS_TELEMETRY: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/databasus-databasus-data:/databasus-data

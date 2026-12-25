@@ -1,0 +1,13 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-commafeed_commafeed_1
+      APP_PORT: 8082
+  commafeed:
+    image: athou/commafeed:latest-h2@sha256:059433ffaeadbe8dd98cd14860ce4ca9e876aab05159881c5fba1667b33b93c5
+    restart: unless-stopped
+    environment:
+      QUARKUS_HTTP_AUTH_SESSION_ENCRYPTION_KEY: ${COMMAFEED_SESSION_KEY}
+      COMMAFEED_HTTP_CLIENT_BLOCK_LOCAL_ADDRESSES: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/commafeed-data:/commafeed/data

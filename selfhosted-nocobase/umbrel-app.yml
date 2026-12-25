@@ -1,0 +1,36 @@
+manifestVersion: 1.1
+id: selfhosted-nocobase
+name: NocoBase
+tagline: Build internal tools without writing code
+icon: https://avatars.githubusercontent.com/u/66196787?s=256
+category: developer
+version: latest-8e1f4ea
+port: 13000
+path: ''
+description: |-
+  No-code platform for building internal tools and business apps: define your own data tables and relations, then build pages, forms, kanbans and calendars on top, with roles, permissions and workflows.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The first start installs everything and takes a minute or two (the log shows a few APP_COMMANDING errors while it does, which is normal). Then open `http://umbrel.local:13000` and sign in as `admin@nocobase.com` with your admin password. Changing `INIT_ROOT_PASSWORD` later does nothing, so use Change password in the user menu at the top right instead. Anyone who can reach it can sign up, and new accounts see nothing until you give their role some permissions. To stop sign-ups, untick Allow to sign up under Settings --> Authentication --> basic --> Configure. Uploads and its generated keys live in the `nocobase-storage` volume, everything else in `postgres-data`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.nocobase.com
+developer: nocobase
+website: https://selfhosted-templates.peng.ly/nocobase
+repo: https://github.com/nocobase/nocobase
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin@nocobase.com
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: INIT_ROOT_PASSWORD
+    services:
+      - nocobase
+    default: made by Umbrel
+    note: Admin password. For signing in as admin@nocobase.com. Only used on the very first start.

@@ -1,0 +1,30 @@
+manifestVersion: 1.1
+id: selfhosted-marimo
+name: marimo
+tagline: Python notebooks where every cell stays up to date
+icon: https://raw.githubusercontent.com/marimo-team/marimo/main/frontend/public/apple-touch-icon.png
+category: developer
+version: latest-data-a52f08f
+port: 22718
+path: ''
+description: |-
+  Python notebooks saved as plain .py files, where running a cell reruns everything that depends on it, with SQL cells, interactive widgets and a dataframe explorer built in. pandas, Polars, DuckDB and Altair come installed.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:22718` and log in with the password. The home page lists every notebook in the `marimo-notebooks` volume, marimo's tutorials included, and new ones save there as plain `.py` files. Your settings live in `marimo-home`. Packages you add from inside a notebook go into the container rather than a volume, so they're gone after an update and you'll need to install them again. Whoever logs in can run any Python on the server, so keep it off the open internet unless it's behind HTTPS.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://docs.marimo.io
+developer: marimo-team
+website: https://selfhosted-templates.peng.ly/marimo
+repo: https://github.com/marimo-team/marimo
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment: []

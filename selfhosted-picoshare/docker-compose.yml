@@ -1,0 +1,13 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-picoshare_picoshare_1
+      APP_PORT: 4001
+  picoshare:
+    image: mtlynch/picoshare:latest@sha256:4f4bd8e09aaa4649ec7904e12a395ae437e4aad3b20fba9c53be387d34cd779f
+    restart: unless-stopped
+    environment:
+      PORT: '4001'
+      PS_SHARED_SECRET: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/picoshare-data:/data

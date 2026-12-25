@@ -1,0 +1,35 @@
+manifestVersion: 1.1
+id: selfhosted-livebook
+name: Livebook
+tagline: Interactive Elixir notebooks, saved as Markdown
+icon: https://raw.githubusercontent.com/livebook-dev/livebook/main/assets/public/images/logo.png
+category: developer
+version: latest-035693b
+port: 28590
+path: ''
+description: |-
+  Interactive Elixir notebooks saved as plain Markdown, with charts, tables, maps and forms built in, plus a way to turn a notebook into a small web app. Pulls in any Hex package from inside a notebook.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28590` and log in. Charts and widgets load from port **8591** on the same host, so keep that one open too - it's fixed, and changing it breaks every output. Notebooks save to the `livebook-notebooks` volume (`/data` in the file picker), and settings live in `livebook-config`. Packages you pull in with `Mix.install` download again after an update, which is normal. Whoever logs in can run any code on the server, so keep it off the open internet unless it's behind HTTPS.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://hexdocs.pm/livebook
+developer: livebook-dev
+website: https://selfhosted-templates.peng.ly/livebook
+repo: https://github.com/livebook-dev/livebook
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: LIVEBOOK_PASSWORD
+    services:
+      - livebook
+    default: made by Umbrel
+    note: Password. What you'll log in with, 12 characters or more.

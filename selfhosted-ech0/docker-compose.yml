@@ -1,0 +1,12 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-ech0_ech0_1
+      APP_PORT: 6277
+  ech0:
+    image: sn0wl1n/ech0:latest@sha256:2e2d29a136dbce8cec1844daec09eeadce6d95fa194451d0cb6139f4b4a1c379
+    restart: unless-stopped
+    environment:
+      ECH0_SETTING_ALLOW_REGISTER: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/ech0-data:/app/data

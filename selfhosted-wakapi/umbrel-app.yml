@@ -1,0 +1,39 @@
+manifestVersion: 1.1
+id: selfhosted-wakapi
+name: Wakapi
+tagline: See how long you spend coding, and on what
+icon: https://raw.githubusercontent.com/muety/wakapi/master/static/assets/images/icon-192x192.png
+category: developer
+version: 2-656ae14
+port: 23100
+path: ''
+description: |-
+  Coding time tracker that works with the WakaTime editor plugins. Point them at your own server and get stats per project, language, editor and machine, plus badges you can put in a README.
+
+  Open `http://umbrel.local:23100` and sign up. The first account is the admin. Sign-ups stay open, so once you've made yours add `WAKAPI_ALLOW_SIGNUP` = `false` to its environment variables and update the stack. The setup page shows the `~/.wakatime.cfg` lines for your editor's WakaTime plugin, with your API key. Invite links point at localhost until you add `WAKAPI_PUBLIC_URL` (like `http://192.168.1.10:3100`) there too. The logged-out front page loads one badge image from badges.fw-web.space. Everything lives in SQLite, in the `wakapi-data` volume.
+
+  `WAKAPI_PUBLIC_URL` starts out as `http://umbrel.local:23100`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/muety/wakapi#readme
+developer: muety
+website: https://selfhosted-templates.peng.ly/wakapi
+repo: https://github.com/muety/wakapi
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: WAKAPI_PUBLIC_URL
+    services:
+      - wakapi
+    default: http://umbrel.local:23100
+    note: Address in invite links. Like http://192.168.1.10:3100.
+  - name: WAKAPI_ALLOW_SIGNUP
+    services:
+      - wakapi
+    default: 'true'
+    note: Let people sign up.

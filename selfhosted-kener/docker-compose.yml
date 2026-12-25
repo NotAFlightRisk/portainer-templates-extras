@@ -1,0 +1,38 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-kener_kener_1
+      APP_PORT: 3000
+  kener:
+    image: rajnandan1/kener:latest@sha256:041e2e46567f1136261a6e6f83a4fa0f721f724ee82ea785f902d304ea6a27bf
+    restart: unless-stopped
+    environment:
+      ORIGIN: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      KENER_SECRET_KEY: ${KENER_SECRET}
+      REDIS_URL: redis://selfhosted-kener-redis:6379
+    volumes:
+      - ${APP_DATA_DIR}/data/kener-data:/app/database
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-kener-kener
+  redis:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/redis-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-kener-redis

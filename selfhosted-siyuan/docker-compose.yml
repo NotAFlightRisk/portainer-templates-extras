@@ -1,0 +1,15 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-siyuan_siyuan_1
+      APP_PORT: 6806
+  siyuan:
+    image: b3log/siyuan:latest@sha256:c72ce56d873b854ccc7af6c5ada08796c8a926a830b0a6dae35a5c4f8bb28f9f
+    restart: unless-stopped
+    command:
+      - serve
+    environment:
+      SIYUAN_ACCESS_AUTH_CODE: ${APP_PASSWORD}
+      TZ: UTC
+    volumes:
+      - ${APP_DATA_DIR}/data/siyuan-workspace:/siyuan/workspace

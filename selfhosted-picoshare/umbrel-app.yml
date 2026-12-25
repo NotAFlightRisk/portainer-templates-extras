@@ -1,0 +1,35 @@
+manifestVersion: 1.1
+id: selfhosted-picoshare
+name: PicoShare
+tagline: Upload a file and get a direct link to it
+icon: https://raw.githubusercontent.com/mtlynch/picoshare/master/handlers/static/android-chrome-384x384.png
+category: files
+version: latest-c0fe26d
+port: 24001
+path: ''
+description: |-
+  Minimalist file sharing: upload any file and get a direct link to it, with no re-encoding, no size limit and an optional expiry date. Guest links let other people upload files to you.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:24001`, click Log In and enter the password. To change it, edit it in its environment variables and redeploy. Share links are built from the address you're on, and anyone with a link can download the file without logging in. Uploads expire after 30 days unless you pick otherwise, and you can change that default under System --> Settings. Guest Links make an upload page for someone else, with optional limits on size and number of files. Everything, files included, lives in a SQLite database in the `picoshare-data` volume.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://codefloe.com/mtlynch/picoshare
+developer: mtlynch
+website: https://selfhosted-templates.peng.ly/picoshare
+repo: https://codefloe.com/mtlynch/picoshare
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: PS_SHARED_SECRET
+    services:
+      - picoshare
+    default: made by Umbrel
+    note: Password. What you'll log in with.

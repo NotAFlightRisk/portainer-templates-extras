@@ -1,0 +1,8 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-mermaid-live-editor_mermaid-live-editor_1
+      APP_PORT: 8080
+  mermaid-live-editor:
+    image: ghcr.io/mermaid-js/mermaid-live-editor:latest@sha256:42a0cfba7abc2775b4fee9023634f89515058c950dbf51d9e6342d79a51d3026
+    restart: unless-stopped

@@ -1,0 +1,10 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-watcharr_watcharr_1
+      APP_PORT: 3080
+  watcharr:
+    image: ghcr.io/sbondco/watcharr:latest@sha256:1684857726d3b93274f58ec5764ca1a04a707ce0a0089e1f23fa7fef37d8ce6b
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/watcharr-data:/data

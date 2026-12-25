@@ -1,0 +1,51 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-mail-archiver_mail-archiver_1
+      APP_PORT: 5000
+  mail-archiver:
+    image: s1t5/mailarchiver:latest@sha256:e68d6b3f347bfd7101c495e1109c13923e4157a6cca4222a9cdd566a5a97816c
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__DefaultConnection: Host=selfhosted-mail-archiver-mail-archiver-db;Database=mailarchiver;Username=mailarchiver;Password=${MAILARCHIVER_DB_PASSWORD}
+      Authentication__Username: admin
+      Authentication__Password: ${APP_PASSWORD}
+      Security__CredentialEncryptionKey: ${MAILARCHIVER_CREDENTIAL_KEY}
+      TimeZone__DisplayTimeZoneId: Etc/UTC
+    volumes:
+      - ${APP_DATA_DIR}/data/mail-archiver-keys:/app/DataProtection-Keys
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS -o /dev/null http://localhost:5000/Auth/Login || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    depends_on:
+      mail-archiver-db:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-mail-archiver-mail-archiver
+  mail-archiver-db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mailarchiver
+      POSTGRES_USER: mailarchiver
+      POSTGRES_PASSWORD: ${MAILARCHIVER_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/mail-archiver-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U mailarchiver -d mailarchiver
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-mail-archiver-mail-archiver-db

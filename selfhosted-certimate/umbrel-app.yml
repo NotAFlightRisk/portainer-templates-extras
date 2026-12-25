@@ -1,0 +1,41 @@
+manifestVersion: 1.1
+id: selfhosted-certimate
+name: Certimate
+tagline: Get, renew and deploy SSL certificates automatically
+icon: https://raw.githubusercontent.com/certimate-go/certimate/main/ui/public/logo.svg
+category: automation
+version: v0.4-8106e80
+port: 28290
+path: ''
+description: |-
+  Gets SSL certificates from Let's Encrypt and other CAs, renews them on a schedule and copies them to wherever they're used, like servers over SSH, Kubernetes, CDNs and load balancers, all set up as visual workflows.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28290` and log in with the admin email and password. Both only count on the first start, so to change them later, go to Settings --> Account. Certificates come from workflows: add your DNS provider's API key under Credentials, then go to Workflows --> Create workflow, pick the standard template and fill in each step. Go for the DNS-01 challenge, since HTTP-01 has to put a file on the website you want the certificate for. Schedules run on UTC, whatever your time zone. Everything's in the `certimate-data` volume, private keys and API keys included, so back it up and keep this off the open internet. The page checks GitHub for new versions.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.certimate.me/en-US/
+developer: certimate-go
+website: https://selfhosted-templates.peng.ly/certimate
+repo: https://github.com/certimate-go/certimate
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin@certimate.fun
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: CERTIMATE_ADMIN_USERNAME
+    services:
+      - certimate
+    default: admin@certimate.fun
+    note: Admin email. You log in with this.
+  - name: CERTIMATE_ADMIN_PASSWORD
+    services:
+      - certimate
+    default: made by Umbrel
+    note: Admin password. At least 10 characters, or its login page refuses it.

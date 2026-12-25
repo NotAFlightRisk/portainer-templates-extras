@@ -1,0 +1,47 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-nodebb_nodebb_1
+      APP_PORT: 4567
+  nodebb:
+    image: ghcr.io/nodebb/nodebb:4.x@sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13
+    restart: unless-stopped
+    environment:
+      database: postgres
+      postgres__host: selfhosted-nodebb-db
+      postgres__port: '5432'
+      postgres__username: nodebb
+      postgres__password: ${NODEBB_DB_PASSWORD}
+      postgres__database: nodebb
+    volumes:
+      - ${APP_DATA_DIR}/data/nodebb-config:/opt/config
+      - ${APP_DATA_DIR}/data/nodebb-modules:/usr/src/app/node_modules
+      - ${APP_DATA_DIR}/data/nodebb-build:/usr/src/app/build
+      - ${APP_DATA_DIR}/data/nodebb-uploads:/usr/src/app/public/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-nodebb-nodebb
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nodebb
+      POSTGRES_USER: nodebb
+      POSTGRES_PASSWORD: ${NODEBB_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/db-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U nodebb -d nodebb
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      default:
+        aliases:
+          - selfhosted-nodebb-db

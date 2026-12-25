@@ -1,0 +1,24 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-dossier_dossier_1
+      APP_PORT: 3000
+  dossier:
+    image: ghcr.io/aientech/dossier:latest@sha256:fb58521c7ca775b84b0dbabbda7ecac96c5b46d79976147078413f81cf9d66df
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        hash=/data/.password-$$(printf %s "$$DOSSIER_SECRET$$DOSSIER_PASSWORD" | sha256sum | cut -c1-16)
+        [ -s "$$hash" ] || { rm -f /data/.password-*; printf %s "$$DOSSIER_PASSWORD" | hash-password > "$$hash" 2>/dev/null; }
+        export DOSSIER_PASSWORD="$$(cat "$$hash")"
+        exec ./start.sh
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      DATABASE_URL: file:/data/dossier.db
+      DOSSIER_PASSWORD: ${APP_PASSWORD}
+      DOSSIER_SECRET: ${DOSSIER_SECRET}
+    volumes:
+      - ${APP_DATA_DIR}/data/dossier-data:/data

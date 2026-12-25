@@ -1,0 +1,17 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-transfer-sh_transfer-sh_1
+      APP_PORT: 8080
+  transfer-sh:
+    image: dutchcoders/transfer.sh:latest@sha256:a5f2ae66c292d1810f74f4577eff09d9c53ff9571dffcfbf096e7243373b610f
+    restart: unless-stopped
+    environment:
+      PROVIDER: local
+      BASEDIR: /data
+      HTTP_AUTH_USER: transfer
+      HTTP_AUTH_PASS: ${APP_PASSWORD}
+      PURGE_DAYS: '0'
+      PURGE_INTERVAL: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/transfer-sh-data:/data

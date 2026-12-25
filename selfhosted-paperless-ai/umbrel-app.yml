@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-paperless-ai
+name: Paperless-AI
+tagline: AI that tags and titles your Paperless documents
+icon: https://raw.githubusercontent.com/clusterzx/paperless-ai/main/src/web/public/logo.png
+category: ai
+version: latest-7f6a76a
+port: 23900
+path: ''
+description: |-
+  AI sidekick for Paperless-ngx that reads each new document and fills in its title, tags, correspondent, type and date, plus a chat for asking questions across your whole archive. Works with OpenAI, Claude, Ollama and other compatible APIs.
+
+  Open `http://umbrel.local:23900` straight away, since whoever gets to the setup wizard first makes the login. It asks for your Paperless-ngx address and an API token (in Paperless, your profile --> API Auth Token), then an AI provider. Use the host's IP rather than `localhost` for Paperless or a local Ollama, as `localhost` means the container itself. Out of the box it works through your WHOLE archive every 30 minutes, so with a paid API you'll want "Only process documents with specific tags" switched on first. Settings, history and the search index live in the `paperless-ai-data` volume, along with a 130 MB embedding model it downloads from Hugging Face the first time it indexes.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://github.com/clusterzx/paperless-ai#readme
+developer: clusterzx
+website: https://selfhosted-templates.peng.ly/paperless-ai
+repo: https://github.com/clusterzx/paperless-ai
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-super-productivity
+name: Super Productivity
+tagline: To-do list with time tracking built in
+icon: https://raw.githubusercontent.com/super-productivity/super-productivity/master/src/assets/icons/icon-512x512.png
+category: files
+version: latest-5d50aec
+port: 28095
+path: ''
+description: |-
+  To-do list with timeboxing and time tracking built in, and it can pull in issues from Jira, GitHub and GitLab.
+
+  Open `http://umbrel.local:28095`. There's no login, and your tasks are saved in your browser rather than on the server, so set up sync (WebDAV, Dropbox and others) in its settings if you use more than one device.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://github.com/super-productivity/super-productivity#readme
+developer: super-productivity
+website: https://selfhosted-templates.peng.ly/super-productivity
+repo: https://github.com/super-productivity/super-productivity
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

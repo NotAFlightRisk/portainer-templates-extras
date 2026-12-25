@@ -1,0 +1,15 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-opengist_opengist_1
+      APP_PORT: 6157
+  opengist:
+    image: ghcr.io/thomiceli/opengist:1@sha256:a6f90c5ce5f62b484e40646c84518fcb45b16da86e653913f7faef0f7f9509f0
+    restart: unless-stopped
+    environment:
+      OG_EXTERNAL_URL: ''
+      OG_SSH_PORT: '2222'
+    volumes:
+      - ${APP_DATA_DIR}/data/opengist-opengist:/opengist
+    ports:
+      - 2222:2222

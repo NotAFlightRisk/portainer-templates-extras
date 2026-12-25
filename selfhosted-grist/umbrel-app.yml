@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-grist
+name: Grist
+tagline: Spreadsheet that works like a database
+icon: https://raw.githubusercontent.com/gristlabs/grist-core/main/static/icons/favicon.png
+category: developer
+version: 1-c8a8753
+port: 28484
+path: ''
+description: |-
+  Spreadsheet that works like a database, with typed columns, Python formulas, linked tables, charts and forms.
+
+  Open `http://umbrel.local:28484`. It asks for a **boot key** first, which Grist prints in the container's logs every time it starts (look for `BOOT KEY`), then an admin email, then walks you through Quick setup. Take care on its sign-in step: _No authentication_ means anyone who can reach the port can open and edit everything, so only pick it on a private network. _Sign in with getgrist.com_ and forwarded headers (for Authelia and the like) are the free options, and OIDC needs an activation key. The last step has product telemetry switched on, so untick it there if you'd rather it didn't. Documents, users and settings all live in the `grist-data` volume.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://support.getgrist.com/self-managed/
+developer: gristlabs
+website: https://selfhosted-templates.peng.ly/grist
+repo: https://github.com/gristlabs/grist-core
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

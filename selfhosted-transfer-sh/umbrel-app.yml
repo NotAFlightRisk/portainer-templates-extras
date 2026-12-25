@@ -1,0 +1,46 @@
+manifestVersion: 1.1
+id: selfhosted-transfer-sh
+name: transfer.sh
+tagline: Share files from the command line
+icon: https://avatars.githubusercontent.com/u/5444419?s=256
+category: files
+version: latest-0df33a4
+port: 28075
+path: ''
+description: |-
+  File sharing from the command line: curl a file up and get a link back, or drop it on the web page. Links can stop working after a set number of downloads or days, and every upload gets its own deletion link.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28075` and drop some files on the page. Your browser asks for the upload username and password the first time, then shows each file's link and a deletion token. From a terminal it's `curl -u transfer:<password> --upload-file ./hello.txt http://umbrel.local:28075/hello.txt`, which prints the link (add `-i` to see the deletion link too). Links are built from the address you're on, and anyone with one can download without logging in. Add `-H "Max-Downloads: 1"` or `-H "Max-Days: 5"` to the curl for a link that stops working. Files stay until you delete them unless you set the days field, and an expired link's file only goes once that clean-up runs. Everything lives in the `transfer-sh-data` volume, so it survives updates. To change the password, edit it in its environment variables and redeploy. The page loads GitHub's star buttons and repo stats, nothing else.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/dutchcoders/transfer.sh#readme
+developer: dutchcoders
+website: https://selfhosted-templates.peng.ly/transfer-sh
+repo: https://github.com/dutchcoders/transfer.sh
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: transfer
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: HTTP_AUTH_USER
+    services:
+      - transfer-sh
+    default: transfer
+    note: Upload username. Goes with the upload password below.
+  - name: HTTP_AUTH_PASS
+    services:
+      - transfer-sh
+    default: made by Umbrel
+    note: Upload password. Anyone uploading needs this, so strangers can't fill your disk. Downloads don't. Leave out $ signs.
+  - name: PURGE_DAYS
+    services:
+      - transfer-sh
+    default: '0'
+    note: Delete uploads after this many days. 0 keeps everything until you delete it. Otherwise anything older is cleared out once an hour.

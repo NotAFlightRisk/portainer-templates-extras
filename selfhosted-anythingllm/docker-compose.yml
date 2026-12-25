@@ -1,0 +1,17 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-anythingllm_anythingllm_1
+      APP_PORT: 3001
+  anythingllm:
+    image: mintplexlabs/anythingllm:latest@sha256:4dab68427a7db7dfeeb1b28a7dab289210a637093187b8040f1d63dc1f65ecdb
+    restart: unless-stopped
+    entrypoint:
+      - /bin/bash
+      - -c
+      - touch /app/server/storage/.env && ln -sf /app/server/storage/.env /app/server/.env && exec /bin/bash /usr/local/bin/docker-entrypoint.sh
+    environment:
+      STORAGE_DIR: /app/server/storage
+      ANYTHINGLLM_CHROMIUM_ARGS: --no-sandbox,--disable-setuid-sandbox
+    volumes:
+      - ${APP_DATA_DIR}/data/anythingllm-storage:/app/server/storage

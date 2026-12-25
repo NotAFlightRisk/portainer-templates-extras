@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-rss-bridge
+name: RSS-Bridge
+tagline: Make RSS feeds for sites that don't have one
+icon: https://avatars.githubusercontent.com/u/20958263?s=256
+category: files
+version: latest-01493ef
+port: 23150
+path: ''
+description: |-
+  Feed generator that makes RSS and Atom feeds for hundreds of sites that don't have one, like YouTube channels, GitHub issues and news sites, so you can follow them in any feed reader.
+
+  Open `http://umbrel.local:23150`, find a site in the list, fill in what it asks for and hit Generate feed. That opens a preview with a button for each format, and the Atom one (or whichever your reader takes) is the link to give your reader. There's no login unless you set the access token, and nothing to back up, since feeds are only cached for a while inside the container. Bridges break whenever sites change, so this follows the image they rebuild from their main branch on every fix, rather than their rare releases. It won't fetch anything on your LAN, but anyone who can reach it can make it fetch public sites, so keep it on your own network or set the token.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://rss-bridge.github.io/rss-bridge/
+developer: RSS-Bridge
+website: https://selfhosted-templates.peng.ly/rss-bridge
+repo: https://github.com/RSS-Bridge/rss-bridge
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: RSSBRIDGE_authentication_token
+    services:
+      - rss-bridge
+    default: ''
+    note: Access token (optional). Leave blank to keep it open. Set one and every page and feed needs it, as ?token= on the end of the URL.

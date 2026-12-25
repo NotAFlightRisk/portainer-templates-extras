@@ -1,0 +1,49 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-easy-appointments_easyappointments_1
+      APP_PORT: 80
+  easyappointments:
+    image: alextselegidis/easyappointments:latest@sha256:6d3a927dc16db11827018bcbc708e6ee7d4be7f577e5d0967e90a1b08b71e2e0
+    restart: unless-stopped
+    environment:
+      BASE_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      DB_HOST: selfhosted-easy-appointments-db
+      DB_NAME: easyappointments
+      DB_USERNAME: easyappointments
+      DB_PASSWORD: ${EASYAPPOINTMENTS_DB_PASSWORD}
+      MAIL_PROTOCOL: ${EASYAPPOINTMENTS_SMTP_HOST:+smtp}
+      MAIL_SMTP_HOST: ''
+      MAIL_SMTP_PORT: '587'
+      MAIL_SMTP_USER: ''
+      MAIL_SMTP_PASS: ''
+      MAIL_SMTP_AUTH: '1'
+      MAIL_SMTP_CRYPTO: ''
+    volumes:
+      - ${APP_DATA_DIR}/data/easyappointments-storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-easy-appointments-easyappointments
+  db:
+    image: mariadb:11.4@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: easyappointments
+      MARIADB_USER: easyappointments
+      MARIADB_PASSWORD: ${EASYAPPOINTMENTS_DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/db-data:/var/lib/mysql
+    healthcheck:
+      test: mariadb-admin ping -h 127.0.0.1 -u easyappointments -p"$$MARIADB_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      default:
+        aliases:
+          - selfhosted-easy-appointments-db

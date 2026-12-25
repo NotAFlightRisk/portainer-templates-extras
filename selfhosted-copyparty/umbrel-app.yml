@@ -1,0 +1,30 @@
+manifestVersion: 1.1
+id: selfhosted-copyparty
+name: copyparty
+tagline: File server with resumable uploads and WebDAV
+icon: https://raw.githubusercontent.com/9001/copyparty/hovudstraum/docs/logo-sq.svg
+category: files
+version: latest-c6bd1a2
+port: 23923
+path: ''
+description: |-
+  File server in one Python app, with resumable uploads, thumbnails, search and a music player in the browser, plus WebDAV for mounting it as a drive.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:23923` and you'll land on a login box that only wants the password, no username. Logged in, you can upload, make folders, move, delete and see everything, while anyone else just gets that login box (upstream's own default is read-write for everyone). Files live in the `copyparty-files` volume, and the search index, thumbnails and logins live in `copyparty-config`. WebDAV clients connect to the same address, with any username and that password. Its _switch to https_ button uses a certificate built into every copyparty, so it's no real protection, and a reverse proxy is the way to get proper HTTPS.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://github.com/9001/copyparty#readme
+developer: '9001'
+website: https://selfhosted-templates.peng.ly/copyparty
+repo: https://github.com/9001/copyparty
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment: []

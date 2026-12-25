@@ -1,0 +1,69 @@
+manifestVersion: 1.1
+id: selfhosted-snipe-it
+name: Snipe-IT
+tagline: Keep track of laptops, licences and who has what
+icon: https://raw.githubusercontent.com/grokability/snipe-it/master/public/img/snipe-logo-bug.png
+category: files
+version: v8-latest-2cedffd
+port: 28300
+path: ''
+description: |-
+  IT asset manager for keeping track of laptops, licences, accessories and consumables: who has what, check-outs and check-ins, audits, maintenance, depreciation and asset tag labels.
+
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:8300`: the port you're using, and no slash at the end. Snipe-IT builds every page, link and redirect from it, so if it's wrong the front page sends you off to that address instead, and any page you do reach has no styling and buttons that go nowhere. To fix it, change the address in its environment variables and redeploy. Then open the address straight away, as whoever finishes the setup wizard first becomes the admin. There are no sign-ups, the admin adds everyone else under Users. Nothing gets emailed until you add `MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM_ADDR` (the address it sends from) to its environment variables and update the stack, plus `MAIL_PORT` if it isn't 587. Uploads and backups live in the `snipeit-data` volume, everything else in `db-data`.
+
+  `APP_URL` starts out as `http://umbrel.local:28300`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://snipe-it.readme.io/docs/docker
+developer: grokability
+website: https://selfhosted-templates.peng.ly/snipe-it
+repo: https://github.com/grokability/snipe-it
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: APP_URL
+    services:
+      - snipeit
+    default: http://umbrel.local:28300
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:8300. Every page and link is built from it.
+  - name: APP_TIMEZONE
+    services:
+      - snipeit
+    default: UTC
+    note: Timezone. For the dates it shows, like Europe/London.
+  - name: MAIL_HOST
+    services:
+      - snipeit
+    default: ''
+    note: Mail server.
+  - name: MAIL_PORT
+    services:
+      - snipeit
+    default: '587'
+    note: Mail server port.
+  - name: MAIL_USERNAME
+    services:
+      - snipeit
+    default: ''
+    note: Mail username.
+  - name: MAIL_PASSWORD
+    services:
+      - snipeit
+    default: ''
+    note: Mail password.
+  - name: MAIL_FROM_ADDR
+    services:
+      - snipeit
+    default: ''
+    note: Address it sends from.
+  - name: MAIL_REPLYTO_ADDR
+    services:
+      - snipeit
+    default: ''
+    note: Address it sends from.

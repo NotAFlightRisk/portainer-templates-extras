@@ -1,0 +1,39 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-bytebase_bytebase_1
+      APP_PORT: 8080
+  bytebase:
+    image: bytebase/bytebase:latest@sha256:6a368793c91f12d6ac634606746d16d902aed4ac1924010f0169d63ec6cc2e09
+    restart: unless-stopped
+    environment:
+      PG_URL: postgresql://bytebase:${BYTEBASE_DB_PASSWORD}@selfhosted-bytebase-postgres:5432/bytebase
+    volumes:
+      - ${APP_DATA_DIR}/data/bytebase-data:/var/opt/bytebase
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-bytebase-bytebase
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bytebase
+      POSTGRES_USER: bytebase
+      POSTGRES_PASSWORD: ${BYTEBASE_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U bytebase -d bytebase
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-bytebase-postgres

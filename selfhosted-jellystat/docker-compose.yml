@@ -1,0 +1,45 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-jellystat_jellystat_1
+      APP_PORT: 8080
+  jellystat:
+    image: ghcr.io/jellystat/jellystat-api-core:latest@sha256:20fb0c6d4a2cfcb8032846f3979f9f470b067eac3efeb89aa4f7eefd7a79ae57
+    restart: unless-stopped
+    environment:
+      DB_HOST: selfhosted-jellystat-postgres
+      DB_PORT: 5432
+      DB_NAME: jellystat
+      DB_USERNAME: jellystat
+      DB_PASSWORD: ${JELLYSTAT_DB_PASSWORD}
+      JWT_KEY: ${JELLYSTAT_JWT_SECRET}
+    volumes:
+      - ${APP_DATA_DIR}/data/jellystat-backups:/app/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-jellystat-jellystat
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    shm_size: 1gb
+    environment:
+      POSTGRES_DB: jellystat
+      POSTGRES_USER: jellystat
+      POSTGRES_PASSWORD: ${JELLYSTAT_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/jellystat-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U jellystat -d jellystat
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-jellystat-postgres

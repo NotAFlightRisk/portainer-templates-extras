@@ -1,0 +1,13 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-lubelogger_lubelogger_1
+      APP_PORT: 8080
+  lubelogger:
+    image: ghcr.io/hargata/lubelogger:latest@sha256:cdfd841eea84b652cca5401dc7edfca9f400970ab472025246f92323b2ce36e1
+    restart: unless-stopped
+    environment:
+      LUBELOGGER_LOCALE_OVERRIDE: en-US
+    volumes:
+      - ${APP_DATA_DIR}/data/lubelogger-data:/App/data
+      - ${APP_DATA_DIR}/data/lubelogger-DataProtection-Keys:/root/.aspnet/DataProtection-Keys

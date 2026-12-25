@@ -1,0 +1,44 @@
+manifestVersion: 1.1
+id: selfhosted-sparkyfitness
+name: SparkyFitness
+tagline: Track food, exercise, sleep and weight
+icon: https://raw.githubusercontent.com/CodeWithCJ/SparkyFitness/main/custom_components/sparkyfitness/brand/icon.png
+category: files
+version: latest-b07aa19
+port: 23004
+path: ''
+description: |-
+  Fitness tracker for food, exercise, water, sleep, fasting, mood and body measurements, with goals, long-term reports and family sharing, plus sync from phone health apps, Fitbit, Strava and more.
+
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:3004`: the port you're using, and no slash at the end. SparkyFitness only accepts logins from that address, so if it's wrong the page still loads but signing up or logging in fails with _Invalid origin_. To fix it, change the address in its environment variables and redeploy. Don't change the encryption key or auth secret once it's running: a new key can't read the API keys you've saved, and a new secret logs everyone out and locks out anyone using two-factor. The first start takes a minute or so. Then open it and sign up, with the admin email if you set one, since that account gets the admin panel. Anyone who can reach it can sign up too, so once everyone's in, add `SPARKY_FITNESS_DISABLE_SIGNUP` = `true` to its environment variables and redeploy. Food search works straight away through Open Food Facts and a few other free databases. The server fetches news from the project's GitHub, and checks there for new releases unless you turn off _Check for New Releases_ in the admin panel. Everything you log lives in Postgres, in the `sparkyfitness-db` volume, with photos in `sparkyfitness-uploads` and backups from the admin panel in `sparkyfitness-backup`.
+
+  `SPARKY_FITNESS_FRONTEND_URL` starts out as `http://umbrel.local:23004`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://codewithcj.github.io/SparkyFitness/
+developer: CodeWithCJ
+website: https://selfhosted-templates.peng.ly/sparkyfitness
+repo: https://github.com/CodeWithCJ/SparkyFitness
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: SPARKY_FITNESS_FRONTEND_URL
+    services:
+      - sparkyfitness-server
+    default: http://umbrel.local:23004
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:3004.
+  - name: SPARKY_FITNESS_ADMIN_EMAIL
+    services:
+      - sparkyfitness-server
+    default: ''
+    note: Admin email. Whoever signs up with this email gets the admin panel.
+  - name: SPARKY_FITNESS_DISABLE_SIGNUP
+    services:
+      - sparkyfitness-server
+    default: 'false'
+    note: Turn off sign-ups.

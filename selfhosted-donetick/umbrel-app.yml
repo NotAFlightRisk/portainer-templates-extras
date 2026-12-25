@@ -1,0 +1,39 @@
+manifestVersion: 1.1
+id: selfhosted-donetick
+name: Donetick
+tagline: Chores and tasks, shared out around the house
+icon: https://raw.githubusercontent.com/donetick/donetick/develop/assets/icon.png
+category: automation
+version: latest-eda7937
+port: 22021
+path: ''
+description: |-
+  Chore and task tracker for households, with natural-language scheduling, assignee rotation, subtasks, points and rewards, labels, NFC tags and a calendar feed.
+
+  Open `http://umbrel.local:22021` and click Create one. Sign-ups stay open: everyone makes their own account, then asks to join your circle with the code under Settings --> Circle Settings, where you accept them. Once everyone's in, add `DONETICK_DISABLE_SIGNUP` = `true` to its environment variables and update the stack. Crash reports and usage analytics stay off unless you tick them on the screen after signing up. Photo attachments and avatars need S3-compatible storage set up as their storage docs say, and uploads fail without it. The phone apps only connect over HTTPS with a real certificate, so they need a proxy in front. The SQLite database lives in the `donetick-donetick-data` volume, and the generated login secret and settings (`selfhosted.yaml`) in `donetick-config`.
+
+  `DT_SERVER_PUBLIC_HOST` starts out as `http://umbrel.local:22021`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.donetick.com/getting-started/
+developer: donetick
+website: https://selfhosted-templates.peng.ly/donetick
+repo: https://github.com/donetick/donetick
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: DT_SERVER_PUBLIC_HOST
+    services:
+      - donetick
+    default: http://umbrel.local:22021
+    note: Address. Where you'll open it, like http://192.168.1.10:2021. The calendar feed link is built from this.
+  - name: DONETICK_DISABLE_SIGNUP
+    services:
+      - donetick
+    default: 'false'
+    note: Turn off sign-ups.

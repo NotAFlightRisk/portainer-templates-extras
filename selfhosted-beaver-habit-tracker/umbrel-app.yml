@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-beaver-habit-tracker
+name: Beaver Habit Tracker
+tagline: Tick off your habits and see the streaks
+icon: https://raw.githubusercontent.com/daya0576/beaverhabits/main/statics/images/apple-touch-icon-v4.png
+category: files
+version: latest-2071bc3
+port: 28190
+path: ''
+description: |-
+  Habit tracker without goals or targets, where you just tick off each day and see the streaks, a heatmap per habit, notes on any day, and an API for ticking things off from elsewhere.
+
+  Open `http://umbrel.local:28190` and register with an email and password. Sign-ups stay open to anyone who can reach it, and each account gets its own habits. Once everyone who needs one has an account, add `MAX_USER_COUNT` to its environment variables with the number of accounts there are now, and update the stack, which closes registration. Habits live in a SQLite database in the `beaver-habit-tracker-data` volume, and the menu --> Tools --> Export saves them as JSON. Put it behind HTTPS before it goes anywhere near the internet.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/daya0576/beaverhabits/wiki
+developer: daya0576
+website: https://selfhosted-templates.peng.ly/beaver-habit-tracker
+repo: https://github.com/daya0576/beaverhabits
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: MAX_USER_COUNT
+    services:
+      - beaver-habit-tracker
+    default: '-1'
+    note: Most accounts it will allow. Set it to however many there are now to close registration. -1 is no limit.

@@ -1,0 +1,39 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-yamtrack_yamtrack_1
+      APP_PORT: 8000
+  yamtrack:
+    image: ghcr.io/fuzzygrim/yamtrack:latest@sha256:78497b454b2b52d3b1062f6fd238351d714cff0895db4369e49ace36f4622e75
+    restart: unless-stopped
+    environment:
+      SECRET: ${YAMTRACK_SECRET}
+      TZ: UTC
+      REGISTRATION: 'true'
+      REDIS_URL: redis://selfhosted-yamtrack-redis:6379
+    volumes:
+      - ${APP_DATA_DIR}/data/yamtrack-db:/yamtrack/db
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-yamtrack-yamtrack
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/redis-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-yamtrack-redis

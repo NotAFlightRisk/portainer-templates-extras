@@ -1,0 +1,37 @@
+manifestVersion: 1.1
+id: selfhosted-opengist
+name: Opengist
+tagline: Pastebin where every snippet is a Git repo
+icon: https://raw.githubusercontent.com/thomiceli/opengist/master/public/img/opengist.svg
+category: developer
+version: 1-66a186d
+port: 26157
+path: ''
+description: |-
+  Pastebin built on Git, like GitHub Gist: every snippet is a repo you can clone, push to and fork, with syntax highlighting, Markdown, embeds, search, and public, unlisted or private gists.
+
+  Open `http://umbrel.local:26157` and register. The first account becomes the admin and sign-ups stay open after it, so once everyone's in, tick Disable signup under Admin --> Configuration (invitations still work). Public gists can be read without logging in unless you tick Require login there too. Every gist is a Git repo: clone and push over http, or over SSH once you've added a key under Settings. Anyone who adds an email gets their avatar from Gravatar, which the same admin page can turn off. Behind an HTTPS proxy, add `OG_EXTERNAL_URL` (like `https://gist.example.com`) to its environment variables and update the stack, so the login cookie is Secure and passkeys work. The SQLite database, every gist's repo, the search index and the generated secret key live in the `opengist-opengist` volume.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://opengist.io/docs
+developer: thomiceli
+website: https://selfhosted-templates.peng.ly/opengist
+repo: https://github.com/thomiceli/opengist
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: OG_SSH_PORT
+    services:
+      - opengist
+    default: '2222'
+    note: Host port for Git over SSH.
+  - name: OG_EXTERNAL_URL
+    services:
+      - opengist
+    default: ''
+    note: HTTPS address, for passkeys. Like https://gist.example.com.

@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-affine
+name: AFFiNE
+tagline: Docs, whiteboards and databases in one workspace
+icon: https://raw.githubusercontent.com/toeverything/AFFiNE/canary/packages/frontend/core/public/favicon-192.png
+category: files
+version: stable-cf4c259
+port: 23010
+path: ''
+description: |-
+  Workspace that mixes docs, whiteboards and databases, so a page can flip between writing and an endless canvas. Edits sync to this server as you type.
+
+  Open `http://umbrel.local:23010`. The first start takes a minute while it sets up the database, then it asks you to create the admin account, and whoever gets there first does, so do it straight away. The workspace it opens is only saved in your browser, so make a new one from the workspace menu (it goes on this server by default) and keep your docs there. In the admin panel at `/admin`, set the External URL under Settings --> Server to the address people actually use, or invite links point at localhost. New accounts can't invite anyone or make share links for their first 24 hours, which you can change under Settings --> Auth. Sign-ups need email (Settings --> Notification), so until then add people yourself under Accounts. Docs live in Postgres, in the `postgres-data` volume, uploads in `affine-storage`, and the server's own key in `affine-config`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://docs.affine.pro/self-host-affine/
+developer: toeverything
+website: https://selfhosted-templates.peng.ly/affine
+repo: https://github.com/toeverything/AFFiNE
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

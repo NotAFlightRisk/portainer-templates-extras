@@ -1,0 +1,47 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-nocobase_nocobase_1
+      APP_PORT: 80
+  nocobase:
+    image: nocobase/nocobase:latest@sha256:1e2b31e44161dd95b51d022c25ea69d893a6fc5dd22318936eebd754a56924d2
+    restart: unless-stopped
+    init: true
+    environment:
+      DB_DIALECT: postgres
+      DB_HOST: selfhosted-nocobase-postgres
+      DB_PORT: '5432'
+      DB_DATABASE: nocobase
+      DB_USER: nocobase
+      DB_PASSWORD: ${NOCOBASE_DB_PASSWORD}
+      INIT_ROOT_PASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/nocobase-storage:/app/nocobase/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-nocobase-nocobase
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    command: postgres -c wal_level=logical
+    environment:
+      POSTGRES_DB: nocobase
+      POSTGRES_USER: nocobase
+      POSTGRES_PASSWORD: ${NOCOBASE_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U nocobase -d nocobase
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-nocobase-postgres

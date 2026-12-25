@@ -1,0 +1,47 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-tolgee_tolgee_1
+      APP_PORT: 8080
+  tolgee:
+    image: tolgee/tolgee:latest@sha256:a85fb9aa173bff5ceaff27477e4d31620fa606f07cd745a87706a76c7f0ae831
+    restart: unless-stopped
+    environment:
+      TOLGEE_AUTHENTICATION_ENABLED: 'true'
+      TOLGEE_AUTHENTICATION_INITIALPASSWORD: ${APP_PASSWORD}
+      TOLGEE_AUTHENTICATION_REGISTRATIONSALLOWED: 'false'
+      TOLGEE_TELEMETRY_ENABLED: 'true'
+      TOLGEE_MACHINETRANSLATION_DEEPL_AUTHKEY: ''
+      TOLGEE_POSTGRESAUTOSTART_ENABLED: 'false'
+      SPRING_DATASOURCE_URL: jdbc:postgresql://selfhosted-tolgee-postgres:5432/tolgee
+      SPRING_DATASOURCE_USERNAME: tolgee
+      SPRING_DATASOURCE_PASSWORD: ${TOLGEE_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/tolgee-data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-tolgee-tolgee
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tolgee
+      POSTGRES_USER: tolgee
+      POSTGRES_PASSWORD: ${TOLGEE_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U tolgee -d tolgee
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-tolgee-postgres

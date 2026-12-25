@@ -1,0 +1,16 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-password-pusher_password-pusher_1
+      APP_PORT: 5100
+  password-pusher:
+    image: pglombardo/pwpush:2@sha256:1ff553ac3e305463e330a7e6ccccf66ed3e08d18fad90d549938f764558d24d0
+    restart: unless-stopped
+    environment:
+      PWPUSH_MASTER_KEY: ${PWPUSH_MASTER_KEY}
+      SECRET_KEY_BASE: ${PWPUSH_SECRET_KEY_BASE}
+      PWP__ALLOW_ANONYMOUS: 'true'
+      PWP__DISABLE_SIGNUPS: 'false'
+      PWP__FILES__STORAGE: local
+    volumes:
+      - ${APP_DATA_DIR}/data/pwpush-storage:/opt/PasswordPusher/storage

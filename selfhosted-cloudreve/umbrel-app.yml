@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-cloudreve
+name: Cloudreve
+tagline: Your own cloud drive, with share links and WebDAV
+icon: https://raw.githubusercontent.com/cloudreve/frontend/master/public/static/img/logo512.png
+category: files
+version: v4-63e26d2
+port: 25212
+path: ''
+description: |-
+  Cloud drive for your own files, with share links, WebDAV, previews for documents, photos and video, and offline downloads.
+
+  Open `http://umbrel.local:25212` and sign up. The first account becomes the admin, and sign-ups stay open after that, so turn them off under Admin panel --> Settings --> User session if it's just you. Open the Admin panel from the address you'll actually use, too. It offers to save that as the Site URL, and until you say yes, download and share links point at localhost. The database, settings and every uploaded file live in the `cloudreve-data` volume.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://docs.cloudreve.org/en/
+developer: cloudreve
+website: https://selfhosted-templates.peng.ly/cloudreve
+repo: https://github.com/cloudreve/cloudreve
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

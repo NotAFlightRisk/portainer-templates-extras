@@ -1,0 +1,45 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-homelable_homelable_1
+      APP_PORT: 80
+  homelable:
+    image: ghcr.io/pouzor/homelable-frontend:latest@sha256:7daa0cab8c23be473b683f3759ca6cc1099af055cf09ab88108b4e1e14303864
+    restart: unless-stopped
+    environment:
+      BACKEND_UPSTREAM: selfhosted-homelable-backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    networks:
+      default:
+        aliases:
+          - selfhosted-homelable-homelable
+  backend:
+    image: ghcr.io/pouzor/homelable-backend:latest@sha256:a1e0cf0c138dcf3d5d07036079fa33fef5b6d37d55410f7dce9a367ea3e5f431
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - export AUTH_PASSWORD_HASH="$$(python scripts/hash_password.py "$$HOMELABLE_PASSWORD")" && exec uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      SECRET_KEY: ${HOMELABLE_SECRET_KEY}
+      HOMELABLE_PASSWORD: ${APP_PASSWORD}
+      CORS_ORIGINS: '["http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"]'
+    volumes:
+      - ${APP_DATA_DIR}/data/homelable-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:8000/api/v1/health
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      default:
+        aliases:
+          - selfhosted-homelable-backend

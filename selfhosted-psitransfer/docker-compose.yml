@@ -1,0 +1,13 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-psitransfer_psitransfer_1
+      APP_PORT: 3000
+  psitransfer:
+    image: psitrax/psitransfer:v2@sha256:36efbaa5b41154e2212a7035cd3f656ff2a74a15195fef0f2b0d1a8cdaa1a07c
+    restart: unless-stopped
+    environment:
+      PSITRANSFER_UPLOAD_PASS: ${APP_PASSWORD}
+      PSITRANSFER_ADMIN_PASS: ''
+    volumes:
+      - ${APP_DATA_DIR}/data/psitransfer-data:/data

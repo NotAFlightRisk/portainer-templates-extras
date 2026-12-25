@@ -1,0 +1,43 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-teable_teable_1
+      APP_PORT: 3000
+  teable:
+    image: ghcr.io/teableio/teable:latest@sha256:bcbfb2cdfe536032a69a3edae2c5ab725615f175006119f675b5cf6109012aae
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      SECRET_KEY: ${TEABLE_SECRET}
+      PRISMA_DATABASE_URL: postgresql://teable:${TEABLE_DB_PASSWORD}@selfhosted-teable-postgres:5432/teable
+      TELEMETRY_REPORT_DISABLED: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/teable-data:/app/.assets
+      - ${APP_DATA_DIR}/data/teable-cache:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-teable-teable
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: teable
+      POSTGRES_USER: teable
+      POSTGRES_PASSWORD: ${TEABLE_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U teable -d teable
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-teable-postgres

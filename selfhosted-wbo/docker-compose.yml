@@ -1,0 +1,10 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-wbo_wbo_1
+      APP_PORT: 80
+  wbo:
+    image: lovasoa/wbo:latest@sha256:b9bcc1804810de16ba325f4e7b14032a58cdd2fffdff72034aabefa953e47151
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/wbo-server-data:/opt/app/server-data

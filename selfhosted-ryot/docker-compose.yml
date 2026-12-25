@@ -1,0 +1,42 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-ryot_ryot_1
+      APP_PORT: 8000
+  ryot:
+    image: ignisda/ryot:v10@sha256:9c3fd6f34fe395671d9f2a8156213ff52ba91e8ab0642ccf56775c2bf654b143
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://ryot:${RYOT_DB_PASSWORD}@selfhosted-ryot-postgres:5432/ryot
+      SERVER_ADMIN_ACCESS_TOKEN: ${APP_PASSWORD}
+      FRONTEND_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN: ''
+      USERS_ALLOW_REGISTRATION: 'true'
+      DISABLE_TELEMETRY: 'false'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-ryot-ryot
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ryot
+      POSTGRES_USER: ryot
+      POSTGRES_PASSWORD: ${RYOT_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ryot -d ryot
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-ryot-postgres

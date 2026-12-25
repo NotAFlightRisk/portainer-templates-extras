@@ -1,0 +1,44 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-kaneo_kaneo_1
+      APP_PORT: 5173
+  kaneo:
+    image: ghcr.io/usekaneo/kaneo:2@sha256:eb007eff4e3f699556adf9763782bda876f912844e3defa8e65a1dda1ce5622e
+    restart: unless-stopped
+    environment:
+      KANEO_CLIENT_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      AUTH_SECRET: ${KANEO_SECRET}
+      POSTGRES_DB: kaneo
+      POSTGRES_USER: kaneo
+      POSTGRES_PASSWORD: ${KANEO_DB_PASSWORD}
+      POSTGRES_HOST: selfhosted-kaneo-postgres
+      DISABLE_REGISTRATION: 'false'
+      NOTIFICATION_SECRET_ENCRYPTION_KEY: ${KANEO_NOTIFICATION_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-kaneo-kaneo
+  postgres:
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kaneo
+      POSTGRES_USER: kaneo
+      POSTGRES_PASSWORD: ${KANEO_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U kaneo -d kaneo
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-kaneo-postgres

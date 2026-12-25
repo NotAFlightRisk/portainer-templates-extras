@@ -1,0 +1,21 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-libretranslate_libretranslate_1
+      APP_PORT: 5000
+  libretranslate:
+    image: libretranslate/libretranslate:latest@sha256:c8c79a3cb672ca300b0b34f2091c3ccf8027676305abd0f2a357d595e7e78bba
+    restart: unless-stopped
+    environment:
+      LT_LOAD_ONLY: en,es,fr,de
+      LT_UPDATE_MODELS: 'true'
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - ./venv/bin/python scripts/healthcheck.py
+      interval: 10s
+      timeout: 4s
+      retries: 4
+      start_period: 5s
+    volumes:
+      - ${APP_DATA_DIR}/data/libretranslate-models:/home/libretranslate/.local

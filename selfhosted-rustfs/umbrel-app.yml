@@ -1,0 +1,41 @@
+manifestVersion: 1.1
+id: selfhosted-rustfs
+name: RustFS
+tagline: S3-compatible storage for your files and apps
+icon: https://raw.githubusercontent.com/rustfs/console/main/app/icon.svg
+category: files
+version: latest-94b6f4f
+port: 29011
+path: ''
+description: |-
+  S3-compatible object storage written in Rust, an open-source alternative to MinIO, with a web console for browsing buckets and managing users, policies and access keys.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open the console at `http://umbrel.local:29011` and log in with the admin user as the account (`admin` unless you changed it) and the secret key as the key. S3 clients and SDKs go to `http://<your-host>:9010`, with path-style addressing and region `us-east-1`. Buckets start private. Rather than hand the admin's keys to other apps, make them their own user under Users. Changing the secret key in its environment variables and redeploying changes the admin's password, and other users carry on as they were. Everything lives in the `rustfs-data` volume, as a single drive with no redundancy, so back it up like any other data.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.rustfs.com/installation/docker/
+developer: rustfs
+website: https://selfhosted-templates.peng.ly/rustfs
+repo: https://github.com/rustfs/rustfs
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: RUSTFS_ACCESS_KEY
+    services:
+      - rustfs
+    default: admin
+    note: Admin user (access key).
+  - name: RUSTFS_SECRET_KEY
+    services:
+      - rustfs
+    default: made by Umbrel
+    note: Admin password (secret key). To change it later, change it here and redeploy.

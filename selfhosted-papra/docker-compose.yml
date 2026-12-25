@@ -1,0 +1,14 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-papra_papra_1
+      APP_PORT: 1221
+  papra:
+    image: ghcr.io/papra-hq/papra:latest@sha256:05f71d94948fb63b3db76154e292cf5a81521ee15f9f0289a39633b6f2f5e678
+    restart: unless-stopped
+    environment:
+      APP_BASE_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      AUTH_SECRET: ${PAPRA_AUTH_SECRET}
+      AUTH_IS_REGISTRATION_ENABLED: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/papra-data:/app/app-data

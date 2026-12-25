@@ -1,0 +1,28 @@
+manifestVersion: 1.1
+id: selfhosted-snappymail
+name: SnappyMail
+tagline: Webmail for your own mail server
+icon: https://raw.githubusercontent.com/the-djmaze/snappymail/master/snappymail/v/0.0.0/static/apple-touch-icon.png
+category: files
+version: latest-42615fc
+port: 28889
+path: ''
+description: |-
+  Webmail for reading and sending mail from your own IMAP and SMTP server in the browser, with folders, search, threads, Sieve filters, PGP and more than one account per login.
+
+  Open `http://umbrel.local:28889/?admin` first and log in as `admin`. Its password is made on first start and saved in the volume, so open the container's console and run `cat /var/lib/snappymail/_data_/_default_/admin_password.txt` to read it, then change it from the warning at the top of the admin panel. Under Domains, add your mail domain with its IMAP and SMTP servers, as out of the box the only domains it knows (Gmail, Outlook and the like) are switched off. Then everyone logs in at `http://umbrel.local:28889` with their own email address and mail password. Settings and the admin password live in the `snappymail-snappymail` volume, while the mail itself stays on your mail server. Mail passwords go through it, so put it behind a reverse proxy with HTTPS if it's reachable from outside your network.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://github.com/the-djmaze/snappymail/wiki
+developer: the-djmaze
+website: https://selfhosted-templates.peng.ly/snappymail
+repo: https://github.com/the-djmaze/snappymail
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+storage:
+  dataRoot: data
+environment: []

@@ -1,0 +1,35 @@
+manifestVersion: 1.1
+id: selfhosted-open-notebook
+name: Open Notebook
+tagline: Chat with your research, or turn it into a podcast
+icon: https://raw.githubusercontent.com/lfnovo/open-notebook/main/logo.png
+category: ai
+version: v1-latest-adaadea
+port: 28502
+path: ''
+description: |-
+  Research notebook along the lines of NotebookLM: gather PDFs, web pages, videos and notes into notebooks, then chat with them, search them and turn them into summaries or podcasts, with OpenAI, Anthropic or a local Ollama.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28502` and log in with the login password. There are no separate accounts, so everyone shares it. It does nothing until it has a model: go to Manage --> Models, click Add Configuration on a provider (an OpenAI, Anthropic or Google key, or Ollama at your machine's LAN address, like `http://192.168.1.20:11434`, since `localhost` is the container itself), add its models with the Models button, then hit Auto-assign Defaults so it has a chat model and an embedding model. Keys are stored encrypted with your encryption key. Everything goes through that one port, so a reverse proxy only needs to forward it. Uploaded files live in the `open-notebook-data` volume, and notebooks, notes and settings in SurrealDB (`surrealdb-data`). The server checks GitHub for new versions now and then.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://www.open-notebook.ai
+developer: lfnovo
+website: https://selfhosted-templates.peng.ly/open-notebook
+repo: https://github.com/lfnovo/open-notebook
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: OPEN_NOTEBOOK_PASSWORD
+    services:
+      - open-notebook
+    default: made by Umbrel
+    note: Login password. What you'll type on the login page.

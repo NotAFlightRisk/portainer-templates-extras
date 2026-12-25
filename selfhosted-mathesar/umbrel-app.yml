@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: selfhosted-mathesar
+name: Mathesar
+tagline: Spreadsheet-style interface for Postgres
+icon: https://avatars.githubusercontent.com/u/64070190?s=256
+category: developer
+version: latest-e8e090c
+port: 28250
+path: ''
+description: |-
+  Spreadsheet-like interface for PostgreSQL, for browsing, editing and linking tables without SQL, building queries by pointing and clicking and importing CSVs. Runs on its own database or connects to Postgres you already have.
+
+  Open `http://umbrel.local:28250` and make the admin account straight away, as whoever gets there first owns it. That page comes with two boxes ticked, a one-time install ping and anonymous usage stats, both sent to Mathesar, so untick them if you'd rather not (usage stats can also be switched off under Administration --> Settings). Connect Database --> Create a New Database makes one on the bundled Postgres, with sample data if you like, or point it at a Postgres server you already run. Your browser checks GitHub for new releases. The bundled database lives in the `postgres-data` volume, and the secret key that encrypts saved database passwords is made on first start in `mathesar-secrets`, so keep both.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://docs.mathesar.org
+developer: mathesar-foundation
+website: https://selfhosted-templates.peng.ly/mathesar
+repo: https://github.com/mathesar-foundation/mathesar
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

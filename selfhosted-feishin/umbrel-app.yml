@@ -1,0 +1,47 @@
+manifestVersion: 1.1
+id: selfhosted-feishin
+name: Feishin
+tagline: Web player for Navidrome, Jellyfin and OpenSubsonic
+icon: https://raw.githubusercontent.com/jeffvli/feishin/development/assets/icons/256x256.png
+category: media
+version: 1-473af7c
+port: 29190
+path: ''
+description: |-
+  Music player for a Navidrome, Jellyfin or OpenSubsonic server, with a modern library browser, a full-screen player, lyrics, scrobbling and a smart playlist editor for Navidrome, all in the browser.
+
+  Open `http://umbrel.local:29190`, pick Navidrome, Jellyfin or OpenSubsonic, type your music server's address the way your browser reaches it (like `http://192.168.1.10:4533`), then sign in with your account on that server. Feishin is only the player, so there's nothing to back up here: your servers and settings are saved in the browser, and the music streams straight from your server to it. Open Feishin over https and the server has to be https as well, or the browser blocks it. To set the server for everyone, so they only type a username and password, add `SERVER_TYPE` (navidrome, jellyfin or subsonic), `SERVER_URL` and `SERVER_LOCK` = `true` to its environment variables and update the stack. The page checks GitHub for new Feishin releases.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/jeffvli/feishin#web-and-docker
+developer: jeffvli
+website: https://selfhosted-templates.peng.ly/feishin
+repo: https://github.com/jeffvli/feishin
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: SERVER_TYPE
+    services:
+      - feishin
+    default: ''
+    note: Music server type. navidrome, jellyfin or subsonic.
+  - name: SERVER_URL
+    services:
+      - feishin
+    default: ''
+    note: Music server address.
+  - name: SERVER_NAME
+    services:
+      - feishin
+    default: My Server
+    note: Music server name.
+  - name: SERVER_LOCK
+    services:
+      - feishin
+    default: 'false'
+    note: Stop people picking another server.

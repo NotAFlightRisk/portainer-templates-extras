@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-libretranslate
+name: LibreTranslate
+tagline: Translate text and documents on your own server
+icon: https://avatars.githubusercontent.com/u/77352747?s=256
+category: ai
+version: latest-e53c351
+port: 25100
+path: ''
+description: |-
+  Machine translation server with a page for translating text and documents, plus a JSON API for other apps to call. Runs its own models, so nothing you translate leaves the box.
+
+  Open `http://umbrel.local:25100`. The first start downloads models for the languages you listed, about 900 MB for the default four, so give it a minute or two before the page answers. There are no accounts, so anyone who can reach it can use it and its API (reference at `/docs`). Keep it on your LAN, or see the docs for API keys and rate limits. To add languages later, change the list and update the stack, and the new ones download on the next start. Each start also checks for model updates. The models live in the `libretranslate-models` volume. Codes: [supported languages](https://docs.libretranslate.com/guides/supported_languages/).
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.libretranslate.com
+developer: LibreTranslate
+website: https://selfhosted-templates.peng.ly/libretranslate
+repo: https://github.com/LibreTranslate/LibreTranslate
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: LT_LOAD_ONLY
+    services:
+      - libretranslate
+    default: en,es,fr,de
+    note: Languages. Two-letter codes, comma separated, like en,es,fr,de,it,ja. Each one is a couple of hundred MB of models to download.

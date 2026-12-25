@@ -1,0 +1,46 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-ezbookkeeping_ezbookkeeping_1
+      APP_PORT: 8080
+  ezbookkeeping:
+    image: mayswind/ezbookkeeping:latest@sha256:3ffc7b62ac20ccafa6c09c4cd69ba197e257c0dc0adaa0655a0532264c41f982
+    restart: unless-stopped
+    environment:
+      EBK_SECURITY_SECRET_KEY: ${EZBOOKKEEPING_SECRET_KEY}
+      EBK_SERVER_ROOT_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}/
+      EBK_USER_ENABLE_REGISTER: 'true'
+      EBK_DATABASE_TYPE: postgres
+      EBK_DATABASE_HOST: selfhosted-ezbookkeeping-postgres:5432
+      EBK_DATABASE_NAME: ezbookkeeping
+      EBK_DATABASE_USER: ezbookkeeping
+      EBK_DATABASE_PASSWD: ${EZBOOKKEEPING_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/ezbookkeeping-storage:/ezbookkeeping/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-ezbookkeeping-ezbookkeeping
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ezbookkeeping
+      POSTGRES_USER: ezbookkeeping
+      POSTGRES_PASSWORD: ${EZBOOKKEEPING_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ezbookkeeping -d ezbookkeeping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-ezbookkeeping-postgres

@@ -1,0 +1,40 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-zipline_zipline_1
+      APP_PORT: 3000
+  zipline:
+    image: ghcr.io/diced/zipline:latest@sha256:e2628430fa0af22771d87697e6c0801400b573756590b33e59f851e239e3adb5
+    restart: unless-stopped
+    environment:
+      CORE_SECRET: ${ZIPLINE_SECRET}
+      DATABASE_URL: postgres://zipline:${ZIPLINE_DB_PASSWORD}@selfhosted-zipline-postgres:5432/zipline
+    volumes:
+      - ${APP_DATA_DIR}/data/zipline-uploads:/zipline/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-zipline-zipline
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: zipline
+      POSTGRES_USER: zipline
+      POSTGRES_PASSWORD: ${ZIPLINE_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U zipline -d zipline
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-zipline-postgres

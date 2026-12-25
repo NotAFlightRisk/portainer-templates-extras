@@ -1,0 +1,96 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-sure_sure_1
+      APP_PORT: 3000
+  sure:
+    image: ghcr.io/we-promise/sure:stable@sha256:e0b7770bfcbeb6ea02a9508bd53b12ee20822c1c43111c7e73a204210ab99d67
+    restart: unless-stopped
+    environment:
+      SECRET_KEY_BASE: ${SURE_SECRET_KEY_BASE}
+      SELF_HOSTED: 'true'
+      RAILS_FORCE_SSL: 'false'
+      RAILS_ASSUME_SSL: 'false'
+      ONBOARDING_STATE: open
+      DB_HOST: selfhosted-sure-postgres
+      DB_PORT: '5432'
+      POSTGRES_DB: sure
+      POSTGRES_USER: sure
+      POSTGRES_PASSWORD: ${SURE_DB_PASSWORD}
+      REDIS_URL: redis://selfhosted-sure-redis:6379/1
+    volumes:
+      - ${APP_DATA_DIR}/data/sure-storage:/rails/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-sure-sure
+  worker:
+    image: ghcr.io/we-promise/sure:stable@sha256:e0b7770bfcbeb6ea02a9508bd53b12ee20822c1c43111c7e73a204210ab99d67
+    restart: unless-stopped
+    command:
+      - bundle
+      - exec
+      - sidekiq
+    environment:
+      SECRET_KEY_BASE: ${SURE_SECRET_KEY_BASE}
+      SELF_HOSTED: 'true'
+      RAILS_FORCE_SSL: 'false'
+      RAILS_ASSUME_SSL: 'false'
+      ONBOARDING_STATE: open
+      DB_HOST: selfhosted-sure-postgres
+      DB_PORT: '5432'
+      POSTGRES_DB: sure
+      POSTGRES_USER: sure
+      POSTGRES_PASSWORD: ${SURE_DB_PASSWORD}
+      REDIS_URL: redis://selfhosted-sure-redis:6379/1
+    volumes:
+      - ${APP_DATA_DIR}/data/sure-storage:/rails/storage
+    depends_on:
+      sure:
+        condition: service_started
+    networks:
+      default:
+        aliases:
+          - selfhosted-sure-worker
+  postgres:
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sure
+      POSTGRES_USER: sure
+      POSTGRES_PASSWORD: ${SURE_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U sure -d sure
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-sure-postgres
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/redis-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-sure-redis

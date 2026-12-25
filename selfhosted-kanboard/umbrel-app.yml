@@ -1,0 +1,29 @@
+manifestVersion: 1.1
+id: selfhosted-kanboard
+name: Kanboard
+tagline: Kanban boards that stay out of the way
+icon: https://raw.githubusercontent.com/kanboard/kanboard/main/assets/img/adaptive-favicon.svg
+category: files
+version: latest-4d31749
+port: 28094
+path: ''
+description: |-
+  Kanban project management that stays out of the way, with boards, swimlanes, subtasks, time tracking, automatic actions and a plugin system.
+
+  Open `http://umbrel.local:28094` and sign in as `admin` / `admin`, then change that password straight away under My profile --> Change password, as it's the same on every install. There are no open sign-ups, the admin adds users. Set Settings --> Application URL to the address you use, so links in emails point to the right place. The SQLite database and attachments live in the `kanboard-data` volume, and plugins in `kanboard-plugins`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://docs.kanboard.org/v1/admin/docker/
+developer: kanboard
+website: https://selfhosted-templates.peng.ly/kanboard
+repo: https://github.com/kanboard/kanboard
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+defaultPassword: admin
+storage:
+  dataRoot: data
+environment: []

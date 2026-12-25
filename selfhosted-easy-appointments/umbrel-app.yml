@@ -1,0 +1,64 @@
+manifestVersion: 1.1
+id: selfhosted-easy-appointments
+name: Easy!Appointments
+tagline: Let people book appointments with you online
+icon: https://raw.githubusercontent.com/alextselegidis/easyappointments/main/logo.png
+category: files
+version: latest-b9c2314
+port: 28580
+path: /index.php/installation
+description: |-
+  Online booking site for appointments: customers pick a service, a provider and a free slot, and you manage it all from a calendar with working hours, breaks and holidays per provider. Syncs with Google or CalDAV calendars.
+
+  The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:8580`: the port you're using, and no slash at the end. Easy!Appointments builds every page and link from it, so if it's wrong the front page sends you off to that address instead, and any page you do reach has no styling and buttons that do nothing. To fix it, change the address in its environment variables and redeploy. Then open `/index.php/installation` on that address straight away, as whoever fills in that form first becomes the admin. Go there directly: once it's been opened, the front page says Database Migration Required until the install's done. It adds a sample service, provider and customer, so rename or delete those first. Customers book at the address itself, and you log in at `/index.php/login`. Nothing gets emailed until you add `MAIL_SMTP_HOST`, `MAIL_SMTP_USER` and `MAIL_SMTP_PASS` to its environment variables and update the stack (plus `MAIL_SMTP_PORT` if it isn't 587, and `MAIL_SMTP_CRYPTO` = `ssl` for port 465). Emails come from the company email you set at install. Everything lives in MariaDB, in the `db-data` volume, with logins and backups in `easyappointments-storage`.
+
+  `BASE_URL` starts out as `http://umbrel.local:28580`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/alextselegidis/easyappointments/tree/main/docs
+developer: alextselegidis
+website: https://selfhosted-templates.peng.ly/easy-appointments
+repo: https://github.com/alextselegidis/easyappointments
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: BASE_URL
+    services:
+      - easyappointments
+    default: http://umbrel.local:28580
+    note: Address you'll open it on. Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:8580. Every page and link is built from it.
+  - name: MAIL_SMTP_HOST
+    services:
+      - easyappointments
+    default: ''
+    note: Mail server.
+  - name: MAIL_SMTP_PORT
+    services:
+      - easyappointments
+    default: '587'
+    note: Mail server port.
+  - name: MAIL_SMTP_USER
+    services:
+      - easyappointments
+    default: ''
+    note: Mail username.
+  - name: MAIL_SMTP_PASS
+    services:
+      - easyappointments
+    default: ''
+    note: Mail password.
+  - name: MAIL_SMTP_CRYPTO
+    services:
+      - easyappointments
+    default: ''
+    note: Mail encryption. Set it to ssl if you use port 465.
+  - name: MAIL_PROTOCOL
+    services:
+      - easyappointments
+    default: ''
+    note: Set this to smtp once you've filled in MAIL_SMTP_HOST.

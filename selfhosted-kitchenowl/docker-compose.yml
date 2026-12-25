@@ -1,0 +1,12 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-kitchenowl_kitchenowl_1
+      APP_PORT: 8080
+  kitchenowl:
+    image: tombursch/kitchenowl:latest@sha256:e7526a4df44c779dfd70da6e46d9ec77b2d934fbafd1e7ebbcab75e4d49d8ac1
+    restart: unless-stopped
+    environment:
+      JWT_SECRET_KEY: ${KITCHENOWL_SECRET}
+    volumes:
+      - ${APP_DATA_DIR}/data/kitchenowl-data:/data

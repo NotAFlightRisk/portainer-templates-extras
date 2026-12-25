@@ -1,0 +1,10 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-myip_myip_1
+      APP_PORT: 18966
+  myip:
+    image: jason5ng32/myip:latest@sha256:8741b4d342e75f1107beb3c6aa075191e278796a2da29b3adceffb8351cf58a2
+    restart: unless-stopped
+    environment:
+      ALLOWED_DOMAINS: ${DEVICE_DOMAIN_NAME}

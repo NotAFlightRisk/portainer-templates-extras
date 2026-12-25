@@ -1,0 +1,12 @@
+#!/bin/sh
+# Umbrel owns every folder, and these need to be somebody else's
+set -eu
+give() {
+  folder="${APP_DATA_ROOT:-$APP_DATA_DIR/data}/$1"
+  mkdir -p "$folder"
+  [ "$(stat -c %u:%g "$folder")" = "$2" ] || chown -R "$2" "$folder"
+}
+give nodebb-config 1001:1001
+give nodebb-modules 1001:1001
+give nodebb-build 1001:1001
+give nodebb-uploads 1001:1001

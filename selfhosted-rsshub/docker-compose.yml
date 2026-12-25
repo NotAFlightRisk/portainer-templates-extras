@@ -1,0 +1,10 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-rsshub_rsshub_1
+      APP_PORT: 1200
+  rsshub:
+    image: diygod/rsshub:latest@sha256:f9134d5b7ab6443932a128a8de5d9a35a2140f795b027995a17c1b063316ae94
+    restart: unless-stopped
+    environment:
+      ACCESS_KEY: ''

@@ -1,0 +1,34 @@
+manifestVersion: 1.1
+id: selfhosted-rsshub
+name: RSSHub
+tagline: RSS feeds for thousands of sites without one
+icon: https://raw.githubusercontent.com/DIYgod/RSSHub/master/public/logo.png
+category: files
+version: latest-af6165d
+port: 21200
+path: ''
+description: |-
+  RSS feed maker for thousands of sites that don't have a feed of their own, like GitHub issues, news sites, forums and shops.
+
+  Open `http://umbrel.local:21200` to check it's up, then add feeds to your reader as paths on it, like `/github/issue/DIYgod/RSSHub`. Every route is listed in the docs. There's no login, so set an access key if it faces the internet. Nothing to back up, feeds are cached in memory. Some routes need a browser, and for those add `RSSHUB_TAG` = `chromium-bundled` to its environment variables and update the stack.
+
+  `RSSHUB_TAG` can't be changed on Umbrel, so skip that bit.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.rsshub.app
+developer: DIYgod
+website: https://selfhosted-templates.peng.ly/rsshub
+repo: https://github.com/DIYgod/RSSHub
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: ACCESS_KEY
+    services:
+      - rsshub
+    default: ''
+    note: Access key. Optional. Set one and every feed url needs it, like /hackernews?key=yourkey. Leave blank and anyone who can reach it can use it.

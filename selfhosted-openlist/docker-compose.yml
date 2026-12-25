@@ -1,0 +1,12 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-openlist_openlist_1
+      APP_PORT: 5244
+  openlist:
+    image: openlistteam/openlist:latest@sha256:a014c4d7c9ea4960a57eb22d0541c1753d141016846e8e0f67f3547d573d4547
+    restart: unless-stopped
+    user: 0:0
+    volumes:
+      - ${APP_DATA_DIR}/data/openlist-data:/opt/openlist/data
+      - ${APP_DATA_DIR}/data/openlist-files:/opt/openlist/files

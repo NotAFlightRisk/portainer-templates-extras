@@ -1,0 +1,10 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-pulse_pulse_1
+      APP_PORT: 7655
+  pulse:
+    image: rcourtman/pulse:6@sha256:c53654e9a5e8789791d037d5e7027dda07aa40353e92ee8828261feea7042b64
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/pulse-data:/data

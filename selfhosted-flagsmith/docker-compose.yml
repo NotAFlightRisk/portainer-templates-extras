@@ -1,0 +1,46 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-flagsmith_flagsmith_1
+      APP_PORT: 8000
+  flagsmith:
+    image: flagsmith/flagsmith:latest@sha256:9dbfbf42f03dffa03d1a6248dccfb7d67d2c71fb6a3ef30af00714525f2ac660
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://flagsmith:${FLAGSMITH_DB_PASSWORD}@selfhosted-flagsmith-postgres:5432/flagsmith
+      DJANGO_SECRET_KEY: ${FLAGSMITH_SECRET}
+      DJANGO_ALLOWED_HOSTS: '*'
+      USE_POSTGRES_FOR_ANALYTICS: 'true'
+      USE_SECURE_COOKIES: 'false'
+      COOKIE_SAME_SITE: Lax
+      PREVENT_SIGNUP: 'false'
+      ENABLE_TELEMETRY: 'true'
+      FLAGSMITH_ON_FLAGSMITH_API_URL: https://edge.api.flagsmith.com/api/v1/
+      FLAGSMITH_ON_FLAGSMITH_API_KEY: MXSepNNQEacBBzxAU7RagJ
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-flagsmith-flagsmith
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: flagsmith
+      POSTGRES_USER: flagsmith
+      POSTGRES_PASSWORD: ${FLAGSMITH_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U flagsmith -d flagsmith
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-flagsmith-postgres

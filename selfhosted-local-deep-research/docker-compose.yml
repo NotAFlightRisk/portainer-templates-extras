@@ -1,0 +1,49 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-local-deep-research_local-deep-research_1
+      APP_PORT: 5000
+  local-deep-research:
+    image: localdeepresearch/local-deep-research:latest@sha256:baed001d001928304766c7c71f947b8e5024f2b0b6a452176a2b655c9609e429
+    restart: unless-stopped
+    stop_grace_period: 60s
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      LDR_SEARCH_ENGINE_WEB_SEARXNG_DEFAULT_PARAMS_INSTANCE_URL: http://selfhosted-local-deep-research-searxng:8080
+      LDR_APP_ALLOW_REGISTRATIONS: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/ldr-data:/data
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      searxng:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-local-deep-research-local-deep-research
+  searxng:
+    image: searxng/searxng:latest@sha256:12a3ae4fb007c08a874606c05d9ba6d1a54e071c7dd1774c7929b3a4e53c8464
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ${APP_DATA_DIR}/data/searxng-config:/etc/searxng
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -qO-
+        - http://localhost:8080/healthz
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      default:
+        aliases:
+          - selfhosted-local-deep-research-searxng

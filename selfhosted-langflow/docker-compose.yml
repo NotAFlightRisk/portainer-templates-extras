@@ -1,0 +1,42 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-langflow_langflow_1
+      APP_PORT: 7860
+  langflow:
+    image: langflowai/langflow:latest@sha256:dc6cfd3439a5996644bfccc0a4ef6cc14c6a1006378a8ebb6a6b4d3353ae1f33
+    restart: unless-stopped
+    environment:
+      LANGFLOW_SUPERUSER_PASSWORD: ${APP_PASSWORD}
+      LANGFLOW_DATABASE_URL: postgresql://langflow:${LANGFLOW_DB_PASSWORD}@selfhosted-langflow-postgres:5432/langflow
+      LANGFLOW_CONFIG_DIR: /app/langflow
+      DO_NOT_TRACK: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/langflow-data:/app/langflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-langflow-langflow
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: langflow
+      POSTGRES_USER: langflow
+      POSTGRES_PASSWORD: ${LANGFLOW_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U langflow -d langflow
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-langflow-postgres

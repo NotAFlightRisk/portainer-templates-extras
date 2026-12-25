@@ -1,0 +1,15 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-convertx_convertx_1
+      APP_PORT: 3000
+  convertx:
+    image: ghcr.io/c4illin/convertx:latest@sha256:6259e0c1e063120b1ddbc6937372a83be58182b2c9dc82264f58e100907b3e51
+    restart: unless-stopped
+    environment:
+      HTTP_ALLOWED: 'true'
+      AUTO_DELETE_EVERY_N_HOURS: '24'
+      JWT_SECRET:
+      TZ: UTC
+    volumes:
+      - ${APP_DATA_DIR}/data/convertx-data:/app/data

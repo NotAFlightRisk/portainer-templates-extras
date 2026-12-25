@@ -1,0 +1,10 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-snappymail_snappymail_1
+      APP_PORT: 8888
+  snappymail:
+    image: djmaze/snappymail:latest@sha256:fde20b42f6f9fcfdba0b7304abd6d341cb4461943e657e6c5110ca3ef6e3e28f
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/snappymail-snappymail:/var/lib/snappymail

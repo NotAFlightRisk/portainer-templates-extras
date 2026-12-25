@@ -1,0 +1,48 @@
+manifestVersion: 1.1
+id: selfhosted-espocrm
+name: EspoCRM
+tagline: Keep track of customers, leads and sales
+icon: https://raw.githubusercontent.com/espocrm/espocrm/master/client/img/favicon-196.png
+category: files
+version: 10-9a462d4
+port: 28680
+path: ''
+description: |-
+  CRM for keeping track of customers and sales: accounts, contacts, leads, opportunities, cases, meetings and calls, with a shared calendar, email inbox, reports and a no-code entity builder.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The first start takes a minute while it sets up the database. Then open `http://umbrel.local:28680` and log in as `admin` with your password. There are no sign-ups, you add everyone else under Administration --> Users. Put the address you'll actually type in the browser in the address field too, since links in emails and password resets use it, and they point at `localhost` until you do. It's set from the stack on every start, so to change it later edit the address in its environment variables and redeploy, rather than in Settings. Nothing gets emailed until you add an SMTP server under Administration --> Outbound Emails. The `daemon` container runs the scheduled jobs (fetching email, reminders, clean-up), so leave it running. The Administration page shows a news panel from espocrm.com, which gets told your version and address, and a scheduled job asks espocrm.com for the latest version. To update, redeploy with the image re-pulled and it upgrades the database on start. Uploads and settings live in the `espocrm-data` volume, extensions and customisations in `espocrm-custom` and `espocrm-client-custom`, and your records in `db-data`.
+
+  `ESPOCRM_SITE_URL` starts out as `http://umbrel.local:28680`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.espocrm.com
+developer: espocrm
+website: https://selfhosted-templates.peng.ly/espocrm
+repo: https://github.com/espocrm/espocrm
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: ESPOCRM_ADMIN_PASSWORD
+    services:
+      - espocrm
+    default: made by Umbrel
+    note: Admin password. For the admin login. Only used on the very first start, change it in EspoCRM after that.
+  - name: ESPOCRM_SITE_URL
+    services:
+      - espocrm
+    default: http://umbrel.local:28680
+    note: Address you'll open it on. Like http://192.168.1.20:8680. Links in emails and password resets point here.
+  - name: ESPOCRM_CONFIG_SITE_URL
+    services:
+      - espocrm
+    default: http://umbrel.local:28680
+    note: Address you'll open it on. Like http://192.168.1.20:8680. Links in emails and password resets point here.

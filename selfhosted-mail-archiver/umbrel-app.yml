@@ -1,0 +1,41 @@
+manifestVersion: 1.1
+id: selfhosted-mail-archiver
+name: Mail Archiver
+tagline: Searchable archive of all your email accounts
+icon: https://raw.githubusercontent.com/s1t5/mail-archiver/main/wwwroot/icons/icon-512x512.png
+category: files
+version: latest-fdcc3e4
+port: 25005
+path: ''
+description: |-
+  Email archiver that keeps copying mail from your IMAP or Microsoft 365 accounts into one searchable archive, with attachments, folder sync, mbox and EML imports and exports, retention rules and several users.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:25005` and log in as `admin` with the admin password, and it'll ask you for a new one straight away. The admin password field only matters the first time, so changing it later does nothing. Add your mail accounts under Mail Accounts, and it pulls in new mail every 15 minutes. The encryption key protects the passwords of those accounts, so keep a copy somewhere safe and never change it, or it can't log in to them any more. Emails and attachments all live in the database, in the `mail-archiver-db` volume, and the keys that keep you logged in are in `mail-archiver-keys`. It has no HTTPS of its own, so put it behind a reverse proxy if it's reachable from outside your network. It checks GitHub for new versions and shows their release notes.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://s1t5.github.io/mail-archiver/
+developer: s1t5
+website: https://selfhosted-templates.peng.ly/mail-archiver
+repo: https://github.com/s1t5/mail-archiver
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: Authentication__Password
+    services:
+      - mail-archiver
+    default: made by Umbrel
+    note: Admin password. The first password for the admin account, which it asks you to change when you first log in.
+  - name: TimeZone__DisplayTimeZoneId
+    services:
+      - mail-archiver
+    default: Etc/UTC
+    note: Time zone. For showing dates, as a name like Europe/London

@@ -1,0 +1,32 @@
+manifestVersion: 1.1
+id: selfhosted-halo
+name: Halo
+tagline: Website and blog you run from a web console
+icon: https://raw.githubusercontent.com/halo-dev/halo/main/ui/src/assets/logo.png
+category: files
+version: 2-6c2f2d3
+port: 28091
+path: ''
+description: |-
+  Website and blogging platform with a rich editor, themes, plugins, comments and pages, run from a web console. This one runs on Postgres.
+
+  Open `http://umbrel.local:28091` from the address you'll actually use, since the setup page saves it as the site's External URL. That page also creates the admin, and whoever reaches it first gets to, so do it straight away. The console is at `/console`. The sample post, About page, menu and category it starts with are in Chinese whatever language you pick, so rename or delete them there. Posts and settings live in Postgres, in the `postgres-data` volume, and uploads, themes and plugins in `halo-data`. The docs are in Chinese.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.halo.run
+developer: halo-dev
+website: https://selfhosted-templates.peng.ly/halo
+repo: https://github.com/halo-dev/halo
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - halo
+    default: UTC
+    note: Timezone. Like Europe/London. Post dates on the site use it.
