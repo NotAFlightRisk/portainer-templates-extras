@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "memos",
+  "available": true,
+  "name": "Memos",
+  "tipi_version": 1,
+  "version": "stable",
+  "short_desc": "Quick notes in a private timeline",
+  "author": "usememos",
+  "source": "https://github.com/usememos/memos",
+  "website": "https://selfhosted-templates.peng.ly/memos",
+  "categories": [
+    "utilities"
+  ],
+  "port": 5230,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "MEMOS_ADDRESS",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://memos.example.com. Used for the links in its emails. This is MEMOS_ADDRESS in the notes."
+    }
+  ]
+}

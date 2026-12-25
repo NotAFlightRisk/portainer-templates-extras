@@ -211,6 +211,10 @@
     "hash": "c76d180c0c1f5f654e8a2f4070c8f817c5246c81665e928d022d319b31949f67",
     "version": 4
   },
+  "memos": {
+    "hash": "7eebd22694bb88a3dcbbe10a8119ddcdf80ba6cbb99832a9ab70f1511ef5d8d1",
+    "version": 1
+  },
   "mermaid-live-editor": {
     "hash": "7321c570479bea50b70e68fd15e6986227b75969f970c432da0a5560ee0491b5",
     "version": 4

@@ -1,0 +1,36 @@
+manifestVersion: 1.1
+id: selfhosted-memos
+name: Memos
+tagline: Quick notes in a private timeline
+icon: https://raw.githubusercontent.com/usememos/memos/main/web/public/android-chrome-192x192.png
+category: files
+version: stable-c223274
+port: 25230
+path: ''
+description: |-
+  Note-taking app for quick thoughts, which you write in Markdown and look back through as a timeline. Has tags, search, attachments and an API, and you pick which notes stay private and which ones anyone can see.
+
+  Open `http://umbrel.local:25230` and make your account, which will be the admin. Sign-ups stay open after that, so to stop anyone else joining, tick Disallow user registration under Settings --> System and save.
+
+  Notes are private unless you pick something else when you write them. Even the public ones need a login to read, until you tick Allow public access on that same page.
+
+  Everything's in the `memos-data` folder, attachments included, and it works fine over plain http. If you set up email under Settings --> Notifications, add `MEMOS_INSTANCE_URL` to its environment variables too, or the emails won't have links in them. The Map page gets its map from OpenFreeMap, and place names from OpenStreetMap.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://usememos.com/docs
+developer: usememos
+website: https://selfhosted-templates.peng.ly/memos
+repo: https://github.com/usememos/memos
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: MEMOS_INSTANCE_URL
+    services:
+      - memos
+    default: ''
+    note: Address you'll open it on. Like https://memos.example.com. Used for the links in its emails.

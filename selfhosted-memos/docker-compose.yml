@@ -1,0 +1,12 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-memos_memos_1
+      APP_PORT: 5230
+  memos:
+    image: neosmemo/memos:stable@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274
+    restart: unless-stopped
+    environment:
+      MEMOS_INSTANCE_URL: ''
+    volumes:
+      - ${APP_DATA_DIR}/data/memos-data:/var/opt/memos

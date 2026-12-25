@@ -1,0 +1,14 @@
+services:
+  memos:
+    image: neosmemo/memos:stable
+    restart: unless-stopped
+    environment:
+      MEMOS_INSTANCE_URL: ${MEMOS_ADDRESS:-}
+    volumes:
+      - ${APP_DATA_DIR}/data/memos-data:/var/opt/memos
+    x-runtipi:
+      is_main: true
+      internal_port: 5230
+x-runtipi:
+  schema_version: 2
+  overrides: []
