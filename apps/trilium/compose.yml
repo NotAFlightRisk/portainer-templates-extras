@@ -1,0 +1,11 @@
+services:
+  trilium:
+    image: triliumnext/trilium:stable
+    restart: unless-stopped
+    ports:
+      - "${TRILIUM_WEB_PORT:-8350}:8080"
+    volumes:
+      - trilium-data:/home/node/trilium-data
+
+volumes:
+  trilium-data:
