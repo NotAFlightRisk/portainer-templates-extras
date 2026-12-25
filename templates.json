@@ -2051,6 +2051,64 @@
     {
       "id": 61,
       "type": 3,
+      "title": "n8n",
+      "name": "n8n",
+      "description": "Workflow automation, a lot like Zapier. You join up steps on a canvas to move things between your apps, run them on a schedule or when something happens, and drop in code or AI where you need it. Source: https://github.com/n8n-io/n8n",
+      "categories": [
+        "Automation",
+        "Development"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/n8n-io/n8n/master/packages/@n8n/backend-docs-site/public/favicon.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "N8N_RUNNERS_AUTH_TOKEN",
+          "label": "Runner token (required)",
+          "description": "Lets n8n talk to the container that runs your code steps. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "N8N_ADDRESS",
+          "label": "Address you'll open it on",
+          "description": "Like https://n8n.example.com. It goes in the webhook links that you give to other apps, which say localhost if this is blank."
+        },
+        {
+          "name": "N8N_TIMEZONE",
+          "label": "Time zone",
+          "description": "Like Europe/London. Schedules run on this.",
+          "default": "UTC"
+        },
+        {
+          "name": "N8N_USAGE_STATS",
+          "label": "Usage stats",
+          "description": "Sends the n8n developers details of how it's used.",
+          "select": [
+            {
+              "text": "Send them",
+              "value": "true",
+              "default": true
+            },
+            {
+              "text": "Don't send them",
+              "value": "false"
+            }
+          ]
+        },
+        {
+          "name": "N8N_WEB_PORT",
+          "label": "Host port for the web UI",
+          "default": "5678"
+        }
+      ],
+      "note": "Fill in the <b>runner token</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:5678</code> (or whichever port you picked) and make your account, which will be the owner. There are no sign-ups after that, you invite people under Settings.<br><br>Webhook links say <code>localhost</code> until you fill in the address, so do that if other apps need to reach your workflows. It's also what services like Google send you back to when you connect them, and most of those want a proper domain with HTTPS. If you've got that, add <code>N8N_SECURE_COOKIE</code> to the stack's environment variables, set to <code>true</code>, and <code>N8N_PROXY_HOPS</code>, set to <code>1</code>.<br><br>Your workflows and saved logins are all in the <code>n8n-data</code> volume, along with the key that unlocks them, so back that up. Code steps can use JavaScript or Python, and run in a container of their own. Always update the two containers together, as they need to be on the same version.<br><br>It's free to use for yourself or inside your own company, but you can't sell it on as a service. Docs: <a href=\"https://docs.n8n.io/hosting\" target=\"_blank\">docs.n8n.io/hosting</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/n8n/compose.yml"
+      }
+    },
+    {
+      "id": 62,
+      "type": 3,
       "title": "NocoBase",
       "name": "nocobase",
       "description": "No-code platform for building internal tools and business apps: define your own data tables and relations, then build pages, forms, kanbans and calendars on top, with roles, permissions and workflows. Source: https://github.com/nocobase/nocobase",
@@ -2085,7 +2143,7 @@
       }
     },
     {
-      "id": 62,
+      "id": 63,
       "type": 3,
       "title": "NocoDB",
       "name": "nocodb",
@@ -2127,7 +2185,7 @@
       }
     },
     {
-      "id": 63,
+      "id": 64,
       "type": 3,
       "title": "NodeBB",
       "name": "nodebb",
@@ -2158,7 +2216,7 @@
       }
     },
     {
-      "id": 64,
+      "id": 65,
       "type": 3,
       "title": "Nogon",
       "name": "nogon",
@@ -2194,7 +2252,7 @@
       }
     },
     {
-      "id": 65,
+      "id": 66,
       "type": 3,
       "title": "NoteDiscovery",
       "name": "notediscovery",
@@ -2230,7 +2288,66 @@
       }
     },
     {
-      "id": 66,
+      "id": 67,
+      "type": 3,
+      "title": "ntfy",
+      "name": "ntfy",
+      "description": "Push notification server that you send to with a plain web request, so it works from any script, cron job or app. Has apps for Android and iPhone, a web app, attachments, buttons, priorities and scheduled messages. Source: https://github.com/binwiederhier/ntfy",
+      "categories": [
+        "Messaging",
+        "Automation"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/binwiederhier/ntfy/main/web/public/static/images/ntfy.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "NTFY_ADMIN_PASSWORD",
+          "label": "Admin password (required)",
+          "description": "Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "NTFY_AUTH_DEFAULT_ACCESS",
+          "label": "What people can do without logging in",
+          "select": [
+            {
+              "text": "Nothing",
+              "value": "deny-all",
+              "default": true
+            },
+            {
+              "text": "Read and send",
+              "value": "read-write"
+            },
+            {
+              "text": "Only read",
+              "value": "read-only"
+            },
+            {
+              "text": "Only send",
+              "value": "write-only"
+            }
+          ]
+        },
+        {
+          "name": "NTFY_BASE_URL",
+          "label": "Address you'll open it on",
+          "description": "Like https://ntfy.example.com, with no slash on the end. Attachments are off without it."
+        },
+        {
+          "name": "NTFY_PORT",
+          "label": "Host port for the web UI",
+          "default": "8440"
+        }
+      ],
+      "note": "Fill in the <b>admin password</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:8440</code> (or whichever port you picked) and log in as <code>admin</code>, with the password you set. In the phone app, add this address as the default server in the settings, then log in there too. Anything you send to <code>http://&lt;your-host&gt;:8440/backups</code> goes to everyone who's subscribed to <code>backups</code>, and you can call that part whatever you like.<br><br>Nobody can read or send anything without logging in, unless you change that when you deploy it. There's no page for adding people, so run <code>ntfy user add sam</code> in the container's console, then <code>ntfy access sam backups read-write</code> to let them use a topic.<br><br>Attachments only work once you've filled in the address. For notifications to arrive straight away on an iPhone, you also need to add <code>NTFY_UPSTREAM_BASE_URL</code> to the stack's environment variables, set to <code>https://ntfy.sh</code>. That server then gets told that there's a new message, but not what's in it.<br><br>Browsers only show notifications over HTTPS, but the phone apps are fine without it. If it's behind a proxy, set <code>NTFY_BEHIND_PROXY</code> to <code>true</code>. Messages are kept for 12 hours and attachments for 3, in the <code>ntfy-data</code> volume. Docs: <a href=\"https://docs.ntfy.sh/config\" target=\"_blank\">docs.ntfy.sh/config</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/ntfy/compose.yml"
+      }
+    },
+    {
+      "id": 68,
       "type": 3,
       "title": "OmniTools",
       "name": "omnitools",
@@ -2257,7 +2374,7 @@
       }
     },
     {
-      "id": 67,
+      "id": 69,
       "type": 3,
       "title": "OneDev",
       "name": "onedev",
@@ -2288,7 +2405,7 @@
       }
     },
     {
-      "id": 68,
+      "id": 70,
       "type": 3,
       "title": "Open Notebook",
       "name": "open-notebook",
@@ -2330,7 +2447,7 @@
       }
     },
     {
-      "id": 69,
+      "id": 71,
       "type": 3,
       "title": "Opengist",
       "name": "opengist",
@@ -2361,7 +2478,7 @@
       }
     },
     {
-      "id": 70,
+      "id": 72,
       "type": 3,
       "title": "openGym",
       "name": "opengym",
@@ -2392,7 +2509,7 @@
       }
     },
     {
-      "id": 71,
+      "id": 73,
       "type": 3,
       "title": "OpenList",
       "name": "openlist",
@@ -2419,7 +2536,7 @@
       }
     },
     {
-      "id": 72,
+      "id": 74,
       "type": 3,
       "title": "Paperless-AI",
       "name": "paperless-ai",
@@ -2445,7 +2562,7 @@
       }
     },
     {
-      "id": 73,
+      "id": 75,
       "type": 3,
       "title": "Paperless-ngx",
       "name": "paperless-ngx",
@@ -2493,7 +2610,7 @@
       }
     },
     {
-      "id": 74,
+      "id": 76,
       "type": 3,
       "title": "Papra",
       "name": "papra",
@@ -2529,7 +2646,7 @@
       }
     },
     {
-      "id": 75,
+      "id": 77,
       "type": 3,
       "title": "Part-DB",
       "name": "part-db",
@@ -2564,7 +2681,7 @@
       }
     },
     {
-      "id": 76,
+      "id": 78,
       "type": 3,
       "title": "Password Pusher",
       "name": "password-pusher",
@@ -2600,7 +2717,7 @@
       }
     },
     {
-      "id": 77,
+      "id": 79,
       "type": 3,
       "title": "phpIPAM",
       "name": "phpipam",
@@ -2637,7 +2754,7 @@
       }
     },
     {
-      "id": 78,
+      "id": 80,
       "type": 3,
       "title": "PicoShare",
       "name": "picoshare",
@@ -2667,7 +2784,7 @@
       }
     },
     {
-      "id": 79,
+      "id": 81,
       "type": 3,
       "title": "Pinry",
       "name": "pinry",
@@ -2708,7 +2825,7 @@
       }
     },
     {
-      "id": 80,
+      "id": 82,
       "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
@@ -2734,7 +2851,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 83,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -2769,7 +2886,7 @@
       }
     },
     {
-      "id": 82,
+      "id": 84,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -2795,7 +2912,7 @@
       }
     },
     {
-      "id": 83,
+      "id": 85,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -2821,7 +2938,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 86,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -2852,7 +2969,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 87,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -2883,7 +3000,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 88,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -2914,7 +3031,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 89,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -2955,7 +3072,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 90,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -3019,7 +3136,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 91,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -3067,7 +3184,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 92,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -3098,7 +3215,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 93,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -3129,7 +3246,7 @@
       }
     },
     {
-      "id": 92,
+      "id": 94,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -3164,7 +3281,7 @@
       }
     },
     {
-      "id": 93,
+      "id": 95,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -3191,7 +3308,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 96,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -3229,7 +3346,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 97,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -3261,7 +3378,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 98,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -3286,7 +3403,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 99,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -3333,7 +3450,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 100,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -3383,7 +3500,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 101,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -3413,7 +3530,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 102,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -3438,7 +3555,7 @@
       }
     },
     {
-      "id": 101,
+      "id": 103,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -3474,7 +3591,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 104,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -3500,7 +3617,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 105,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -3535,7 +3652,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 106,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -3577,7 +3694,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 107,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -3608,7 +3725,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 108,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -3634,7 +3751,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 109,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -3670,7 +3787,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 110,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -3712,7 +3829,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 111,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -3760,7 +3877,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 112,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -3786,7 +3903,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 113,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -3833,7 +3950,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 114,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -3874,7 +3991,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 115,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -3899,7 +4016,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 116,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -3925,7 +4042,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 117,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -3961,7 +4078,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 118,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -3992,7 +4109,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 119,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -4022,7 +4139,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 120,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -4048,7 +4165,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 121,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -4074,7 +4191,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 122,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -4111,7 +4228,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 123,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -4162,7 +4279,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 124,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",

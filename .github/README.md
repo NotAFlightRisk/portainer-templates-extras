@@ -12,13 +12,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 122 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 122 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 122 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 122 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 117 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 121 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 121 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 124 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 124 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 124 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 124 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 119 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 123 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 123 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 54 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 54 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -119,11 +119,13 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/usememos/memos/main/web/public/android-chrome-192x192.png" width="16" alt="" /> [Memos](https://github.com/usememos/memos) | Quick notes in a private timeline |  |
 | <img src="https://raw.githubusercontent.com/mermaid-js/mermaid-live-editor/develop/static/favicon.svg" width="16" alt="" /> [Mermaid Live Editor](https://github.com/mermaid-js/mermaid-live-editor) | Write diagrams as text and see them as you type |  |
 | <img src="https://raw.githubusercontent.com/jason5ng32/MyIP/main/public/logos/ios-logo-512.png" width="16" alt="" /> [MyIP](https://github.com/jason5ng32/MyIP) | Check your IP, DNS leaks and connection speed | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/n8n-io/n8n/master/packages/@n8n/backend-docs-site/public/favicon.svg" width="16" alt="" /> [n8n](https://github.com/n8n-io/n8n) | Connect your apps together and automate the boring bits | ZimaOS, CasaOS |
 | <img src="https://avatars.githubusercontent.com/u/66196787?s=256" width="16" alt="" /> [NocoBase](https://github.com/nocobase/nocobase) | Build internal tools without writing code | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/nocodb/nocodb/develop/packages/nc-gui/public/pwa-512x512.png" width="16" alt="" /> [NocoDB](https://github.com/nocodb/nocodb) | Build databases in your browser, as easily as a spreadsheet |  |
 | <img src="https://raw.githubusercontent.com/NodeBB/NodeBB/master/public/logo.png" width="16" alt="" /> [NodeBB](https://github.com/NodeBB/NodeBB) | Forum with live replies, chat and plugins | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/asciimoo/nogon/master/webui/app/static/logo.png" width="16" alt="" /> [Nogon](https://github.com/asciimoo/nogon) | Search everything you've read on the web | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/gamosoft/NoteDiscovery/main/frontend/logo.svg" width="16" alt="" /> [NoteDiscovery](https://github.com/gamosoft/NoteDiscovery) | Markdown notes with links, tags and a graph view | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/binwiederhier/ntfy/main/web/public/static/images/ntfy.png" width="16" alt="" /> [ntfy](https://github.com/binwiederhier/ntfy) | Send notifications to your phone from any script or app | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/iib0011/omni-tools/main/public/apple-touch-icon.png" width="16" alt="" /> [OmniTools](https://github.com/iib0011/omni-tools) | Over a hundred small file and text tools |  |
 | <img src="https://raw.githubusercontent.com/theonedev/onedev/main/server-core/src/main/java/io/onedev/server/web/img/logo.png" width="16" alt="" /> [OneDev](https://github.com/theonedev/onedev) | Git server with issues, code review and CI built in |  |
 | <img src="https://raw.githubusercontent.com/lfnovo/open-notebook/main/logo.png" width="16" alt="" /> [Open Notebook](https://github.com/lfnovo/open-notebook) | Chat with your research, or turn it into a podcast | CapRover, ZimaOS, CasaOS |
