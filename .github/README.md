@@ -7,7 +7,7 @@
 
 ## Usage
 
-Find your platform, paste in the URL, and the apps show up in its list.
+Find your platform, paste in the URL, and the apps show up in its list. If you need the full steps, click on its name.
 
 <!-- platforms -->
 | Platform | Where to go | What to paste |
@@ -25,6 +25,12 @@ Portainer and Dokploy only take one URL, so ours replaces the list you've got no
 Coolify can't load apps from a list, so for that one you paste them in. Go to `New resource --> Docker Compose`, and give it what's in `https://selfhosted-templates.peng.ly/coolify/<app>.yml` (so [this](https://selfhosted-templates.peng.ly/coolify/etherpad.yml) for Etherpad). It'll make up the passwords and pick a domain, and the top of the file says what's left to do.
 
 Don't paste in the normal Compose files, as Coolify would take hints like `Set a password` for the actual password.
+
+### TrueNAS
+
+TrueNAS can't load a list either, and it doesn't have a form for an app's settings. So open the app's page on the [website](https://selfhosted-templates.peng.ly), pick TrueNAS, and it'll fill in the file for you. It makes the passwords in your browser, and they never leave it. Then go to `Discover Apps --> Custom App --> Install via YAML`, and paste the file in.
+
+We haven't got a TrueNAS to try these on, so please [let us know](https://github.com/NotAFlightRisk/selfhosted-templates/issues/new/choose) if one doesn't work.
 
 ### Just Docker
 

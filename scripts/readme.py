@@ -3,7 +3,8 @@
 import re
 import sys
 
-from model import ROOT
+from model import ROOT, SITE
+from website import slug
 
 README = ROOT / ".github" / "README.md"
 
@@ -12,7 +13,7 @@ def platforms_table(stores):
     """Only the ones that take a URL, as the rest need more than a row to explain"""
     rows = ["| Platform | Where to go | What to paste |", "| --- | --- | --- |"]
     rows += [
-        f"| {store.NAME} | {store.HOW_TO_ADD} | `{store.URL}` |"
+        f"| [{store.NAME}]({SITE}/{slug(store)}) | {store.HOW_TO_ADD} | `{store.URL}` |"
         for store in stores
         if hasattr(store, "URL")
     ]
