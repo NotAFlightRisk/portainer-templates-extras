@@ -29,6 +29,10 @@ NEWER = "It needs CapRover 1.17 or newer."
 NO_HOST = (
     "`host.docker.internal` won't work on CapRover, so use your server's IP address."
 )
+SLOW = (
+    "Give it a few minutes after you deploy or update it, as CapRover doesn't open it "
+    "until its first healthcheck."
+)
 
 
 def skips(app):
@@ -172,6 +176,12 @@ def needs_newer(app):
     return bool(used & {"command", "entrypoint"})
 
 
+def slow(app):
+    """Whether we speed its image's own healthcheck up, which CapRover takes no notice of"""
+    checks = [spec.get("healthcheck", {}) for spec in app.services.values()]
+    return any("interval" in check and "test" not in check for check in checks)
+
+
 def passwords(app):
     return [s for s in app.settings if s.password and s.required and s.recipe]
 
@@ -197,6 +207,7 @@ def notes(app, address):
         *cant_change(behind_proxy(app), NAME, on_there),
         *https(app, address),
         *([NO_HOST] if hosts else []),
+        *([SLOW] if slow(app) else []),
     ]
 
 

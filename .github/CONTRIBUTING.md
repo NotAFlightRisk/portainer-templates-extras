@@ -35,6 +35,8 @@ The bits that trip people up:
 - Named volumes only. A relative bind like `./config` resolves somewhere inside Portainer's own data folder, not this repo, and an absolute one reaches into the host.
 - Optional variables look like `${VAR:-default}`, required ones like `${VAR:?say what's missing}`. A variable that isn't in the compose file never reaches the app, so if your note tells people to add one, map it here too.
 - Give the database a healthcheck, make the app wait on it with `depends_on`, and pin the database to a major version (`postgres:17-alpine`).
+- Some platforms don't send anyone to an app until it's healthy. So if its image only checks itself every few minutes, speed that up with `healthcheck: { interval: 10s }`.
+- CapRover runs your `command` in an empty container before it has the right image, so make sure that it can't write to a volume there.
 - If one service needs another, put its hostname in `environment` (like `DB_HOST: postgres`), even if the image knows it already. Some platforms rename every service, so the scripts have to know where to change it.
 - Pick names and a default port you're happy with. Once people have deployed it, renaming a service, volume or variable breaks their next update, or starts it off with no data, and a new port moves it somewhere else.
 

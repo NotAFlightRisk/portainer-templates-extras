@@ -1,6 +1,7 @@
 """Starts apps the way a platform would, with everything left alone, and checks they answer"""
 
 import argparse
+import json
 import shlex
 import shutil
 import subprocess
@@ -12,9 +13,10 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 
 import pretend
+import yaml
 from build import STORES, checked_apps
 from containers import access, containers, docker, in_busybox, locked_out, trouble
-from stores import skips, slug, umbrel
+from stores import caprover, skips, slug, umbrel
 
 BY_NAME = {slug(store): store for store in STORES}
 FOLDERS = {
@@ -45,6 +47,21 @@ def make_folders(app, folder, platform):
         in_busybox(folder / "data" / volume, FOLDERS[platform])
     if platform == "umbrel" and (hook := umbrel.hook(app)):
         in_busybox(folder, f"APP_DATA_ROOT=/it/data sh -c {shlex.quote(hook)}")
+
+
+def try_commands(name, folder):
+    """CapRover runs them on an empty app first, as root and with the volumes attached"""
+    services = yaml.safe_load((folder / "compose.yml").read_text())["services"]
+    ours = [each for each in services if {"command", "entrypoint"} & {*services[each]}]
+    if not ours:
+        return
+    override = folder / "compose.override.yml"
+    empty = {each: {"image": "busybox"} for each in ours}
+    override.write_text(json.dumps({"services": empty}))
+    compose = ["docker", "compose", "-p", name, "--project-directory", folder]
+    command = [*compose, "up", "-d", "--no-deps", *ours]
+    subprocess.run(command, capture_output=True, check=False)
+    override.unlink()
 
 
 def restart(name, folder):
@@ -125,6 +142,8 @@ def smoke(app, platform, timeout, prune):
         if platform in FOLDERS:
             make_folders(app, folder, platform)
         pretend.write(app, platform, address, folder)
+        if platform == "caprover":
+            try_commands(name, folder)
         start(name, folder)
         if not app.web:
             print(f"✓ {app.name} started, no web page to check")
@@ -139,7 +158,8 @@ def smoke(app, platform, timeout, prune):
             for volume, (uid, gid, _) in volumes.items():
                 print(f"  Docker would give {volume} to {uid}:{gid}")
             return False
-        if problems := unwell(name, timeout):
+        waits = platform == "caprover" and caprover.slow(app)
+        if problems := unwell(name, timeout * 2 if waits else timeout):
             print(f"✗ {app.name} answers, but {', '.join(problems)}\n{logs(name)}")
             return False
         if stuck := locked_out(name, volumes):

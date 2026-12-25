@@ -86,6 +86,12 @@ class CapRoverTest(AppsTest):
         *_, https = caprover.guide(app)
         self.assertIn("`ALLOWED` in `<app-name>`", https)
 
+    def test_it_says_when_an_image_takes_a_while_to_check_itself(self):
+        for check, slow in (("interval: 10s", True), ("start_period: 3m", False)):
+            compose = f"{COMPOSE}    healthcheck:\n      {check}\n"
+            guide = caprover.guide(self.load(DETAILS, compose))
+            self.assertEqual("first healthcheck" in guide[-1], slow)
+
     def test_an_app_that_has_to_be_root_cant_go_on(self):
         app = self.load(DETAILS, COMPOSE + "    user: root\n")
         self.assertEqual(takes(caprover, [app]), [])
