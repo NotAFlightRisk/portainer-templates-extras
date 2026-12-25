@@ -1,0 +1,54 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-miniflux_miniflux_1
+      APP_PORT: 8080
+  miniflux:
+    image: miniflux/miniflux:latest@sha256:7dee4a95e5b8a954f95568d5ac9dac4571e7ff41a4432cbe9d59d5f8e4b0a58a
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://miniflux:${MINIFLUX_DB_PASSWORD}@selfhosted-miniflux-postgres:5432/miniflux?sslmode=disable
+      RUN_MIGRATIONS: '1'
+      CREATE_ADMIN: '1'
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ${APP_PASSWORD}
+      BASE_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      FETCHER_ALLOW_PRIVATE_NETWORKS: 'false'
+      INTEGRATION_ALLOW_PRIVATE_NETWORKS: 'false'
+    healthcheck:
+      test:
+        - CMD
+        - /usr/bin/miniflux
+        - -healthcheck
+        - auto
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-miniflux-miniflux
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: miniflux
+      POSTGRES_USER: miniflux
+      POSTGRES_PASSWORD: ${MINIFLUX_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/miniflux-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U miniflux -d miniflux
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-miniflux-postgres

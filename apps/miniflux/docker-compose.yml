@@ -1,0 +1,48 @@
+services:
+  miniflux:
+    image: miniflux/miniflux:latest
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://miniflux:${MINIFLUX_DB_PASSWORD:?Set a database password}@postgres:5432/miniflux?sslmode=disable
+      RUN_MIGRATIONS: '1'
+      CREATE_ADMIN: '1'
+      ADMIN_USERNAME: ${MINIFLUX_USERNAME:-admin}
+      ADMIN_PASSWORD: ${MINIFLUX_PASSWORD:?Set a password}
+      BASE_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      FETCHER_ALLOW_PRIVATE_NETWORKS: ${MINIFLUX_LAN_ACCESS:-false}
+      INTEGRATION_ALLOW_PRIVATE_NETWORKS: ${MINIFLUX_LAN_ACCESS:-false}
+    healthcheck:
+      test:
+        - CMD
+        - /usr/bin/miniflux
+        - -healthcheck
+        - auto
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: miniflux
+      POSTGRES_USER: miniflux
+      POSTGRES_PASSWORD: ${MINIFLUX_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/miniflux-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U miniflux -d miniflux
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

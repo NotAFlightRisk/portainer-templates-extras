@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "miniflux",
+  "available": true,
+  "name": "Miniflux",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Fast, simple feed reader without the clutter",
+  "author": "miniflux",
+  "source": "https://github.com/miniflux/v2",
+  "website": "https://selfhosted-templates.peng.ly/miniflux",
+  "categories": [
+    "utilities",
+    "media"
+  ],
+  "port": 8470,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "MINIFLUX_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "MINIFLUX_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "At least 6 characters. Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "MINIFLUX_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "MINIFLUX_LAN_ACCESS",
+      "label": "Let it reach your own network?",
+      "type": "text",
+      "required": false,
+      "hint": "For feeds from something like RSS-Bridge, or saving to an app that you host yourself.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

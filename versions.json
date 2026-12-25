@@ -235,6 +235,10 @@
     "hash": "7321c570479bea50b70e68fd15e6986227b75969f970c432da0a5560ee0491b5",
     "version": 4
   },
+  "miniflux": {
+    "hash": "a39bddf3fc67e739a0cb9f18e44dfd404fee5b7d871cfc9154e11f069e910086",
+    "version": 1
+  },
   "myip": {
     "hash": "977040c24b7a9e285656933504c533009794087d1d5668a134ab5db3fd68e26a",
     "version": 5
