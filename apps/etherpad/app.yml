@@ -6,7 +6,7 @@ description: >-
 categories: [Documents, Productivity]
 source: https://github.com/ether/etherpad
 docs: https://docs.etherpad.org
-logo: https://raw.githubusercontent.com/ether/etherpad/develop/admin/public/brand.svg
+logo: https://raw.githubusercontent.com/ether/etherpad/develop/src/etherpad_icon.svg
 
 web:
   service: etherpad
