@@ -1,0 +1,21 @@
+services:
+  pinry:
+    image: getpinry/pinry:latest
+    restart: unless-stopped
+    command:
+      - bash
+      - -c
+      - >-
+        bash docker/scripts/bootstrap.sh &&
+        sed -i "s/^PUBLIC = .*/PUBLIC = $$PUBLIC/; s/^ALLOW_NEW_REGISTRATIONS = .*/ALLOW_NEW_REGISTRATIONS = $$SIGNUPS/" /data/local_settings.py &&
+        exec docker/scripts/start.sh
+    ports:
+      - "${PINRY_PORT:-8330}:80"
+    environment:
+      PUBLIC: ${PINRY_PUBLIC:-True}
+      SIGNUPS: ${PINRY_SIGNUPS:-True}
+    volumes:
+      - pinry-data:/data
+
+volumes:
+  pinry-data:
