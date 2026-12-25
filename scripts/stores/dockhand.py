@@ -6,6 +6,7 @@ NAME = "Dockhand"
 URL = portainer.URL
 HOW_TO_ADD = "Templates --> Sources --> Add source"
 
+changeable = portainer.changeable
 asks = portainer.asks
 guide = portainer.guide
 

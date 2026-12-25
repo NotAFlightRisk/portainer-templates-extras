@@ -68,6 +68,10 @@ def noticed(app, web):
     return app.compose | {"services": services}
 
 
+def changeable(app):
+    return behind_proxy(app).settings
+
+
 def asks(app):
     return [s for s in app.settings if s.required and not (made_up(s) or s.url)]
 

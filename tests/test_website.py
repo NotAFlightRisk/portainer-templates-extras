@@ -36,6 +36,13 @@ class WebsiteTest(AppsTest):
             },
         )
 
+    def test_only_lists_the_settings_that_a_platform_has(self):
+        found = {name: about["settings"] for name, about in self.on().items()}
+        self.assertEqual(
+            found,
+            {"portainer": ["THING_PORT"], "dokploy": [], "coolify": [], "truenas": []},
+        )
+
     def test_notes_can_go_on_the_page_as_they_are(self):
         found = self.on(DETAILS | {"note": "Open {url}/a, **not** <i>that</i>"})
         address = "<code>http://&lt;your-host&gt;:8080/a</code>"

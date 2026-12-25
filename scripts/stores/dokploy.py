@@ -54,6 +54,10 @@ def filled(setting):
     return replace(setting, default=value, secret="", password="", advanced=False)
 
 
+def changeable(app):
+    return behind_proxy(app).settings
+
+
 def asks(app):
     settings = map(filled, app.settings)
     return [setting for setting in settings if setting.required and not setting.default]

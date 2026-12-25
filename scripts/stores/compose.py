@@ -66,6 +66,11 @@ def env_file(app, address):
     return "\n\n".join(blocks) + "\n"
 
 
+def changeable(app):
+    """The settings that somebody can change"""
+    return app.settings
+
+
 def asks(app):
     """The settings that somebody has to fill in"""
     return [setting for setting in app.settings if setting.required]

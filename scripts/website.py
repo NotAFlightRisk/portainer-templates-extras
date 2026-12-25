@@ -24,10 +24,12 @@ def field(setting):
     return {
         "name": setting.name,
         "label": setting.label,
-        "help": f"{setting.help} {setting.how_to_make}".strip(),
+        "help": setting.help,
+        "how_to_make": setting.how_to_make,
         "default": setting.default,
         "options": setting.options,
         "required": setting.required,
+        "advanced": setting.advanced,
         "secret": bool(setting.secret),
         "recipe": setting.recipe,
         "url": setting.url or None,
@@ -37,6 +39,7 @@ def field(setting):
 def on(store, app):
     """What's different about an app on one platform, with its file if you paste that in"""
     return {
+        "settings": [setting.name for setting in store.changeable(app)],
         "asks": [setting.name for setting in store.asks(app)],
         "guide": [to_html(html.escape(text, quote=False)) for text in store.guide(app)],
         "file": store.compose_file(app) if hasattr(store, "path") else None,
@@ -53,7 +56,7 @@ def details(app, stores):
         "source": app.source,
         "docs": app.docs or None,
         "logo": app.logo,
-        "port": app.web_port,
+        "web": {"port": app.web_port, "path": app.web.get("path", "/")},
         "settings": [field(setting) for setting in app.settings],
         "compose": app.compose_text,
         "env": compose.env_file(app, compose.on_its_port(app)),

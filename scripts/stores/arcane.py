@@ -21,6 +21,7 @@ TAGS = {
     "Proxy": "reverse-proxy",
 }
 
+changeable = compose.changeable
 asks = compose.asks
 
 

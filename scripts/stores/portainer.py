@@ -6,12 +6,15 @@ import re
 
 from model import SITE
 from notes import SETTINGS, filled_in, to_html
-from stores.compose import asks, on_its_port
+from stores import compose
 
 NAME = "Portainer"
 URL = f"{SITE}/templates.json"
 HOW_TO_ADD = "Settings --> App Templates"
 REPO = "https://github.com/NotAFlightRisk/selfhosted-templates"
+
+changeable = compose.changeable
+asks = compose.asks
 
 
 def listed(names):
@@ -52,7 +55,7 @@ def note(app):
 
 
 def guide(app):
-    return filled_in(app, on_its_port(app), SETTINGS)
+    return filled_in(app, compose.on_its_port(app), SETTINGS)
 
 
 def field(setting):

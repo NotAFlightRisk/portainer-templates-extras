@@ -30,6 +30,11 @@ def path(app):
     return f"truenas/{app.slug}.yml"
 
 
+def changeable(app):
+    """None of them, as it's all in the YAML under the app's own names"""
+    return []
+
+
 def asks(app):
     """What the website makes up or asks for, as TrueNAS has no form to do it on"""
     return [
