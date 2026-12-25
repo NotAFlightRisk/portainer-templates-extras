@@ -114,6 +114,7 @@
   "redis:8-alpine": "sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
   "rssbridge/rss-bridge:latest": "sha256:0aa69a3e6323725313b0e6998b276b0d9b8fa809ef8729332ffab0f7388583bd",
   "rustfs/rustfs:latest": "sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620",
+  "rustrak/rustrak-server:latest": "sha256:90cbebba61a88a279e1668b5bf04a156e1dab62084b9f3bf7ae7d904b355f5b2",
   "s1t5/mailarchiver:latest": "sha256:e68d6b3f347bfd7101c495e1109c13923e4157a6cca4222a9cdd566a5a97816c",
   "searxng/searxng:latest": "sha256:12a3ae4fb007c08a874606c05d9ba6d1a54e071c7dd1774c7929b3a4e53c8464",
   "sismics/docs:latest": "sha256:c6653dfe0d4917b1ae7bdfe8d3a2a716dc1684d706c0983dd78b6f2797ce36ad",

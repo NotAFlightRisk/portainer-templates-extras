@@ -1,0 +1,85 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "rustrak",
+  "available": true,
+  "name": "Rustrak",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Error tracking that works with the Sentry SDKs",
+  "author": "rustrak",
+  "source": "https://github.com/rustrak/rustrak",
+  "website": "https://selfhosted-templates.peng.ly/rustrak",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 8420,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "RUSTRAK_EMAIL",
+      "label": "Email",
+      "type": "text",
+      "required": false,
+      "hint": "What you log in with. It's only used as a username.",
+      "default": "admin@example.com"
+    },
+    {
+      "env_variable": "RUSTRAK_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "RUSTRAK_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "RUSTRAK_TELEMETRY",
+      "label": "Anonymous usage stats",
+      "type": "text",
+      "required": false,
+      "hint": "Sends the Rustrak developers its version, resource use and rough counts every six hours.",
+      "default": "on",
+      "options": [
+        {
+          "value": "on",
+          "label": "Send them"
+        },
+        {
+          "value": "off",
+          "label": "Don't send them"
+        }
+      ]
+    },
+    {
+      "env_variable": "RUSTRAK_LAN_ALERTS",
+      "label": "Webhooks to your own network",
+      "type": "text",
+      "required": false,
+      "hint": "This is RUSTRAK_LAN_ALERTS in the notes.",
+      "default": "off",
+      "options": [
+        {
+          "value": "off",
+          "label": "No"
+        },
+        {
+          "value": "on",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

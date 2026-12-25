@@ -1,0 +1,60 @@
+manifestVersion: 1.1
+id: selfhosted-rustrak
+name: Rustrak
+tagline: Error tracking that works with the Sentry SDKs
+icon: https://raw.githubusercontent.com/rustrak/rustrak/main/apps/dashboard/public/apple-touch-icon.png
+category: developer
+version: latest-19201a9
+port: 28420
+path: ''
+description: |-
+  Lightweight alternative to Sentry that works with the same SDKs. Collects your apps' errors, logs, traces and session replays, checks your sites are up, and alerts you when something breaks.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28420` and log in with your email and password (the email is `admin@example.com` if you left it blank). They're only read on the first start, so after that you change the password under Settings --> Profile. There are no sign-ups, you invite people under Settings --> Members.
+
+  Make a project, then copy the DSN it gives you into the Sentry SDK in your app. The DSN has the address you filled in here, so if you left that blank it says `localhost`, and only apps running straight on the same machine can use it. You can change the address in its environment variables later on, then copy the DSN again.
+
+  Alerts go to email, Slack or a webhook, which you add under Settings --> Integrations. Webhooks can't go to anything on your own network until you add `RUSTRAK_ALERTS_ALLOW_PRIVATE_NETWORKS` to its environment variables, set to `on`, and redeploy.
+
+  Everything lives in the `rustrak-data` folder. The page checks the project's own site for new versions.
+
+  `PUBLIC_URL` starts out as `http://umbrel.local:28420`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://rustrak.dev/getting-started/installation
+developer: rustrak
+website: https://selfhosted-templates.peng.ly/rustrak
+repo: https://github.com/rustrak/rustrak
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin@example.com
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: PUBLIC_URL
+    services:
+      - rustrak
+    default: http://umbrel.local:28420
+    note: Address your apps can reach it on. Like http://192.168.1.20:8420. It goes in the DSN that you copy into each app, so they know where to send their errors.
+  - name: RUSTRAK_TELEMETRY
+    services:
+      - rustrak
+    default: 'on'
+    note: Anonymous usage stats. Sends the Rustrak developers its version, resource use and rough counts every six hours.
+    options:
+      - 'on'
+      - 'off'
+  - name: RUSTRAK_ALERTS_ALLOW_PRIVATE_NETWORKS
+    services:
+      - rustrak
+    default: 'off'
+    note: Webhooks to your own network.
+    options:
+      - 'off'
+      - 'on'

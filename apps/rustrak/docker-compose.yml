@@ -1,0 +1,19 @@
+services:
+  rustrak:
+    image: rustrak/rustrak-server:latest
+    restart: unless-stopped
+    environment:
+      CREATE_SUPERUSER: ${RUSTRAK_EMAIL:-admin@example.com}:${RUSTRAK_PASSWORD:?Set a password}
+      SESSION_SECRET_KEY: ${RUSTRAK_SECRET_KEY:?Set a secret key}
+      PUBLIC_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      RUSTRAK_TELEMETRY: ${RUSTRAK_TELEMETRY:-on}
+      RUSTRAK_ALERTS_ALLOW_PRIVATE_NETWORKS: ${RUSTRAK_LAN_ALERTS:-off}
+    volumes:
+      - ${APP_DATA_DIR}/data/rustrak-data:/data
+    stop_grace_period: 30s
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []
