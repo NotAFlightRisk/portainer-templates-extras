@@ -94,6 +94,7 @@ class App:
     note: str
     settings: list
     compose: dict
+    compose_text: str
     docs: str = ""
     web: dict = field(default_factory=dict)
     login: dict = field(default_factory=dict)
@@ -242,7 +243,12 @@ def load(folder):
     problems += web_problems(details.get("web"), compose["services"])
     if problems:
         raise Broken(folder / "app.yml", problems)
-    return App(slug=folder.name, compose=compose, **(details | {"settings": settings}))
+    return App(
+        slug=folder.name,
+        compose=compose,
+        compose_text=(folder / "compose.yml").read_text(),
+        **(details | {"settings": settings}),
+    )
 
 
 def load_all(folder=APPS):

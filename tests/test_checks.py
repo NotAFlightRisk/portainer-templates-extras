@@ -93,6 +93,13 @@ class RulesTest(AppsTest):
         self.add(slug="My_App")
         self.assertIn("rename the folder, My_App isn't", self.problems()[0])
 
+    def test_folders_arent_named_after_a_platform(self):
+        self.add(slug="dokploy")
+        self.assertEqual(
+            self.problems(),
+            ["rename the folder, /dokploy on the site is for the platform"],
+        )
+
     def test_names_that_only_differ_by_case_and_punctuation_clash(self):
         self.add()
         self.add(DETAILS | {"name": "THING!"}, slug="thing-two")

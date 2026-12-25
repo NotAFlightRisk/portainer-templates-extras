@@ -9,7 +9,10 @@ from pathlib import Path
 from checks import check
 from model import ROOT, load_all, validator
 from readme import README, fill_in
-from stores import portainer
+from stores import compose, portainer
+from versions import recount
+
+STORES = [portainer, compose]
 
 
 def report(where, message):
@@ -31,8 +34,8 @@ def checked_apps():
 
 
 def build(apps):
-    """{path: text} for everything we generate, as long as Portainer would take it"""
-    files = portainer.files(apps)
+    """{path: text} for every platform, as long as Portainer would take its list"""
+    files = {path: text for store in STORES for path, text in store.files(apps).items()}
     output = json.loads(files["templates.json"])
     errors = [*validator("portainer.json").iter_errors(output)]
     for error in errors:
@@ -40,6 +43,12 @@ def build(apps):
     if errors:
         sys.exit("Portainer would refuse this list")
     return files
+
+
+def update_versions(path, apps):
+    before = json.loads(path.read_text()) if path.exists() else {}
+    after = recount(apps, before, compose.files)
+    path.write_text(json.dumps(after, indent=2, sort_keys=True) + "\n")
 
 
 def write(files, folder):
@@ -57,13 +66,18 @@ def main():
     where.add_argument(
         "--out", type=Path, help="write it to this folder instead of the repo"
     )
+    parser.add_argument(
+        "--versions", type=Path, help="put changed apps up a version in this file"
+    )
     args = parser.parse_args()
     apps = checked_apps()
     files = build(apps)
+    if args.versions:
+        update_versions(args.versions, apps)
     if args.out:
         write(files, args.out)
     elif not args.check:
-        write(files, ROOT)
+        write(portainer.files(apps), ROOT)
         README.write_text(fill_in(README.read_text(), apps))
         print("Leave templates.json and the README out of your PR, a bot updates them")
     print(f"✓ {len(apps)} apps, all fine")

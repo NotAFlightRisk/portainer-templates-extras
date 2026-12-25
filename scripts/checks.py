@@ -10,6 +10,19 @@ SECRET_NAME = re.compile(
     r"PASSW(OR)?D|SECRET|TOKEN|AUTH_CODE|(^|_)(KEY|PASS)$", re.IGNORECASE
 )
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
+PLATFORMS = [
+    "portainer",
+    "dockhand",
+    "arcane",
+    "dokploy",
+    "coolify",
+    "truenas",
+    "runtipi",
+    "umbrel",
+    "caprover",
+    "zimaos",
+    "casaos",
+]
 RAW_MARKUP = re.compile(r"</?\w[^>]*>|^\s*([-*+>]|#+|1\.) ", re.MULTILINE)
 PLACEHOLDER = re.compile(r"\{\w*\}")
 HOST_ACCESS = {"privileged", "devices", "cap_add"}
@@ -19,6 +32,8 @@ HOST_NAMESPACES = ("network_mode", "pid", "ipc")
 def slugs(app):
     if not SLUG.fullmatch(app.slug):
         yield f"rename the folder, {app.slug} isn't all lowercase letters, numbers and dashes"
+    if app.slug in PLATFORMS:
+        yield f"rename the folder, /{app.slug} on the site is for the platform"
 
 
 def notes(app):
