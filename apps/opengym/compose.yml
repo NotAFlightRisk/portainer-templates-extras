@@ -1,0 +1,29 @@
+services:
+  opengym:
+    image: ghcr.io/duartesantos8/opengym-web:latest
+    restart: unless-stopped
+    ports:
+      - "${OPENGYM_PORT:-8120}:80"
+    environment:
+      BACKEND: api
+    depends_on:
+      - api
+
+  api:
+    image: ghcr.io/duartesantos8/opengym-api:latest
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - export RP_ID="$$(node -p 'new URL(process.env.ORIGIN).hostname')" && exec node server.js
+    environment:
+      ORIGIN: ${OPENGYM_URL:?Set the address you'll open it on}
+      PASSWORD_LOGIN: "1"
+      FIRST_USER_ADMIN: "1"
+      TRUST_PROXY: "1"
+      INVITE_ONLY: ${OPENGYM_INVITE_ONLY:-0}
+    volumes:
+      - opengym-data:/data
+
+volumes:
+  opengym-data:
