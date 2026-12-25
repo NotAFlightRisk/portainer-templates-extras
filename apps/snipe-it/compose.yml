@@ -37,7 +37,7 @@ services:
     volumes:
       - db-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      test: mariadb-admin ping -h 127.0.0.1 -u snipeit -p"$$MARIADB_PASSWORD"
       interval: 5s
       timeout: 5s
       retries: 20
