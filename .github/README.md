@@ -12,13 +12,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 129 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 129 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 129 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 129 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 123 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 128 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 128 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 130 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 130 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 130 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 130 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 124 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 129 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 129 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 55 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 55 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -77,6 +77,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/gchq/CyberChef/master/src/web/static/images/logo/cyberchef_512.png" width="16" alt="" /> [CyberChef](https://github.com/gchq/CyberChef) | Encode, decode and pick apart data in your browser |  |
 | <img src="https://raw.githubusercontent.com/databasus/databasus/main/assets/logo-square.svg" width="16" alt="" /> [Databasus](https://github.com/databasus/databasus) | Scheduled database backups, with one-click restores |  |
 | <img src="https://raw.githubusercontent.com/dbgate/dbgate/master/app/icons/128x128.png" width="16" alt="" /> [DbGate](https://github.com/dbgate/dbgate) | Browse and edit all your databases in one place | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/docmost/docmost/main/apps/client/public/icons/app-icon-512x512.png" width="16" alt="" /> [Docmost](https://github.com/docmost/docmost) | Wiki that a whole team can write in at once | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/Dolibarr/dolibarr/develop/htdocs/theme/dolibarr_256x256_color.png" width="16" alt="" /> [Dolibarr](https://github.com/Dolibarr/dolibarr) | ERP and CRM for small businesses and freelancers | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/donetick/donetick/develop/assets/icon.png" width="16" alt="" /> [Donetick](https://github.com/donetick/donetick) | Chores and tasks, shared out around the house |  |
 | <img src="https://raw.githubusercontent.com/AienTech/dossier/main/src/app/icon.svg" width="16" alt="" /> [Dossier](https://github.com/AienTech/dossier) | Track job applications, with a CV and letter for each | ZimaOS, CasaOS |
