@@ -1,0 +1,15 @@
+services:
+  freshrss:
+    image: freshrss/freshrss:1
+    restart: unless-stopped
+    ports:
+      - "${FRESHRSS_PORT:-8340}:80"
+    environment:
+      CRON_MIN: "7,37"
+    volumes:
+      - freshrss-data:/var/www/FreshRSS/data
+      - freshrss-extensions:/var/www/FreshRSS/extensions
+
+volumes:
+  freshrss-data:
+  freshrss-extensions:
