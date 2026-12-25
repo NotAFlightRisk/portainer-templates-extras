@@ -1,0 +1,31 @@
+manifestVersion: 1.1
+id: selfhosted-trilium
+name: Trilium Notes
+tagline: Build a big, organised collection of notes
+icon: https://raw.githubusercontent.com/TriliumNext/Trilium/main/apps/client/src/assets/icon-color.svg
+category: files
+version: stable-03450ab
+port: 28350
+path: ''
+description: |-
+  Note-taking app for building your own knowledge base, with notes nested as deep as you like. Has rich text, code, drawings, maps and tables, links between notes, encryption, and sync with its desktop app.
+
+  Open `http://umbrel.local:28350` straight away, pick **New knowledge base** and then set a password, as anyone who gets there first can do it. There's just the one password and no user accounts, so it's for one person.
+
+  If you use the desktop app too, pick **Connect to an existing server** when you set that up, and give it this address. If your notes are already in the desktop app, pick **Connect a desktop app** here instead, and it'll copy them over.
+
+  Everything's in the `trilium-data` folder, along with the backups that it makes itself. That's still only one copy on one server, so back up the folder too. It works over plain http, and your browser checks GitHub for new versions.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
+
+  Docs: https://docs.triliumnotes.org
+developer: TriliumNext
+website: https://selfhosted-templates.peng.ly/trilium
+repo: https://github.com/TriliumNext/Trilium
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment: []

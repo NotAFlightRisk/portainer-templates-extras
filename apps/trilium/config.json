@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "trilium",
+  "available": true,
+  "name": "Trilium Notes",
+  "tipi_version": 1,
+  "version": "stable",
+  "short_desc": "Build a big, organised collection of notes",
+  "author": "TriliumNext",
+  "source": "https://github.com/TriliumNext/Trilium",
+  "website": "https://selfhosted-templates.peng.ly/trilium",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8350,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}
