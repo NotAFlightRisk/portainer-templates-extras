@@ -6,6 +6,8 @@ services:
       PG_URL: postgresql://bytebase:${BYTEBASE_DB_PASSWORD:?Set a database password}@postgres:5432/bytebase
     volumes:
       - ${APP_DATA_DIR}/data/bytebase-data:/var/opt/bytebase
+    healthcheck:
+      interval: 10s
     depends_on:
       postgres:
         condition: service_healthy
