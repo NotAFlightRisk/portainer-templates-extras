@@ -42,14 +42,13 @@ class DokployTest(AppsTest):
         self.assertEqual(self.value({"password": "hex 16"}, "${KEY:-}"), "")
 
     def test_addresses_are_the_domain_it_picks(self):
-        for kind, default, expected in (
-            ("full", "", "http://${main_domain}"),
-            ("full", "http://localhost:80/", "http://${main_domain}/"),
-            ("host", "", "${main_domain}"),
+        for kind, variable, expected in (
+            ("full", "${KEY:?}", "http://${main_domain}"),
+            ("full", "${KEY:-http://localhost:80/}", "http://${main_domain}/"),
+            ("host", "${KEY:?}", "${main_domain}"),
         ):
-            with self.subTest(kind=kind, default=default):
-                found = self.value({"url": kind}, f"${{KEY:-{default}}}")
-                self.assertEqual(found, expected)
+            with self.subTest(kind=kind, variable=variable):
+                self.assertEqual(self.value({"url": kind}, variable), expected)
 
     def test_an_address_you_only_need_for_https_is_left_for_you_to_add(self):
         details = with_settings(KEY={"label": "Key", "url": "full", "advanced": True})
