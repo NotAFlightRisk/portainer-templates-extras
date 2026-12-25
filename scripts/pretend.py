@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 import yaml
 from model import VARIABLE, Loader, variables
 from rewrite import in_folders, to_yaml
-from stores import coolify, dokploy, truenas
+from stores import coolify, dokploy, runtipi, truenas
 from stores.compose import quoted
 
 STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
@@ -88,6 +88,32 @@ def as_truenas(app, address):
     return VARIABLE.sub(lambda m: values[m[1]], truenas.compose_file(app)), ""
 
 
+def runtipi_value(field, asked):
+    """What Runtipi puts in a field, None if it leaves it out"""
+    if field["type"] != "random":
+        return asked.get(field["env_variable"], field.get("default"))
+    size = field["min"]
+    kind = field["encoding"]
+    return generate(kind, size // 2 if kind == "hex" else size)
+
+
+def as_runtipi(app, address):
+    """(compose file, .env) with the form filled in, and what it knows about where the app is"""
+    files, folder, url = runtipi.files([app]), runtipi.folder(app), urlsplit(address)
+    asked = {s.name: form_value(s, address) for s in runtipi.asks(app)}
+    env = {
+        "APP_PROTOCOL": url.scheme,
+        "APP_DOMAIN": url.netloc,
+        "APP_HOST": url.hostname,
+        "APP_DATA_DIR": ".",
+    }
+    for field in json.loads(files[f"{folder}/config.json"])["form_fields"]:
+        if value := runtipi_value(field, asked):
+            env[field["env_variable"]] = value
+    lines = [f"{name}={value}" for name, value in env.items()]
+    return files[f"{folder}/docker-compose.yml"], "\n".join(lines)
+
+
 def as_folders(app, address):
     """(compose file, .env) with its data in folders, which is how home servers like it"""
     _, env = as_portainer(app, address)
@@ -99,13 +125,14 @@ PLATFORMS = {
     "dokploy": as_dokploy,
     "coolify": as_coolify,
     "truenas": as_truenas,
+    "runtipi": as_runtipi,
     "folders": as_folders,
 }
-BEHIND_A_PROXY = {"dokploy", "coolify"}
+OPENS_ITS_PORT = {"dokploy", "coolify", "runtipi"}
 
 
 def published(app):
-    """An extra compose file that opens the web port, in place of the platform's proxy"""
+    """An extra compose file that opens the web port, on platforms where ours doesn't"""
     ports = [f"{app.web_port}:{app.web['port']}"]
     return json.dumps({"services": {app.web["service"]: {"ports": ports}}})
 
@@ -115,5 +142,5 @@ def write(app, platform, address, folder):
     compose, env = PLATFORMS[platform](app, address)
     (folder / "compose.yml").write_text(compose)
     (folder / ".env").write_text(env)
-    if app.web and platform in BEHIND_A_PROXY:
+    if app.web and platform in OPENS_ITS_PORT:
         (folder / "compose.override.yml").write_text(published(app))

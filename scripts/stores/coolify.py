@@ -7,6 +7,7 @@ from model import NAME as VARIABLE_NAME
 from model import SITE, VARIABLE, strings, variables
 from notes import filled_in
 from rewrite import behind_proxy, swap, to_yaml
+
 from stores.compose import comment, note
 
 NAME = "Coolify"
@@ -67,7 +68,8 @@ def noticed(app, web):
         found = [VARIABLE.finditer(text) for text in strings(environment)]
         there = {match[1] or match[4] for matches in found for match in matches}
         missing = variables({"services": {name: service}}).keys() - there
-        environment |= {key: f"${{{key}}}" for key in secrets if key in missing}
+        extra = {key: f"${{{key}}}" for key in secrets if key in missing}
+        environment = environment | extra
         if name == app.web.get("service"):
             environment = {f"SERVICE_URL_{web}_{app.web['port']}": None} | environment
         services[name] = service | ({"environment": environment} if environment else {})

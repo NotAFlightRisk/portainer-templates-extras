@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 from model import SITE
 from notes import filled_in
 from rewrite import behind_proxy, to_yaml
+
 from stores.compose import env_file
 
 NAME = "Dokploy"

@@ -75,6 +75,7 @@ class Setting:
     url: str = ""
     proxied: str = ""
     advanced: bool = False
+    bare: bool = False
 
     @property
     def recipe(self):
@@ -116,6 +117,7 @@ class App:
     login: dict = field(default_factory=dict)
     owner: dict = field(default_factory=dict)
     skip: dict = field(default_factory=dict)
+    arm64: bool = True
     version: int = 1
 
     @property
@@ -125,6 +127,10 @@ class App:
     @property
     def images(self):
         return [defaulted(service["image"]) for service in self.services.values()]
+
+    @property
+    def architectures(self):
+        return ["amd64", "arm64"] if self.arm64 else ["amd64"]
 
     @property
     def volumes(self):
@@ -245,6 +251,7 @@ def join(details, compose):
             name,
             default=next((v for op, v in used[name] if op in ("-", ":-")), ""),
             required=any(op in ("?", ":?") for op, _ in used[name]),
+            bare=any(op is None for op, _ in used[name]),
             **about,
         )
         for name, about in described.items()

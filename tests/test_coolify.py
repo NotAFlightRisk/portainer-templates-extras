@@ -7,7 +7,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import COMPOSE, DETAILS, AppsTest, with_env, with_settings
-from stores.coolify import files
+from stores.coolify import compose_file, files
 
 
 class CoolifyTest(AppsTest):
@@ -38,6 +38,13 @@ class CoolifyTest(AppsTest):
         self.assertIn("A: ${THING_KEY:?} # Key\n", made)
         self.assertIn("fill in THING_KEY in Environment Variables", made)
         self.assertIn("openssl rand -base64 48", made)
+
+    def test_other_platforms_dont_get_what_it_adds_for_itself(self):
+        app = self.load(
+            with_settings(KEY={"label": "Key", "secret": "hex 32"}), with_env("KEY:")
+        )
+        compose_file(app)
+        self.assertEqual(app.services["app"]["environment"], {"KEY": None})
 
     def test_hints_never_end_up_as_the_password(self):
         for recipe in ("hex 16", "hex 12"):

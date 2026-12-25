@@ -11,13 +11,23 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 
 import pretend
-from build import checked_apps
+from build import STORES, checked_apps
 from containers import access, docker, in_busybox, locked_out
+from stores import skips, slug
+
+BY_NAME = {slug(store): store for store in STORES}
+KEEPS_FOLDERS = {"folders", "runtipi"}
 
 
-def start(app, name, address, platform, folder):
-    pretend.write(app, platform, address, folder)
-    docker("compose", "-p", name, "--project-directory", folder, "up", "-d")
+def skipped(app, platform):
+    """Why it can't go on there, or None"""
+    store = BY_NAME.get(platform)
+    return skips(store, app) if store else app.skip.get(platform)
+
+
+def start(name, folder):
+    compose = ["compose", "-p", name, "--project-directory", folder]
+    docker(*compose, "up", "-d", "--force-recreate")
 
 
 def as_volumes(app, name, address, folder):
@@ -30,11 +40,18 @@ def as_volumes(app, name, address, folder):
     return made
 
 
-def make_folders(app, folder):
-    """An empty folder for each volume, which is root's unless app.yml says otherwise"""
+def make_folders(app, folder, platform):
+    """An empty folder for each volume. It's root's unless app.yml says, or anyone's on Runtipi"""
     for volume in app.volumes:
-        owner = app.owner.get(volume, "0:0")
-        in_busybox(folder / "data" / volume, f"chown {owner} .")
+        owner = f"chown {app.owner.get(volume, '0:0')} ."
+        opened = "chmod 777 ."
+        in_busybox(folder / "data" / volume, opened if platform == "runtipi" else owner)
+
+
+def restart(name, folder):
+    """Runtipi lets everyone into every file each time that it starts an app"""
+    in_busybox(folder / "data", "chmod -R 777 .")
+    start(name, folder)
 
 
 def answers(url, name, timeout):
@@ -84,7 +101,7 @@ def tidy(name, prune, folder):
 
 
 def smoke(app, platform, timeout, prune):
-    if reason := app.skip.get(platform):
+    if reason := skipped(app, platform):
         print(f"- {app.name} can't run that way, as {reason}")
         return True
     name, address = f"smoke-{app.slug}", f"http://127.0.0.1:{app.web_port}"
@@ -92,13 +109,19 @@ def smoke(app, platform, timeout, prune):
     try:
         if platform == "folders":
             volumes = as_volumes(app, name, address, folder)
-            make_folders(app, folder)
-        start(app, name, address, platform, folder)
+        if platform in KEEPS_FOLDERS:
+            make_folders(app, folder, platform)
+        pretend.write(app, platform, address, folder)
+        start(name, folder)
         if not app.web:
             print(f"✓ {app.name} started, no web page to check")
             return True
         url = address + app.web.get("path", "/")
-        if not answers(url, name, timeout):
+        up = answers(url, name, timeout)
+        if up and platform == "runtipi":
+            restart(name, folder)
+            up = answers(url, name, timeout)
+        if not up:
             print(f"✗ {app.name} never answered on {url}\n{logs(name)}")
             for volume, (uid, gid, _) in volumes.items():
                 print(f"  Docker would give {volume} to {uid}:{gid}")

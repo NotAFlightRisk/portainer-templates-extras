@@ -10,13 +10,24 @@ from pathlib import Path
 from urllib.error import URLError
 
 import pretend
-from build import build, checked_apps, report, write
+import yaml
+from build import IN_GIT, build, checked_apps, made_by, report, write
 from jsonschema import Draft7Validator
 from online import fetch
+from stores import runtipi, takes
 from stores.dokploy import folder as blueprint
 
 ARCANE_SCHEMA = "https://registry.getarcane.app/schema.json"
 DOKPLOY_TEMPLATES = "https://github.com/Dokploy/templates"
+RUNTIPI_CHECK = """
+import { appInfoSchema, dynamicComposeSchemaYaml } from '@runtipi/common/schemas'
+
+const [config, compose] = process.argv.slice(2).map((text) => JSON.parse(text))
+const info = appInfoSchema({ ...config, urn: `${config.id}:ours` })
+for (const { summary } of [info, dynamicComposeSchemaYaml(compose)]) {
+  if (summary) console.log(summary)
+}
+"""
 ADDRESS = "http://192.168.1.10:8080"
 
 
@@ -110,12 +121,29 @@ def truenas(apps, _):
     return each(apps, lambda app: starts(app, "truenas"))
 
 
+def runtipi_apps(apps, folder):
+    theirs = folder / "runtipi"
+    install = ["npm", "install", "--ignore-scripts", "--prefix", theirs]
+    run(*install, "@runtipi/common", check=True)
+    (theirs / "check.mjs").write_text(RUNTIPI_CHECK)
+
+    def problem(app):
+        ours = folder / runtipi.folder(app)
+        config = (ours / "config.json").read_text()
+        compose = yaml.safe_load((ours / "docker-compose.yml").read_text())
+        done = run("node", theirs / "check.mjs", config, json.dumps(compose))
+        return done.stdout + done.stderr or starts(app, "runtipi")
+
+    return each(takes(runtipi, apps), problem)
+
+
 CHECKS = {
     "Docker Compose": compose,
     "Arcane": arcane,
     "Dokploy": dokploy,
     "Coolify": coolify,
     "TrueNAS": truenas,
+    "Runtipi": runtipi_apps,
 }
 
 
@@ -124,7 +152,7 @@ def main():
     failed = []
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
-        write(build(apps), folder)
+        write(build(apps) | made_by(IN_GIT, apps), folder)
         for name, check in CHECKS.items():
             try:
                 problems = check(apps, folder)

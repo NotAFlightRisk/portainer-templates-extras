@@ -5,6 +5,7 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+from functools import cache
 from urllib.error import HTTPError, URLError
 
 from build import checked_apps, report
@@ -64,6 +65,7 @@ def anonymous_token(err):
     return token.get("token") or token["access_token"]
 
 
+@cache
 def platforms(image):
     """Linux arches the tag is built for, reading the config blob of a single-arch image"""
     registry, repo, tag = split_image(image)
@@ -112,6 +114,18 @@ def image_problems(image):
     ]
 
 
+def arm64_problems(app):
+    """app.yml has to say when it won't run on a Raspberry Pi, as some platforms hide it there"""
+    try:
+        works = all("arm64" in platforms(image) for image in app.images)
+    except URLError:
+        return []
+    if works == app.arm64:
+        return []
+    change = "take arm64: false out of" if works else "put arm64: false in"
+    return [f"{change} app.yml, going by the images"]
+
+
 def logo_problems(url):
     """(errors, warnings) for one logo: it has to be an image, and small enough for a 56px tile"""
     try:
@@ -145,6 +159,7 @@ def main():
     errors = warnings = 0
     for app in apps:
         found, noted = logo_problems(app.logo)
+        found += arm64_problems(app)
         if title_key(app.name) in theirs:
             found.append(
                 f"{app.name} is already in the main list, so ours would be dropped"

@@ -8,6 +8,7 @@ from urllib.error import HTTPError, URLError
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import online
+from helpers import DETAILS, AppsTest
 
 
 class SplitImageTest(unittest.TestCase):
@@ -64,6 +65,23 @@ class HostErrorTest(unittest.TestCase):
 
     def test_a_logo_on_a_host_that_isnt_there_fails(self):
         self.assertEqual(self.found(URLError("no such host"))[0], (1, 0))
+
+
+class Arm64Test(AppsTest):
+    def test_an_app_has_to_say_when_it_wont_run_on_a_raspberry_pi(self):
+        both, amd64 = {"amd64", "arm64"}, {"amd64"}
+        for says, found, problems in (
+            ({}, both, 0),
+            ({}, amd64, 1),
+            ({"arm64": False}, amd64, 0),
+            ({"arm64": False}, both, 1),
+        ):
+            with (
+                self.subTest(says=says, found=found),
+                mock.patch.object(online, "platforms", return_value=found),
+            ):
+                app = self.load(DETAILS | says)
+                self.assertEqual(len(online.arm64_problems(app)), problems)
 
 
 class MainListTest(unittest.TestCase):

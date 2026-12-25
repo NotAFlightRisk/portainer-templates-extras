@@ -5,6 +5,7 @@ import re
 from model import SITE, VARIABLE, defaulted
 from notes import filled_in
 from rewrite import Dumper, each_variable, to_yaml
+
 from stores.compose import comment
 
 NAME = "TrueNAS"

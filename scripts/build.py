@@ -5,16 +5,31 @@ import json
 import os
 import sys
 from dataclasses import replace
+from functools import partial
 from pathlib import Path
+from urllib.parse import urlsplit
 
+import git_server
 import website
 from checks import check
 from model import ROOT, load_all, validator
 from readme import README, apps_table, fill_in, platforms_table
-from stores import arcane, compose, coolify, dockhand, dokploy, portainer, truenas
+from stores import (
+    arcane,
+    compose,
+    coolify,
+    dockhand,
+    dokploy,
+    portainer,
+    runtipi,
+    takes,
+    truenas,
+)
 from versions import recount
 
-STORES = [portainer, dockhand, arcane, dokploy, coolify, truenas, compose]
+IN_GIT = [runtipi]
+ON_THE_SITE = [portainer, dockhand, arcane, dokploy, coolify, truenas, compose]
+STORES = [*ON_THE_SITE[:-1], *IN_GIT, compose]
 
 
 def report(where, message, level="error"):
@@ -35,10 +50,18 @@ def checked_apps():
     return apps
 
 
+def made_by(stores, apps):
+    """{path: text} for the apps that each platform can take"""
+    return {
+        path: text
+        for store in stores
+        for path, text in store.files(takes(store, apps)).items()
+    }
+
+
 def build(apps):
     """{path: text} for the website and every platform, if Portainer would take its list"""
-    files = {path: text for store in STORES for path, text in store.files(apps).items()}
-    files |= website.files(apps, STORES)
+    files = made_by(ON_THE_SITE, apps) | website.files(apps, STORES)
     output = json.loads(files["templates.json"])
     errors = [*validator("portainer.json").iter_errors(output)]
     for error in errors:
@@ -51,9 +74,15 @@ def build(apps):
 def with_versions(apps, path):
     """The apps with their version filled in, and the ones that changed put up by one"""
     before = json.loads(path.read_text()) if path.exists() else {}
-    after = recount(apps, before, arcane.files)
+    after = recount(apps, before, partial(made_by, [arcane, *IN_GIT]))
     path.write_text(json.dumps(after, indent=2, sort_keys=True) + "\n")
     return [replace(app, version=after[app.slug]["version"]) for app in apps]
+
+
+def git_servers(commit):
+    """{path: text} for the site to answer git with, when it asks what there is to download"""
+    addresses = [urlsplit(store.URL).path.lstrip("/") for store in IN_GIT]
+    return {f"{path}/info/refs": git_server.refs(commit) for path in addresses}
 
 
 def write(files, folder):
@@ -71,6 +100,10 @@ def main():
     where.add_argument(
         "--out", type=Path, help="write it to this folder instead of the repo"
     )
+    where.add_argument(
+        "--git", type=Path, help="write what's in refs/stores/latest to this folder"
+    )
+    parser.add_argument("--commit", help="the one that refs/stores/latest is on")
     parser.add_argument(
         "--versions", type=Path, help="put changed apps up a version in this file"
     )
@@ -78,12 +111,17 @@ def main():
     apps = checked_apps()
     if args.versions:
         apps = with_versions(apps, args.versions)
-    files = build(apps)
+    files, in_git = build(apps), made_by(IN_GIT, apps)
     if args.out:
-        write(files, args.out)
+        write(files | (git_servers(args.commit) if args.commit else {}), args.out)
+    elif args.git:
+        write(in_git, args.git)
     elif not args.check:
         write(portainer.files(apps), ROOT)
-        tables = {"platforms": platforms_table(STORES), "apps": apps_table(apps)}
+        tables = {
+            "platforms": platforms_table(STORES, apps),
+            "apps": apps_table(apps, STORES),
+        }
         README.write_text(fill_in(README.read_text(), tables))
         print("Leave templates.json and the README out of your PR, a bot updates them")
     print(f"✓ {len(apps)} apps, all fine")

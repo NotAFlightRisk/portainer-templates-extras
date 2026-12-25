@@ -21,6 +21,8 @@ settings:
   REITTI_PORT:
     label: Host port for the web UI
 
+arm64: false
+
 note: |
   Open {url} and set the admin password straight away, since until then whoever gets there first
   can. Then feed it locations: Settings --> Integrations has ready-made setups for OwnTracks,

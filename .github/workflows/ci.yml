@@ -58,6 +58,11 @@ jobs:
       - name: List what's in the build
         if: matrix.label == 'templates'
         run: jq -r '.templates[] | "- \(.title)"' dist/templates.json >> "$GITHUB_STEP_SUMMARY"
+      - name: List the platforms that each app can't go on
+        if: matrix.label == 'templates'
+        run: |
+          jq -r '.apps[] | .name as $app | .on | to_entries[] | select(.value.skip)
+            | "- No \($app) on \(.key), as \(.value.skip)"' dist/apps.json >> "$GITHUB_STEP_SUMMARY"
 
   pick:
     name: 🧮 pick
@@ -96,7 +101,7 @@ jobs:
       fail-fast: false
       matrix:
         part: ${{ fromJson(needs.pick.outputs.parts) }}
-        platform: [portainer, dokploy, coolify, truenas, folders]
+        platform: [portainer, dokploy, coolify, truenas, runtipi, folders]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

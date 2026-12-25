@@ -57,6 +57,7 @@
       "minProperties": 1,
       "additionalProperties": { "type": "string", "pattern": "^\\d+:\\d+$" }
     },
+    "arm64": { "const": false },
     "skip": {
       "type": "object",
       "required": ["folders"],
