@@ -35,9 +35,11 @@ def field(setting):
 def on(store, app):
     """What's different about an app on one platform, with its file if you paste that in"""
     if reason := skips(store, app):
-        return {"skip": reason, "settings": {}, "asks": [], "guide": [], "file": None}
+        nothing = {"settings": {}, "asks": [], "guide": [], "file": None}
+        return {"skip": reason, "address": None} | nothing
     return {
         "skip": None,
+        "address": store.address(app) if hasattr(store, "address") else None,
         "settings": {
             name: {"name": setting.name, "default": setting.default}
             for name, setting in store.changeable(app).items()
