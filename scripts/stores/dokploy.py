@@ -55,7 +55,7 @@ def filled(setting):
 
 
 def changeable(app):
-    return behind_proxy(app).settings
+    return {setting.name: setting for setting in behind_proxy(app).settings}
 
 
 def asks(app):

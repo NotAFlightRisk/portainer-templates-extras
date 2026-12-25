@@ -38,9 +38,27 @@ class WebsiteTest(AppsTest):
 
     def test_only_lists_the_settings_that_a_platform_has(self):
         found = {name: about["settings"] for name, about in self.on().items()}
+        port = {"THING_PORT": {"name": "THING_PORT", "default": "8080"}}
         self.assertEqual(
-            found,
-            {"portainer": ["THING_PORT"], "dokploy": [], "coolify": [], "truenas": []},
+            found, {"portainer": port, "dokploy": {}, "coolify": {}, "truenas": {}}
+        )
+
+    def test_settings_are_what_you_would_find_on_that_platform(self):
+        details = with_settings(
+            KEY={"label": "Key", "secret": "hex 32"},
+            PROXY={"label": "Behind a proxy?", "proxied": "true"},
+            THING_URL={"label": "Address", "url": "full"},
+        )
+        env = with_env("A: ${KEY:?}", "B: ${PROXY:-false}", "C: ${THING_URL:?}")
+        on = self.on(details, env)
+        self.assertEqual(on["portainer"]["settings"]["PROXY"]["default"], "false")
+        self.assertEqual(on["dokploy"]["settings"]["PROXY"]["default"], "true")
+        self.assertEqual(
+            on["coolify"]["settings"],
+            {
+                "KEY": {"name": "SERVICE_HEX_64_KEY", "default": ""},
+                "PROXY": {"name": "PROXY", "default": "true"},
+            },
         )
 
     def test_notes_can_go_on_the_page_as_they_are(self):

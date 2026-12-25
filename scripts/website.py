@@ -39,7 +39,10 @@ def field(setting):
 def on(store, app):
     """What's different about an app on one platform, with its file if you paste that in"""
     return {
-        "settings": [setting.name for setting in store.changeable(app)],
+        "settings": {
+            name: {"name": setting.name, "default": setting.default}
+            for name, setting in store.changeable(app).items()
+        },
         "asks": [setting.name for setting in store.asks(app)],
         "guide": [to_html(html.escape(text, quote=False)) for text in store.guide(app)],
         "file": store.compose_file(app) if hasattr(store, "path") else None,
