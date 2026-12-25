@@ -2,7 +2,7 @@ import { copy, say } from '#lib/server/copy.js';
 import { dockerRun } from '#lib/server/docker-run.js';
 import { site } from '#lib/site.js';
 import type { PlatformId } from '#lib/platforms.js';
-import type { App, Panel, Platform, Setting, Tab } from '#lib/types.js';
+import type { App, Listing, Panel, Platform, Setting, Tab } from '#lib/types.js';
 
 const and = new Intl.ListFormat('en-GB', { type: 'conjunction' });
 export const listed = (words: string[]) => and.format(words);
@@ -200,8 +200,17 @@ const skippedTab = (app: App, { id, name }: Platform, why: string): Tab => ({
   notes: ['Pick another platform, or run it with Docker Compose.']
 });
 
+const mainList = `main [Portainer Templates](${site.mainList}) list`;
+const aboutMainList: Record<Listing, string[]> = {
+  ours: [`It's in the ${mainList} as well, so if that's the one you use then skip the URL.`],
+  theirs: [
+    `The ${mainList} has a different version of this, so you'll need our URL to get this one.`
+  ],
+  none: []
+};
+
 /** How to get one app onto a platform, or why you can't */
-export function appPanel(app: App, platform: Platform, inMainList?: boolean): Panel {
+export function appPanel(app: App, platform: Platform, listing: Listing = 'none'): Panel {
   const { id, name, url } = platform;
   const { skip } = app.on[id];
   if (skip) return { id, name, tabs: [skippedTab(app, platform, skip)] };
@@ -217,7 +226,6 @@ export function appPanel(app: App, platform: Platform, inMainList?: boolean): Pa
     fillingIn(app, id),
     `${deploy}${app.web.port ? `, and open ${address}` : ''}.`
   ];
-  const listedToo = `It's in the main [Portainer Templates](${site.mainList}) list as well, so if that's the one you use then skip the URL.`;
   return {
     id,
     name,
@@ -231,7 +239,7 @@ export function appPanel(app: App, platform: Platform, inMainList?: boolean): Pa
         lang: url ? 'text' : 'yaml',
         code: url ?? app.on[id].file ?? '',
         steps,
-        notes: id === 'portainer' && inMainList ? [listedToo] : []
+        notes: id === 'portainer' ? aboutMainList[listing] : []
       }
     ]
   };

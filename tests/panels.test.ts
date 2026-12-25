@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addressOn, appPanel, filledBy, platformPanel } from '../src/lib/server/panels.ts';
 import { app, platform, settings } from './helpers.ts';
+import type { Listing } from '../src/lib/types.ts';
 
 const everything = ['ADMIN_PASSWORD', 'KEY', 'THING_URL'];
 const list = platform('portainer', 'https://example.com/templates.json');
@@ -8,7 +9,7 @@ const list = platform('portainer', 'https://example.com/templates.json');
 describe('the steps for an app', () => {
   it('say what to fill in, where, and what to open', () => {
     const thing = app({ web: { port: '9001', path: '/admin' } }, { portainer: everything });
-    const [tab] = appPanel(thing, list, false).tabs;
+    const [tab] = appPanel(thing, list).tabs;
     expect(tab.code).toBe('https://example.com/templates.json');
     expect(tab.steps).toEqual([
       'Open App Templates and pick Thing.',
@@ -25,7 +26,7 @@ describe('the steps for an app', () => {
   });
 
   it('have the command to make a password, if there is only one', () => {
-    const [tab] = appPanel(app({}, { portainer: ['ADMIN_PASSWORD'] }), list, false).tabs;
+    const [tab] = appPanel(app({}, { portainer: ['ADMIN_PASSWORD'] }), list).tabs;
     expect(tab.steps?.[1]).toBe(
       'On the form, fill in the admin password. You can make one with `openssl rand -hex 16`.'
     );
@@ -33,7 +34,7 @@ describe('the steps for an app', () => {
 
   it('leave out whatever the platform makes itself', () => {
     const coolify = platform('coolify');
-    const step = (thing = app()) => appPanel(thing, coolify, false).tabs[0].steps?.[1];
+    const step = (thing = app()) => appPanel(thing, coolify).tabs[0].steps?.[1];
     expect(step()).toContain('are made for you');
     expect(step(app({}, { coolify: ['KEY'] }))).toMatch(
       /fill in the secret key.*The rest are made/
@@ -66,15 +67,15 @@ describe('the steps for an app', () => {
   });
 
   it('only mention the main list to Portainer users, for apps that are in it', () => {
-    const note = (inMainList: boolean, to = list) =>
-      appPanel(app(), to, inMainList).tabs[0].notes?.[0];
-    expect(note(true)).toContain('main [Portainer Templates]');
-    expect(note(false)).toBeUndefined();
-    expect(note(true, platform('arcane', 'https://example.com'))).toBeUndefined();
+    const note = (listing: Listing, to = list) => appPanel(app(), to, listing).tabs[0].notes?.[0];
+    expect(note('ours')).toContain('skip the URL');
+    expect(note('theirs')).toContain("you'll need our URL");
+    expect(note('none')).toBeUndefined();
+    expect(note('ours', platform('arcane', 'https://example.com'))).toBeUndefined();
   });
 
   it('only name the passwords and keys in the command, and not an address', () => {
-    const [tab] = appPanel(app({}, { portainer: ['KEY', 'THING_URL'] }), list, false).tabs;
+    const [tab] = appPanel(app({}, { portainer: ['KEY', 'THING_URL'] }), list).tabs;
     expect(tab.steps?.[1]).toBe(
       "On the form, fill in the secret key and address you'll open it on. You can make the secret key with `openssl rand -base64 48`."
     );
@@ -92,7 +93,7 @@ describe('the steps for an app', () => {
 
   it('give TrueNAS a name that it will take', () => {
     const step = (slug: string) => {
-      const [tab] = appPanel(app({ slug }), platform('truenas'), false).tabs;
+      const [tab] = appPanel(app({ slug }), platform('truenas')).tabs;
       return tab.steps?.[0];
     };
     expect(step('thing')).toContain('call it `thing`');
@@ -101,7 +102,7 @@ describe('the steps for an app', () => {
 
   it('end on docker run, unless it takes more than one container', () => {
     const labels = (compose: string) =>
-      appPanel(app({ compose }), platform('docker-compose'), false).tabs.map(({ label }) => label);
+      appPanel(app({ compose }), platform('docker-compose')).tabs.map(({ label }) => label);
     const one = 'services: { thing: { image: example/thing } }';
     const two = 'services: { thing: { image: example/thing }, db: { image: postgres } }';
     expect(labels(one)).toEqual(['compose.yml', '.env', 'terminal', 'docker run']);

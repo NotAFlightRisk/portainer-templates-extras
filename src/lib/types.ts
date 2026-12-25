@@ -45,6 +45,9 @@ export interface App {
 
 type Basics = 'slug' | 'name' | 'tagline' | 'description' | 'logo' | 'categories';
 
+/** Whose copy of an app the main list has */
+export type Listing = 'ours' | 'theirs' | 'none';
+
 /** An app in the list, and the platforms that it won't work on */
 export type Card = Pick<App, Basics> & { missing: PlatformId[] };
 

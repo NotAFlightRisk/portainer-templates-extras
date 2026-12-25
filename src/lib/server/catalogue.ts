@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { isPlatform } from '#lib/platforms.js';
 import { site } from '#lib/site.js';
-import type { App, Card, Platform } from '#lib/types.js';
+import type { App, Card, Listing, Platform } from '#lib/types.js';
 
 interface Catalogue {
   platforms: Platform[];
@@ -30,19 +30,36 @@ export const catalogue = () => (loaded ??= read());
 const squash = (title: string) => title.toLowerCase().replace(/[^a-z0-9]/g, '');
 /** It adds these when it has two of the same app */
 const suffix = /\s*\((container|stack|swarm|edge)\)$/i;
+const ourRepo = /\/NotAFlightRisk\/(portainer-templates-extras|selfhosted-templates)\b/i;
 
-/** Every app in the main list, whoever it came from */
-async function readMainList() {
-  const { templates } = (await get(`${site.mainList}/templates.json`)) as {
-    templates: { title: string }[];
-  };
-  return new Set(templates.map(({ title }) => squash(title.replace(suffix, ''))));
+interface Listed {
+  title: string;
+  maintainer?: string | null;
 }
 
-let mainList: Promise<Set<string> | undefined> | undefined;
-/** Whether the main list has an app, or undefined if it's not answering */
-export const inMainList = async ({ name }: App) =>
-  (await (mainList ??= readMainList().catch(() => undefined)))?.has(squash(name));
+interface MainList {
+  ours: Set<string>;
+  all: Set<string>;
+}
+
+const titles = (list: Listed[]) =>
+  new Set(list.map(({ title }) => squash(title.replace(suffix, ''))));
+
+async function readMainList(): Promise<MainList> {
+  const { templates } = (await get(`${site.mainList}/templates.json`)) as { templates: Listed[] };
+  const ours = templates.filter(({ maintainer }) => maintainer && ourRepo.test(maintainer));
+  return { ours: titles(ours), all: titles(templates) };
+}
+
+let mainList: Promise<MainList | undefined> | undefined;
+/** Whose copy of an app the main list has, or undefined if it's not answering */
+export async function inMainList({ name }: App): Promise<Listing | undefined> {
+  const list = await (mainList ??= readMainList().catch(() => undefined));
+  if (!list) return;
+  const title = squash(name);
+  if (list.ours.has(title)) return 'ours';
+  return list.all.has(title) ? 'theirs' : 'none';
+}
 
 export const toCard = ({ slug, name, tagline, description, logo, categories, on }: App): Card => ({
   slug,

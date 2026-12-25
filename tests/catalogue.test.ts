@@ -54,9 +54,20 @@ describe('which apps the main list has', () => {
     return Promise.all(apps.map(inMainList));
   };
 
+  it.each(['portainer-templates-extras', 'selfhosted-templates'])(
+    'knows its own from this repo, as %s',
+    async (repo) => {
+      const templates = [
+        { title: 'super-productivity', maintainer: `https://github.com/NotAFlightRisk/${repo}/` },
+        { title: 'Wallos', maintainer: 'https://github.com/someone-else/templates/' }
+      ];
+      expect(await found(Response.json({ templates }))).toEqual(['ours', 'theirs']);
+    }
+  );
+
   it('ignores the type on the end of a title', async () => {
     const templates = [{ title: 'super-productivity (stack)' }, { title: 'Wallos Lite' }];
-    expect(await found(Response.json({ templates }))).toEqual([true, false]);
+    expect(await found(Response.json({ templates }))).toEqual(['theirs', 'none']);
   });
 
   it('is left open if it is down', async () => {
