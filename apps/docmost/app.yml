@@ -1,0 +1,79 @@
+name: Docmost
+tagline: Wiki that a whole team can write in at once
+description: >-
+  Wiki and documentation tool that looks a lot like Notion, where people can edit the same page together.
+  Has spaces, groups and permissions, comments, page history, search, attachments, and draw.io, Excalidraw
+  and Mermaid diagrams.
+categories: [Wiki, Documents, Productivity]
+source: https://github.com/docmost/docmost
+docs: https://docmost.com/docs/
+logo: https://raw.githubusercontent.com/docmost/docmost/main/apps/client/public/icons/app-icon-512x512.png
+
+web:
+  service: docmost
+  port: 3000
+
+settings:
+  DOCMOST_SECRET:
+    label: Secret
+    help: Signs everyone's logins. At least 32 characters, and keep it the same when you redeploy.
+    secret: hex 32
+  DOCMOST_DB_PASSWORD:
+    label: Database password
+    help: >-
+      Letters and numbers only, since it goes into a database URL. Keep it the same when you
+      redeploy, or Docmost can't reach its database.
+    secret: hex 32
+  DOCMOST_ADDRESS:
+    label: Address you'll open it on
+    help: Like https://wiki.example.com. The links for inviting people use it.
+    url: full
+  DOCMOST_PORT:
+    label: Host port for the web UI
+  DOCMOST_TELEMETRY_OFF:
+    label: Turn off telemetry
+    advanced: true
+  MAIL_DRIVER:
+    label: How to send email
+    help: Set it to smtp.
+    advanced: true
+  MAIL_FROM_ADDRESS:
+    label: Address to send email from
+    advanced: true
+  SMTP_HOST:
+    label: SMTP server
+    advanced: true
+  SMTP_PORT:
+    label: SMTP port
+    advanced: true
+  SMTP_USERNAME:
+    label: SMTP username
+    advanced: true
+  SMTP_PASSWORD:
+    label: SMTP password
+    password: chosen
+    advanced: true
+  SMTP_SECURE:
+    label: Use TLS from the start?
+    help: Set it to true for port 465.
+    advanced: true
+
+owner:
+  docmost-storage: "1000:1000"
+
+note: |
+  Open {url} straight away and make your workspace, as the first person there becomes its owner. It can take
+  a few minutes to start if your disk is slow. Nobody can sign up after that, so add people under Settings
+  --> Members. If you haven't set up email, use Copy link next to their invite and send it to them yourself.
+  That link starts with the address you filled in.
+
+  To send invites and password resets by email, add `MAIL_DRIVER` set to `smtp` to the stack's environment
+  variables, along with `MAIL_FROM_ADDRESS`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME` and `SMTP_PASSWORD`.
+  If it's port 465, you'll need `SMTP_SECURE` set to `true` as well.
+
+  Some things need a paid licence, like templates, and they're greyed out without one. The draw.io editor
+  loads from embed.diagrams.net.
+
+  Once a day it sends its developers how many users, spaces and pages you've got. Add `DOCMOST_TELEMETRY_OFF`
+  set to `true` the same way to stop that. Pages are in the `docmost-db` volume, and attachments are in
+  `docmost-storage`. It works fine over plain http.
