@@ -1,0 +1,42 @@
+name: Gitea
+tagline: Host your own Git repos, with issues and pull requests
+description: >-
+  Git server that works a lot like GitHub but is light enough for a small server. Has issues, pull
+  requests with code review, wikis, project boards, package registries, and mirrors of repos from
+  elsewhere.
+categories: [Development, Project Management]
+source: https://github.com/go-gitea/gitea
+docs: https://docs.gitea.com
+logo: https://raw.githubusercontent.com/go-gitea/gitea/main/assets/logo.svg
+
+web:
+  service: gitea
+  port: 3000
+
+settings:
+  GITEA_PORT:
+    label: Host port for the web UI
+  GITEA_SSH_PORT:
+    label: Host port for Git over SSH
+  GITEA__server__ROOT_URL:
+    label: Address you'll open it on
+    help: Like https://git.example.com/. Only for moving it to a new address after it's set up.
+    url: full
+    advanced: true
+
+note: |
+  Open {url} straight away, since whoever gets there first sets it up. Leave the database and the
+  ports as they are, and check that **Gitea Website URL** is the address you'll really use. Then make
+  your admin account under **Administrator Account Settings** at the bottom. The install can take up
+  to a minute.
+
+  Anyone who can reach it can sign up, unless you tick **Only administrators can create user
+  accounts** on that page. People can see public repos without logging in, and there's a box to stop
+  that too.
+
+  Git over SSH is on port 2223 (or whichever you picked), once you've added a key in your settings.
+  If you move Gitea to a new address later, add `GITEA__server__ROOT_URL` to the stack's environment
+  variables, like `https://git.example.com/`, or the SSH links and emails will keep the old one.
+
+  Repos, the database and settings are all in the `gitea-data` volume. Gitea Actions needs a runner,
+  which isn't included. It checks gitea.com for new versions, unless you untick that during setup.
