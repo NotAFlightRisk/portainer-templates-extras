@@ -24,12 +24,13 @@ services:
   homelable:
     image: ghcr.io/pouzor/homelable-frontend:latest
     restart: unless-stopped
+    environment:
+      SERVICE_URL_HOMELABLE_80:
+      BACKEND_UPSTREAM: backend:8000
     depends_on:
       backend:
         condition: service_healthy
         restart: true
-    environment:
-      SERVICE_URL_HOMELABLE_80:
   backend:
     image: ghcr.io/pouzor/homelable-backend:latest
     restart: unless-stopped

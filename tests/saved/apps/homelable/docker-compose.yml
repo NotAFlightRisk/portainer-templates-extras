@@ -2,6 +2,8 @@ services:
   homelable:
     image: ghcr.io/pouzor/homelable-frontend:latest
     restart: unless-stopped
+    environment:
+      BACKEND_UPSTREAM: backend:8000
     depends_on:
       backend:
         condition: service_healthy

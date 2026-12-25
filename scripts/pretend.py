@@ -5,9 +5,11 @@ import json
 import re
 import secrets
 import tomllib
+from dataclasses import replace
 from urllib.parse import urlsplit
 
 import yaml
+from hostnames import renamed
 from model import VARIABLE, Loader, variables
 from rewrite import in_folders, to_yaml
 from stores import coolify, dokploy, runtipi, truenas
@@ -114,9 +116,23 @@ def as_runtipi(app, address):
     return files[f"{folder}/docker-compose.yml"], "\n".join(lines)
 
 
+def under(app, name):
+    """The app with every service called name(service), so the names we gave them lead nowhere"""
+    app = renamed(app, name)
+    services = {}
+    for service, spec in app.services.items():
+        needs = spec.get("depends_on") or []
+        others = [name(other) for other in needs]
+        if isinstance(needs, dict):
+            others = dict(zip(others, needs.values(), strict=True))
+        services[name(service)] = spec | {"depends_on": others}
+    return replace(app, compose=app.compose | {"services": services})
+
+
 def as_folders(app, address):
-    """(compose file, .env) with its data in folders, which is how home servers like it"""
+    """(compose file, .env) how home servers like it, with data in folders and longer names"""
     _, env = as_portainer(app, address)
+    app = under(app, lambda service: f"{app.slug}_{service}_1")
     return to_yaml(in_folders(app, "./data").compose), env
 
 

@@ -32,7 +32,7 @@
       "env_url": "https://selfhosted-templates.peng.ly/homelable/example.env",
       "documentation_url": "https://selfhosted-templates.peng.ly/homelable",
       "icon_url": "https://raw.githubusercontent.com/Pouzor/homelable/main/docs/logo/icon-512.svg",
-      "content_hash": "1a91f2e159ea25207a5dea90afd05f6df3a6c52161d4c979dfdc2b86527e9373",
+      "content_hash": "c5bef6f1faf146e827d746c5d2b262a713f95ad53561cc9a31f4125b39ab7ff6",
       "tags": [
         "networking",
         "monitoring"
