@@ -15,6 +15,7 @@ Find your platform, paste in the URL, and the apps show up in its list.
 | Portainer | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
 | Dockhand | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
 | Arcane | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| Dokploy | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
 <!-- /platforms -->
 
 Portainer and Dokploy only take one URL, so ours replaces the list you've got now, but it won't touch anything you've already installed. The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Ours is for when you only want these, or want the newest ones before the main list picks them up.
