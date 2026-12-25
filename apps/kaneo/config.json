@@ -3,7 +3,7 @@
   "id": "kaneo",
   "available": true,
   "name": "Kaneo",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "2",
   "short_desc": "Project boards for small teams, with a backlog and Gantt charts",
   "author": "usekaneo",

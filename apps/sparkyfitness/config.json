@@ -3,7 +3,7 @@
   "id": "sparkyfitness",
   "available": true,
   "name": "SparkyFitness",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Track food, exercise, sleep and weight",
   "author": "CodeWithCJ",

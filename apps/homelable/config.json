@@ -3,7 +3,7 @@
   "id": "homelable",
   "available": true,
   "name": "Homelable",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "latest",
   "short_desc": "Live map of everything on your home network",
   "author": "Pouzor",

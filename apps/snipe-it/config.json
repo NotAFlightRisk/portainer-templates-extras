@@ -3,7 +3,7 @@
   "id": "snipe-it",
   "available": true,
   "name": "Snipe-IT",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "v8-latest",
   "short_desc": "Keep track of laptops, licences and who has what",
   "author": "grokability",
