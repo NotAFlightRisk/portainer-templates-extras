@@ -138,7 +138,12 @@
       </ul>
     {:else if found.length}
       <p class="empty">
-        That won't work on {platform.name}, but you can untick the box above to see it anyway.
+        {#if found.length > 1}
+          None of those work on {platform.name}, but you can untick the box above to see them
+          anyway.
+        {:else}
+          That won't work on {platform.name}, but you can untick the box above to see it anyway.
+        {/if}
       </p>
     {:else}
       <p class="empty">
@@ -301,6 +306,7 @@
       background: none;
       color: var(--text);
       font: inherit;
+      text-overflow: ellipsis;
       outline: none;
 
       &::placeholder {
@@ -311,7 +317,7 @@
 
   .category {
     @media (max-width: 40rem) {
-      flex: 1;
+      flex: 1 0 auto;
     }
   }
 
@@ -334,7 +340,6 @@
     display: flex;
     align-items: center;
     gap: var(--space-xs);
-    padding-inline: var(--space-xs);
     min-height: 2.25rem;
     color: var(--text-muted);
     font-size: var(--text-s);
