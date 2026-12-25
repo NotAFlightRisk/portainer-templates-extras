@@ -33,7 +33,7 @@ x-casaos:
   tips:
     before_install:
       en_us: |-
-        Open `http://<your-host>:8282` and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the `wallos-db` volume, and any logos you upload in `wallos-logos`.
+        Open `http://<your-host>:8282` and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the `wallos-db` folder, and any logos you upload in `wallos-logos`.
 
         Docs: https://github.com/ellite/wallos#readme
   thumbnail: ''

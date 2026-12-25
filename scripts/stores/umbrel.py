@@ -126,7 +126,7 @@ def address(app):
 
 def guide(app):
     changes, found = changeable(app), names(app)
-    notes = filled_in(app, address(app), SETTINGS, found)
+    notes = filled_in(app, address(app), SETTINGS, found, kept_in="folder")
     stuck = cant_change(behind_proxy(app), NAME, found)
     moved = [
         f"`{setting.name}` starts out as `{setting.address(address(app), 'umbrel.local')}`,"
