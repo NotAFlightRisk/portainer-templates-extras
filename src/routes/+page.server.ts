@@ -1,11 +1,16 @@
-import { catalogue, edgeCache, toCard } from '#lib/server/templates.js';
+import { catalogue, toCard } from '#lib/server/catalogue.js';
+import { copy } from '#lib/server/copy.js';
+import { listed, platformPanel } from '#lib/server/panels.js';
 
-export async function load({ setHeaders }) {
-  setHeaders(edgeCache);
-  const { apps, mainCount } = await catalogue();
+export async function load() {
+  const { apps, platforms } = await catalogue();
   return {
     apps: apps.map(toCard),
-    mainCount,
-    inMain: apps.filter((app) => app.inMainList).length
+    names: listed(platforms.map(({ name }) => name)),
+    panels: platforms.map((platform) => platformPanel(platform, apps)),
+    table: platforms.map(({ id, name }) => {
+      const { adding, secrets } = copy[id];
+      return { id, name, adding, secrets };
+    })
   };
 }

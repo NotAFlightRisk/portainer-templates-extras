@@ -6,9 +6,9 @@
 </script>
 
 <article class="card">
-  <div class="logo"><AppLogo src={app.logo} title={app.title} /></div>
-  <h3><a href="/{app.slug}">{app.title}</a></h3>
-  <p class="blurb">{app.blurb}</p>
+  <div class="logo"><AppLogo src={app.logo} title={app.name} /></div>
+  <h3><a href="/{app.slug}">{app.name}</a></h3>
+  <p class="tagline">{app.tagline}</p>
   <p class="categories">{app.categories.join(' / ')}</p>
 </article>
 
@@ -20,7 +20,7 @@
     grid-template-areas:
       'logo'
       'title'
-      'blurb'
+      'tagline'
       'categories';
     gap: var(--space-s);
     padding: var(--space-l);
@@ -46,13 +46,13 @@
       grid-template-rows: auto;
       grid-template-areas:
         'logo title'
-        'blurb blurb'
+        'tagline tagline'
         'categories categories';
       align-items: center;
       column-gap: var(--space-m);
       padding: var(--space-m);
 
-      & .blurb {
+      & .tagline {
         -webkit-line-clamp: 2;
         line-clamp: 2;
       }
@@ -93,8 +93,8 @@
     }
   }
 
-  .blurb {
-    grid-area: blurb;
+  .tagline {
+    grid-area: tagline;
     display: -webkit-box;
     overflow: hidden;
     color: var(--text-muted);

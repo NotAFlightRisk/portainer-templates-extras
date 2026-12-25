@@ -1,28 +1,26 @@
 <script lang="ts">
   import Mark from './Mark.svelte';
-  import { site, templateUrls } from '#lib/site.js';
+  import { site } from '#lib/site.js';
+  import type { Platform } from '#lib/types.js';
 
-  const columns = [
+  let { platforms }: { platforms: Pick<Platform, 'id' | 'name'>[] } = $props();
+
+  const columns = $derived([
+    {
+      title: 'Platforms',
+      links: platforms.map(({ id, name }) => ({ label: name, href: `/${id}` }))
+    },
     {
       title: 'This list',
       links: [
         { label: 'GitHub repo', href: site.repo },
-        { label: 'templates.json', href: templateUrls.ours },
         { label: 'Request an app', href: site.requestApp },
-        { label: 'Add one yourself', href: `${site.repo}/blob/main/.github/CONTRIBUTING.md` }
-      ]
-    },
-    {
-      title: 'Elsewhere',
-      links: [
-        { label: 'The main Portainer Templates list', href: site.mainList },
-        {
-          label: 'Portainer docs on app templates',
-          href: 'https://docs.portainer.io/user/docker/templates'
-        }
+        { label: 'Add one yourself', href: site.addApp },
+        { label: 'Report a problem', href: site.reportApp },
+        { label: 'The main Portainer list', href: site.mainList }
       ]
     }
-  ];
+  ]);
 </script>
 
 <footer>
@@ -30,8 +28,8 @@
     <div class="about">
       <a class="brand" href="/" aria-label="{site.name} home"><Mark /></a>
       <p>
-        One-click Portainer templates for self-hosted apps, each tested with the form left as it
-        comes. The apps belong to their authors, and every page links back to the source.
+        One-click templates for self-hosted apps. The apps belong to their authors, and every page
+        links back to the source.
       </p>
     </div>
     {#each columns as column (column.title)}
@@ -47,7 +45,8 @@
   </div>
   <div class="band">
     <p class="frame legal">
-      MIT licensed. Made by <a href={site.author}>NotAFlightRisk</a>, not affiliated with Portainer.
+      MIT licensed. Made by <a href={site.author}>NotAFlightRisk</a>, not affiliated with any of the
+      platforms.
     </p>
   </div>
 </footer>

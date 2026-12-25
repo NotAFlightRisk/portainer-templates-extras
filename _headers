@@ -1,8 +1,0 @@
-/:app/example.env
-  Content-Type: text/plain; charset=utf-8
-
-/coolify/*
-  Content-Type: text/plain; charset=utf-8
-
-/dokploy/blueprints/*
-  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox

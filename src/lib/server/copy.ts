@@ -1,0 +1,142 @@
+import type { PlatformId } from '#lib/platforms.js';
+import { site } from '#lib/site.js';
+
+interface Copy {
+  heading: string;
+  lead: string;
+  know: string[];
+  /** How apps get in and who makes the passwords, for the table of platforms */
+  adding: string;
+  secrets: string;
+  /** What it calls the thing that you paste in */
+  label: string;
+  paste?: string;
+  pick?: string;
+  /** Where you fill things in, or what to say if it makes them up itself */
+  fill?: string;
+  made?: string;
+  deploy?: string;
+  /** Whether it puts apps on a domain, and not on a port of your server */
+  domain?: boolean;
+  /** Where an app's settings are */
+  settings?: string;
+}
+
+/** {where}, {app}, {named} and {total} get filled in, see say() */
+export const copy: Record<PlatformId, Copy> = {
+  portainer: {
+    heading: 'Portainer templates',
+    lead: 'Portainer gets its app templates from a URL. Give it ours, and you can deploy any of these {total} apps from a short form.',
+    adding: 'Paste in one URL',
+    secrets: 'You fill them in',
+    label: 'URL',
+    paste: 'go to `{where}`, paste this in as the URL and save',
+    pick: 'Open App Templates and pick {app}',
+    fill: 'On the form',
+    deploy: 'Hit `Deploy the stack`',
+    settings: "They're on the form when you deploy it.",
+    know: [
+      "It only takes one URL, so ours replaces the list that you've got now. Anything you've already installed stays as it is.",
+      `The main [Portainer Templates](${site.mainList}) list has hundreds more apps, and it pulls these in too. If you're already using that one, you don't need ours.`,
+      "Portainer can't make up passwords, but there's a command next to each one that does."
+    ]
+  },
+  dockhand: {
+    heading: 'Dockhand templates',
+    lead: "Add us as a source, and these {total} apps turn up in Dockhand next to the ones that you've already got.",
+    adding: 'Paste in one URL',
+    secrets: 'You fill them in',
+    label: 'Source URL',
+    paste: 'go to `{where}`, give it a name and paste this in as the URL',
+    pick: 'Find {app} under Browse and click on it',
+    fill: 'In the environment variables',
+    deploy: 'Hit `Create & Start`',
+    settings: "They're in the stack's environment variables.",
+    know: [
+      "You can have as many sources as you like, so this won't replace anything.",
+      "Dockhand can't make up passwords, but there's a command for each one on the app's page here."
+    ]
+  },
+  arcane: {
+    heading: 'Arcane templates',
+    lead: 'Arcane gets its templates from registries. Add ours, and these {total} apps are there with the rest.',
+    adding: 'Paste in one URL',
+    secrets: 'You fill them in',
+    label: 'Registry URL',
+    paste: 'go to `{where}`, and paste this in as the Registry URL',
+    pick: 'Find {app} under Templates and hit `Create Project`',
+    fill: 'In the `Environment (.env)` box',
+    deploy: 'Hit `Create Project`, then `Up`',
+    settings: "They're in the `.env`, which says what each one is for.",
+    know: [
+      "You can have more than one registry, so this won't replace anything.",
+      "Arcane can't make up passwords, but there's a command for each one in the `.env`."
+    ]
+  },
+  dokploy: {
+    heading: 'Dokploy templates',
+    lead: 'Give Dokploy our URL, and you can pick from these {total} apps. It makes up the passwords and keys, and gives each app a domain.',
+    adding: 'Paste in one URL',
+    secrets: 'Made for you',
+    label: 'Template source',
+    paste: "open a project, go to `{where}` (it's the gear) and paste this in",
+    pick: 'Search for {app}, pick it and hit `Create`',
+    fill: 'In its Environment tab',
+    made: "The passwords, keys and domain are done for you, and they're in its Environment tab",
+    deploy: 'Hit `Deploy`',
+    domain: true,
+    settings: "They're in its Environment tab.",
+    know: [
+      "It only uses one source at a time, so you won't see Dokploy's own templates until you hit `Reset` in the same place.",
+      "The app's web page is only on its domain, and not on a port of your server."
+    ]
+  },
+  coolify: {
+    heading: 'Coolify templates',
+    lead: "Coolify can't load a list of apps, so you paste them in one at a time. It still makes up the passwords and keys, and gives each app a domain.",
+    adding: 'Paste in a file for each app',
+    secrets: 'Made for you',
+    label: 'Docker Compose file',
+    paste: 'go to `{where}`, paste the file in and hit `Create service`',
+    fill: 'Under Environment Variables',
+    made: "The passwords and keys are made for you, and they're under Environment Variables",
+    deploy: 'Hit `Deploy`',
+    domain: true,
+    settings: "They're under Environment Variables.",
+    know: [
+      "Use the file from the Coolify steps here, and not an app's normal Compose file. Coolify would take a hint like `Set a password` as the actual password.",
+      "The app's web page is only on its domain, and not on a port of your server."
+    ]
+  },
+  truenas: {
+    heading: 'TrueNAS templates',
+    lead: "TrueNAS can run any Compose file as a custom app, but it's got no form for the settings. So each app here has a file with them already filled in, ready to paste.",
+    adding: 'Paste in a file for each app',
+    secrets: 'Made in your browser',
+    label: 'Custom Config',
+    paste:
+      "go to `{where}` (it's under the three dots), {named} and paste the file in as the Custom Config",
+    deploy: "Hit `Save`, and once it's running there's a `Web UI` button to open it",
+    know: [
+      "You'll need TrueNAS 24.10 or newer, as the ones before that ran apps on Kubernetes.",
+      "The passwords and keys never leave your browser. They're new each time you open the page, so stick with the ones that you pasted in.",
+      'To change something later, hit `Edit` on the app and change it in there.',
+      `We haven't got a TrueNAS to try these on, so please [tell us](${site.reportApp}) if one doesn't work.`
+    ]
+  },
+  'docker-compose': {
+    heading: 'Docker Compose files',
+    lead: "Each of these {total} apps is a normal Compose file, so you don't need a platform at all. The settings are in a `.env` next to it, which says what they're for.",
+    adding: 'Download two files for each app',
+    secrets: 'You fill them in',
+    label: 'terminal',
+    settings: 'They go in the `.env`, which says what each one is for.',
+    know: [
+      'Apps that only need the one container have a `docker run` command as well.',
+      'To update an app, run `docker compose pull` and then `docker compose up -d`.'
+    ]
+  }
+};
+
+export const say = (text: string, values: Record<string, string | number>) =>
+  text.replace(/\{(\w+)\}/g, (match, key) => String(values[key] ?? match));

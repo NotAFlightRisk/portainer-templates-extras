@@ -7,11 +7,24 @@
     <link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
     <meta name="fediverse:creator" content="@NotAFlightRisk@mastodon.social" />
+    <script>
+      const root = document.documentElement.dataset;
+      root.platform = 'portainer';
+      try {
+        root.platform = localStorage.platform ?? root.platform;
+      } catch {}
+      addEventListener('change', ({ target }) => {
+        if (target.name === 'platform') root.platform = target.value;
+      });
+    </script>
     %sveltekit.head%
     <noscript
       ><style>
         [role='tabpanel'][hidden] {
           display: grid !important;
+        }
+        fieldset {
+          display: none !important;
         }
       </style></noscript
     >

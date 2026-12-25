@@ -1,0 +1,23 @@
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+
+/_app/immutable/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/:app/example.env
+  Content-Type: text/plain; charset=utf-8
+
+/coolify/*
+  Content-Type: text/plain; charset=utf-8
+
+/truenas/*
+  Content-Type: text/plain; charset=utf-8
+
+/dokploy/blueprints/*
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox

@@ -24,8 +24,10 @@
   --accent: #2ec1fa;
   --accent-hover: #74d7fd;
   --accent-ink: #031119;
+  --accent-soft: rgb(46 193 250 / 0.14);
   --accent-alt: #e879f9;
   --syntax-flag: #34d399;
+  --warn: #fb7185;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -137,6 +139,10 @@ kbd {
   overflow-wrap: anywhere;
 }
 
+.unsplit {
+  white-space: nowrap;
+}
+
 img {
   max-width: 100%;
 }
@@ -164,6 +170,17 @@ main {
   display: grid;
   gap: var(--space-xl);
   padding-block: var(--space-3xl);
+}
+
+.with-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: var(--space-2xl);
+  padding-block: var(--space-2xl) var(--space-3xl);
+
+  @media (max-width: 60rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .section-head {
@@ -239,6 +256,95 @@ main {
 
   &:hover svg {
     translate: 0.2rem 0;
+  }
+}
+
+.table {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-m);
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-s);
+  }
+
+  & th {
+    padding: var(--space-s) var(--space-m);
+    background: var(--surface);
+    color: var(--text-faint);
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  & td {
+    padding: var(--space-m);
+    border-top: 1px solid var(--line-soft);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  & strong {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  & code {
+    display: inline-block;
+    margin-block: 0.1em;
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+
+  & em {
+    color: var(--text-faint);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 40rem) {
+    & table,
+    & tbody {
+      display: block;
+    }
+
+    & thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    & tr {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-m);
+    }
+
+    & tbody tr + tr {
+      border-top: 1px solid var(--line-soft);
+    }
+
+    & td {
+      padding: 0;
+      border: 0;
+
+      &[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--text-faint);
+        font-size: var(--text-xs);
+      }
+    }
+
+    & code {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
   }
 }
 

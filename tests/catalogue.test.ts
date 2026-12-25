@@ -1,116 +1,61 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { webPort } from '../src/lib/install.ts';
-import { envFile } from '../src/lib/server/install.ts';
-import { catalogue, shortPort } from '../src/lib/server/templates.ts';
-import { templateUrls } from '../src/lib/site.ts';
+import { readFile } from 'node:fs/promises';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { site } from '../src/lib/site.ts';
+import { app, platform } from './helpers.ts';
 
-const template = (title: string, extra: object = {}) => ({
-  type: 3,
-  title,
-  name: title.toLowerCase(),
-  description: `${title}. Source: https://example.com/${title}`,
-  categories: ['Tools'],
-  platform: 'linux',
-  logo: 'https://example.com/logo.png',
-  note: 'Hi',
-  restart_policy: 'unless-stopped',
-  repository: { url: 'https://github.com/x/y', stackfile: 'apps/x/compose.yml' },
-  ...extra
-});
+vi.mock('node:fs/promises');
 
-const serve = (main: Response | (() => Promise<never>)) =>
-  vi.stubGlobal('fetch', (url: string) => {
-    if (url === templateUrls.ours)
-      return Promise.resolve(
-        Response.json({ templates: [template('Wallos'), template('Super Productivity')] })
-      );
-    return typeof main === 'function' ? main() : Promise.resolve(main);
+const apps = [app({ name: 'Super Productivity' }), app({ name: 'Wallos' })];
+const live = { apps, platforms: [platform('portainer'), { ...platform('coolify'), id: 'newer' }] };
+
+/** The module keeps what it's read, so each test gets its own */
+async function load(mainList: Response) {
+  vi.stubGlobal('fetch', async (url: string) =>
+    url === `${site.url}/apps.json` ? Response.json(live) : mainList
+  );
+  vi.resetModules();
+  return import('../src/lib/server/catalogue.ts');
+}
+
+beforeEach(() => void vi.mocked(readFile).mockRejectedValue(new Error('not built')));
+afterEach(() => vi.unstubAllGlobals());
+
+describe('the list of apps', () => {
+  it('comes from the live site if it has not been built here', async () => {
+    const { catalogue } = await load(new Response());
+    expect((await catalogue()).apps).toHaveLength(2);
   });
 
-afterEach(() => {
-  vi.unstubAllGlobals();
-  vi.useRealTimers();
+  it('comes from the build if there is one', async () => {
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify({ apps: [apps[0]], platforms: [] }));
+    const { catalogue } = await load(new Response());
+    expect((await catalogue()).apps).toHaveLength(1);
+  });
+
+  it('leaves out any platform that has no page yet', async () => {
+    const { catalogue } = await load(new Response());
+    expect((await catalogue()).platforms.map(({ id }) => id)).toEqual(['portainer']);
+  });
 });
 
-// Each test jumps past the memo so it sees its own fetches
-let clock = Date.now();
-const fresh = () => {
-  vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime((clock += 3_600_000));
-};
-
 describe('which apps the main list has', () => {
+  const found = async (mainList: Response) => {
+    const { inMainList } = await load(mainList);
+    return Promise.all(apps.map(inMainList));
+  };
+
   it.each(['portainer-templates-extras', 'selfhosted-templates'])(
-    'counts only entries the main list took from this repo, as %s',
+    'only counts what it took from this repo, as %s',
     async (repo) => {
-      fresh();
-      serve(
-        Response.json({
-          templates: [
-            template('Wallos', { maintainer: 'https://github.com/someone-else/templates/' }),
-            template('super-productivity', {
-              maintainer: `https://github.com/NotAFlightRisk/${repo}/`
-            })
-          ]
-        })
-      );
-      const { apps, mainCount } = await catalogue();
-      expect(mainCount).toBe(2);
-      expect(apps.map((app) => [app.title, app.inMainList])).toEqual([
-        ['Super Productivity', true],
-        ['Wallos', false]
-      ]);
+      const templates = [
+        { title: 'super-productivity', maintainer: `https://github.com/NotAFlightRisk/${repo}/` },
+        { title: 'Wallos', maintainer: 'https://github.com/someone-else/templates/' }
+      ];
+      expect(await found(Response.json({ templates }))).toEqual([true, false]);
     }
   );
 
-  it('still renders, pointing everyone at this list, when the main list is down', async () => {
-    fresh();
-    serve(new Response('nope', { status: 503 }));
-    const { apps, mainCount } = await catalogue();
-    expect(mainCount).toBeUndefined();
-    expect(apps.every((app) => !app.inMainList)).toBe(true);
-  });
-});
-
-describe('the port a browser opens', () => {
-  it('skips UDP and ports with no host side', () => {
-    const open = (...ports: string[]) =>
-      webPort({
-        compose: '',
-        services: [{ name: 'x', ports, volumes: [] }],
-        images: [],
-        volumes: []
-      });
-    expect(open('53:53/udp', '8080', '${WEB:-3000}:3000')).toBe('3000');
-    expect(open('53:53/udp', '8282:80/tcp')).toBe('8282');
-    expect(open('53:53/udp')).toBeUndefined();
-  });
-
-  it('reads compose long syntax as the short one', () => {
-    expect(shortPort({ target: 80, published: 8080 })).toBe('8080:80');
-    expect(shortPort({ target: 53, published: '53', protocol: 'udp' })).toBe('53:53/udp');
-    expect(shortPort({ target: 80 })).toBe('80');
-    expect(shortPort(3000)).toBe('3000');
-  });
-});
-
-describe('.env file', () => {
-  it('fills in the default, from a dropdown too', () => {
-    const select = [
-      { text: 'Fast', value: 'fast' },
-      { text: 'Slow', value: 'slow', default: true }
-    ];
-    expect(envFile([{ name: 'MODE', label: 'Mode', select }])).toBe('# Mode\nMODE=slow');
-  });
-
-  it('quotes values compose would otherwise split, comment out or expand', () => {
-    const lines = envFile([
-      { name: 'A', label: 'A', default: 'plain-1.0' },
-      { name: 'B', label: 'B', default: 'two words # not a comment' },
-      { name: 'C', label: 'C', default: "it's ${HOME}" }
-    ]);
-    expect(lines).toContain('\nA=plain-1.0');
-    expect(lines).toContain("\nB='two words # not a comment'");
-    expect(lines).toContain('\nC="it\'s \\${HOME}"');
+  it('is left open if it is down', async () => {
+    expect(await found(new Response('nope', { status: 503 }))).toEqual([undefined, undefined]);
   });
 });

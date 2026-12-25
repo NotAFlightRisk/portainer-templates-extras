@@ -1,9 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portainer-templates-extras",
-  "main": ".svelte-kit/cloudflare/_worker.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": ".svelte-kit/cloudflare", "binding": "ASSETS" },
-  "observability": { "enabled": true },
+  "assets": { "directory": "build", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "selfhosted-templates.peng.ly", "custom_domain": true }]
 }

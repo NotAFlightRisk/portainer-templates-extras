@@ -12,7 +12,7 @@
     </a>
     <nav aria-label="Main">
       <a href="/#apps">Apps</a>
-      <a href="/#how">How it works</a>
+      <a href="/#platforms">Platforms</a>
       <a href={site.requestApp}>Request an app</a>
     </nav>
     <a class="pill ghost star" href={site.repo}>
