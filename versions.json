@@ -96,8 +96,8 @@
     "version": 3
   },
   "etherpad": {
-    "hash": "5683b308a539ca6b83762ac2f1f3d4402ebe39cc562483e9ca58e23ab852a53a",
-    "version": 3
+    "hash": "64b6e970239f6c3a092c72994b1afbaac6db4b324948364df36156a14222c3c5",
+    "version": 4
   },
   "evcc": {
     "hash": "443cad7f1e4cf039f65af0a87c5529de5025ae8a9d96e6d93a10774bea3d85a4",
@@ -264,8 +264,8 @@
     "version": 3
   },
   "part-db": {
-    "hash": "cbf1f6a280c663b774ba4d0c5c7fc569838f6f6cfc44057c0a007d9a31b864fe",
-    "version": 3
+    "hash": "38fcb31b34d2a10fc992ebecdbf895e909179e97666d690870130496de0bcda3",
+    "version": 4
   },
   "password-pusher": {
     "hash": "041b749af1cef3a0821bdea3768908c9ac4529f0fce6a17edce06db4ba042f9c",

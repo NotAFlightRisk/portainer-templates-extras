@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: selfhosted-part-db
 name: Part-DB
 tagline: Know which drawer every electronic part is in
-icon: https://raw.githubusercontent.com/Part-DB/Part-DB-server/master/public/icon/android-chrome-384x384.png
+icon: https://raw.githubusercontent.com/Part-DB/Part-DB-server/master/public/icon/apple-touch-icon.png
 category: files
 version: latest-cfd026c
 port: 28280
