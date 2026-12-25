@@ -3,7 +3,7 @@
 import re
 
 from model import NAME as VARIABLE_NAME
-from model import SITE, VARIABLE, strings
+from model import SITE, VARIABLE, strings, variables
 from rewrite import behind_proxy, swap, to_yaml
 from stores.compose import comment, note
 
@@ -15,6 +15,7 @@ KEYS = {
     "hex 64": "HEX_128",
     "base64 32": "REALBASE64_32",
     "base64 64": "REALBASE64_64",
+    "base64 128": "REALBASE64_128",
 }
 ONLY_A_VARIABLE = re.compile(
     rf"^ +{VARIABLE_NAME}: \$\{{({VARIABLE_NAME})[^}}]*\}}$", re.MULTILINE
@@ -48,18 +49,15 @@ def reference(setting, web):
     return f"${{{setting.name}:-{setting.proxied or setting.default}}}"
 
 
-def named(node):
-    return {m[1] or m[4] for text in strings(node) for m in VARIABLE.finditer(text)}
-
-
 def noticed(app, web):
     """Coolify only looks in environment, so its domain and every secret go in there"""
     secrets = [setting.name for setting in app.settings if made_up(setting)]
     services = {}
     for name, service in app.services.items():
         environment = service.get("environment") or {}
-        unset = {key for key, value in environment.items() if value is None}
-        missing = (named(service) | unset) - named(environment)
+        found = [VARIABLE.finditer(text) for text in strings(environment)]
+        there = {match[1] or match[4] for matches in found for match in matches}
+        missing = variables({"services": {name: service}}).keys() - there
         environment |= {key: f"${{{key}}}" for key in secrets if key in missing}
         if name == app.web.get("service"):
             environment = {f"SERVICE_URL_{web}_{app.web['port']}": None} | environment
