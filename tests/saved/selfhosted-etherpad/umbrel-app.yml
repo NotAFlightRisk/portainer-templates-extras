@@ -1,0 +1,44 @@
+manifestVersion: 1.1
+id: selfhosted-etherpad
+name: Etherpad
+tagline: Write documents together in real time
+icon: https://raw.githubusercontent.com/ether/etherpad/develop/admin/public/brand.svg
+category: files
+version: 3-c3516a5
+port: 29001
+path: ''
+description: |-
+  Collaborative text editor where everyone types in the same document at once, with history, chat and plugins. This one runs on Postgres.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:29001` and start a pad. Anyone who can reach it can create and edit pads, so keep it off the open internet or put a login in front of it. The admin panel is at `/admin`, user `admin`. Pads are stored in Postgres, in the `postgres-data` volume.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.etherpad.org
+developer: ether
+website: https://selfhosted-templates.peng.ly/etherpad
+repo: https://github.com/ether/etherpad
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: ADMIN_PASSWORD
+    services:
+      - etherpad
+    default: made by Umbrel
+    note: Admin password. For the admin panel at /admin, where you sign in as admin.
+  - name: TRUST_PROXY
+    services:
+      - etherpad
+    default: 'true'
+    note: Behind a reverse proxy?
+    options:
+      - 'false'
+      - 'true'

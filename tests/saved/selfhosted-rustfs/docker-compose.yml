@@ -1,0 +1,16 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-rustfs_rustfs_1
+      APP_PORT: 9001
+  rustfs:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: admin
+      RUSTFS_SECRET_KEY: ${APP_PASSWORD}
+      RUSTFS_OBS_LOG_DIRECTORY: ''
+    volumes:
+      - ${APP_DATA_DIR}/data/rustfs-data:/data
+    ports:
+      - 9010:9000

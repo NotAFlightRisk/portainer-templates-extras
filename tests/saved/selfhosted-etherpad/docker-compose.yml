@@ -1,0 +1,48 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-etherpad_etherpad_1
+      APP_PORT: 9001
+  etherpad:
+    image: etherpad/etherpad:3
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      ADMIN_PASSWORD: ${APP_PASSWORD}
+      DB_TYPE: postgres
+      DB_HOST: selfhosted-etherpad-postgres
+      DB_PORT: 5432
+      DB_NAME: etherpad
+      DB_USER: etherpad
+      DB_PASS: ${ETHERPAD_DB_PASSWORD}
+      TRUST_PROXY: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/etherpad-var:/opt/etherpad-lite/var
+      - ${APP_DATA_DIR}/data/etherpad-plugins:/opt/etherpad-lite/src/plugin_packages
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-etherpad-etherpad
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: etherpad
+      POSTGRES_USER: etherpad
+      POSTGRES_PASSWORD: ${ETHERPAD_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U etherpad -d etherpad
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-etherpad-postgres

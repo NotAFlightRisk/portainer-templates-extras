@@ -24,10 +24,11 @@ from stores import (
     runtipi,
     takes,
     truenas,
+    umbrel,
 )
 from versions import recount
 
-IN_GIT = [runtipi]
+IN_GIT = [runtipi, umbrel]
 ON_THE_SITE = [portainer, dockhand, arcane, dokploy, coolify, truenas, compose]
 STORES = [*ON_THE_SITE[:-1], *IN_GIT, compose]
 
@@ -74,7 +75,7 @@ def build(apps):
 def with_versions(apps, path):
     """The apps with their version filled in, and the ones that changed put up by one"""
     before = json.loads(path.read_text()) if path.exists() else {}
-    after = recount(apps, before, partial(made_by, [arcane, *IN_GIT]))
+    after = recount(apps, before, partial(made_by, [arcane, runtipi]))
     path.write_text(json.dumps(after, indent=2, sort_keys=True) + "\n")
     return [replace(app, version=after[app.slug]["version"]) for app in apps]
 
@@ -89,6 +90,8 @@ def write(files, folder):
     for path, text in files.items():
         (folder / path).parent.mkdir(parents=True, exist_ok=True)
         (folder / path).write_text(text)
+        if text.startswith("#!"):
+            (folder / path).chmod(0o755)
 
 
 def main():
@@ -107,10 +110,16 @@ def main():
     parser.add_argument(
         "--versions", type=Path, help="put changed apps up a version in this file"
     )
+    parser.add_argument(
+        "--digests", type=Path, help="what each image's tag is on, from digests.py"
+    )
     args = parser.parse_args()
     apps = checked_apps()
     if args.versions:
         apps = with_versions(apps, args.versions)
+    if args.digests:
+        digests = json.loads(args.digests.read_text())
+        apps = [replace(app, digests=digests) for app in apps]
     files, in_git = build(apps), made_by(IN_GIT, apps)
     if args.out:
         write(files | (git_servers(args.commit) if args.commit else {}), args.out)

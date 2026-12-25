@@ -8,7 +8,14 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import AppsTest, with_env, with_settings
-from pretend import STAND_IN, as_coolify, as_dokploy, as_truenas, form_values
+from pretend import (
+    STAND_IN,
+    as_coolify,
+    as_dokploy,
+    as_truenas,
+    as_umbrel,
+    form_values,
+)
 
 
 class FormValuesTest(AppsTest):
@@ -65,6 +72,19 @@ class DokployTest(AppsTest):
         self.assertEqual(values["FULL"], "http://127.0.0.1:8080")
         self.assertEqual(values["HOST"], "127.0.0.1")
         self.assertNotIn("$", env)
+
+
+class UmbrelTest(AppsTest):
+    def test_the_secrets_it_makes_are_ones_the_app_can_use(self):
+        recipes = {"HEX": "hex 32", "LONG": "hex 64", "BASE64": "base64 48"}
+        settings = {k: {"label": k, "secret": v} for k, v in recipes.items()}
+        lines = [f"{name}: ${{{name}:?}}" for name in settings]
+        app = self.load(with_settings(**settings), with_env(*lines))
+        _, env = as_umbrel(app, "http://127.0.0.1:8080")
+        values = dict(line.split("=", 1) for line in env.splitlines())
+        self.assertEqual(len(bytes.fromhex(values["HEX"])), 32)
+        self.assertEqual(len(bytes.fromhex(values["LONG"])), 64)
+        self.assertEqual(len(base64.b64decode(values["BASE64"], validate=True)), 48)
 
 
 class CoolifyTest(AppsTest):

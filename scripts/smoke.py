@@ -1,6 +1,7 @@
 """Starts apps the way a platform would, with everything left alone, and checks they answer"""
 
 import argparse
+import shlex
 import shutil
 import subprocess
 import sys
@@ -13,16 +14,10 @@ from urllib.error import HTTPError, URLError
 import pretend
 from build import STORES, checked_apps
 from containers import access, docker, in_busybox, locked_out
-from stores import skips, slug
+from stores import skips, slug, umbrel
 
 BY_NAME = {slug(store): store for store in STORES}
-KEEPS_FOLDERS = {"folders", "runtipi"}
-
-
-def skipped(app, platform):
-    """Why it can't go on there, or None"""
-    store = BY_NAME.get(platform)
-    return skips(store, app) if store else app.skip.get(platform)
+FOLDERS = {"runtipi": "chmod 777 .", "umbrel": f"chown {umbrel.OWNER} ."}
 
 
 def start(name, folder):
@@ -41,11 +36,11 @@ def as_volumes(app, name, address, folder):
 
 
 def make_folders(app, folder, platform):
-    """An empty folder for each volume. It's root's unless app.yml says, or anyone's on Runtipi"""
+    """An empty folder for each volume, the way that the platform leaves them"""
     for volume in app.volumes:
-        owner = f"chown {app.owner.get(volume, '0:0')} ."
-        opened = "chmod 777 ."
-        in_busybox(folder / "data" / volume, opened if platform == "runtipi" else owner)
+        in_busybox(folder / "data" / volume, FOLDERS[platform])
+    if platform == "umbrel" and (hook := umbrel.hook(app)):
+        in_busybox(folder, f"APP_DATA_ROOT=/it/data sh -c {shlex.quote(hook)}")
 
 
 def restart(name, folder):
@@ -101,15 +96,15 @@ def tidy(name, prune, folder):
 
 
 def smoke(app, platform, timeout, prune):
-    if reason := skipped(app, platform):
-        print(f"- {app.name} can't run that way, as {reason}")
+    if reason := skips(BY_NAME[platform], app):
+        print(f"- {app.name} can't go on {BY_NAME[platform].NAME}, as {reason}")
         return True
     name, address = f"smoke-{app.slug}", f"http://127.0.0.1:{app.web_port}"
     folder, volumes = Path(tempfile.mkdtemp()), {}
     try:
-        if platform == "folders":
+        if platform == "umbrel":
             volumes = as_volumes(app, name, address, folder)
-        if platform in KEEPS_FOLDERS:
+        if platform in FOLDERS:
             make_folders(app, folder, platform)
         pretend.write(app, platform, address, folder)
         start(name, folder)
@@ -148,7 +143,7 @@ def main():
         dest="platform",
         choices=pretend.PLATFORMS,
         default="portainer",
-        help="start what we build for this one, or how home servers do it (default: portainer)",
+        help="start what we build for this one (default: portainer)",
     )
     parser.add_argument("--timeout", type=int, default=240, help="seconds per app")
     parser.add_argument(

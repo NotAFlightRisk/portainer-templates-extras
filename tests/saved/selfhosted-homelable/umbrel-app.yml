@@ -1,0 +1,36 @@
+manifestVersion: 1.1
+id: selfhosted-homelable
+name: Homelable
+tagline: Live map of everything on your home network
+icon: https://raw.githubusercontent.com/Pouzor/homelable/main/docs/logo/icon-512.svg
+category: networking
+version: latest-7c41fc9
+port: 23650
+path: ''
+description: |-
+  Network diagram for your homelab: scan for devices, arrange them on a canvas with the links between them, and see live which are up. Imports from Proxmox, UniFi, Unraid, Tailscale and more.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Set the **address** to exactly what you'll type into your browser, `http://` and port included. With the wrong address it all still works, but devices going up or down don't show until you reload the page. Then open `http://umbrel.local:23650` and log in as **admin** with your password. To change the password later, edit it in its environment variables and redeploy. The canvas starts off with a made-up demo network, which you can delete. To map your own, click Scan Network, put in your range (like `192.168.1.0/24`), then add what it finds from Device Inventory. It scans from inside Docker, so it can see the devices on your network but not their MAC addresses, which means that a device whose IP changes shows up as a new one. One-off imports from Proxmox, Unraid, Tailscale and so on ask for their login in the import window, but syncing them on a schedule needs settings that this template leaves out. Floor plan images have to be under 1 MB for now. Everything lives in the `homelable-data` volume. No analytics, but the page checks GitHub for new versions, and any brand icons you pick load from jsDelivr.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/Pouzor/homelable
+developer: Pouzor
+website: https://selfhosted-templates.peng.ly/homelable
+repo: https://github.com/Pouzor/homelable
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: HOMELABLE_PASSWORD
+    services:
+      - backend
+    default: made by Umbrel
+    note: Password. What you log in with, as the user admin. Under 72 characters, and leave out $ signs and quotes.

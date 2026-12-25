@@ -2,17 +2,17 @@
 
 import base64
 import json
+import os
 import re
 import secrets
+import subprocess
 import tomllib
-from dataclasses import replace
 from urllib.parse import urlsplit
 
 import yaml
-from hostnames import renamed
 from model import VARIABLE, Loader, variables
-from rewrite import in_folders, to_yaml
-from stores import coolify, dokploy, runtipi, truenas
+from rewrite import to_yaml
+from stores import coolify, dokploy, runtipi, truenas, umbrel
 from stores.compose import quoted
 
 STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
@@ -116,24 +116,42 @@ def as_runtipi(app, address):
     return files[f"{folder}/docker-compose.yml"], "\n".join(lines)
 
 
-def under(app, name):
-    """The app with every service called name(service), so the names we gave them lead nowhere"""
-    app = renamed(app, name)
-    services = {}
-    for service, spec in app.services.items():
+def exported(script):
+    """{name: value} for what a script exports, with the bits of Umbrel's own that it needs"""
+    umbrel_does = """app_entropy_identifier=smoke
+derive_entropy() { printf %s "$1" | openssl dgst -sha256 -hmac smoke | sed 's/^.* //'; }
+"""
+    script = f"{umbrel_does}{script}\nenv -0"
+    command = ["env", "-i", f"PATH={os.environ['PATH']}", "bash", "-euc", script]
+    done = subprocess.run(command, capture_output=True, text=True, check=True)
+    return dict(line.split("=", 1) for line in done.stdout.split("\0") if line)
+
+
+def as_umbrel(app, address):
+    """(compose file, .env) with the names it gives containers, so the ones in ours lead nowhere"""
+    files, url, services = umbrel.runs(app), urlsplit(address), {}
+    for name, spec in yaml.load(files["docker-compose.yml"], Loader)[
+        "services"
+    ].items():
         needs = spec.get("depends_on") or []
-        others = [name(other) for other in needs]
+        others = [umbrel.container(app, other) for other in needs]
         if isinstance(needs, dict):
             others = dict(zip(others, needs.values(), strict=True))
-        services[name(service)] = spec | {"depends_on": others}
-    return replace(app, compose=app.compose | {"services": services})
-
-
-def as_folders(app, address):
-    """(compose file, .env) how home servers like it, with data in folders and longer names"""
-    _, env = as_portainer(app, address)
-    app = under(app, lambda service: f"{app.slug}_{service}_1")
-    return to_yaml(in_folders(app, "./data").compose), env
+        services[umbrel.container(app, name)] = spec | {"depends_on": others}
+    proxy = services.pop(umbrel.container(app, "app_proxy"))["environment"]
+    web = services[proxy["APP_HOST"]]
+    web["ports"] = [*web.get("ports", []), f"{app.web_port}:{proxy['APP_PORT']}"]
+    made = exported(files.get("exports.sh", ""))
+    env = {
+        "APP_DATA_DIR": ".",
+        "APP_PASSWORD": generate("hex", 32),
+        "DEVICE_DOMAIN_NAME": url.hostname,
+        "APP_PROXY_PORT": url.port,
+    }
+    env |= {s.name: made[s.name] for s in app.settings if s.name in made}
+    return to_yaml({"services": services}), "\n".join(
+        f"{k}={v}" for k, v in env.items()
+    )
 
 
 PLATFORMS = {
@@ -142,7 +160,7 @@ PLATFORMS = {
     "coolify": as_coolify,
     "truenas": as_truenas,
     "runtipi": as_runtipi,
-    "folders": as_folders,
+    "umbrel": as_umbrel,
 }
 OPENS_ITS_PORT = {"dokploy", "coolify", "runtipi"}
 

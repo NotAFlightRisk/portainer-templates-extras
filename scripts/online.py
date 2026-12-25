@@ -29,9 +29,9 @@ MANIFESTS = ", ".join(
 )
 
 
-def fetch(url, headers=None):
+def fetch(url, headers=None, method="GET"):
     request = urllib.request.Request(
-        url, headers={"User-Agent": "curl/8", **(headers or {})}
+        url, headers={"User-Agent": "curl/8", **(headers or {})}, method=method
     )
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
@@ -65,22 +65,39 @@ def anonymous_token(err):
     return token.get("token") or token["access_token"]
 
 
+def registry(image):
+    """A function that asks the image's registry for things, with a token once it wants one"""
+    host, repo, _ = split_image(image)
+    headers = {"Accept": MANIFESTS}
+
+    def ask(path, method="GET"):
+        url = f"https://{host}/v2/{repo}/{path}"
+        try:
+            return fetch(url, headers, method)
+        except HTTPError as err:
+            if err.code != 401 or "Authorization" in headers:
+                raise
+            headers["Authorization"] = f"Bearer {anonymous_token(err)}"
+            return fetch(url, headers, method)
+
+    return ask
+
+
+def digest(image):
+    """What the tag is on right now"""
+    headers, _ = registry(image)(f"manifests/{split_image(image)[2]}", "HEAD")
+    return headers["Docker-Content-Digest"]
+
+
 @cache
 def platforms(image):
     """Linux arches the tag is built for, reading the config blob of a single-arch image"""
-    registry, repo, tag = split_image(image)
-    headers = {"Accept": MANIFESTS}
+    ask = registry(image)
 
     def get(path):
-        return json.loads(fetch(f"https://{registry}/v2/{repo}/{path}", headers)[1])
+        return json.loads(ask(path)[1])
 
-    try:
-        found = get(f"manifests/{tag}")
-    except HTTPError as err:
-        if err.code != 401:
-            raise
-        headers["Authorization"] = f"Bearer {anonymous_token(err)}"
-        found = get(f"manifests/{tag}")
+    found = get(f"manifests/{split_image(image)[2]}")
     if "manifests" in found:
         return {
             m["platform"]["architecture"]
