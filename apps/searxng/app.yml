@@ -1,0 +1,40 @@
+name: SearXNG
+tagline: Private search that asks Google, Bing and the rest for you
+description: >-
+  Metasearch engine that sends your searches to lots of others and puts the results on one page,
+  without any tracking or ads. Covers the web, images, videos, news, maps, code and more, and AI
+  apps can use it to search the web.
+categories: [Web, Tools]
+source: https://github.com/searxng/searxng
+docs: https://docs.searxng.org
+logo: https://raw.githubusercontent.com/searxng/searxng/master/searx/static/themes/simple/img/512.png
+
+web:
+  service: searxng
+  port: 8080
+
+settings:
+  SEARXNG_CONTACT:
+    label: Contact address
+    help: >-
+      Like mailto:you@example.com. Wikipedia, Wikidata and OpenStreetMap won't answer without one,
+      and there's a link to it on every page.
+  SEARXNG_WEB_PORT:
+    label: Host port for the web UI
+
+note: |
+  Open {url} and search. There's no login, so anyone who can reach it can use it, and the search
+  engines might start blocking your server if a lot of people do.
+
+  The contact address is sent to Wikipedia, Wikidata and OpenStreetMap, as they want to know who's
+  asking. Leave it blank and you just won't get results from those three.
+
+  Whatever you change under Preferences is kept in a cookie, so it's only for the browser you're in.
+  To change it for everyone, edit `settings.yml` in the `searxng-config` volume and restart it.
+
+  That's also how you let AI apps like Open WebUI search with it. They need the results as JSON, which
+  is off at first, so add `search: {formats: [html, json]}` on a line of its own at the end of that
+  file.
+
+  It asks DuckDuckGo for suggestions while you're typing, and you can turn that off under Preferences.
+  Everything works over plain http.
