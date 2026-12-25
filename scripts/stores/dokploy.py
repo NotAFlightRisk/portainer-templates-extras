@@ -6,6 +6,7 @@ from pathlib import PurePosixPath
 from urllib.parse import urlsplit
 
 from model import SITE
+from notes import filled_in
 from rewrite import behind_proxy, to_yaml
 from stores.compose import env_file
 
@@ -51,6 +52,19 @@ def filled(setting):
     if not value:
         return setting
     return replace(setting, default=value, secret="", password="", advanced=False)
+
+
+def changeable(app):
+    return behind_proxy(app).settings
+
+
+def asks(app):
+    settings = map(filled, app.settings)
+    return [setting for setting in settings if setting.required and not setting.default]
+
+
+def guide(app):
+    return filled_in(app, "http://<your-domain>", "its Environment tab")
 
 
 def about(app):

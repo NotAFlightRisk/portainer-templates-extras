@@ -35,5 +35,5 @@ note: |
   Open {url} and create your account straight away, since the first visitor gets it and sign-ups
   close after that. Uploads and the database live in the `convertx-data` volume. It's a big image
   (LibreOffice, TeX and Calibre are all in there), so the first pull takes a while. You'll be logged
-  out whenever it restarts, unless you add `JWT_SECRET` to the stack's environment variables, set to
-  a long random string (`openssl rand -hex 32`), and update the stack.
+  out whenever it restarts, unless `JWT_SECRET` is set to a long random string (`openssl rand -hex 32`)
+  in the stack's environment variables.

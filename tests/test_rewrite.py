@@ -31,6 +31,9 @@ class SwapTest(unittest.TestCase):
         after = {"a": ["new", "x-new-y"], "b": "$$KEY ${KEY_2:-1}", "c": 1}
         self.assertEqual(swap(before, {"KEY": "new"}), after)
 
+    def test_asking_whether_its_set_isnt_the_same_as_using_it(self):
+        self.assertEqual(swap("${KEY:+smtp}", {"KEY": "new"}), "${KEY:+smtp}")
+
 
 class BehindProxyTest(AppsTest):
     def test_only_the_web_port_goes(self):

@@ -5,12 +5,16 @@ import json
 import re
 
 from model import SITE
-from notes import to_html
+from notes import SETTINGS, filled_in, to_html
+from stores import compose
 
 NAME = "Portainer"
 URL = f"{SITE}/templates.json"
 HOW_TO_ADD = "Settings --> App Templates"
 REPO = "https://github.com/NotAFlightRisk/selfhosted-templates"
+
+changeable = compose.changeable
+asks = compose.asks
 
 
 def listed(names):
@@ -24,7 +28,7 @@ def inline(label):
 
 
 def before_you_deploy(app):
-    needed = [f"**{inline(s.label)}**" for s in app.settings if s.required]
+    needed = [f"**{inline(setting.label)}**" for setting in asks(app)]
     if not needed:
         return ""
     them = "them" if len(needed) > 1 else "it"
@@ -48,6 +52,10 @@ def note(app):
     first = re.compile(r"(<code>\{url\}[^<]*</code>)")
     shown = first.sub(r"\1 (or whichever port you picked)", shown, count=1)
     return shown.replace("{url}", f"http://&lt;your-host&gt;:{app.web_port}")
+
+
+def guide(app):
+    return filled_in(app, compose.on_its_port(app), SETTINGS)
 
 
 def field(setting):

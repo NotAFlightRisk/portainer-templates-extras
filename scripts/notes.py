@@ -6,6 +6,19 @@ MARKDOWN = re.compile(
     r"`([^`]+)`|(\{url\}(?:/[\w/?=-]*)?)|\[([^\]]+)\]\((https?://[^)\s\"]+)\)"
     r"|\*\*(.+?)\*\*|(?<!\w)_(.+?)_(?!\w)"
 )
+SETTINGS = "the stack's environment variables"
+
+
+def filled_in(app, address, settings):
+    """The note's paragraphs as Markdown, with where to find the app and its settings"""
+
+    def shown(match):
+        return f"`{match[2]}`" if match[2] else match[0]
+
+    return [
+        MARKDOWN.sub(shown, text).replace("{url}", address).replace(SETTINGS, settings)
+        for text in app.paragraphs
+    ]
 
 
 def to_html(text):

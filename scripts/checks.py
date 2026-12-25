@@ -17,6 +17,7 @@ PLATFORMS = [
     "dokploy",
     "coolify",
     "truenas",
+    "docker-compose",
     "runtipi",
     "umbrel",
     "caprover",

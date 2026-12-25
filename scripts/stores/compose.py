@@ -4,7 +4,7 @@ import re
 from textwrap import TextWrapper
 
 from model import SITE
-from notes import to_text
+from notes import SETTINGS, filled_in, to_text
 
 NAME = "Docker Compose"
 COMMENT = TextWrapper(
@@ -49,10 +49,13 @@ def line(setting):
 def note(app, address, settings):
     """The note's paragraphs, with where to find the app and where to change its settings"""
     for paragraph in app.paragraphs:
-        text = to_text(paragraph).replace("{url}", address)
-        yield text.replace("the stack's environment variables", settings)
+        yield to_text(paragraph).replace("{url}", address).replace(SETTINGS, settings)
     if app.docs:
         yield f"Docs: {app.docs}"
+
+
+def on_its_port(app):
+    return f"http://<your-host>:{app.web_port}"
 
 
 def env_file(app, address):
@@ -63,15 +66,27 @@ def env_file(app, address):
     return "\n\n".join(blocks) + "\n"
 
 
+def changeable(app):
+    """The settings that somebody can change"""
+    return app.settings
+
+
+def asks(app):
+    """The settings that somebody has to fill in"""
+    return [setting for setting in app.settings if setting.required]
+
+
+def guide(app):
+    """The note as the website shows it to somebody using this platform"""
+    return filled_in(app, on_its_port(app), "your `.env`")
+
+
 def files(apps):
     return {
         path: text
         for app in apps
         for path, text in (
             (f"{app.slug}/compose.yml", app.compose_text),
-            (
-                f"{app.slug}/example.env",
-                env_file(app, f"http://<your-host>:{app.web_port}"),
-            ),
+            (f"{app.slug}/example.env", env_file(app, on_its_port(app))),
         )
     }

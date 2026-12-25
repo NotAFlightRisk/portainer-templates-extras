@@ -3,10 +3,12 @@ import sys
 import unittest
 from pathlib import Path
 
+import yaml
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import AppsTest, with_env, with_settings
-from pretend import STAND_IN, as_coolify, as_dokploy, form_values
+from pretend import STAND_IN, as_coolify, as_dokploy, as_truenas, form_values
 
 
 class FormValuesTest(AppsTest):
@@ -80,6 +82,20 @@ class CoolifyTest(AppsTest):
         self.assertEqual(len(base64.b64decode(asked["KEY"].strip("'"))), 48)
         optional = self.values({"password": "hex 16"}, with_env("A: ${KEY:-}"))
         self.assertEqual(optional, {"SERVICE_URL_APP_8080": "http://127.0.0.1:8080"})
+
+
+class TrueNasTest(AppsTest):
+    def test_every_blank_is_filled_in(self):
+        settings = {
+            "KEY": {"label": "Key", "secret": "hex 32"},
+            "THING_URL": {"label": "Address", "url": "full"},
+        }
+        env = with_env("A: ${KEY:-}", "B: ${THING_URL:-http://localhost:8080/}")
+        app = self.load(with_settings(**settings), env)
+        compose, _ = as_truenas(app, "http://127.0.0.1:8080")
+        made = yaml.safe_load(compose)["services"]["app"]["environment"]
+        self.assertEqual(len(bytes.fromhex(made["A"])), 32)
+        self.assertEqual(made["B"], "http://127.0.0.1:8080/")
 
 
 if __name__ == "__main__":

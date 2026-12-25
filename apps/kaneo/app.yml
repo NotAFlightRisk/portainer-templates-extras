@@ -47,7 +47,7 @@ note: |
   guest, and get a workspace of their own (they can't see yours), so once your people are in, add
   `KANEO_DISABLE_REGISTRATION` set to `true` to the stack's environment variables and redeploy.
   Invite people from the sidebar: with no email set up you get a link to send them, and it still
-  works with sign-ups closed. Personal ntfy, Gotify and webhook notifications need a
-  `KANEO_NOTIFICATION_KEY` (another `openssl rand -hex 32`) added the same way. File uploads in
-  tasks and comments need S3-compatible storage, which this stack doesn't include. Everything else
-  lives in Postgres, in the `postgres-data` volume.
+  works with sign-ups closed. Personal ntfy, Gotify and webhook notifications only work with a
+  `KANEO_NOTIFICATION_KEY` set there too (another `openssl rand -hex 32`). File uploads in tasks and
+  comments need S3-compatible storage, which this stack doesn't include. Everything else lives in
+  Postgres, in the `postgres-data` volume.

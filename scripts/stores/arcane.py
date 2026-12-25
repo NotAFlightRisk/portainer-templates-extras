@@ -4,6 +4,7 @@ import hashlib
 import json
 
 from model import SITE
+from notes import filled_in
 from stores import compose
 from stores.portainer import REPO
 
@@ -19,6 +20,9 @@ TAGS = {
     "Project Management": "tasks",
     "Proxy": "reverse-proxy",
 }
+
+changeable = compose.changeable
+asks = compose.asks
 
 
 def tags(app):
@@ -42,6 +46,10 @@ def template(app):
         "content_hash": hashlib.sha256(contents.encode()).hexdigest(),
         "tags": tags(app),
     }
+
+
+def guide(app):
+    return filled_in(app, compose.on_its_port(app), "its `.env`")
 
 
 def files(apps):
