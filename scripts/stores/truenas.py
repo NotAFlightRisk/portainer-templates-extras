@@ -99,7 +99,7 @@ def guide(app):
         change = "Change" if match[1] == "A" else "change"
         return f"{change} `{match[2]}` to `{match[3]}` in {WHERE}"
 
-    paragraphs = filled_in(app, f"http://<your-truenas>:{app.web_port}", WHERE)
+    paragraphs = filled_in(app, f"http://<your-host>:{app.web_port}", WHERE)
     return [MENTIONED.sub(named, ADD.sub(changed, text)) for text in paragraphs]
 
 

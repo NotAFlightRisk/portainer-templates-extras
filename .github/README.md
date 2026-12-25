@@ -40,8 +40,7 @@ Every app is a normal Compose file, so you don't need a platform at all. Here's 
 mkdir etherpad && cd etherpad
 curl -O https://selfhosted-templates.peng.ly/etherpad/compose.yml
 curl -o .env https://selfhosted-templates.peng.ly/etherpad/example.env
-nano .env
-docker compose up -d
+nano .env && docker compose up -d
 ```
 
 The `.env` starts with how to get going, then says what each setting is for. Fill in the ones marked as required, and the rest can stay as they are. There's a page for every app on the [website](https://selfhosted-templates.peng.ly) too, with other ways to install it.
