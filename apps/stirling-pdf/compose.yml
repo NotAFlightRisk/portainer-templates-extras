@@ -1,0 +1,21 @@
+services:
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:latest
+    restart: unless-stopped
+    ports:
+      - "${STIRLING_PORT:-8360}:8080"
+    environment:
+      SECURITY_INITIALLOGIN_USERNAME: ${STIRLING_USERNAME:-admin}
+      SECURITY_INITIALLOGIN_PASSWORD: ${STIRLING_PASSWORD:?Set a password}
+      SYSTEM_ENABLEANALYTICS: ${STIRLING_ANALYTICS:-false}
+    volumes:
+      - stirling-pdf-configs:/configs
+      - stirling-pdf-storage:/storage
+      - stirling-pdf-custom:/customFiles
+      - stirling-pdf-tessdata:/usr/share/tessdata
+
+volumes:
+  stirling-pdf-configs:
+  stirling-pdf-storage:
+  stirling-pdf-custom:
+  stirling-pdf-tessdata:
