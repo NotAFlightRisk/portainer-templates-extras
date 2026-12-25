@@ -1,39 +1,51 @@
-export interface Env {
+import type { PlatformId } from '#lib/platforms.js';
+
+/** A setting from an app's compose file, with how to fill it in */
+export interface Setting {
   name: string;
   label: string;
-  description?: string;
-  default?: string;
-  select?: { text: string; value: string; default?: boolean }[];
+  help: string;
+  how_to_make: string;
+  default: string;
+  options: Record<string, string>;
+  required: boolean;
+  advanced: boolean;
+  secret: boolean;
+  recipe: [kind: 'hex' | 'base64', size: string] | null;
+  url: 'full' | 'host' | null;
 }
 
-/** One entry in a Portainer v3 templates.json */
-export interface Template {
-  type: 3;
-  title: string;
+/** What's different about an app on one platform. The file's only there if you paste that in */
+export interface OnPlatform {
+  settings: Record<string, { name: string; default: string }>;
+  asks: string[];
+  guide: string[];
+  file: string | null;
+}
+
+export interface App {
+  slug: string;
   name: string;
+  tagline: string;
   description: string;
   categories: string[];
-  platform: string;
-  logo: string;
-  note: string;
-  restart_policy: string;
-  env?: Env[];
-  repository: { url: string; stackfile: string };
-}
-
-export interface Card {
-  slug: string;
-  title: string;
-  blurb: string;
-  logo: string;
-  categories: string[];
-}
-
-export interface App extends Card {
   source: string;
-  note: string;
-  inMainList: boolean;
-  template: Template;
+  docs: string | null;
+  logo: string;
+  web: { port: string | null; path: string };
+  settings: Setting[];
+  compose: string;
+  env: string;
+  on: Record<PlatformId, OnPlatform>;
+}
+
+export type Card = Pick<App, 'slug' | 'name' | 'tagline' | 'description' | 'logo' | 'categories'>;
+
+export interface Platform {
+  id: PlatformId;
+  name: string;
+  url: string | null;
+  how_to_add: string | null;
 }
 
 export interface Service {
@@ -44,7 +56,6 @@ export interface Service {
 }
 
 export interface Stack {
-  compose: string;
   services: Service[];
   images: string[];
   volumes: string[];
@@ -55,9 +66,23 @@ export type Lang = 'yaml' | 'shell' | 'env' | 'text';
 export interface Tab {
   id: string;
   label: string;
-  lang: Lang;
-  code: string;
-  intro: string;
-  note?: string;
+  intro?: string;
+  lang?: Lang;
+  code?: string;
+  html?: string;
   steps?: string[];
+  notes?: string[];
+}
+
+/** Everything to do on one platform, for its own page or for one app */
+export interface Panel {
+  id: PlatformId;
+  name: string;
+  tabs: Tab[];
+}
+
+/** Something that's the same on a few platforms, whose ids are in `on` */
+export interface Shared<Value> {
+  on: string;
+  value: Value;
 }

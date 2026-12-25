@@ -4,15 +4,12 @@ export const site = {
   repo: 'https://github.com/NotAFlightRisk/selfhosted-templates',
   requestApp:
     'https://github.com/NotAFlightRisk/selfhosted-templates/issues/new?template=request_app.yml',
-  mainList: 'https://github.com/lissy93/portainer-templates',
+  addApp:
+    'https://github.com/NotAFlightRisk/selfhosted-templates/blob/main/.github/CONTRIBUTING.md',
+  reportApp:
+    'https://github.com/NotAFlightRisk/selfhosted-templates/issues/new?template=broken_template.yml',
+  mainList: 'https://portainer-templates.as93.net',
   author: 'https://github.com/NotAFlightRisk'
-};
-
-export const raw = 'https://raw.githubusercontent.com/NotAFlightRisk/selfhosted-templates/main';
-
-export const templateUrls = {
-  ours: `${raw}/templates.json`,
-  main: 'https://raw.githubusercontent.com/Lissy93/portainer-templates/main/templates.json'
 };
 
 const logo = (slug: string) => `https://portfolio.peng.ly/logos/${slug}.svg`;

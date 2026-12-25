@@ -1,6 +1,5 @@
 import { parse } from 'yaml';
-import { envDefault, requiredEnv } from '#lib/install.js';
-import type { App, Stack } from '#lib/types.js';
+import type { App } from '#lib/types.js';
 
 interface Service {
   image: string;
@@ -16,7 +15,7 @@ interface Service {
   healthcheck?: object;
 }
 
-export const shellSafe = /^[\w@%+=:,./-]+$/;
+const shellSafe = /^[\w@%+=:,./-]+$/;
 const quote = (value: string) =>
   shellSafe.test(value) ? value : `'${value.replaceAll("'", `'\\''`)}'`;
 
@@ -25,8 +24,8 @@ const isShort = (list: unknown[]) =>
   Array.isArray(list) && list.every((item) => typeof item !== 'object');
 
 /** A one-service compose file as one command, or nothing if there's no flag for something in it */
-export function dockerRun(app: App, stack: Stack) {
-  const { services } = parse(stack.compose, { merge: true }) as {
+export function dockerRun({ slug, compose, settings }: Pick<App, 'slug' | 'compose' | 'settings'>) {
+  const { services } = parse(compose, { merge: true }) as {
     services: Record<string, Service>;
   };
   const [service, ...others] = Object.values(services);
@@ -48,8 +47,7 @@ export function dockerRun(app: App, stack: Stack) {
   if (others.length || !short || Array.isArray(environment) || Object.keys(unsupported).length)
     return;
 
-  const defaults = new Map(app.template.env?.map((env) => [env.name, envDefault(env)]));
-  const blanks = requiredEnv(app, stack).map(({ name }) => name);
+  const blanks = settings.filter(({ required }) => required).map(({ name }) => name);
 
   /** One argument with its defaults filled in. A blank stays as ${VAR:?}, so the shell refuses it */
   const arg = (value: unknown) => {
@@ -58,7 +56,7 @@ export function dockerRun(app: App, stack: Stack) {
       .map((part) => {
         const [, name, fallback = ''] = /^\$\{(\w+)(?::?-([^}]*))?/.exec(part) ?? [];
         if (blanks.includes(name)) return { blank: `\${${name}:?}` };
-        if (name) return { text: defaults.get(name) ?? fallback };
+        if (name) return { text: fallback };
         return { text: part === '$$' ? '$' : part };
       });
     if (!parts.some(({ blank }) => blank)) return quote(parts.map(({ text }) => text).join(''));
@@ -68,7 +66,7 @@ export function dockerRun(app: App, stack: Stack) {
 
   const [binary, ...rest] = entrypoint;
   const flags = [
-    `--name ${app.slug}`,
+    `--name ${slug}`,
     restart && `--restart ${restart}`,
     init && '--init',
     user && `--user ${arg(user)}`,

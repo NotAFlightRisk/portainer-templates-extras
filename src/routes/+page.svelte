@@ -1,43 +1,19 @@
 <script lang="ts">
   import AppCard from '#lib/components/AppCard.svelte';
   import AppLogo from '#lib/components/AppLogo.svelte';
+  import Headline from '#lib/components/Headline.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import Install from '#lib/components/Install.svelte';
+  import LogoStrip from '#lib/components/LogoStrip.svelte';
+  import Picker from '#lib/components/Picker.svelte';
   import Seo from '#lib/components/Seo.svelte';
-  import { portainerTab } from '#lib/install.js';
-  import { moreApps, site, templateUrls } from '#lib/site.js';
+  import { moreApps, site } from '#lib/site.js';
   import type { Card } from '#lib/types.js';
   import type { Snapshot } from './$types';
 
   let { data } = $props();
 
   const total = $derived(data.apps.length);
-  const checked = $derived(data.mainCount !== undefined);
-  const allInMain = $derived(checked && data.inMain === total);
-  const coverage = $derived(
-    !checked
-      ? "Couldn't check which of the apps here it has just now."
-      : allInMain
-        ? 'Everything on this page is in it too.'
-        : data.inMain
-          ? `${data.inMain} of the ${total} here are in it so far.`
-          : `The ${total} here aren't in it yet.`
-  );
-  const tabs = $derived.by(() => {
-    const ours = {
-      ...portainerTab(templateUrls.ours),
-      id: 'ours',
-      label: 'these apps',
-      note: `All ${total} apps on this page and nothing else. Then open App Templates, pick one and hit Deploy.`
-    };
-    const main = {
-      ...portainerTab(templateUrls.main),
-      id: 'main',
-      label: 'main list',
-      note: `The main Portainer Templates list${checked ? `, with ${data.mainCount} apps` : ''}. ${coverage}`
-    };
-    return allInMain ? [main, ours] : [ours, main];
-  });
 
   let query = $state('');
   let category = $state('');
@@ -49,103 +25,76 @@
 
   const categories = $derived([...new Set(data.apps.flatMap((app) => app.categories))].sort());
   const words = $derived(query.toLowerCase().split(/\s+/).filter(Boolean));
-  const matches = (app: Card) => {
-    const text = [app.title, app.blurb, ...app.categories].join(' ').toLowerCase();
+  const matches = ({ name, tagline, description, categories }: Card) => {
+    const text = [name, tagline, description, ...categories].join(' ').toLowerCase();
     return words.every((word) => text.includes(word));
   };
   const shown = $derived(
     data.apps.filter((app) => (!category || app.categories.includes(category)) && matches(app))
   );
 
-  const strip = 14;
-  const steps = [
-    {
-      title: 'Add the URL',
-      text: 'In Portainer, paste the templates URL into Settings --> App Templates and save.'
-    },
-    {
-      title: 'Pick an app',
-      text: 'It turns up under App Templates with everything else in the list. Search for it by name.'
-    },
-    {
-      title: 'Deploy it',
-      text: "Most work with the form as it comes. Some want a password first, and each app's page here says what to fill in and where its data lives."
-    }
-  ];
-
   const graph = $derived([
     {
       '@type': 'WebSite',
       name: site.name,
       url: site.url,
-      description: 'One-click Portainer templates for self-hosted apps.'
+      description: `One-click templates for self-hosted apps, on ${data.names}.`
     },
     {
       '@type': 'ItemList',
-      name: 'Self-hosted apps with Portainer templates',
+      name: 'Templates for self-hosted apps',
       numberOfItems: total,
       itemListElement: data.apps.map((app, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         url: `${site.url}/${app.slug}`,
-        name: app.title
+        name: app.name
       }))
     }
   ]);
 </script>
 
 <Seo
-  title="{site.name} - one-click apps for Portainer"
-  description="Tested Portainer templates for {total} self-hosted apps, each with a Docker Compose file. Add one URL to Portainer and deploy with a click."
+  title="{site.name} - one-click apps for Portainer and more"
+  description="Templates for {total} self-hosted apps, ready to install on {data.names}."
   {graph}
 />
 
 <section class="hero">
   <div class="frame layout">
     <div class="pitch">
-      <h1>
-        One-click Portainer templates <span>for <span class="nowrap">self-hosted</span> apps</span>
-      </h1>
+      <Headline text="One-click templates" />
       <p class="lead">
-        Tested templates for self-hosted apps the big lists were missing. Each one deploys with
-        Portainer's form left alone (or a password filled in), and every app comes with a compose
-        file for when you'd rather skip Portainer.
+        {total} apps, ready for {data.names}. They all get started up every week to check that they
+        still work, and the most you'll have to fill in is a password, a key or an address.
       </p>
       <div class="actions">
         <a class="pill primary" href="#apps">Browse the apps <Icon name="down" /></a>
         <a class="pill ghost" href={site.requestApp}>Request an app</a>
       </div>
     </div>
-    <div id="install" class="install">
-      <Install {tabs} name="Portainer" id="list" />
+    <div class="install">
+      <Picker legend="Pick your platform" />
+      {#each data.panels as panel (panel.id)}
+        <div class="panel" data-on={panel.id}>
+          <Install {...panel} />
+          <a class="arrow-link" href="/{panel.id}">
+            More about using it with {panel.name}
+            <Icon name="arrow" />
+          </a>
+        </div>
+      {/each}
     </div>
   </div>
 </section>
 
-<div class="frame strip-frame">
-  <div class="strip">
-    <p>In the list</p>
-    <ul>
-      {#each data.apps.slice(0, strip) as app (app.slug)}
-        <li>
-          <a href="/{app.slug}" title={app.title}>
-            <AppLogo src={app.logo} title={app.title} size={28} eager />
-            <span class="visually-hidden">{app.title}</span>
-          </a>
-        </li>
-      {/each}
-      {#if total > strip}
-        <li><a class="more" href="#apps">+{total - strip} more</a></li>
-      {/if}
-    </ul>
-  </div>
-</div>
+<LogoStrip apps={data.apps} />
 
 <section id="apps" class="band">
   <div class="frame section">
     <div class="section-head">
       <h2>Every app in the list</h2>
-      <p>Pick one for its install steps, compose file and settings.</p>
+      <p>Pick one for its install steps, settings and Compose file.</p>
     </div>
 
     <form class="filters" role="search" onsubmit={(event) => event.preventDefault()}>
@@ -184,24 +133,32 @@
   </div>
 </section>
 
-<section id="how" class="band">
+<section id="platforms" class="band">
   <div class="frame section">
     <div class="section-head">
-      <h2>From URL to running app</h2>
-      <p>
-        No Portainer? Every app's page has its compose file as well, and a docker run command if
-        it's a single container.
-      </p>
+      <h2>What you can install them with</h2>
+      <p>You get the same apps on all of these, but they each have their own way of adding them.</p>
     </div>
-    <ol class="steps">
-      {#each steps as step, i (step.title)}
-        <li>
-          <span class="number" aria-hidden="true">0{i + 1}</span>
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
-        </li>
-      {/each}
-    </ol>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Platform</th>
+            <th scope="col">Adding the apps</th>
+            <th scope="col">Passwords and keys</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each data.table as { id, name, adding, secrets } (id)}
+            <tr>
+              <td><a href="/{id}">{name}</a></td>
+              <td data-label="Adding the apps">{adding}</td>
+              <td data-label="Passwords and keys">{secrets}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -210,22 +167,20 @@
     <article class="path">
       <h2>The main list</h2>
       <p>
-        The big one. It pulls in {checked ? data.mainCount : 'hundreds of'} templates from all over, so
-        one URL in Portainer gets you every one of them. {coverage}
+        The big one for Portainer. It pulls in templates from all over, including these, so one URL
+        gets you hundreds of apps.
       </p>
       <a class="arrow-link" href={site.mainList}>See the main list <Icon name="arrow" /></a>
     </article>
     <article class="path alt">
       <h2>Missing an app?</h2>
       <p>
-        Ask for it, or add it yourself. Each app is a compose file and a bit of JSON, and CI checks
-        it starts before it goes in.
+        Ask for it, or add it yourself. You only have to write a Compose file and a short file about
+        the app, and it'll work on all of the platforms here.
       </p>
       <div class="links">
         <a class="arrow-link" href={site.requestApp}>Request an app <Icon name="arrow" /></a>
-        <a class="arrow-link" href="{site.repo}/blob/main/.github/CONTRIBUTING.md">
-          Contributing guide <Icon name="arrow" />
-        </a>
+        <a class="arrow-link" href={site.addApp}>Contributing guide <Icon name="arrow" /></a>
       </div>
     </article>
   </div>
@@ -268,22 +223,6 @@
     gap: var(--space-l);
   }
 
-  h1 {
-    font-size: var(--text-hero);
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-
-    & > span {
-      display: block;
-      color: var(--accent);
-    }
-
-    & .nowrap {
-      white-space: nowrap;
-    }
-  }
-
   .lead {
     max-width: 34rem;
     color: var(--text-muted);
@@ -298,68 +237,15 @@
     padding-top: var(--space-xs);
   }
 
-  .strip-frame {
-    padding-bottom: var(--space-2xl);
+  .install,
+  .panel {
+    display: grid;
+    gap: var(--space-m);
+    min-width: 0;
   }
 
-  .strip {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    border: 1px solid var(--line-soft);
-    border-radius: var(--radius-l);
-    background: var(--surface);
-
-    & > p {
-      display: flex;
-      align-items: center;
-      padding: var(--space-m) var(--space-l);
-      border-right: 1px solid var(--line-soft);
-      color: var(--text-faint);
-      font-size: var(--text-s);
-    }
-
-    & ul {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-s);
-      margin: 0;
-      padding: var(--space-m) var(--space-l);
-      list-style: none;
-    }
-
-    & a {
-      display: block;
-      border-radius: var(--radius-m);
-      filter: grayscale(1) brightness(1.3);
-      opacity: 0.8;
-      transition:
-        filter 0.3s var(--ease-out),
-        opacity 0.3s var(--ease-out);
-
-      &:hover,
-      &:focus-visible {
-        filter: none;
-        opacity: 1;
-      }
-    }
-
-    & .more {
-      padding-inline: var(--space-xs);
-      color: var(--text-muted);
-      filter: none;
-      font-size: var(--text-s);
-      text-decoration: none;
-    }
-
-    @media (max-width: 40rem) {
-      grid-template-columns: 1fr;
-
-      & > p {
-        border-right: 0;
-        border-bottom: 1px solid var(--line-soft);
-      }
-    }
+  .panel .arrow-link {
+    justify-self: start;
   }
 
   .filters {
@@ -452,42 +338,6 @@
     border-radius: var(--radius-l);
     color: var(--text-muted);
     text-align: center;
-  }
-
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: var(--space-m);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    & li {
-      display: grid;
-      align-content: start;
-      gap: var(--space-s);
-      padding: var(--space-l);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--radius-l);
-    }
-
-    & .number {
-      width: fit-content;
-      padding-bottom: var(--space-xs);
-      border-bottom: 1px solid var(--accent);
-      color: var(--text-faint);
-      font: 500 var(--text-xs) / 1 var(--font-mono);
-    }
-
-    & h3 {
-      font-size: var(--text-l);
-      font-weight: 600;
-    }
-
-    & p {
-      color: var(--text-muted);
-      font-size: var(--text-s);
-    }
   }
 
   .paths {

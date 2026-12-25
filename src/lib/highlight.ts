@@ -39,6 +39,14 @@ export function highlight(code: string, lang: Lang) {
     .join('\n');
 }
 
-/** Escapes text and turns `backticks` into code, for the short lines around a code block */
+/** Stops a flag or an arrow getting split after its hyphen at the end of a line */
+export const unsplit = (html: string) =>
+  html.replace(/(\s|<code>)(-[^\s<]+)/g, '$1<span class="unsplit">$2</span>');
+
+/** Escapes text, then does `code` and [links](https://...), for the lines around a code block */
 export const inline = (text: string) =>
-  escape(text).replace(/`([^`]+)`/g, (_, code) => `<code>${code}</code>`);
+  unsplit(
+    escape(text)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2">$1</a>')
+  );

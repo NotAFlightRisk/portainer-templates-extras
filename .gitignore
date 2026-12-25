@@ -13,6 +13,15 @@ node_modules/
 /.wrangler/
 vite.config.ts.timestamp-*
 
+# What scripts/build.py on main puts in here
+/static/*
+!/static/_headers
+!/static/apple-touch-icon.png
+!/static/BingSiteAuth.xml
+!/static/favicon.svg
+!/static/og.png
+!/static/robots.txt
+
 # Logs, editors and OS crap
 *.log
 .vscode/*
