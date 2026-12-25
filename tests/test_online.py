@@ -1,4 +1,3 @@
-import json
 import sys
 import unittest
 from pathlib import Path
@@ -82,25 +81,6 @@ class Arm64Test(AppsTest):
             ):
                 app = self.load(DETAILS | says)
                 self.assertEqual(len(online.arm64_problems(app)), problems)
-
-
-class MainListTest(unittest.TestCase):
-    def test_suffixes_are_ignored_and_our_own_copies_are_skipped(self):
-        ours = "https://github.com/NotAFlightRisk"
-        main_list = {
-            "templates": [
-                {"title": "Ad-Guard Home (container)"},
-                {
-                    "title": "Wallos",
-                    "maintainer": f"{ours}/portainer-templates-extras/",
-                },
-                {"title": "Etherpad", "maintainer": f"{ours}/selfhosted-templates/"},
-            ]
-        }
-        with mock.patch.object(
-            online, "fetch", return_value=({}, json.dumps(main_list))
-        ):
-            self.assertEqual(online.main_list_titles(), {"adguardhome"})
 
 
 if __name__ == "__main__":

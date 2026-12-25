@@ -1,4 +1,4 @@
-"""Checks the bits of each app that live elsewhere: logos, images and the main list"""
+"""Checks the bits of each app that live elsewhere: logos and images"""
 
 import json
 import re
@@ -9,15 +9,8 @@ from functools import cache
 from urllib.error import HTTPError, URLError
 
 from build import checked_apps, report
-from checks import title_key
 
-MAIN_LIST = "https://portainer-templates.as93.net/templates.json"
-OUR_REPO = re.compile(
-    r"/NotAFlightRisk/(portainer-templates-extras|selfhosted-templates)\b",
-    re.IGNORECASE,
-)
 LOGO_BYTES = 50_000
-TYPE_SUFFIX = re.compile(r"\s*\((container|stack|swarm|edge)\)$", re.IGNORECASE)
 MANIFESTS = ", ".join(
     f"application/vnd.{kind}"
     for kind in (
@@ -160,27 +153,12 @@ def logo_problems(url):
     ]
 
 
-def main_list_titles():
-    """Titles already in the main list, minus the ones it got from us"""
-    _, body = fetch(MAIN_LIST)
-    return {
-        title_key(TYPE_SUFFIX.sub("", t["title"]))
-        for t in json.loads(body)["templates"]
-        if not OUR_REPO.search(t.get("maintainer", ""))
-    }
-
-
 def main():
     apps = checked_apps()
-    theirs = main_list_titles()
     errors = warnings = 0
     for app in apps:
         found, noted = logo_problems(app.logo)
         found += arm64_problems(app)
-        if title_key(app.name) in theirs:
-            found.append(
-                f"{app.name} is already in the main list, so ours would be dropped"
-            )
         for image in app.images:
             image_errors, image_warnings = image_problems(image)
             found += image_errors

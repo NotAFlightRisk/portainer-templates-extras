@@ -16,9 +16,9 @@ New apps, fixes to existing templates and tweaks to the scripts are all welcome.
 
 ## Adding an app
 
-### 1. Check it's not already out there
+### 1. Check it's not already here
 
-It shouldn't be in this list or the [main portainer-templates list](https://portainer-templates.as93.net). That one pulls this list in too, and drops any app it already has, so a duplicate here just vanishes.
+If it's only in the [main portainer-templates list](https://portainer-templates.as93.net), that's fine, as most of the platforms here can't use that one.
 
 ---
 
@@ -72,7 +72,7 @@ The bits that trip people up:
 ```bash
 python scripts/build.py --check  # says what's wrong, and where
 python scripts/smoke.py <name>   # starts it in Docker with the defaults and checks it answers
-python scripts/online.py         # logo, image tag, and no clash with the main list
+python scripts/online.py         # logo and image tag
 ```
 
 Then open a PR titled `feat: add <app>` with just your two files in it. CI runs the same checks and starts your app for real, along with the versions that Dokploy, Coolify, CapRover, TrueNAS, Runtipi, Umbrel and CasaOS get. Add `--as` and one of those (like `--as dokploy`) to the `smoke.py` command if you need to try it yourself. Once it's merged, `templates.json`, the README and the website all get updated.

@@ -198,7 +198,7 @@ python scripts/build.py --out dist  # build everything into dist/, to try it out
 python scripts/smoke.py wallos      # start an app in Docker with its defaults, check it answers
                                     # (add --as dokploy to try the version that Dokploy gets)
 python scripts/validate.py          # run what we build past each platform's own checks
-python scripts/online.py            # check logos, image tags, and clashes with the main list
+python scripts/online.py            # check logos and image tags
 python -m unittest discover -s tests
 ```
 
