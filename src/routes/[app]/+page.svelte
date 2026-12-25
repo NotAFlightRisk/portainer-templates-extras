@@ -276,7 +276,7 @@
         {#if data.listed !== undefined}
           <div data-on="portainer">
             <dt>In the main list</dt>
-            <dd>{data.listed ? 'Yes' : 'Not yet'}</dd>
+            <dd>{{ ours: 'Yes', theirs: 'Its own version', none: 'Not yet' }[data.listed]}</dd>
           </div>
         {/if}
       </dl>

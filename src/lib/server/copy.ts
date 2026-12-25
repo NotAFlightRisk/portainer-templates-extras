@@ -39,7 +39,7 @@ export const copy: Record<PlatformId, Copy> = {
     settings: "They're on the form when you deploy it.",
     know: [
       "It only takes one URL, so ours replaces the list that you've got now. Anything you've already installed stays as it is.",
-      `The main [Portainer Templates](${site.mainList}) list has hundreds more apps, and it pulls these in too. If you're already using that one, you don't need ours.`,
+      `The main [Portainer Templates](${site.mainList}) list has hundreds more apps, and it pulls these in too, unless it already has its own version. If you're already using that one, you don't need ours.`,
       "Portainer can't make up passwords, but there's a command next to each one that does."
     ]
   },
