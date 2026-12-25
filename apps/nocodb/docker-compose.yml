@@ -1,0 +1,18 @@
+services:
+  nocodb:
+    image: nocodb/nocodb:latest
+    restart: unless-stopped
+    environment:
+      NC_ALLOW_LOCAL_EXTERNAL_DBS: ${NOCODB_LAN_ACCESS:-false}
+      NC_ALLOW_LOCAL_HOOKS: ${NOCODB_LAN_ACCESS:-false}
+      NC_SITE_URL: ${NOCODB_URL:-}
+      NC_DISABLE_TELE: ${NOCODB_TELEMETRY_OFF:-}
+      NC_DISABLE_ERR_REPORTS: ${NOCODB_TELEMETRY_OFF:-}
+    volumes:
+      - ${APP_DATA_DIR}/data/nocodb-data:/usr/app/data
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

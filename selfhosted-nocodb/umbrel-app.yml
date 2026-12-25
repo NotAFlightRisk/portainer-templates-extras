@@ -1,0 +1,64 @@
+manifestVersion: 1.1
+id: selfhosted-nocodb
+name: NocoDB
+tagline: Build databases in your browser, as easily as a spreadsheet
+icon: https://raw.githubusercontent.com/nocodb/nocodb/develop/packages/nc-gui/public/pwa-512x512.png
+category: developer
+version: latest-1b2be4b
+port: 28370
+path: ''
+description: |-
+  Turns a database into something that looks and works like a spreadsheet, a lot like Airtable. Has grid, kanban, calendar and gallery views, forms, dashboards, automations and an API, and can sit on top of a database you've already got.
+
+  Open `http://umbrel.local:28370` and make your account, which will be the admin. Sign-ups stay open after that, so unless you want that, open the admin panel from the menu under your name, go to Settings and tick Allow signup only using invite url.
+
+  Your tables are kept in SQLite, in the `nocodb-data` folder, along with anything you upload. You can connect a Postgres or MySQL database of your own too. If it's on your own network, then pick Yes for that when you deploy it, or NocoDB will refuse to connect.
+
+  To send emails, like invites and password resets, it needs to know its own address. So add `NC_SITE_URL` to its environment variables, like `https://nocodb.example.com`, then set up email under Setup in the admin panel.
+
+  It sends anonymous usage stats and error reports to its developers. Add `NC_DISABLE_TELE`, set to `true`, to stop that. It works fine over plain http, and takes about 1 GB of memory.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://nocodb.com/docs/self-hosting
+developer: nocodb
+website: https://selfhosted-templates.peng.ly/nocodb
+repo: https://github.com/nocodb/nocodb
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: NC_ALLOW_LOCAL_EXTERNAL_DBS
+    services:
+      - nocodb
+    default: 'false'
+    note: Connect to things on your own network. Needed for a database or webhook on a private address, and anyone with an account can use it.
+    options:
+      - 'false'
+      - 'true'
+  - name: NC_ALLOW_LOCAL_HOOKS
+    services:
+      - nocodb
+    default: 'false'
+    note: Connect to things on your own network. Needed for a database or webhook on a private address, and anyone with an account can use it.
+    options:
+      - 'false'
+      - 'true'
+  - name: NC_SITE_URL
+    services:
+      - nocodb
+    default: ''
+    note: Address you'll open it on. Like https://nocodb.example.com. It can't send emails without one.
+  - name: NC_DISABLE_TELE
+    services:
+      - nocodb
+    default: ''
+    note: Turn off usage stats and error reports. Set it to true.
+  - name: NC_DISABLE_ERR_REPORTS
+    services:
+      - nocodb
+    default: ''
+    note: Turn off usage stats and error reports. Set it to true.

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "nocodb",
+  "available": true,
+  "name": "NocoDB",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Build databases in your browser, as easily as a spreadsheet",
+  "author": "nocodb",
+  "source": "https://github.com/nocodb/nocodb",
+  "website": "https://selfhosted-templates.peng.ly/nocodb",
+  "categories": [
+    "data",
+    "utilities"
+  ],
+  "port": 8370,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "NOCODB_LAN_ACCESS",
+      "label": "Connect to things on your own network",
+      "type": "text",
+      "required": false,
+      "hint": "Needed for a database or webhook on a private address, and anyone with an account can use it.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "NOCODB_URL",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://nocodb.example.com. It can't send emails without one. This is NOCODB_URL in the notes."
+    },
+    {
+      "env_variable": "NOCODB_TELEMETRY_OFF",
+      "label": "Turn off usage stats and error reports",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to true. This is NOCODB_TELEMETRY_OFF in the notes."
+    }
+  ]
+}

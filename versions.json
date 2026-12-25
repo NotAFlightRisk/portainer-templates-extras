@@ -243,6 +243,10 @@
     "hash": "bcb653f04132c944c30d3df97c8a79103de070320077f2661de08920bc50aace",
     "version": 4
   },
+  "nocodb": {
+    "hash": "c28a1a810913483d59b2690a6f7b9333208e93d50ec09b41c503feeb98f51f64",
+    "version": 1
+  },
   "nodebb": {
     "hash": "73f03bf5afc557dde7b38c12520875f09c24b0f001ae0ea2afdc949765a02229",
     "version": 4

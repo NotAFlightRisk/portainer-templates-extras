@@ -1,0 +1,16 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-nocodb_nocodb_1
+      APP_PORT: 8080
+  nocodb:
+    image: nocodb/nocodb:latest@sha256:21ad9b7518dce838a8c858a642405b2341f1f795b0ac5f5f98e4c89fbdde9d11
+    restart: unless-stopped
+    environment:
+      NC_ALLOW_LOCAL_EXTERNAL_DBS: 'false'
+      NC_ALLOW_LOCAL_HOOKS: 'false'
+      NC_SITE_URL: ''
+      NC_DISABLE_TELE: ''
+      NC_DISABLE_ERR_REPORTS: ''
+    volumes:
+      - ${APP_DATA_DIR}/data/nocodb-data:/usr/app/data
