@@ -3605,6 +3605,32 @@
     {
       "id": 106,
       "type": 3,
+      "title": "Trilium Notes",
+      "name": "trilium",
+      "description": "Note-taking app for building your own knowledge base, with notes nested as deep as you like. Has rich text, code, drawings, maps and tables, links between notes, encryption, and sync with its desktop app. Source: https://github.com/TriliumNext/Trilium",
+      "categories": [
+        "Productivity",
+        "Wiki"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/TriliumNext/Trilium/main/apps/client/src/assets/icon-color.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "TRILIUM_WEB_PORT",
+          "label": "Host port for the web UI",
+          "default": "8350"
+        }
+      ],
+      "note": "Open <code>http://&lt;your-host&gt;:8350</code> (or whichever port you picked) straight away, pick <b>New knowledge base</b> and then set a password, as anyone who gets there first can do it. There's just the one password and no user accounts, so it's for one person.<br><br>If you use the desktop app too, pick <b>Connect to an existing server</b> when you set that up, and give it this address. If your notes are already in the desktop app, pick <b>Connect a desktop app</b> here instead, and it'll copy them over.<br><br>Everything's in the <code>trilium-data</code> volume, along with the backups that it makes itself. That's still only one copy on one server, so back up the volume too. It works over plain http, and your browser checks GitHub for new versions. Docs: <a href=\"https://docs.triliumnotes.org\" target=\"_blank\">docs.triliumnotes.org</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/trilium/compose.yml"
+      }
+    },
+    {
+      "id": 107,
+      "type": 3,
       "title": "tududi",
       "name": "tududi",
       "description": "Task manager for organising your life into areas, projects and tasks, with notes, tags, recurring tasks, Today and Upcoming views, and CalDAV sync with your other apps. Source: https://github.com/chrisvel/tududi",
@@ -3650,7 +3676,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -3675,7 +3701,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -3701,7 +3727,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -3737,7 +3763,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -3768,7 +3794,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -3798,7 +3824,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -3824,7 +3850,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -3850,7 +3876,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -3887,7 +3913,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -3938,7 +3964,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
