@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import AppsTest, with_env, with_settings
-from pretend import STAND_IN, as_dokploy, form_values
+from pretend import STAND_IN, as_coolify, as_dokploy, form_values
 
 
 class FormValuesTest(AppsTest):
@@ -63,6 +63,23 @@ class DokployTest(AppsTest):
         self.assertEqual(values["FULL"], "http://127.0.0.1:8080")
         self.assertEqual(values["HOST"], "127.0.0.1")
         self.assertNotIn("$", env)
+
+
+class CoolifyTest(AppsTest):
+    def values(self, setting, compose):
+        app = self.load(with_settings(KEY={"label": "Key"} | setting), compose)
+        _, env = as_coolify(app, "http://127.0.0.1:8080")
+        return dict(line.split("=", 1) for line in env.splitlines())
+
+    def test_every_container_gets_everything(self):
+        compose, _ = as_coolify(self.load(), "http://127.0.0.1:8080")
+        self.assertIn("env_file: .env\n", compose)
+
+    def test_only_what_it_would_notice_is_filled_in(self):
+        asked = self.values({"secret": "base64 48"}, with_env("A: ${KEY:?}"))
+        self.assertEqual(len(base64.b64decode(asked["KEY"].strip("'"))), 48)
+        optional = self.values({"password": "hex 16"}, with_env("A: ${KEY:-}"))
+        self.assertEqual(optional, {"SERVICE_URL_APP_8080": "http://127.0.0.1:8080"})
 
 
 if __name__ == "__main__":

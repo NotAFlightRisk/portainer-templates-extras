@@ -1,0 +1,53 @@
+# Etherpad, from https://selfhosted-templates.peng.ly/etherpad
+#
+# Open http://<your-domain> and start a pad. Anyone who can reach it can create and edit
+# pads, so keep it off the open internet or put a login in front of it. The admin panel
+# is at `/admin`, user `admin`. Pads are stored in Postgres, in the `postgres-data`
+# volume.
+#
+# Docs: https://docs.etherpad.org
+#
+# Admin password: Coolify makes one up, and it's SERVICE_HEX_64_ETHERPADADMINPASSWORD in
+# Environment Variables.
+
+services:
+  etherpad:
+    image: etherpad/etherpad:3
+    restart: unless-stopped
+    environment:
+      SERVICE_URL_ETHERPAD_9001:
+      NODE_ENV: production
+      ADMIN_PASSWORD: ${SERVICE_HEX_64_ETHERPADADMINPASSWORD} # Admin password
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: etherpad
+      DB_USER: etherpad
+      DB_PASS: ${SERVICE_HEX_64_ETHERPADDBPASSWORD} # Database password
+      TRUST_PROXY: ${ETHERPAD_TRUST_PROXY:-true} # Behind a reverse proxy?
+    volumes:
+      - etherpad-var:/opt/etherpad-lite/var
+      - etherpad-plugins:/opt/etherpad-lite/src/plugin_packages
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: etherpad
+      POSTGRES_USER: etherpad
+      POSTGRES_PASSWORD: ${SERVICE_HEX_64_ETHERPADDBPASSWORD} # Database password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U etherpad -d etherpad
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  etherpad-var:
+  etherpad-plugins:
+  postgres-data:

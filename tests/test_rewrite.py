@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import COMPOSE, DETAILS, AppsTest, with_settings
 from model import Loader
-from rewrite import behind_proxy, to_yaml
+from rewrite import behind_proxy, swap, to_yaml
 
 
 class ToYamlTest(unittest.TestCase):
@@ -23,6 +23,13 @@ class ToYamlTest(unittest.TestCase):
         }
         self.assertEqual(yaml.load(to_yaml(tricky), Loader), tricky)
         self.assertIn("unset:\n", to_yaml(tricky))
+
+
+class SwapTest(unittest.TestCase):
+    def test_every_way_of_writing_it_is_swapped_and_nothing_else(self):
+        before = {"a": ["${KEY:?Set it}", "x-$KEY-y"], "b": "$$KEY ${KEY_2:-1}", "c": 1}
+        after = {"a": ["new", "x-new-y"], "b": "$$KEY ${KEY_2:-1}", "c": 1}
+        self.assertEqual(swap(before, {"KEY": "new"}), after)
 
 
 class BehindProxyTest(AppsTest):

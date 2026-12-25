@@ -20,6 +20,12 @@ Find your platform, paste in the URL, and the apps show up in its list.
 
 Portainer and Dokploy only take one URL, so ours replaces the list you've got now, but it won't touch anything you've already installed. The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Ours is for when you only want these, or want the newest ones before the main list picks them up.
 
+### Coolify
+
+Coolify can't load apps from a list, so for that one you paste them in. Go to `New resource --> Docker Compose`, and give it what's in `https://selfhosted-templates.peng.ly/coolify/<app>.yml` (so [this](https://selfhosted-templates.peng.ly/coolify/etherpad.yml) for Etherpad). It'll make up the passwords and pick a domain, and the top of the file says what's left to do.
+
+Don't paste in the normal Compose files, as Coolify would take hints like `Set a password` for the actual password.
+
 ### Just Docker
 
 Every app is a normal Compose file, so you don't need a platform at all. Here's Etherpad:

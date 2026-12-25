@@ -8,7 +8,7 @@ from rewrite import behind_proxy, swap, to_yaml
 from stores.compose import comment, note
 
 NAME = "Coolify"
-WHERE = "under Environment Variables"
+TAB = "Environment Variables"
 KEYS = {
     "hex 16": "HEX_32",
     "hex 32": "HEX_64",
@@ -31,15 +31,14 @@ def squashed(name):
 
 
 def made_up(setting):
-    """The variable that Coolify puts a new secret in, or None if it can't do that size"""
+    """The variable Coolify puts a new secret in, or None if it can't do that size"""
     recipe = setting.secret or (setting.password if setting.required else "")
-    if recipe not in KEYS:
-        return None
-    return f"SERVICE_{KEYS[recipe]}_{squashed(setting.name)}"
+    key = KEYS.get(recipe)
+    return key and f"SERVICE_{key}_{squashed(setting.name)}"
 
 
 def reference(setting, web):
-    """A setting the way Coolify wants it, which takes any words after a :? as the value"""
+    """A setting the way Coolify wants it, where any words after a :? become the value"""
     if made_up(setting):
         return f"${{{made_up(setting)}}}"
     if setting.url and (setting.required or setting.default):
@@ -49,35 +48,33 @@ def reference(setting, web):
     return f"${{{setting.name}:-{setting.proxied or setting.default}}}"
 
 
-def with_secrets(service, secrets):
-    """Coolify only makes up what it finds in environment, so list any others in there too"""
-    environment = service.get("environment") or {}
-
-    def named(node):
-        return {m[1] or m[4] for text in strings(node) for m in VARIABLE.finditer(text)}
-
-    unset = {name for name, value in environment.items() if value is None}
-    missing = (named(service) | unset) - named(environment)
-    lines = {name: f"${{{name}}}" for name in secrets if name in missing}
-    return {**service, "environment": environment | lines} if lines else service
+def named(node):
+    return {m[1] or m[4] for text in strings(node) for m in VARIABLE.finditer(text)}
 
 
-def with_domain(service, web, port):
-    domain = {f"SERVICE_URL_{web}_{port}": None}
-    return {**service, "environment": domain | (service.get("environment") or {})}
+def noticed(app, web):
+    """Coolify only looks in environment, so its domain and every secret go in there"""
+    secrets = [setting.name for setting in app.settings if made_up(setting)]
+    services = {}
+    for name, service in app.services.items():
+        environment = service.get("environment") or {}
+        unset = {key for key, value in environment.items() if value is None}
+        missing = (named(service) | unset) - named(environment)
+        environment |= {key: f"${{{key}}}" for key in secrets if key in missing}
+        if name == app.web.get("service"):
+            environment = {f"SERVICE_URL_{web}_{app.web['port']}": None} | environment
+        services[name] = service | ({"environment": environment} if environment else {})
+    return app.compose | {"services": services}
 
 
 def by_hand(setting):
     """What's left for a person to do about a setting, if anything"""
-    if setting.password and made_up(setting):
-        return (
-            f"{setting.label}: Coolify makes one up, it's {made_up(setting)} {WHERE}."
-        )
-    if setting.required and not (setting.url or made_up(setting)):
-        needed = (
-            f"{setting.label}: fill in {setting.name} {WHERE} before you deploy it."
-        )
-        return f"{needed} {setting.how_to_make}"
+    name = made_up(setting)
+    if name and setting.password:
+        return f"{setting.label}: Coolify makes one up, and it's {name} in {TAB}."
+    if setting.required and not (name or setting.url):
+        fill_in = f"{setting.label}: fill in {setting.name} in {TAB} before you deploy."
+        return f"{fill_in} {setting.how_to_make}"
     return None
 
 
@@ -92,18 +89,11 @@ def labelled(text, settings):
 def compose_file(app):
     app = behind_proxy(app)
     web = squashed(app.web["service"]) if app.web else ""
-    secrets = [setting.name for setting in app.settings if made_up(setting)]
-    services = {
-        name: with_secrets(service, secrets) for name, service in app.services.items()
-    }
-    if app.web:
-        name = app.web["service"]
-        services[name] = with_domain(services[name], web, app.web["port"])
     changes = {setting.name: reference(setting, web) for setting in app.settings}
-    compose = swap(app.compose | {"services": services}, changes)
+    compose = swap(noticed(app, web), changes)
     top = [
         f"{app.name}, from {SITE}/{app.slug}",
-        *note(app, "http://<your-domain>", WHERE.removeprefix("under ")),
+        *note(app, "http://<your-domain>", TAB),
         *filter(None, map(by_hand, app.settings)),
     ]
     header = "\n#\n".join(comment(part) for part in top)
