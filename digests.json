@@ -121,6 +121,7 @@
   "s1t5/mailarchiver:latest": "sha256:e68d6b3f347bfd7101c495e1109c13923e4157a6cca4222a9cdd566a5a97816c",
   "searxng/searxng:latest": "sha256:12a3ae4fb007c08a874606c05d9ba6d1a54e071c7dd1774c7929b3a4e53c8464",
   "sismics/docs:latest": "sha256:c6653dfe0d4917b1ae7bdfe8d3a2a716dc1684d706c0983dd78b6f2797ce36ad",
+  "sissbruecker/linkding:latest": "sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522",
   "sn0wl1n/ech0:latest": "sha256:2e2d29a136dbce8cec1844daec09eeadce6d95fa194451d0cb6139f4b4a1c379",
   "snapotter/snapotter:2": "sha256:98d34cf54e4063a475cd24f8b45d9948ea35e3cd96760124f698e3bd04f21819",
   "snipe/snipe-it:v8-latest": "sha256:9e28c4fb0da8d4f55f542eab2ebb854fa6010efa0517d70a6a2be86cbbf31846",

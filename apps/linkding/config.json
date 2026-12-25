@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "linkding",
+  "available": true,
+  "name": "linkding",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Save, tag and search your bookmarks",
+  "author": "sissbruecker",
+  "source": "https://github.com/sissbruecker/linkding",
+  "website": "https://selfhosted-templates.peng.ly/linkding",
+  "categories": [
+    "utilities"
+  ],
+  "port": 9290,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LINKDING_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "LINKDING_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "LINKDING_LAN_HOSTS",
+      "label": "Hosts on your own network it can load titles from",
+      "type": "text",
+      "required": false,
+      "hint": "Like nas.local,192.168.1.0/24 This is LINKDING_LAN_HOSTS in the notes."
+    }
+  ]
+}
