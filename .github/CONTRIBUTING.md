@@ -36,7 +36,7 @@ The bits that trip people up:
 - Optional variables look like `${VAR:-default}`, required ones like `${VAR:?say what's missing}`. A variable that isn't in the compose file never reaches the app, so if your note tells people to add one, map it here too.
 - Give the database a healthcheck, make the app wait on it with `depends_on`, and pin the database to a major version (`postgres:17-alpine`).
 - If one service needs another, put its hostname in `environment` (like `DB_HOST: postgres`), even if the image knows it already. Some platforms rename every service, so the scripts have to know where to change it.
-- Pick names you're happy with. Once people have deployed it, renaming a service, volume or variable breaks their next update, or starts it off with no data.
+- Pick names and a default port you're happy with. Once people have deployed it, renaming a service, volume or variable breaks their next update, or starts it off with no data, and a new port moves it somewhere else.
 
 ---
 
