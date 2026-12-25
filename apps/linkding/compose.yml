@@ -1,0 +1,15 @@
+services:
+  linkding:
+    image: sissbruecker/linkding:latest
+    restart: unless-stopped
+    ports:
+      - "${LINKDING_PORT:-9290}:9090"
+    environment:
+      LD_SUPERUSER_NAME: ${LINKDING_USERNAME:-admin}
+      LD_SUPERUSER_PASSWORD: ${LINKDING_PASSWORD:?Set a password}
+      LD_ALLOWED_INTERNAL_HOSTS: ${LINKDING_LAN_HOSTS:-}
+    volumes:
+      - linkding-data:/etc/linkding/data
+
+volumes:
+  linkding-data:
