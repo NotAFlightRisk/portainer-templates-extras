@@ -40,6 +40,11 @@ def where(app, file):
     return f"/apps/{casaos.identity(app)}/{file}"
 
 
+def logo(app):
+    """It won't load a picture from anywhere but a folder called assets"""
+    return where(app, f"assets/{dokploy.logo(app)}")
+
+
 def fingerprint(text):
     return hashlib.sha256(text.encode()).hexdigest()[:8]
 
@@ -47,7 +52,7 @@ def fingerprint(text):
 def about(app):
     details = casaos.about(app, NAME)
     changes = {
-        "icon": f"{SITE}/{FOLDER}{where(app, dokploy.logo(app))}",
+        "icon": f"{SITE}/{FOLDER}{logo(app)}",
         "version": f"{details['version']}+{fingerprint(to_yaml(casaos.compose(app)))}",
         "categories": [details["category"].lower()],
     }
@@ -61,9 +66,8 @@ def as_json(details):
 def app_files(app):
     """How it runs, which is the same everywhere, and what the store says about it"""
     details = about(app)
-    runs = to_yaml(
-        casaos.compose(app) | {"x-casaos": {key: details[key] for key in RUNS}}
-    )
+    extra = {key: details[key] for key in RUNS} | {"title": {"en_US": app.name}}
+    runs = to_yaml(casaos.compose(app) | {"x-casaos": extra})
     only_runs = {*RUNS} - {"id", "title", "version"}
     meta = {key: value for key, value in details.items() if key not in only_runs}
     meta |= {"base_url": f"{SITE}/{FOLDER}", "min_memory": 0, "min_image_size": {}}
@@ -75,7 +79,7 @@ def app_files(app):
 def listed(app):
     details, found = about(app), app_files(app)
     return {key: details[key] for key in LISTED} | {
-        "icon": where(app, dokploy.logo(app)),
+        "icon": logo(app),
         "compose_url": where(app, "docker-compose.yml"),
         "meta_url": where(app, "meta.json"),
         "content_hash": fingerprint("".join(found.values())),

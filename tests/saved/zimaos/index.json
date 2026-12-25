@@ -19,10 +19,10 @@
       ],
       "thumbnail": "",
       "version": "1.0.1+a1962812",
-      "icon": "/apps/ly.peng.selfhosted.wallos/logo.png",
+      "icon": "/apps/ly.peng.selfhosted.wallos/assets/logo.png",
       "compose_url": "/apps/ly.peng.selfhosted.wallos/docker-compose.yml",
       "meta_url": "/apps/ly.peng.selfhosted.wallos/meta.json",
-      "content_hash": "7c1df8e2"
+      "content_hash": "ba9078eb"
     }
   ]
 }
