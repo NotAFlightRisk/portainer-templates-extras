@@ -1,0 +1,28 @@
+services:
+  syncthing:
+    image: syncthing/syncthing:2
+    hostname: syncthing
+    restart: unless-stopped
+    entrypoint: ["/bin/entrypoint.sh", "/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ ! -f "$$STHOMEDIR/config.xml" ]; then
+          printf '%s\n' "$$SYNCTHING_PASSWORD" | syncthing generate --gui-user="$$SYNCTHING_USERNAME" --gui-password=-
+        fi
+        unset SYNCTHING_USERNAME SYNCTHING_PASSWORD
+        exec syncthing --no-browser
+    ports:
+      - "${SYNCTHING_PORT:-8384}:8384"
+      - "${SYNCTHING_SYNC_PORT:-22000}:22000/tcp"
+      - "${SYNCTHING_SYNC_PORT:-22000}:22000/udp"
+    environment:
+      SYNCTHING_USERNAME: ${SYNCTHING_USERNAME:-admin}
+      SYNCTHING_PASSWORD: ${SYNCTHING_PASSWORD:?Set a password}
+    volumes:
+      - syncthing-data:/var/syncthing
+    healthcheck:
+      interval: 10s
+
+volumes:
+  syncthing-data:
