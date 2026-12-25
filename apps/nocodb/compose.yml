@@ -1,0 +1,17 @@
+services:
+  nocodb:
+    image: nocodb/nocodb:latest
+    restart: unless-stopped
+    ports:
+      - "${NOCODB_PORT:-8370}:8080"
+    environment:
+      NC_ALLOW_LOCAL_EXTERNAL_DBS: ${NOCODB_LAN_ACCESS:-false}
+      NC_ALLOW_LOCAL_HOOKS: ${NOCODB_LAN_ACCESS:-false}
+      NC_SITE_URL: ${NOCODB_URL:-}
+      NC_DISABLE_TELE: ${NOCODB_TELEMETRY_OFF:-}
+      NC_DISABLE_ERR_REPORTS: ${NOCODB_TELEMETRY_OFF:-}
+    volumes:
+      - nocodb-data:/usr/app/data
+
+volumes:
+  nocodb-data:

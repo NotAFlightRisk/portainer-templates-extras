@@ -1,0 +1,47 @@
+name: NocoDB
+tagline: Build databases in your browser, as easily as a spreadsheet
+description: >-
+  Turns a database into something that looks and works like a spreadsheet, a lot like Airtable. Has
+  grid, kanban, calendar and gallery views, forms, dashboards, automations and an API, and can sit on
+  top of a database you've already got.
+categories: [Database, Productivity]
+source: https://github.com/nocodb/nocodb
+docs: https://nocodb.com/docs/self-hosting
+logo: https://raw.githubusercontent.com/nocodb/nocodb/develop/packages/nc-gui/public/pwa-512x512.png
+
+web:
+  service: nocodb
+  port: 8080
+
+settings:
+  NOCODB_LAN_ACCESS:
+    label: Connect to things on your own network
+    help: Needed for a database or webhook on a private address, and anyone with an account can use it.
+    options: { "false": "No", "true": "Yes" }
+  NOCODB_PORT:
+    label: Host port for the web UI
+  NOCODB_URL:
+    label: Address you'll open it on
+    help: Like https://nocodb.example.com. It can't send emails without one.
+    url: full
+    advanced: true
+  NOCODB_TELEMETRY_OFF:
+    label: Turn off usage stats and error reports
+    help: Set it to true.
+    advanced: true
+
+note: |
+  Open {url} and make your account, which will be the admin. Sign-ups stay open after that, so unless
+  you want that, open the admin panel from the menu under your name, go to Settings and tick Allow
+  signup only using invite url.
+
+  Your tables are kept in SQLite, in the `nocodb-data` volume, along with anything you upload. You can
+  connect a Postgres or MySQL database of your own too. If it's on your own network, then pick Yes for
+  that when you deploy it, or NocoDB will refuse to connect.
+
+  To send emails, like invites and password resets, it needs to know its own address. So add
+  `NOCODB_URL` to the stack's environment variables, like `https://nocodb.example.com`, then set up
+  email under Setup in the admin panel.
+
+  It sends anonymous usage stats and error reports to its developers. Add `NOCODB_TELEMETRY_OFF`, set
+  to `true`, to stop that. It works fine over plain http, and takes about 1 GB of memory.
