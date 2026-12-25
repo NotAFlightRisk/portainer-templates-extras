@@ -21,3 +21,7 @@
 
 /dokploy/blueprints/*
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox
+
+/runtipi.git/info/refs
+  Content-Type: application/x-git-upload-pack-advertisement
+  Cache-Control: no-cache

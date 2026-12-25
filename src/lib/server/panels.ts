@@ -21,7 +21,9 @@ export function filledBy(
   id: PlatformId
 ) {
   if (on[id].asks.includes(name)) return 'you';
-  return copy[id].made && (required || secret || (url && fallback)) ? 'them' : null;
+  const { made, form } = copy[id];
+  if (!made || (form && on[id].settings[name])) return null;
+  return required || secret || (url && fallback) ? 'them' : null;
 }
 
 const needs = (settings: Setting[]) => listed(settings.map(({ label }) => inline(label)));
@@ -43,7 +45,7 @@ function paste({ id, how_to_add }: Platform, named = 'give it a name') {
 
 function platformTab(platform: Platform, apps: App[]): Tab {
   const { id, name, url } = platform;
-  const { label, pick = '', fill, made, deploy } = copy[id];
+  const { label, pick = '', fill, made, form, deploy } = copy[id];
   if (id === 'docker-compose') {
     const example = apps.find(({ slug }) => slug === 'etherpad') ?? apps[0];
     return {
@@ -59,7 +61,9 @@ function platformTab(platform: Platform, apps: App[]): Tab {
   }
   const add = `In ${name}, ${paste(platform)}.`;
   if (url) {
-    const passwords = made ?? `${fill}, fill in any passwords that it needs`;
+    const passwords = form
+      ? `${fill}, fill in any passwords that it asks for. The rest are made for you`
+      : (made ?? `${fill}, fill in any passwords that it needs`);
     const steps = [say(pick, { app: 'an app' }), passwords, deploy];
     return {
       id,
@@ -185,9 +189,18 @@ function fillingIn(app: App, id: PlatformId) {
   );
 }
 
-/** How to get one app onto a platform */
+const skippedTab = (app: App, { id, name }: Platform, why: string): Tab => ({
+  id,
+  label: `Not on ${name}`,
+  intro: `${app.name} won't work on ${name}, as ${why}.`,
+  notes: ['Pick another platform, or run it with Docker Compose.']
+});
+
+/** How to get one app onto a platform, or why you can't */
 export function appPanel(app: App, platform: Platform, inMainList?: boolean): Panel {
   const { id, name, url } = platform;
+  const { skip } = app.on[id];
+  if (skip) return { id, name, tabs: [skippedTab(app, platform, skip)] };
   if (id === 'docker-compose') return { id, name, tabs: composeTabs(app) };
   if (id === 'truenas') return { id, name, tabs: [truenasTab(app, platform)] };
 

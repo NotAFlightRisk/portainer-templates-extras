@@ -137,22 +137,24 @@
   <div class="frame section">
     <div class="section-head">
       <h2>What you can install them with</h2>
-      <p>You get the same apps on all of these, but they each have their own way of adding them.</p>
+      <p>They each have their own way of adding apps, and not every app works on all of them.</p>
     </div>
     <div class="table">
       <table>
         <thead>
           <tr>
             <th scope="col">Platform</th>
-            <th scope="col">Adding the apps</th>
+            <th scope="col">Apps</th>
+            <th scope="col">Adding them</th>
             <th scope="col">Passwords and keys</th>
           </tr>
         </thead>
         <tbody>
-          {#each data.table as { id, name, adding, secrets } (id)}
+          {#each data.table as { id, name, total, adding, secrets } (id)}
             <tr>
               <td><a href="/{id}">{name}</a></td>
-              <td data-label="Adding the apps">{adding}</td>
+              <td data-label="Apps">{total}</td>
+              <td data-label="Adding them">{adding}</td>
               <td data-label="Passwords and keys">{secrets}</td>
             </tr>
           {/each}
@@ -176,7 +178,7 @@
       <h2>Missing an app?</h2>
       <p>
         Ask for it, or add it yourself. You only have to write a Compose file and a short file about
-        the app, and it'll work on all of the platforms here.
+        the app, and the version for each platform is made from those.
       </p>
       <div class="links">
         <a class="arrow-link" href={site.requestApp}>Request an app <Icon name="arrow" /></a>

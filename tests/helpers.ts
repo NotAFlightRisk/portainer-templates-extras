@@ -30,7 +30,13 @@ type Asks = Partial<Record<Platform['id'], string[]>>;
 export function app(extra: Partial<App> = {}, asks: Asks = {}): App {
   const on = {} as App['on'];
   for (const id of ids)
-    on[id] = { settings: {}, asks: asks[id] ?? [], guide: [], file: `file for ${id}` };
+    on[id] = {
+      skip: null,
+      settings: {},
+      asks: asks[id] ?? [],
+      guide: [],
+      file: `file for ${id}`
+    };
   return {
     slug: 'thing',
     name: 'Thing',

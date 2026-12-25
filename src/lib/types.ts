@@ -17,6 +17,8 @@ export interface Setting {
 
 /** What's different about an app on one platform. The file's only there if you paste that in */
 export interface OnPlatform {
+  /** Why it won't work there, if it won't */
+  skip: string | null;
   settings: Record<string, { name: string; default: string }>;
   asks: string[];
   guide: string[];

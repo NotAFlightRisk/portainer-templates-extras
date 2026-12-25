@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appPanel, platformPanel } from '../src/lib/server/panels.ts';
+import { appPanel, filledBy, platformPanel } from '../src/lib/server/panels.ts';
 import { app, platform, settings } from './helpers.ts';
 
 const everything = ['ADMIN_PASSWORD', 'KEY', 'THING_URL'];
@@ -34,6 +34,28 @@ describe('the steps for an app', () => {
     expect(step(app({ settings: [settings[3]] }))).toBe(
       "There's nothing that you have to fill in."
     );
+  });
+
+  it("don't say that a key was made if it's still on the form", () => {
+    const thing = app();
+    const [, key] = settings;
+    expect(filledBy(key, thing, 'runtipi')).toBe('them');
+    thing.on.runtipi.settings.KEY = { name: 'KEY', default: '' };
+    expect(filledBy(key, thing, 'runtipi')).toBeNull();
+  });
+
+  it("say why it won't work on a platform, and nothing about installing it", () => {
+    const thing = app();
+    thing.on.runtipi.skip = 'it needs a volume';
+    const { tabs } = appPanel(thing, platform('runtipi', 'https://example.com/runtipi.git'));
+    expect(tabs).toEqual([
+      {
+        id: 'runtipi',
+        label: 'Not on runtipi',
+        intro: "Thing won't work on runtipi, as it needs a volume.",
+        notes: ['Pick another platform, or run it with Docker Compose.']
+      }
+    ]);
   });
 
   it('only mention the main list to Portainer users, for apps that are in it', () => {
