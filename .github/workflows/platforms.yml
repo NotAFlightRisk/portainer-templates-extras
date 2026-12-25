@@ -38,7 +38,8 @@ jobs:
         run: |
           changed() { [ -z "$BASE" ] || ! git diff --quiet "$BASE" HEAD -- "$@"; }
           shared=(.github/workflows/platforms.yml
-            scripts/{browser,build,git_server,keepsakes,model,online,pretend,rewrite,try_on}.py
+            scripts/{browser,build,git_server,hostnames,inside,keepsakes,model}.py
+            scripts/{notes,online,pretend,rewrite,try_on}.py
             scripts/{platforms/__init__,stores/__init__,stores/compose,stores/portainer}.py)
           platforms=$(for file in scripts/platforms/[a-z]*.py; do
             name=$(basename "$file" .py)

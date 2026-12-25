@@ -1,4 +1,4 @@
-"""Checks no compose file has lost a name that people's stacks already rely on"""
+"""Checks no compose file has lost a name or port that people's stacks already rely on"""
 
 import argparse
 import subprocess
@@ -6,16 +6,22 @@ import sys
 
 import yaml
 from build import checked_apps, report
-from model import ROOT, Loader, variables, volume_source
+from model import ROOT, Loader, published, variables, volume_source
 
 
 def names(compose):
     services = compose["services"]
     mounts = [mount for s in services.values() for mount in s.get("volumes") or []]
+    ports = [
+        f"{port} on {name}"
+        for name, service in services.items()
+        for port in published(service).values()
+    ]
     return {
         "service": set(services),
         "volume": {volume_source(mount) for mount in mounts} - {""},
         "variable": set(variables(compose)),
+        "default port": set(ports),
     }
 
 
@@ -55,7 +61,7 @@ def main():
         report(path, f"{name} is gone, which breaks everyone's next update")
     if gone:
         sys.exit(1)
-    print(f"✓ {len(changed)} compose files changed, and no names are missing")
+    print(f"✓ {len(changed)} compose files changed, and no names or ports are missing")
 
 
 if __name__ == "__main__":
