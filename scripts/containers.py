@@ -1,4 +1,4 @@
-"""Asks Docker who an app runs as, and whether they can write to the folders its data is in"""
+"""Asks Docker how an app's containers are doing, who runs them, and what they can write to"""
 
 import json
 import subprocess
@@ -28,11 +28,17 @@ def containers(name):
     return json.loads(docker("inspect", *ids).stdout)
 
 
-def steady(state):
-    """Whether a container's been up for a bit, and is healthy if it's got a way to tell"""
-    health = (state.get("Health") or {}).get("Status", "healthy")
+def trouble(state):
+    """What's up with a container that isn't healthy, or hasn't stayed up for long yet"""
+    if state["Status"] != "running":
+        return state["Status"]
+    health = state.get("Health") or {"Status": "healthy"}
+    if health["Status"] == "starting":
+        return "still waiting on its healthcheck"
+    if health["Status"] == "unhealthy":
+        return f"unhealthy, with {health['Log'][-1]['Output'].strip()!r}"
     up = datetime.now(UTC) - datetime.fromisoformat(state["StartedAt"])
-    return state["Status"] == "running" and health == "healthy" and up >= STEADY
+    return None if up >= STEADY else "restarting"
 
 
 def access(source):
