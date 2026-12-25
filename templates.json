@@ -803,7 +803,7 @@
         "Productivity"
       ],
       "platform": "linux",
-      "logo": "https://raw.githubusercontent.com/ether/etherpad/develop/admin/public/brand.svg",
+      "logo": "https://raw.githubusercontent.com/ether/etherpad/develop/src/etherpad_icon.svg",
       "restart_policy": "unless-stopped",
       "env": [
         {
@@ -2241,7 +2241,7 @@
         "Productivity"
       ],
       "platform": "linux",
-      "logo": "https://raw.githubusercontent.com/Part-DB/Part-DB-server/master/public/icon/android-chrome-384x384.png",
+      "logo": "https://raw.githubusercontent.com/Part-DB/Part-DB-server/master/public/icon/apple-touch-icon.png",
       "restart_policy": "unless-stopped",
       "env": [
         {
