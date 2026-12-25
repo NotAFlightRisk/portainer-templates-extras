@@ -28,6 +28,9 @@ settings:
 login:
   password: PSITRANSFER_UPLOAD_PASS
 
+owner:
+  psitransfer-data: "1000:1000"
+
 note: |
   Open {url}, enter the upload password, drop in some files, pick a retention and hit Upload. The
   download link works for anyone who has it, no password needed unless you set one on that upload

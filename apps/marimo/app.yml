@@ -28,6 +28,10 @@ settings:
 login:
   password: MARIMO_PASSWORD
 
+owner:
+  marimo-notebooks: "1000:1000"
+  marimo-home: "1000:1000"
+
 note: |
   Open {url} and log in with the password. The home page lists every notebook in the
   `marimo-notebooks` volume, marimo's tutorials included, and new ones save there as plain `.py`

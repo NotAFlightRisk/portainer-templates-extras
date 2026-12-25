@@ -17,6 +17,9 @@ settings:
   SPOOLMAN_PORT:
     label: Host port for the web UI
 
+owner:
+  spoolman-spoolman: "1000:1000"
+
 note: |
   Open {url}. There's no login at all, so anyone who can reach it can see and change your spools -
   keep it on your own network. Add spools searches your own catalogue plus SpoolmanDB, a public list

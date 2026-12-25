@@ -16,6 +16,9 @@ settings:
   JUPYTERLAB_PORT:
     label: Host port for the web UI
 
+owner:
+  jupyterlab-jovyan: "1000:100"
+
 note: |
   Open {url}. It asks for a token, which is in the container's logs (the link ending
   `/lab?token=...`). Put that token and a new password into Setup a Password underneath, and you'll

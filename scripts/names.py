@@ -6,8 +6,7 @@ import sys
 
 import yaml
 from build import checked_apps, report
-from checks import volume_source
-from model import ROOT, Loader, variables
+from model import ROOT, Loader, variables, volume_source
 
 
 def names(compose):

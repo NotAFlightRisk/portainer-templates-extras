@@ -39,6 +39,9 @@ settings:
       headers.
     proxied: "**"
 
+owner:
+  firefly-upload: "33:33"
+
 note: |
   Open {url} and register. The first account becomes the admin and sign-ups close after it, so do it
   straight away. A small cron container pings Firefly III at 03:00 every night, which is what

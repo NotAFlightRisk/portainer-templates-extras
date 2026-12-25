@@ -28,6 +28,9 @@ login:
   username: RUSTFS_ADMIN_USER
   password: RUSTFS_SECRET_KEY
 
+owner:
+  rustfs-data: "10001:10001"
+
 note: |
   Open the console at {url} and log in with the admin user as the account (`admin` unless you
   changed it) and the secret key as the key. S3 clients and SDKs go to `http://<your-host>:9010`,

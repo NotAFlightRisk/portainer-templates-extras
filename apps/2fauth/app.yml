@@ -25,6 +25,9 @@ settings:
     url: full
     advanced: true
 
+owner:
+  2fauth-data: "1000:1000"
+
 note: |
   Keep the app key the same from then on, as it signs logins and encrypts your codes if you turn on
   encryption. Then open {url} and register: the first account becomes the admin. Anyone who can

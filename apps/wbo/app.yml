@@ -16,6 +16,9 @@ settings:
   WBO_PORT:
     label: Host port for the web UI
 
+owner:
+  wbo-server-data: "1000:1000"
+
 note: |
   Open {url} and pick the public board, a private one with a random name, or type in a name of your
   own (it then lives at `/boards/<name>`). There are no accounts, so anyone who can reach it can

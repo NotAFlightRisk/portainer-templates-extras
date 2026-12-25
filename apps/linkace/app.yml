@@ -30,6 +30,9 @@ settings:
     label: Let it fetch links on your own network
     advanced: true
 
+skip:
+  folders: its storage folder starts out with files from the image, and only a volume gets those
+
 note: |
   Keep the app key the same from then on, as it signs logins. The address is what you type in the
   browser, like `http://192.168.1.20:9180`. LinkAce only answers on that host name, so open it any

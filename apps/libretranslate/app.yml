@@ -21,6 +21,9 @@ settings:
   LIBRETRANSLATE_PORT:
     label: Host port for the web UI
 
+owner:
+  libretranslate-models: "1032:1032"
+
 note: |
   Open {url}. The first start downloads models for the languages you listed, about 900 MB for the
   default four, so give it a minute or two before the page answers. There are no accounts, so anyone

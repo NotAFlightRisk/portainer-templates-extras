@@ -20,6 +20,10 @@ settings:
     help: Marks the login cookie as secure.
     advanced: true
 
+owner:
+  jotty-config: "1000:1000"
+  jotty-data: "1000:1000"
+
 note: |
   Open {url} and you'll land on a setup page, where whoever gets there first creates the admin
   account. There are no open sign-ups after that, the admin adds everyone else from the user menu

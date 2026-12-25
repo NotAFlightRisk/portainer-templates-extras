@@ -33,6 +33,10 @@ login:
   password: ETHERPAD_ADMIN_PASSWORD
   path: /admin
 
+owner:
+  etherpad-var: "5001:0"
+  etherpad-plugins: "5001:0"
+
 note: |
   Open {url} and start a pad. Anyone who can reach it can create and edit pads, so keep it off the
   open internet or put a login in front of it. The admin panel is at `/admin`, user `admin`. Pads

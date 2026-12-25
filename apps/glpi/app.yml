@@ -26,6 +26,9 @@ login:
   username: glpi
   password: glpi
 
+owner:
+  glpi-data: "33:33"
+
 note: |
   The first start takes a couple of minutes while it installs the database. Then open {url} and log
   in as **glpi** with the password **glpi**. It also makes **tech**, **normal** and **post-only**

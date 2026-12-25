@@ -34,6 +34,9 @@ settings:
     label: Let people sign up
     advanced: true
 
+owner:
+  ezbookkeeping-storage: "1000:1000"
+
 note: |
   Put the address you'll actually type in the browser in the address field, or receipt photos won't
   load. Then open {url} and create an account. Tick Use Preset Transaction Categories on the second

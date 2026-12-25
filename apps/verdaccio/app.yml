@@ -16,6 +16,9 @@ settings:
   VERDACCIO_PORT:
     label: Host port for the web UI
 
+owner:
+  verdaccio-storage: "10001:0"
+
 note: |
   Open {url} to browse packages, and point npm at it with `npm config set registry {url}/`. Anything
   it doesn't host comes from npmjs and gets cached. There's no admin: `npm login --registry {url}/`

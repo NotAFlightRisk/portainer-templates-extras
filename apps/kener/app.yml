@@ -26,6 +26,9 @@ settings:
   KENER_PORT:
     label: Host port for the web UI
 
+owner:
+  kener-data: "1000:1000"
+
 note: |
   The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:3700`:
   the port you're using, and no slash at the end. Kener refuses any form sent from another address,

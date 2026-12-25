@@ -19,6 +19,9 @@ settings:
     label: Timezone
     help: Like Europe/London
 
+owner:
+  seerr-config: "1000:1000"
+
 note: |
   Open {url} and the setup wizard walks you through connecting your media server, then Sonarr and
   Radarr. Settings and the request database live in the `seerr-config` volume. Coming from Overseerr

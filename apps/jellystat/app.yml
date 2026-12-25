@@ -24,6 +24,9 @@ settings:
   JELLYSTAT_PORT:
     label: Host port for the web UI
 
+owner:
+  jellystat-db: "70:70"
+
 note: |
   Open {url} and do the setup straight away, as whoever gets there first makes the admin login. It
   then asks for your Jellyfin or Emby address and an API key (in Jellyfin that's Dashboard --> API

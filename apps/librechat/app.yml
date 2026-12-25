@@ -39,6 +39,11 @@ settings:
     password: chosen
     advanced: true
 
+owner:
+  librechat-data: "1000:1000"
+  librechat-uploads: "1000:1000"
+  librechat-images: "1000:1000"
+
 note: |
   Open {url} and sign up straight away, since the first account is the admin. Then close sign-ups by
   adding `LIBRECHAT_SIGNUPS` set to `false` to the stack's environment variables and updating it.

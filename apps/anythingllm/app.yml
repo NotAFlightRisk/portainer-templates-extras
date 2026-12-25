@@ -17,6 +17,9 @@ settings:
   ANYTHINGLLM_PORT:
     label: Host port for the web UI
 
+owner:
+  anythingllm-storage: "1000:1000"
+
 note: |
   It's a big image (about 3.4 GB) and wants around 2 GB of RAM, so the first start takes a while.
   Then open {url} and the setup asks for your AI provider: an OpenAI or Anthropic key, or the
