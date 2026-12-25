@@ -106,11 +106,16 @@ def coolify(apps, _):
     return each(apps, lambda app: starts(app, "coolify"))
 
 
+def truenas(apps, _):
+    return each(apps, lambda app: starts(app, "truenas"))
+
+
 CHECKS = {
     "Docker Compose": compose,
     "Arcane": arcane,
     "Dokploy": dokploy,
     "Coolify": coolify,
+    "TrueNAS": truenas,
 }
 
 

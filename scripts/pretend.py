@@ -8,9 +8,9 @@ import tomllib
 from urllib.parse import urlsplit
 
 import yaml
-from model import Loader, variables
+from model import VARIABLE, Loader, variables
 from rewrite import to_yaml
-from stores import coolify, dokploy
+from stores import coolify, dokploy, truenas
 from stores.compose import quoted
 
 STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
@@ -23,12 +23,14 @@ def generate(kind, size):
     return key.hex() if kind == "hex" else base64.b64encode(key).decode()
 
 
-def form_value(setting, address):
-    if not setting.required:
-        return setting.default
+def made_up(setting, address):
     if setting.url:
         return setting.address(address, urlsplit(address).hostname)
     return generate(*setting.recipe) if setting.recipe else STAND_IN
+
+
+def form_value(setting, address):
+    return made_up(setting, address) if setting.required else setting.default
 
 
 def form_values(app, address):
@@ -80,7 +82,19 @@ def as_coolify(app, address):
     return to_yaml(compose), env
 
 
-PLATFORMS = {"portainer": as_portainer, "dokploy": as_dokploy, "coolify": as_coolify}
+def as_truenas(app, address):
+    """(compose file, empty .env) with every blank filled in, like the website does it"""
+    values = {s.name: made_up(s, address) for s in truenas.asks(app)}
+    return VARIABLE.sub(lambda m: values[m[1]], truenas.compose_file(app)), ""
+
+
+PLATFORMS = {
+    "portainer": as_portainer,
+    "dokploy": as_dokploy,
+    "coolify": as_coolify,
+    "truenas": as_truenas,
+}
+BEHIND_A_PROXY = {"dokploy", "coolify"}
 
 
 def published(app):
@@ -94,5 +108,5 @@ def write(app, platform, address, folder):
     compose, env = PLATFORMS[platform](app, address)
     (folder / "compose.yml").write_text(compose)
     (folder / ".env").write_text(env)
-    if app.web and platform != "portainer":
+    if app.web and platform in BEHIND_A_PROXY:
         (folder / "compose.override.yml").write_text(published(app))

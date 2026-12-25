@@ -1,0 +1,26 @@
+# Wallos, from https://selfhosted-templates.peng.ly/wallos
+
+services:
+  wallos:
+    image: bellamy/wallos:latest
+    restart: unless-stopped
+    ports:
+      - 8282:80
+    environment:
+      TZ: UTC
+    volumes:
+      - wallos-db:/var/www/html/db
+      - wallos-logos:/var/www/html/images/uploads/logos
+volumes:
+  wallos-db:
+  wallos-logos:
+x-portals:
+  - name: Web UI
+    scheme: http
+    host: 0.0.0.0
+    port: 8282
+    path: /
+x-notes: |
+  Open `http://<your-truenas>:8282` and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the `wallos-db` volume, and any logos you upload in `wallos-logos`.
+
+  Docs: https://github.com/ellite/wallos#readme

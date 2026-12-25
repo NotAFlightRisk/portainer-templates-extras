@@ -1,0 +1,69 @@
+"""apps.json, with everything that the website shows about each app and platform"""
+
+import html
+import json
+
+from notes import to_html
+from stores import compose
+
+
+def slug(store):
+    return store.NAME.lower().replace(" ", "-")
+
+
+def platform(store):
+    return {
+        "id": slug(store),
+        "name": store.NAME,
+        "url": getattr(store, "URL", None),
+        "how_to_add": getattr(store, "HOW_TO_ADD", None),
+    }
+
+
+def field(setting):
+    return {
+        "name": setting.name,
+        "label": setting.label,
+        "help": f"{setting.help} {setting.how_to_make}".strip(),
+        "default": setting.default,
+        "options": setting.options,
+        "required": setting.required,
+        "secret": bool(setting.secret),
+        "recipe": setting.recipe,
+        "url": setting.url or None,
+    }
+
+
+def on(store, app):
+    """What's different about an app on one platform, with its file if you paste that in"""
+    return {
+        "asks": [setting.name for setting in store.asks(app)],
+        "guide": [to_html(html.escape(text, quote=False)) for text in store.guide(app)],
+        "file": store.compose_file(app) if hasattr(store, "path") else None,
+    }
+
+
+def details(app, stores):
+    return {
+        "slug": app.slug,
+        "name": app.name,
+        "tagline": app.tagline,
+        "description": app.description,
+        "categories": app.categories,
+        "source": app.source,
+        "docs": app.docs or None,
+        "logo": app.logo,
+        "port": app.web_port,
+        "settings": [field(setting) for setting in app.settings],
+        "compose": app.compose_text,
+        "env": compose.env_file(app, compose.on_its_port(app)),
+        "on": {slug(store): on(store, app) for store in stores},
+    }
+
+
+def files(apps, stores):
+    output = {
+        "platforms": [platform(store) for store in stores],
+        "apps": [details(app, stores) for app in apps],
+    }
+    return {"apps.json": json.dumps(output, ensure_ascii=False) + "\n"}

@@ -1,3 +1,4 @@
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -12,10 +13,11 @@ SAVED = TESTS / "saved"
 
 
 def built():
-    """What every platform gets for the sample apps, bar the compose files we don't touch"""
+    """What platforms get for the sample apps, bar the compose files that we don't touch"""
     apps, _ = load_all(TESTS / "samples")
+    skipped = re.compile(r"apps\.json|.*/compose\.yml")
     files = build(apps).items()
-    return {path: text for path, text in files if not path.endswith("/compose.yml")}
+    return {path: text for path, text in files if not skipped.fullmatch(path)}
 
 
 class SamplesTest(unittest.TestCase):

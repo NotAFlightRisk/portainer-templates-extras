@@ -4,11 +4,14 @@ import re
 
 from model import NAME as VARIABLE_NAME
 from model import SITE, VARIABLE, strings, variables
+from notes import filled_in
 from rewrite import behind_proxy, swap, to_yaml
 from stores.compose import comment, note
 
 NAME = "Coolify"
+HOW_TO_ADD = "New resource --> Docker Compose"
 TAB = "Environment Variables"
+ADDRESS = "http://<your-domain>"
 KEYS = {
     "hex 16": "HEX_32",
     "hex 32": "HEX_64",
@@ -65,15 +68,23 @@ def noticed(app, web):
     return app.compose | {"services": services}
 
 
-def by_hand(setting):
-    """What's left for a person to do about a setting, if anything"""
-    name = made_up(setting)
-    if name and setting.password:
-        return f"{setting.label}: Coolify makes one up, and it's {name} in {TAB}."
-    if setting.required and not (name or setting.url):
-        fill_in = f"{setting.label}: fill in {setting.name} in {TAB} before you deploy."
-        return f"{fill_in} {setting.how_to_make}"
-    return None
+def asks(app):
+    return [s for s in app.settings if s.required and not (made_up(s) or s.url)]
+
+
+def by_hand(app):
+    """What's left for a person to do about each setting"""
+    for setting in app.settings:
+        if setting in asks(app):
+            name = f"{setting.label}: fill in {setting.name} in {TAB}"
+            yield f"{name} before you deploy. {setting.how_to_make}"
+        elif setting.password and made_up(setting):
+            name = made_up(setting)
+            yield f"{setting.label}: Coolify makes one up, and it's {name} in {TAB}."
+
+
+def guide(app):
+    return filled_in(app, ADDRESS, TAB)
 
 
 def labelled(text, settings):
@@ -91,8 +102,8 @@ def compose_file(app):
     compose = swap(noticed(app, web), changes)
     top = [
         f"{app.name}, from {SITE}/{app.slug}",
-        *note(app, "http://<your-domain>", TAB),
-        *filter(None, map(by_hand, app.settings)),
+        *note(app, ADDRESS, TAB),
+        *by_hand(app),
     ]
     header = "\n#\n".join(comment(part) for part in top)
     return f"{header}\n\n{labelled(to_yaml(compose), app.settings)}"

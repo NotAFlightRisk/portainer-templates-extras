@@ -7,13 +7,14 @@ import sys
 from dataclasses import replace
 from pathlib import Path
 
+import website
 from checks import check
 from model import ROOT, load_all, validator
 from readme import README, apps_table, fill_in, platforms_table
-from stores import arcane, compose, coolify, dockhand, dokploy, portainer
+from stores import arcane, compose, coolify, dockhand, dokploy, portainer, truenas
 from versions import recount
 
-STORES = [portainer, dockhand, arcane, dokploy, coolify, compose]
+STORES = [portainer, dockhand, arcane, dokploy, coolify, truenas, compose]
 
 
 def report(where, message, level="error"):
@@ -35,8 +36,9 @@ def checked_apps():
 
 
 def build(apps):
-    """{path: text} for every platform, as long as Portainer would take its list"""
+    """{path: text} for the website and every platform, if Portainer would take its list"""
     files = {path: text for store in STORES for path, text in store.files(apps).items()}
+    files |= website.files(apps, STORES)
     output = json.loads(files["templates.json"])
     errors = [*validator("portainer.json").iter_errors(output)]
     for error in errors:

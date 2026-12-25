@@ -27,9 +27,9 @@ Dumper.add_representer(str, Dumper.text)
 Dumper.add_representer(type(None), Dumper.nothing)
 
 
-def to_yaml(compose):
+def to_yaml(compose, dumper=Dumper):
     return yaml.dump(
-        compose, Dumper=Dumper, sort_keys=False, allow_unicode=True, width=float("inf")
+        compose, Dumper=dumper, sort_keys=False, allow_unicode=True, width=float("inf")
     )
 
 
@@ -49,12 +49,20 @@ def behind_proxy(app):
     return replace(app, compose=compose, settings=settings)
 
 
-def swap(node, changes):
-    """Part of a compose file, with some of its variables swapped for something else"""
+def each_variable(node, change):
+    """Part of a compose file, with change(match) in place of every variable in it"""
     if isinstance(node, dict):
-        return {key: swap(value, changes) for key, value in node.items()}
+        return {key: each_variable(value, change) for key, value in node.items()}
     if isinstance(node, list):
-        return [swap(item, changes) for item in node]
-    if isinstance(node, str):
-        return VARIABLE.sub(lambda m: changes.get(m[1] or m[4], m[0]), node)
-    return node
+        return [each_variable(item, change) for item in node]
+    return VARIABLE.sub(change, node) if isinstance(node, str) else node
+
+
+def swap(node, changes):
+    """Swaps some variables for something else, but not ${VAR:+word} as that's only a question"""
+
+    def swapped(match):
+        name, operator = match[1] or match[4], match[2]
+        return match[0] if operator == ":+" else changes.get(name, match[0])
+
+    return each_variable(node, swapped)
