@@ -7,10 +7,14 @@ import secrets
 import tomllib
 from urllib.parse import urlsplit
 
-from stores import dokploy
+import yaml
+from model import Loader, variables
+from rewrite import to_yaml
+from stores import coolify, dokploy
 from stores.compose import quoted
 
 STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
+COOLIFY_KEY = re.compile(r"SERVICE_(HEX|REALBASE64)_(32|64|128)_[A-Z0-9]+")
 
 
 def generate(kind, size):
@@ -49,7 +53,34 @@ def as_dokploy(app, address):
     return files[f"{folder}/docker-compose.yml"], env
 
 
-PLATFORMS = {"portainer": as_portainer, "dokploy": as_dokploy}
+def coolify_value(name, address):
+    """What Coolify puts in one of its own variables, None if it's not one"""
+    if key := COOLIFY_KEY.fullmatch(name):
+        kind, size = key[1], int(key[2])
+        return generate("hex", size / 2) if kind == "HEX" else generate("base64", size)
+    if name.startswith("SERVICE_URL_"):
+        return address
+    return urlsplit(address).hostname if name.startswith("SERVICE_FQDN_") else None
+
+
+def as_coolify(app, address):
+    """(compose file, .env) with what Coolify makes up, all of it given to every container"""
+    compose = yaml.load(coolify.files([app])[coolify.path(app)], Loader)
+    environments = {
+        name: {"environment": service.get("environment")}
+        for name, service in compose["services"].items()
+    }
+    asked = {s.name: form_value(s, address) for s in app.settings if s.required}
+    env = ""
+    for name in variables({"services": environments}):
+        if value := coolify_value(name, address) or asked.get(name):
+            env += f"{name}={quoted(value)}\n"
+    for service in compose["services"].values():
+        service["env_file"] = ".env"
+    return to_yaml(compose), env
+
+
+PLATFORMS = {"portainer": as_portainer, "dokploy": as_dokploy, "coolify": as_coolify}
 
 
 def published(app):

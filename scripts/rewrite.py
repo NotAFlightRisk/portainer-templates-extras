@@ -1,9 +1,9 @@
-"""Changes to a compose file for platforms that put their own proxy in front of an app"""
+"""Changes to a compose file for the platforms that can't take it as it is"""
 
 from dataclasses import replace
 
 import yaml
-from model import split_port, variables
+from model import VARIABLE, split_port, variables
 
 
 class Dumper(yaml.SafeDumper):
@@ -47,3 +47,14 @@ def behind_proxy(app):
     used = variables(compose)
     settings = [setting for setting in app.settings if setting.name in used]
     return replace(app, compose=compose, settings=settings)
+
+
+def swap(node, changes):
+    """Part of a compose file, with some of its variables swapped for something else"""
+    if isinstance(node, dict):
+        return {key: swap(value, changes) for key, value in node.items()}
+    if isinstance(node, list):
+        return [swap(item, changes) for item in node]
+    if isinstance(node, str):
+        return VARIABLE.sub(lambda m: changes.get(m[1] or m[4], m[0]), node)
+    return node

@@ -46,18 +46,18 @@ def line(setting):
     return f"{about(setting)}\n{off}{setting.name}={quoted(setting.default)}"
 
 
-def note(app, address):
-    """The note's paragraphs as somebody editing the .env would need them"""
+def note(app, address, settings):
+    """The note's paragraphs, with where to find the app and where to change its settings"""
     for paragraph in app.paragraphs:
         text = to_text(paragraph).replace("{url}", address)
-        yield text.replace("the stack's environment variables", "this file")
+        yield text.replace("the stack's environment variables", settings)
     if app.docs:
         yield f"Docs: {app.docs}"
 
 
 def env_file(app, address):
     """The note, then every setting with what it's for"""
-    top = [f"{app.name}, from {SITE}/{app.slug}", *note(app, address)]
+    top = [f"{app.name}, from {SITE}/{app.slug}", *note(app, address, "this file")]
     settings = sorted(app.settings, key=lambda setting: setting.advanced)
     blocks = ["\n#\n".join(comment(part) for part in top), *map(line, settings)]
     return "\n\n".join(blocks) + "\n"

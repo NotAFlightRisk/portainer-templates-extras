@@ -102,7 +102,16 @@ def dokploy(apps, folder):
     return each(apps, problem)
 
 
-CHECKS = {"Docker Compose": compose, "Arcane": arcane, "Dokploy": dokploy}
+def coolify(apps, _):
+    return each(apps, lambda app: starts(app, "coolify"))
+
+
+CHECKS = {
+    "Docker Compose": compose,
+    "Arcane": arcane,
+    "Dokploy": dokploy,
+    "Coolify": coolify,
+}
 
 
 def main():
