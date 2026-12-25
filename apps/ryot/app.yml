@@ -52,6 +52,6 @@ note: |
   search source to Open Library or MusicBrainz (the default ones want API keys). Films and shows
   need the TMDB token.
 
-  Ryot sends page views and a few events to its developer's Umami analytics from your browser; add
-  `RYOT_TELEMETRY_OFF` = `true` the same way to stop it. Everything lives in Postgres, in the
-  `postgres-data` volume.
+  Ryot sends page views and a few events to its developer's Umami analytics from your browser. To
+  stop it, add `RYOT_TELEMETRY_OFF` = `true` to the stack's environment variables and redeploy.
+  Everything lives in Postgres, in the `postgres-data` volume.
