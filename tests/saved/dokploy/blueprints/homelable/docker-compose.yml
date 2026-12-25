@@ -1,0 +1,33 @@
+services:
+  homelable:
+    image: ghcr.io/pouzor/homelable-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+  backend:
+    image: ghcr.io/pouzor/homelable-backend:latest
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - export AUTH_PASSWORD_HASH="$$(python scripts/hash_password.py "$$HOMELABLE_PASSWORD")" && exec uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      SECRET_KEY: ${HOMELABLE_SECRET_KEY:?Set a secret key}
+      HOMELABLE_PASSWORD: ${HOMELABLE_PASSWORD:?Set a password}
+      CORS_ORIGINS: '["${HOMELABLE_URL:-http://localhost:3650}"]'
+    volumes:
+      - homelable-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:8000/api/v1/health
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+volumes:
+  homelable-data:

@@ -49,6 +49,7 @@ jobs:
           git fetch -q origin refs/stores/latest
           git show FETCH_HEAD:versions.json > versions.json
           python scripts/build.py --out site/static --versions versions.json
+      - run: python scripts/logos.py site/static
       - run: npm ci
         working-directory: site
       - run: npm run build

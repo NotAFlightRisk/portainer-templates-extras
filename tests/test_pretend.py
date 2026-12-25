@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import AppsTest, with_env, with_settings
-from smoke import STAND_IN, form_values
+from pretend import STAND_IN, as_dokploy, form_values
 
 
 class FormValuesTest(AppsTest):
@@ -47,6 +47,22 @@ class FormValuesTest(AppsTest):
     def test_compose_only_settings_arent_sent(self):
         advanced = {"label": "Key", "advanced": True}
         self.assertNotIn("KEY", self.values("KEY", advanced, "${KEY:-a}"))
+
+
+class DokployTest(AppsTest):
+    def test_everything_it_fills_in_is_filled_in(self):
+        recipes = {"HEX": "hex 32", "BASE64": "base64 32"}
+        settings = {k: {"label": k, "secret": v} for k, v in recipes.items()}
+        settings |= {k: {"label": k, "url": k.lower()} for k in ("FULL", "HOST")}
+        lines = [f"{name}: ${{{name}:?}}" for name in settings]
+        app = self.load(with_settings(**settings), with_env(*lines))
+        _, env = as_dokploy(app, "http://127.0.0.1:8080")
+        values = dict(line.split("=", 1) for line in env.splitlines() if "=" in line)
+        self.assertEqual(len(bytes.fromhex(values["HEX"])), 32)
+        self.assertEqual(len(base64.b64decode(values["BASE64"], validate=True)), 32)
+        self.assertEqual(values["FULL"], "http://127.0.0.1:8080")
+        self.assertEqual(values["HOST"], "127.0.0.1")
+        self.assertNotIn("$", env)
 
 
 if __name__ == "__main__":

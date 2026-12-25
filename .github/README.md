@@ -17,7 +17,7 @@ Find your platform, paste in the URL, and the apps show up in its list.
 | Arcane | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
 <!-- /platforms -->
 
-Portainer only takes one URL, so ours replaces the list you've got now, but it won't touch anything you've already installed. The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Ours is for when you only want these, or want the newest ones before the main list picks them up.
+Portainer and Dokploy only take one URL, so ours replaces the list you've got now, but it won't touch anything you've already installed. The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Ours is for when you only want these, or want the newest ones before the main list picks them up.
 
 ### Just Docker
 
@@ -159,7 +159,7 @@ Each app is two files in `apps/<name>`: a normal `compose.yml` that runs it, and
 
 ## Development
 
-You'll need [Python](https://www.python.org/) 3.10 or newer, and [Docker](https://docs.docker.com/get-docker/) for the smoke test.
+You'll need [Python](https://www.python.org/) 3.11 or newer, and [Docker](https://docs.docker.com/get-docker/) to start the apps.
 
 ```bash
 git clone git@github.com:NotAFlightRisk/selfhosted-templates.git
@@ -174,6 +174,7 @@ Then the scripts you'll want:
 python scripts/build.py --check     # check every app
 python scripts/build.py --out dist  # build everything into dist/, to try it out
 python scripts/smoke.py wallos      # start an app in Docker with its defaults, check it answers
+                                    # (add --as dokploy to try the version that Dokploy gets)
 python scripts/validate.py          # run what we build past each platform's own checks
 python scripts/online.py            # check logos, image tags, and clashes with the main list
 python -m unittest discover -s tests

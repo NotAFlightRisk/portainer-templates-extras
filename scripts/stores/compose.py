@@ -14,7 +14,7 @@ COMMENT = TextWrapper(
     break_long_words=False,
     break_on_hyphens=False,
 )
-NO_QUOTES_NEEDED = re.compile(r"[\w./:@,+-]*")
+NO_QUOTES_NEEDED = re.compile(r"([\w./:@,+-]|\$\{[\w:]+\})*")
 
 
 def comment(text):
@@ -24,7 +24,7 @@ def comment(text):
 
 
 def quoted(value):
-    """Spaces, # and $ all mean something in a .env, unless they're in single quotes"""
+    """Spaces, # and a lone $ mean something in a .env, unless they're in single quotes"""
     return value if NO_QUOTES_NEEDED.fullmatch(value) else f"'{value}'"
 
 
@@ -46,9 +46,8 @@ def line(setting):
     return f"{about(setting)}\n{off}{setting.name}={quoted(setting.default)}"
 
 
-def note(app):
+def note(app, address):
     """The note's paragraphs as somebody editing the .env would need them"""
-    address = f"http://<your-host>:{app.web_port}"
     for paragraph in app.paragraphs:
         text = to_text(paragraph).replace("{url}", address)
         yield text.replace("the stack's environment variables", "this file")
@@ -56,8 +55,9 @@ def note(app):
         yield f"Docs: {app.docs}"
 
 
-def example_env(app):
-    top = [f"{app.name}, from {SITE}/{app.slug}", *note(app)]
+def env_file(app, address):
+    """The note, then every setting with what it's for"""
+    top = [f"{app.name}, from {SITE}/{app.slug}", *note(app, address)]
     settings = sorted(app.settings, key=lambda setting: setting.advanced)
     blocks = ["\n#\n".join(comment(part) for part in top), *map(line, settings)]
     return "\n\n".join(blocks) + "\n"
@@ -69,6 +69,9 @@ def files(apps):
         for app in apps
         for path, text in (
             (f"{app.slug}/compose.yml", app.compose_text),
-            (f"{app.slug}/example.env", example_env(app)),
+            (
+                f"{app.slug}/example.env",
+                env_file(app, f"http://<your-host>:{app.web_port}"),
+            ),
         )
     }
