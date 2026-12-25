@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "listmonk",
+  "available": true,
+  "name": "listmonk",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Newsletters and mailing lists, sent through your own mail server",
+  "author": "knadh",
+  "source": "https://github.com/knadh/listmonk",
+  "website": "https://selfhosted-templates.peng.ly/listmonk",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8540,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LISTMONK_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "hint": "At least 3 characters.",
+      "default": "admin"
+    },
+    {
+      "env_variable": "LISTMONK_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "At least 8 characters. Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "LISTMONK_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}
