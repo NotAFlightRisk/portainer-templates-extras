@@ -7,6 +7,7 @@ from urllib.error import URLError
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import logos
+import pyvips
 from helpers import AppsTest
 
 
@@ -37,6 +38,13 @@ class LogosTest(AppsTest):
 
     def test_one_missing_logo_doesnt_stop_the_rest(self):
         self.assertIsNone(self.save({}))
+
+    def test_a_see_through_logo_is_square_and_on_white_as_a_jpg(self):
+        tall = pyvips.Image.black(10, 40, bands=4).copy(interpretation="srgb")
+        made = pyvips.Image.new_from_buffer(logos.as_jpg(tall.pngsave_buffer()), "")
+        self.assertEqual((made.width, made.height), (logos.SIZE, logos.SIZE))
+        self.assertEqual(made(5, 5), logos.WHITE)
+        self.assertEqual(made(logos.SIZE // 2, logos.SIZE // 2), logos.WHITE)
 
 
 if __name__ == "__main__":

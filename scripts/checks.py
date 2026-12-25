@@ -97,7 +97,7 @@ def form(app):
             yield f"write {name} as ${{{name}:-default}} or ${{{name}:?}} in compose.yml"
         if setting.advanced and setting.required:
             yield f"{name} is required, so it has to be on the form rather than advanced"
-        if None in operators and not setting.advanced:
+        if setting.bare and not setting.advanced:
             yield f"{name} has to stay unset, so mark it advanced to keep it off the form"
         if len({value for operator, value in used[name] if operator == ":-"}) > 1:
             yield f"{name} has more than one default in compose.yml"

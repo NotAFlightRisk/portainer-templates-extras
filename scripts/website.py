@@ -4,11 +4,7 @@ import html
 import json
 
 from notes import to_html
-from stores import compose
-
-
-def slug(store):
-    return store.NAME.lower().replace(" ", "-")
+from stores import compose, skips, slug
 
 
 def platform(store):
@@ -38,7 +34,10 @@ def field(setting):
 
 def on(store, app):
     """What's different about an app on one platform, with its file if you paste that in"""
+    if reason := skips(store, app):
+        return {"skip": reason, "settings": {}, "asks": [], "guide": [], "file": None}
     return {
+        "skip": None,
         "settings": {
             name: {"name": setting.name, "default": setting.default}
             for name, setting in store.changeable(app).items()

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "etherpad",
+  "available": true,
+  "name": "Etherpad",
+  "tipi_version": 1,
+  "version": "3",
+  "short_desc": "Write documents together in real time",
+  "author": "ether",
+  "source": "https://github.com/ether/etherpad",
+  "website": "https://selfhosted-templates.peng.ly/etherpad",
+  "categories": [
+    "utilities"
+  ],
+  "port": 9001,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "ETHERPAD_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "For the admin panel at /admin, where you sign in as admin. Pick a long one, or generate it with: openssl rand -hex 32"
+    },
+    {
+      "env_variable": "ETHERPAD_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "ETHERPAD_TRUST_PROXY",
+      "label": "Behind a reverse proxy?",
+      "type": "text",
+      "required": false,
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

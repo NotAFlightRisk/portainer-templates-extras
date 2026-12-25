@@ -33,8 +33,8 @@ def to_yaml(compose, dumper=Dumper):
     )
 
 
-def behind_proxy(app):
-    """The app without its web port or its settings, and with what a proxy needs switched on"""
+def off_its_port(app):
+    """The app without its web port, or the settings for it"""
     services = dict(app.services)
     if app.web:
         web = dict(services[app.web["service"]])
@@ -45,12 +45,15 @@ def behind_proxy(app):
     compose = {k: v for k, v in app.compose.items() if not k.startswith("x-")}
     compose |= {"services": services}
     used = variables(compose)
-    settings = [
-        replace(setting, default=setting.proxied or setting.default)
-        for setting in app.settings
-        if setting.name in used
-    ]
+    settings = [setting for setting in app.settings if setting.name in used]
     return replace(app, compose=compose, settings=settings)
+
+
+def behind_proxy(app):
+    """The app off its port, and with what a proxy needs switched on"""
+    app = off_its_port(app)
+    settings = [replace(s, default=s.proxied or s.default) for s in app.settings]
+    return replace(app, settings=settings)
 
 
 def in_folders(app, parent):

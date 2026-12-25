@@ -4,28 +4,33 @@ import re
 import sys
 
 from model import ROOT, SITE
-from website import slug
+from stores import skips, slug, takes
 
 README = ROOT / ".github" / "README.md"
 
 
-def platforms_table(stores):
+def platforms_table(stores, apps):
     """Only the ones that take a URL, as the rest need more than a row to explain"""
-    rows = ["| Platform | Where to go | What to paste |", "| --- | --- | --- |"]
+    rows = [
+        "| Platform | Apps | Where to go | What to paste |",
+        "| --- | --- | --- | --- |",
+    ]
     rows += [
-        f"| [{store.NAME}]({SITE}/{slug(store)}) | {store.HOW_TO_ADD} | `{store.URL}` |"
+        f"| [{store.NAME}]({SITE}/{slug(store)}) | {len(takes(store, apps))}"
+        f" | {store.HOW_TO_ADD} | `{store.URL}` |"
         for store in stores
         if hasattr(store, "URL")
     ]
     return "\n".join(rows) + "\n"
 
 
-def apps_table(apps):
-    rows = ["| App | What it does |", "| --- | --- |"]
+def apps_table(apps, stores):
+    rows = ["| App | What it does | Not on |", "| --- | --- | --- |"]
     for app in apps:
         icon = f'<img src="{app.logo}" width="16" alt="" />'
         tagline = app.tagline.replace("|", "\\|")
-        rows.append(f"| {icon} [{app.name}]({app.source}) | {tagline} |")
+        missing = ", ".join(store.NAME for store in stores if skips(store, app))
+        rows.append(f"| {icon} [{app.name}]({app.source}) | {tagline} | {missing} |")
     return "\n".join(rows) + "\n"
 
 

@@ -24,6 +24,8 @@ login:
   username: admin
   password: admin
 
+arm64: false
+
 note: |
   Open {url} and log in as **admin** with the password **admin**. Change it straight away under
   Settings --> User account, as until you do, anyone who can reach the page can log in as admin.

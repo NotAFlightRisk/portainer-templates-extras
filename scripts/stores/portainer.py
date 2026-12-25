@@ -6,6 +6,7 @@ import re
 
 from model import SITE
 from notes import SETTINGS, filled_in, to_html
+
 from stores import compose
 
 NAME = "Portainer"

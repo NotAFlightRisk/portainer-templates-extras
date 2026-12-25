@@ -6,10 +6,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import DETAILS, AppsTest, with_env, with_settings
-from stores import coolify, dokploy, portainer, truenas
+from stores import coolify, dokploy, portainer, runtipi, truenas
 from website import files
 
-STORES = [portainer, dokploy, coolify, truenas]
+STORES = [portainer, dokploy, coolify, truenas, runtipi]
 
 
 class WebsiteTest(AppsTest):
@@ -33,14 +33,28 @@ class WebsiteTest(AppsTest):
                 "dokploy": ["TOKEN"],
                 "coolify": ["TOKEN"],
                 "truenas": everything,
+                "runtipi": ["TOKEN"],
             },
         )
+
+    def test_an_app_that_wont_run_somewhere_says_why(self):
+        reason = "it needs a real volume"
+        on = self.on(DETAILS | {"skip": {"folders": reason}})
+        self.assertEqual((on["runtipi"]["skip"], on["runtipi"]["guide"]), (reason, []))
+        self.assertIsNone(on["portainer"]["skip"])
 
     def test_only_lists_the_settings_that_a_platform_has(self):
         found = {name: about["settings"] for name, about in self.on().items()}
         port = {"THING_PORT": {"name": "THING_PORT", "default": "8080"}}
         self.assertEqual(
-            found, {"portainer": port, "dokploy": {}, "coolify": {}, "truenas": {}}
+            found,
+            {
+                "portainer": port,
+                "dokploy": {},
+                "coolify": {},
+                "truenas": {},
+                "runtipi": {},
+            },
         )
 
     def test_settings_are_what_you_would_find_on_that_platform(self):

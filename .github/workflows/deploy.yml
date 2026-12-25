@@ -46,9 +46,10 @@ jobs:
       - run: pip install -r scripts/requirements.txt
       - name: Build every platform's files into the site
         run: |
-          git fetch -q origin refs/stores/latest
+          git fetch -q --depth=1 origin refs/stores/latest
           git show FETCH_HEAD:versions.json > versions.json
-          python scripts/build.py --out site/static --versions versions.json
+          python scripts/build.py --out site/static --versions versions.json \
+            --commit "$(git rev-parse FETCH_HEAD)"
       - run: python scripts/logos.py site/static
       - run: npm ci
         working-directory: site

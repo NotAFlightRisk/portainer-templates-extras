@@ -78,28 +78,26 @@ jobs:
             fi
           done
           exit 1
-      - name: Put the apps that changed up a version
+      - name: Put the apps that changed up a version, and update the stores that people use git for
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token || github.token }}
-          API: repos/${{ github.repository }}/git
+          BOT: 357864854+notaflightrisk[bot]
         run: |
-          if git fetch -q origin refs/stores/latest; then
+          if git fetch -q --depth=1 origin refs/stores/latest; then
             parent=$(git rev-parse FETCH_HEAD)
-            git show FETCH_HEAD:versions.json > before.json
-            cp before.json versions.json
+            git show FETCH_HEAD:versions.json > versions.json
           fi
-          python scripts/build.py --check --versions versions.json
-          if cmp -s before.json versions.json; then exit 0; fi
-          tree=$(jq -n --rawfile content versions.json \
-            '{tree: [{path: "versions.json", mode: "100644", type: "blob", $content}]}' \
-            | gh api "$API/trees" --input - --jq .sha)
-          commit=$(gh api "$API/commits" -f message="chore: update versions.json" \
-            -f tree="$tree" ${parent:+-f "parents[]=$parent"} --jq .sha)
-          if [ "$parent" ]; then
-            gh api -X PATCH "$API/refs/stores/latest" -f sha="$commit" --silent
-          else
-            gh api "$API/refs" -f ref=refs/stores/latest -f sha="$commit" --silent
-          fi
+          python scripts/build.py --git stores --versions versions.json
+          python scripts/logos.py stores
+          mv versions.json stores
+          export GIT_INDEX_FILE="$RUNNER_TEMP/index"
+          git --work-tree=stores add --all
+          tree=$(git write-tree)
+          if [ "$parent" ] && git diff --quiet "$parent" "$tree"; then exit 0; fi
+          commit=$(git -c user.name="${BOT#*+}" -c user.email="$BOT@users.noreply.github.com" \
+            commit-tree "$tree" ${parent:+-p "$parent"} -m "chore: update the stores")
+          gh auth setup-git
+          git push -q origin "$commit:refs/stores/latest"
 
   deploy:
     name: 🕸️ Website

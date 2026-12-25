@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from build import build, write
+from build import IN_GIT, build, made_by, write
 from model import load_all
 
 TESTS = Path(__file__).parent
@@ -16,8 +16,8 @@ def built():
     """What platforms get for the sample apps, bar the compose files that we don't touch"""
     apps, _ = load_all(TESTS / "samples")
     skipped = re.compile(r"apps\.json|.*/compose\.yml")
-    files = build(apps).items()
-    return {path: text for path, text in files if not skipped.fullmatch(path)}
+    files = build(apps) | made_by(IN_GIT, apps)
+    return {path: files[path] for path in files if not skipped.fullmatch(path)}
 
 
 class SamplesTest(unittest.TestCase):
