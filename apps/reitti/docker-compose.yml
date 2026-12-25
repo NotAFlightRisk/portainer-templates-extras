@@ -3,7 +3,10 @@ services:
     image: dedicatedcode/reitti:5
     restart: unless-stopped
     environment:
+      POSTGIS_HOST: postgis
       POSTGIS_PASSWORD: ${REITTI_DB_PASSWORD:?Set a database password}
+      REDIS_HOST: redis
+      TILES_CACHE: http://tile-cache
     volumes:
       - ${APP_DATA_DIR}/data/reitti-data:/data
     depends_on:
