@@ -16,6 +16,9 @@
 /coolify/*
   Content-Type: text/plain; charset=utf-8
 
+/caprover/v4/*
+  Content-Type: application/json
+
 /truenas/*
   Content-Type: text/plain; charset=utf-8
 
