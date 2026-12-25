@@ -17,6 +17,7 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 | [Arcane](https://selfhosted-templates.peng.ly/arcane) | 107 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
 | [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 107 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
 | [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 106 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 106 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 <!-- /platforms -->
 
 Portainer and Dokploy only take one URL, so ours replaces the list you've got now, but it won't touch anything you've already installed. The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Ours is for when you only want these, or want the newest ones before the main list picks them up.
@@ -98,7 +99,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/langflow-ai/langflow/main/src/frontend/src/assets/LangflowLogoColor.svg" width="16" alt="" /> [Langflow](https://github.com/langflow-ai/langflow) | Build AI agents and workflows by dragging boxes |  |
 | <img src="https://raw.githubusercontent.com/LibreChat-AI/LibreChat/main/client/public/assets/logo.svg" width="16" alt="" /> [LibreChat](https://github.com/LibreChat-AI/LibreChat) | One chat for OpenAI, Claude, Gemini and local models |  |
 | <img src="https://avatars.githubusercontent.com/u/77352747?s=256" width="16" alt="" /> [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) | Translate text and documents on your own server |  |
-| <img src="https://raw.githubusercontent.com/Kovah/LinkAce/2.x/public/apple-touch-icon.png" width="16" alt="" /> [LinkAce](https://github.com/Kovah/LinkAce) | Keep, tag and check on your bookmarks | Runtipi |
+| <img src="https://raw.githubusercontent.com/Kovah/LinkAce/2.x/public/apple-touch-icon.png" width="16" alt="" /> [LinkAce](https://github.com/Kovah/LinkAce) | Keep, tag and check on your bookmarks | Runtipi, Umbrel |
 | <img src="https://raw.githubusercontent.com/livebook-dev/livebook/main/assets/public/images/logo.png" width="16" alt="" /> [Livebook](https://github.com/livebook-dev/livebook) | Interactive Elixir notebooks, saved as Markdown |  |
 | <img src="https://raw.githubusercontent.com/LearningCircuit/local-deep-research/main/src/local_deep_research/web/static/favicon.png" width="16" alt="" /> [Local Deep Research](https://github.com/LearningCircuit/local-deep-research) | AI that researches a question and cites its sources |  |
 | <img src="https://raw.githubusercontent.com/hargata/lubelog/main/wwwroot/defaults/lubelogger_icon_192.png" width="16" alt="" /> [LubeLogger](https://github.com/hargata/lubelog) | Log your car's fuel, services and repairs |  |
