@@ -44,7 +44,9 @@ def where(app):
 
 def called(app, service):
     """The app that you open gets the name you pick, and the rest have theirs on the end"""
-    return APP if service == app.web["service"] else f"{APP}-{service}"
+    if service == app.web["service"]:
+        return APP
+    return f"{APP}-{service.removeprefix(f'{app.slug}-')}"
 
 
 def host(app, service):
