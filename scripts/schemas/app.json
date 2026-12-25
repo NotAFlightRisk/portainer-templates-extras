@@ -57,6 +57,12 @@
       "minProperties": 1,
       "additionalProperties": { "type": "string", "pattern": "^\\d+:\\d+$" }
     },
+    "skip": {
+      "type": "object",
+      "required": ["folders"],
+      "additionalProperties": false,
+      "properties": { "folders": { "$ref": "#/$defs/text" } }
+    },
     "note": { "$ref": "#/$defs/text" }
   },
   "$defs": {

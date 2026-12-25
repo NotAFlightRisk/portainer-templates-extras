@@ -115,6 +115,7 @@ class App:
     web: dict = field(default_factory=dict)
     login: dict = field(default_factory=dict)
     owner: dict = field(default_factory=dict)
+    skip: dict = field(default_factory=dict)
     version: int = 1
 
     @property

@@ -84,6 +84,9 @@ def tidy(name, prune, folder):
 
 
 def smoke(app, platform, timeout, prune):
+    if reason := app.skip.get(platform):
+        print(f"- {app.name} can't run that way, as {reason}")
+        return True
     name, address = f"smoke-{app.slug}", f"http://127.0.0.1:{app.web_port}"
     folder, volumes = Path(tempfile.mkdtemp()), {}
     try:
