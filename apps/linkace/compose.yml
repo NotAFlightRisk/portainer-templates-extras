@@ -14,13 +14,13 @@ x-linkace: &linkace
 services:
   linkace:
     <<: *linkace
-    command: ["sh", "-c", "touch /app/storage/linkace.sqlite && exec supervisord -c /etc/supervisor.d/supervisord.ini"]
+    command: ["sh", "-c", "touch storage/linkace.sqlite && exec supervisord -c /etc/supervisor.d/supervisord.ini"]
     ports:
       - "${LINKACE_PORT:-9180}:80"
 
   scheduler:
     <<: *linkace
-    command: ["sh", "-c", "touch /app/storage/linkace.sqlite && while :; do php artisan schedule:run; sleep 60; done"]
+    command: ["sh", "-c", "touch storage/linkace.sqlite && while :; do php artisan schedule:run; sleep 60; done"]
     depends_on:
       - linkace
 
