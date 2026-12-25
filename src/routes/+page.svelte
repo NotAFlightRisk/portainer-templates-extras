@@ -65,8 +65,9 @@
     <div class="pitch">
       <Headline text="One-click templates" />
       <p class="lead">
-        {total} apps, ready for {data.names}. They all get started up every week to check that they
-        still work, and the most you'll have to fill in is a password, a key or an address.
+        {total} apps, ready for {data.panels.length - 1} platforms or plain Docker Compose. They all get
+        started up every week to check that they still work, and the most you'll have to fill in is a
+        password, a key or an address.
       </p>
       <div class="actions">
         <a class="pill primary" href="#apps">Browse the apps <Icon name="down" /></a>

@@ -110,6 +110,28 @@ export const copy: Record<PlatformId, Copy> = {
       "The app's web page is only on its domain, and not on a port of your server."
     ]
   },
+  caprover: {
+    heading: 'CapRover templates',
+    lead: 'Give CapRover our URL, and these {total} apps turn up on its One-Click App page. It fills in the passwords and keys for you, and gives each app a domain.',
+    adding: 'Paste in one URL',
+    secrets: 'Made for you',
+    label: 'Repository URL',
+    paste:
+      'go to `{where}`, paste this in at the bottom of the page and hit `Connect New Repository`',
+    pick: 'Search for {app} on that page, pick it and give it a name',
+    fill: 'On the form',
+    made: "The passwords and keys are already on the form, so save any that you'll log in with",
+    deploy: 'Hit `Deploy`',
+    domain: true,
+    settings:
+      "They're on the form when you deploy it, and under `App Configs` on its page after that.",
+    know: [
+      "You can have as many repositories as you like, so this won't replace anything.",
+      'If an app has a database, CapRover makes that an app of its own, like `etherpad-postgres` for `etherpad`. So to remove one, delete them both.',
+      'It starts out on plain HTTP. Hit `Enable HTTPS` on its page once your domain works.',
+      'Some of the apps need CapRover 1.17 or newer. It tells you to update if yours is too old.'
+    ]
+  },
   truenas: {
     heading: 'TrueNAS templates',
     lead: "TrueNAS can run any Compose file as a custom app, but it's got no form for the settings. So each app here has a file with them already filled in, ready to paste.",

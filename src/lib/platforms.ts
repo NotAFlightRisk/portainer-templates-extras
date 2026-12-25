@@ -5,6 +5,7 @@ export const ids = [
   'arcane',
   'dokploy',
   'coolify',
+  'caprover',
   'truenas',
   'runtipi',
   'umbrel',
