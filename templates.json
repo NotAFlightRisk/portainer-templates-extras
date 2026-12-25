@@ -3745,6 +3745,47 @@
     {
       "id": 110,
       "type": 3,
+      "title": "Umami",
+      "name": "umami",
+      "description": "Website analytics that doesn't use cookies or collect anything personal. Shows visitors, pages, referrers, countries and devices live, and has custom events, funnels, retention, session replays, teams and pages you can share. Source: https://github.com/umami-software/umami",
+      "categories": [
+        "Analytics",
+        "Web"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/umami-software/umami/master/public/apple-touch-icon.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "UMAMI_SECRET",
+          "label": "Secret (required)",
+          "description": "Signs the logins. Changing it logs everyone out. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "UMAMI_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Letters and numbers only, since it goes into a database URL. Keep it the same when you redeploy, or Umami can't reach its database. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "UMAMI_TWO_FACTOR_KEY",
+          "label": "Two-factor key",
+          "description": "Exactly 64 characters. Only needed if you want two-factor logins, so it can stay blank. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "UMAMI_PORT",
+          "label": "Host port for the web UI",
+          "default": "3350"
+        }
+      ],
+      "note": "Fill in the <b>secret</b> and <b>database password</b> before you deploy, since the stack won't start without them. Open <code>http://&lt;your-host&gt;:3350</code> (or whichever port you picked) and log in as <code>admin</code> with the password <code>umami</code>. It asks for a new password straight away, so do that before anyone else finds it. There's no sign-up page, so you add other people under Admin, in the menu under your name.<br><br>Next, add your site, and paste the tracking code from its settings into every page. If your site's on https then Umami has to be too, or browsers won't let it send anything. So a plain http address is fine for having a look around, but put it behind a proxy with HTTPS for the real thing.<br><br>Ad blockers block its script by name. To call it something else, add <code>UMAMI_SCRIPT_NAME</code> to the stack's environment variables, like <code>stats.js</code>, then copy the tracking code again.<br><br>The two-factor key is only for two-factor logins, but once anyone's turned that on, it has to stay the same or they can't log in.<br><br>Umami tells its developers which version you're on, checks for new ones, and gets website icons from DuckDuckGo. Add <code>UMAMI_PRIVATE_MODE</code>, set to <code>1</code>, to stop all of that. Everything it collects is in the <code>umami-db</code> volume. Docs: <a href=\"https://docs.umami.is\" target=\"_blank\">docs.umami.is</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/umami/compose.yml"
+      }
+    },
+    {
+      "id": 111,
+      "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
       "description": "Uptime monitor that checks your websites, servers, ports, DNS records, databases and more, tells you when one goes down through any of 90-odd services, and makes public status pages. Source: https://github.com/louislam/uptime-kuma",
@@ -3768,7 +3809,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -3794,7 +3835,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -3830,7 +3871,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -3861,7 +3902,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -3891,7 +3932,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -3917,7 +3958,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -3943,7 +3984,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -3980,7 +4021,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -4031,7 +4072,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
