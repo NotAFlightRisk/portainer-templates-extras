@@ -37,9 +37,11 @@ note: |
   The first start sets up the database and takes a couple of minutes, then open {url}. The first
   account you sign up becomes the admin. Anyone who can reach it can sign up after that, so once
   you're in, switch off Allow creating new accounts under System Admin --> Instance settings. Set
-  the address field to wherever you'll open it, or invite links will point at localhost. Teable's
-  image sends a small daily usage report to Teable (your instance ID, how many people are active,
-  and a rough count of spaces and bases). To stop it, add `TEABLE_TELEMETRY_OFF` set to `true` to
-  the stack's environment variables and redeploy. AI features and enterprise extras need a paid
-  licence, everything else is free. Attachments live in the `teable-data` volume, logins in
-  `teable-cache`, and your tables in `postgres-data`.
+  the address field to wherever you'll open it, or invite links will point at localhost.
+
+  Teable's image sends a small daily usage report to Teable (your instance ID, how many people are
+  active, and a rough count of spaces and bases). To stop it, add `TEABLE_TELEMETRY_OFF` set to
+  `true` to the stack's environment variables and redeploy.
+
+  AI features and enterprise extras need a paid licence, everything else is free. Attachments live
+  in the `teable-data` volume, logins in `teable-cache`, and your tables in `postgres-data`.

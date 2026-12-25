@@ -37,14 +37,19 @@ note: |
   Keep the app key the same from then on, as it signs logins. The address is what you type in the
   browser, like `http://192.168.1.20:9180`. LinkAce only answers on that host name, so open it any
   other way (a different IP, or a domain you add later) and you just get "Bad Request" until you fix
-  the address and update the stack. Then open it and click through the setup: the database step is
-  already filled in for SQLite, so just continue, and the account you make next is the admin. There
-  are no open sign-ups, invite people from User Management in the menu under your name. A second
-  container runs the scheduler, which handles bookmark imports and checks your links every couple of
-  hours. It can fetch links on your own network (like `http://192.168.1.10`) for titles and checks,
-  so anyone you invite can point it at things on your LAN. Add `LINKACE_LAN_LINKS=false` to the
-  stack's environment variables to stop that, though on Docker's default network it then can't reach
-  sites that also have an IPv6 address either. By default every link you save is also sent to the
-  Internet Archive's Wayback Machine, private ones included, which you can turn off under Settings
-  --> Wayback Machine backups. It also asks updates.linkace.org once a day whether there's a new
-  version. Everything lives in the `linkace-storage` volume.
+  the address and update the stack.
+
+  Then open it and click through the setup: the database step is already filled in for SQLite, so
+  just continue, and the account you make next is the admin. There are no open sign-ups, invite
+  people from User Management in the menu under your name.
+
+  A second container runs the scheduler, which handles bookmark imports and checks your links every
+  couple of hours. It can fetch links on your own network (like `http://192.168.1.10`) for titles
+  and checks, so anyone you invite can point it at things on your LAN. Add `LINKACE_LAN_LINKS=false`
+  to the stack's environment variables to stop that, though on Docker's default network it then
+  can't reach sites that also have an IPv6 address either.
+
+  By default every link you save is also sent to the Internet Archive's Wayback Machine, private
+  ones included, which you can turn off under Settings --> Wayback Machine backups. It also asks
+  updates.linkace.org once a day whether there's a new version. Everything lives in the
+  `linkace-storage` volume.
