@@ -1,0 +1,22 @@
+[variables]
+main_domain = "${domain}"
+
+[config]
+env = ['''
+# Wallos, from https://selfhosted-templates.peng.ly/wallos
+#
+# Open http://${main_domain} and register. The first account becomes the admin, and
+# sign-ups are closed after that. The database lives in the `wallos-db` volume, and any
+# logos you upload in `wallos-logos`.
+#
+# Docs: https://github.com/ellite/wallos#readme
+
+# Timezone
+# Like Europe/London. Used for renewal dates and reminders.
+WALLOS_TZ=UTC
+''']
+
+[[config.domains]]
+serviceName = "wallos"
+port = 80
+host = "${main_domain}"

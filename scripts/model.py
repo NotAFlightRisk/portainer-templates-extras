@@ -91,6 +91,12 @@ class Setting:
         start = "Generate one" if self.secret else "Pick a long one, or generate it"
         return f"{start} with: openssl rand -{kind} {size}"
 
+    def address(self, full, host):
+        """The app's address the way this setting wants it"""
+        if self.url == "host":
+            return host
+        return full + ("/" if self.default.endswith("/") else "")
+
 
 @dataclass(frozen=True)
 class App:

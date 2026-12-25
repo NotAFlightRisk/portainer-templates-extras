@@ -1,0 +1,33 @@
+[variables]
+main_domain = "${domain}"
+
+[config]
+env = ['''
+# RustFS, from https://selfhosted-templates.peng.ly/rustfs
+#
+# Open the console at http://${main_domain} and log in with the admin user as the
+# account (`admin` unless you changed it) and the secret key as the key. S3 clients and
+# SDKs go to `http://<your-host>:9010`, with path-style addressing and region
+# `us-east-1`. Buckets start private. Rather than hand the admin's keys to other apps,
+# make them their own user under Users. Changing the secret key on the form and
+# redeploying changes the admin's password, and other users carry on as they were.
+# Everything lives in the `rustfs-data` volume, as a single drive with no redundancy, so
+# back it up like any other data.
+#
+# Docs: https://docs.rustfs.com/installation/docker/
+
+# Admin user (access key)
+RUSTFS_ADMIN_USER=admin
+
+# Admin password (secret key) (required)
+# To change it later, change it here and redeploy.
+RUSTFS_SECRET_KEY=${hash:32}
+
+# Host port for the S3 API
+RUSTFS_API_PORT=9010
+''']
+
+[[config.domains]]
+serviceName = "rustfs"
+port = 9001
+host = "${main_domain}"

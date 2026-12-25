@@ -1,0 +1,15 @@
+# dokploy: allow-host-ports
+services:
+  rustfs:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ADMIN_USER:-admin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:?Set a secret key}
+      RUSTFS_OBS_LOG_DIRECTORY: ''
+    volumes:
+      - rustfs-data:/data
+    ports:
+      - ${RUSTFS_API_PORT:-9010}:9000
+volumes:
+  rustfs-data:

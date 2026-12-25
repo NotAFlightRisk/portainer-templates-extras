@@ -96,6 +96,7 @@ jobs:
       fail-fast: false
       matrix:
         part: ${{ fromJson(needs.pick.outputs.parts) }}
+        platform: [portainer, dokploy]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -109,10 +110,12 @@ jobs:
       - name: Start them with their defaults
         env:
           APPS: ${{ fromJson(needs.pick.outputs.groups)[matrix.part] }}
+          PLATFORM: ${{ matrix.platform }}
         run: |
           set -o pipefail
           read -ra apps <<< "$APPS"
-          python scripts/smoke.py --prune "${apps[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/smoke.py --as "$PLATFORM" --prune "${apps[@]}" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
 
   smoke:
     name: 🚀 smoke

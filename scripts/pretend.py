@@ -1,0 +1,66 @@
+"""Does what a platform does to our files before it starts them, for trying them out without it"""
+
+import base64
+import json
+import re
+import secrets
+from urllib.parse import urlsplit
+
+import tomllib
+from stores import dokploy
+from stores.compose import quoted
+
+STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
+
+
+def generate(kind, size):
+    """What openssl rand would give you"""
+    key = secrets.token_bytes(int(size))
+    return key.hex() if kind == "hex" else base64.b64encode(key).decode()
+
+
+def form_value(setting, address):
+    if not setting.required:
+        return setting.default
+    if setting.url:
+        return setting.address(address, urlsplit(address).hostname)
+    return generate(*setting.recipe) if setting.recipe else STAND_IN
+
+
+def form_values(app, address):
+    """What a deploy with the form left alone sends, standing in for required fields"""
+    return {s.name: form_value(s, address) for s in app.settings if not s.advanced}
+
+
+def as_portainer(app, address):
+    """(compose file, .env) with the form's values in it"""
+    values = form_values(app, address).items()
+    return app.compose_text, "\n".join(f"{k}={quoted(v)}" for k, v in values)
+
+
+def as_dokploy(app, address):
+    """(compose file, .env) with the domain and the secrets it makes up"""
+    files, folder = dokploy.files([app]), dokploy.folder(app)
+    env = "\n".join(tomllib.loads(files[f"{folder}/template.toml"])["config"]["env"])
+    env = env.replace(dokploy.HOST, urlsplit(address).netloc)
+    env = re.sub(r"\$\{hash:(\d+)\}", lambda m: generate("hex", int(m[1]) / 2), env)
+    env = re.sub(r"\$\{base64:(\d+)\}", lambda m: generate("base64", m[1]), env)
+    return files[f"{folder}/docker-compose.yml"], env
+
+
+PLATFORMS = {"portainer": as_portainer, "dokploy": as_dokploy}
+
+
+def published(app):
+    """An extra compose file that opens the web port, in place of the platform's proxy"""
+    ports = [f"{app.web_port}:{app.web['port']}"]
+    return json.dumps({"services": {app.web["service"]: {"ports": ports}}})
+
+
+def write(app, platform, address, folder):
+    """Everything docker compose up needs to start the app like that platform would"""
+    compose, env = PLATFORMS[platform](app, address)
+    (folder / "compose.yml").write_text(compose)
+    (folder / ".env").write_text(env)
+    if app.web and platform != "portainer":
+        (folder / "compose.override.yml").write_text(published(app))

@@ -1,20 +1,16 @@
-"""Starts apps the way Portainer would, with the form left at its defaults, and checks they answer"""
+"""Starts apps the way a platform would, with everything left alone, and checks they answer"""
 
 import argparse
-import base64
-import os
-import secrets
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
+from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
 
+import pretend
 from build import checked_apps
-from model import APPS
-
-STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
 
 
 def docker(*args, **kwargs):
@@ -23,33 +19,10 @@ def docker(*args, **kwargs):
     )
 
 
-def stand_in(setting):
-    """What somebody would've filled in, made the way the field asks for it"""
-    if not setting.recipe:
-        return STAND_IN
-    kind, size = setting.recipe
-    key = secrets.token_bytes(int(size))
-    return key.hex() if kind == "hex" else base64.b64encode(key).decode()
-
-
-def form_value(setting, address):
-    if not setting.required:
-        return setting.default
-    if setting.url:
-        return address if setting.url == "full" else urlsplit(address).hostname
-    return stand_in(setting)
-
-
-def form_values(app, address):
-    """What a deploy with the form left alone sends, standing in for required fields"""
-    return {s.name: form_value(s, address) for s in app.settings if not s.advanced}
-
-
-def start(app, name, address):
-    """docker compose up with the form's values, the way Portainer deploys a stack"""
-    path = str(APPS / app.slug / "compose.yml")
-    env = os.environ | form_values(app, address)
-    docker("compose", "-p", name, "-f", path, "up", "-d", env=env)
+def start(app, name, address, platform):
+    with tempfile.TemporaryDirectory() as folder:
+        pretend.write(app, platform, address, Path(folder))
+        docker("compose", "-p", name, "--project-directory", folder, "up", "-d")
 
 
 def answers(url, name, timeout):
@@ -95,10 +68,10 @@ def tidy(name, prune):
         )
 
 
-def smoke(app, timeout, prune):
+def smoke(app, platform, timeout, prune):
     name, address = f"smoke-{app.slug}", f"http://127.0.0.1:{app.web_port}"
     try:
-        start(app, name, address)
+        start(app, name, address, platform)
         if not app.web:
             print(f"✓ {app.name} started, no web page to check")
             return True
@@ -120,6 +93,13 @@ def main():
     parser.add_argument(
         "apps", nargs="*", help="folder names under apps/ (default: all)"
     )
+    parser.add_argument(
+        "--as",
+        dest="platform",
+        choices=pretend.PLATFORMS,
+        default="portainer",
+        help="start what we build for this one (default: portainer)",
+    )
     parser.add_argument("--timeout", type=int, default=240, help="seconds per app")
     parser.add_argument(
         "--prune",
@@ -131,7 +111,11 @@ def main():
     unknown = set(args.apps) - {app.slug for app in picked}
     if unknown:
         sys.exit(f"no such app: {', '.join(sorted(unknown))}")
-    failed = [app.name for app in picked if not smoke(app, args.timeout, args.prune)]
+    failed = [
+        app.name
+        for app in picked
+        if not smoke(app, args.platform, args.timeout, args.prune)
+    ]
     if failed:
         sys.exit(f"{len(failed)} didn't come up: {', '.join(failed)}")
 
