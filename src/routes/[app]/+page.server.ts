@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { catalogue, inMainList, toCard } from '#lib/server/catalogue.js';
 import { copy } from '#lib/server/copy.js';
-import { appPanel, asked, filledBy } from '#lib/server/panels.js';
+import { addressOn, appPanel, asked, filledBy } from '#lib/server/panels.js';
 import { readStack } from '#lib/server/stack.js';
 import type { PlatformId } from '#lib/platforms.js';
 import type { App, Shared } from '#lib/types.js';
@@ -60,7 +60,10 @@ export async function load({ params }) {
     guides: shared(works, (id) => app.on[id].guide),
     settings,
     whereSettings: shared(withSettings, (id) => copy[id].settings ?? ''),
-    opens: shared(ids, (id) => Boolean(copy[id].domain)),
+    opens: shared(ids, (id) => ({
+      address: addressOn(app, id),
+      fixed: Boolean(app.on[id].address)
+    })),
     stack: readStack(app.compose),
     related: related.map(toCard)
   };

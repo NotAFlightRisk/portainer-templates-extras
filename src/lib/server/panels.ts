@@ -30,6 +30,10 @@ const needs = (settings: Setting[]) => listed(settings.map(({ label }) => inline
 
 const sentences = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(' ');
 
+/** Where to open an app on a platform, or null if it puts it on a domain */
+export const addressOn = ({ web, on }: App, id: PlatformId) =>
+  copy[id].domain && !on[id].skip ? null : (on[id].address ?? `http://<your-host>:${web.port}`);
+
 /** The commands to install an app without a platform */
 const terminal = (app: App) =>
   [
@@ -199,16 +203,15 @@ const skippedTab = (app: App, { id, name }: Platform, why: string): Tab => ({
 /** How to get one app onto a platform, or why you can't */
 export function appPanel(app: App, platform: Platform, inMainList?: boolean): Panel {
   const { id, name, url } = platform;
-  const { skip, address: own } = app.on[id];
+  const { skip } = app.on[id];
   if (skip) return { id, name, tabs: [skippedTab(app, platform, skip)] };
   if (id === 'docker-compose') return { id, name, tabs: composeTabs(app) };
   if (id === 'truenas') return { id, name, tabs: [truenasTab(app, platform)] };
 
-  const { label, pick = '', deploy, domain } = copy[id];
+  const { label, pick = '', deploy } = copy[id];
   const path = app.web.path.replace(/\/$/, '');
-  const address = domain
-    ? `${path && `\`${path}\` on `}its domain`
-    : `\`${own ?? `http://<your-host>:${app.web.port}`}${path}\``;
+  const host = addressOn(app, id);
+  const address = host ? `\`${host}${path}\`` : `${path && `\`${path}\` on `}its domain`;
   const steps = [
     url ? `${say(pick, { app: app.name })}.` : `In ${name}, ${paste(platform)}.`,
     fillingIn(app, id),

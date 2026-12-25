@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appPanel, filledBy, platformPanel } from '../src/lib/server/panels.ts';
+import { addressOn, appPanel, filledBy, platformPanel } from '../src/lib/server/panels.ts';
 import { app, platform, settings } from './helpers.ts';
 
 const everything = ['ADMIN_PASSWORD', 'KEY', 'THING_URL'];
@@ -106,6 +106,22 @@ describe('the steps for an app', () => {
     const two = 'services: { thing: { image: example/thing }, db: { image: postgres } }';
     expect(labels(one)).toEqual(['compose.yml', '.env', 'terminal', 'docker run']);
     expect(labels(two)).toEqual(['compose.yml', '.env', 'terminal']);
+  });
+});
+
+describe('where an app opens', () => {
+  it('is on your server, unless a platform moves it or gives it a domain', () => {
+    const thing = app();
+    thing.on.umbrel.address = 'http://umbrel.local:29001';
+    expect(addressOn(thing, 'portainer')).toBe('http://<your-host>:9001');
+    expect(addressOn(thing, 'umbrel')).toBe('http://umbrel.local:29001');
+    expect(addressOn(thing, 'caprover')).toBeNull();
+  });
+
+  it("isn't a domain on a platform that it won't work on", () => {
+    const thing = app();
+    thing.on.caprover.skip = 'it has to run as a certain user';
+    expect(addressOn(thing, 'caprover')).toBe('http://<your-host>:9001');
   });
 });
 
