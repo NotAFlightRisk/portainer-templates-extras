@@ -4,7 +4,7 @@ import re
 from dataclasses import replace
 
 LOOKED_IN = ("environment", "command", "entrypoint")
-HOST = re.compile(r"host$", re.IGNORECASE)
+HOST = re.compile(r"(host|^backend)$", re.IGNORECASE)
 NOT_A_HOST = re.compile(r"(name|user|database|db|type|dialect)$", re.IGNORECASE)
 LOGIN = r"(?:\$\{[^}]*\}|[^\s/@])*@"
 
