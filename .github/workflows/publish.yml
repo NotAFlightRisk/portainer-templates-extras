@@ -85,7 +85,8 @@ jobs:
         run: |
           if git fetch -q origin refs/stores/latest; then
             parent=$(git rev-parse FETCH_HEAD)
-            git show FETCH_HEAD:versions.json | tee before.json > versions.json
+            git show FETCH_HEAD:versions.json > before.json
+            cp before.json versions.json
           fi
           python scripts/build.py --check --versions versions.json
           if cmp -s before.json versions.json; then exit 0; fi
@@ -113,8 +114,7 @@ jobs:
 
   tag:
     name: 🔖 Tag
-    needs: [lists, deploy]
-    if: ${{ !failure() && !cancelled() }}
+    needs: lists
     permissions:
       contents: write
     uses: ./.github/workflows/tag.yml # zizmor: ignore[self-repository] actionlint can't read $/ yet
