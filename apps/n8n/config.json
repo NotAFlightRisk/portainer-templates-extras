@@ -1,0 +1,93 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "n8n",
+  "available": true,
+  "name": "n8n",
+  "tipi_version": 1,
+  "version": "stable",
+  "short_desc": "Connect your apps together and automate the boring bits",
+  "author": "n8n-io",
+  "source": "https://github.com/n8n-io/n8n",
+  "website": "https://selfhosted-templates.peng.ly/n8n",
+  "categories": [
+    "automation",
+    "development"
+  ],
+  "port": 5678,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "N8N_RUNNERS_AUTH_TOKEN",
+      "label": "Runner token",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "N8N_ADDRESS",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://n8n.example.com. It goes in the webhook links that you give to other apps, which say localhost if this is blank."
+    },
+    {
+      "env_variable": "N8N_TIMEZONE",
+      "label": "Time zone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Schedules run on this.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "N8N_USAGE_STATS",
+      "label": "Usage stats",
+      "type": "text",
+      "required": false,
+      "hint": "Sends the n8n developers details of how it's used.",
+      "default": "true",
+      "options": [
+        {
+          "value": "true",
+          "label": "Send them"
+        },
+        {
+          "value": "false",
+          "label": "Don't send them"
+        }
+      ]
+    },
+    {
+      "env_variable": "N8N_SECURE_COOKIE",
+      "label": "Only allow logins over HTTPS",
+      "type": "text",
+      "required": false,
+      "hint": "This is N8N_SECURE_COOKIE in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "N8N_PROXY_HOPS",
+      "label": "Number of reverse proxies in front of it",
+      "type": "text",
+      "required": false,
+      "hint": "This is N8N_PROXY_HOPS in the notes.",
+      "default": "0"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "ntfy",
+  "available": true,
+  "name": "ntfy",
+  "tipi_version": 1,
+  "version": "v2",
+  "short_desc": "Send notifications to your phone from any script or app",
+  "author": "binwiederhier",
+  "source": "https://github.com/binwiederhier/ntfy",
+  "website": "https://selfhosted-templates.peng.ly/ntfy",
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "port": 8440,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "NTFY_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "NTFY_AUTH_DEFAULT_ACCESS",
+      "label": "What people can do without logging in",
+      "type": "text",
+      "required": false,
+      "default": "deny-all",
+      "options": [
+        {
+          "value": "deny-all",
+          "label": "Nothing"
+        },
+        {
+          "value": "read-write",
+          "label": "Read and send"
+        },
+        {
+          "value": "read-only",
+          "label": "Only read"
+        },
+        {
+          "value": "write-only",
+          "label": "Only send"
+        }
+      ]
+    },
+    {
+      "env_variable": "NTFY_BASE_URL",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://ntfy.example.com, with no slash on the end. Attachments are off without it."
+    },
+    {
+      "env_variable": "NTFY_UPSTREAM_BASE_URL",
+      "label": "Server that wakes up iPhones",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to https://ntfy.sh. It needs the address as well. This is NTFY_UPSTREAM_BASE_URL in the notes."
+    },
+    {
+      "env_variable": "NTFY_BEHIND_PROXY",
+      "label": "Behind a reverse proxy?",
+      "type": "text",
+      "required": false,
+      "hint": "This is NTFY_BEHIND_PROXY in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

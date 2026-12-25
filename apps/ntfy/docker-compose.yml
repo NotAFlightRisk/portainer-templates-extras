@@ -1,0 +1,31 @@
+services:
+  ntfy:
+    image: binwiederhier/ntfy:v2
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - |
+        set -e
+        if [ -n "$$NTFY_BASE_URL" ]; then export NTFY_ATTACHMENT_CACHE_DIR=/var/lib/ntfy/attachments; fi
+        touch /var/lib/ntfy/user.db
+        NTFY_PASSWORD="$$NTFY_ADMIN_PASSWORD" ntfy user add --role=admin --ignore-exists admin
+        exec ntfy serve
+    environment:
+      NTFY_ADMIN_PASSWORD: ${NTFY_ADMIN_PASSWORD:?Set a password}
+      NTFY_AUTH_DEFAULT_ACCESS: ${NTFY_AUTH_DEFAULT_ACCESS:-deny-all}
+      NTFY_BASE_URL: ${NTFY_BASE_URL:-}
+      NTFY_UPSTREAM_BASE_URL: ${NTFY_UPSTREAM_BASE_URL:-}
+      NTFY_BEHIND_PROXY: ${NTFY_BEHIND_PROXY:-false}
+      NTFY_ENABLE_LOGIN: 'true'
+      NTFY_AUTH_FILE: /var/lib/ntfy/user.db
+      NTFY_CACHE_FILE: /var/lib/ntfy/cache.db
+    volumes:
+      - ${APP_DATA_DIR}/data/ntfy-data:/var/lib/ntfy
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -1,0 +1,70 @@
+manifestVersion: 1.1
+id: selfhosted-ntfy
+name: ntfy
+tagline: Send notifications to your phone from any script or app
+icon: https://raw.githubusercontent.com/binwiederhier/ntfy/main/web/public/static/images/ntfy.png
+category: automation
+version: v2-c056a72
+port: 28440
+path: ''
+description: |-
+  Push notification server that you send to with a plain web request, so it works from any script, cron job or app. Has apps for Android and iPhone, a web app, attachments, buttons, priorities and scheduled messages.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28440` and log in as `admin`, with the password you set. In the phone app, add this address as the default server in the settings, then log in there too. Anything you send to `http://umbrel.local:28440/backups` goes to everyone who's subscribed to `backups`, and you can call that part whatever you like.
+
+  Nobody can read or send anything without logging in, unless you change that when you deploy it. There's no page for adding people, so run `ntfy user add sam` in the container's console, then `ntfy access sam backups read-write` to let them use a topic.
+
+  Attachments only work once you've filled in the address. For notifications to arrive straight away on an iPhone, you also need to add `NTFY_UPSTREAM_BASE_URL` to its environment variables, set to `https://ntfy.sh`. That server then gets told that there's a new message, but not what's in it.
+
+  Browsers only show notifications over HTTPS, but the phone apps are fine without it. If it's behind a proxy, set `NTFY_BEHIND_PROXY` to `true`. Messages are kept for 12 hours and attachments for 3, in the `ntfy-data` folder.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.ntfy.sh/config
+developer: binwiederhier
+website: https://selfhosted-templates.peng.ly/ntfy
+repo: https://github.com/binwiederhier/ntfy
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: NTFY_ADMIN_PASSWORD
+    services:
+      - ntfy
+    default: made by Umbrel
+    note: Admin password. Only used the first time it starts.
+  - name: NTFY_AUTH_DEFAULT_ACCESS
+    services:
+      - ntfy
+    default: deny-all
+    note: What people can do without logging in.
+    options:
+      - deny-all
+      - read-write
+      - read-only
+      - write-only
+  - name: NTFY_BASE_URL
+    services:
+      - ntfy
+    default: ''
+    note: Address you'll open it on. Like https://ntfy.example.com, with no slash on the end. Attachments are off without it.
+  - name: NTFY_UPSTREAM_BASE_URL
+    services:
+      - ntfy
+    default: ''
+    note: Server that wakes up iPhones. Set it to https://ntfy.sh. It needs the address as well.
+  - name: NTFY_BEHIND_PROXY
+    services:
+      - ntfy
+    default: 'true'
+    note: Behind a reverse proxy?
+    options:
+      - 'false'
+      - 'true'

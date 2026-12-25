@@ -1,0 +1,75 @@
+manifestVersion: 1.1
+id: selfhosted-n8n
+name: n8n
+tagline: Connect your apps together and automate the boring bits
+icon: https://raw.githubusercontent.com/n8n-io/n8n/master/packages/@n8n/backend-docs-site/public/favicon.svg
+category: automation
+version: stable-7eab5c8
+port: 25678
+path: ''
+description: |-
+  Workflow automation, a lot like Zapier. You join up steps on a canvas to move things between your apps, run them on a schedule or when something happens, and drop in code or AI where you need it.
+
+  Open `http://umbrel.local:25678` and make your account, which will be the owner. There are no sign-ups after that, you invite people under Settings.
+
+  Webhook links say `localhost` until you fill in the address, so do that if other apps need to reach your workflows. It's also what services like Google send you back to when you connect them, and most of those want a proper domain with HTTPS. If you've got that, add `N8N_SECURE_COOKIE` to its environment variables, set to `true`, and `N8N_PROXY_HOPS`, set to `1`.
+
+  Your workflows and saved logins are all in the `n8n-data` folder, along with the key that unlocks them, so back that up. Code steps can use JavaScript or Python, and run in a container of their own. Always update the two containers together, as they need to be on the same version.
+
+  It's free to use for yourself or inside your own company, but you can't sell it on as a service.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.n8n.io/hosting
+developer: n8n-io
+website: https://selfhosted-templates.peng.ly/n8n
+repo: https://github.com/n8n-io/n8n
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: N8N_EDITOR_BASE_URL
+    services:
+      - n8n
+    default: ''
+    note: Address you'll open it on. Like https://n8n.example.com. It goes in the webhook links that you give to other apps, which say localhost if this is blank.
+  - name: N8N_WEBHOOK_URL
+    services:
+      - n8n
+    default: ''
+    note: Address you'll open it on. Like https://n8n.example.com. It goes in the webhook links that you give to other apps, which say localhost if this is blank.
+  - name: GENERIC_TIMEZONE
+    services:
+      - n8n
+      - runners
+    default: UTC
+    note: Time zone. Like Europe/London. Schedules run on this.
+  - name: TZ
+    services:
+      - n8n
+    default: UTC
+    note: Time zone. Like Europe/London. Schedules run on this.
+  - name: N8N_DIAGNOSTICS_ENABLED
+    services:
+      - n8n
+    default: 'true'
+    note: Usage stats. Sends the n8n developers details of how it's used.
+    options:
+      - 'true'
+      - 'false'
+  - name: N8N_SECURE_COOKIE
+    services:
+      - n8n
+    default: 'false'
+    note: Only allow logins over HTTPS.
+    options:
+      - 'false'
+      - 'true'
+  - name: N8N_PROXY_HOPS
+    services:
+      - n8n
+    default: '1'
+    note: Number of reverse proxies in front of it.

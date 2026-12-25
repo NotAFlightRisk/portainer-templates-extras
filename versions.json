@@ -239,6 +239,10 @@
     "hash": "977040c24b7a9e285656933504c533009794087d1d5668a134ab5db3fd68e26a",
     "version": 5
   },
+  "n8n": {
+    "hash": "3d8a848c84ca19cb5b8ffa0c7e509db755319f65f566e4a300ae9dba355ad06c",
+    "version": 1
+  },
   "nocobase": {
     "hash": "bcb653f04132c944c30d3df97c8a79103de070320077f2661de08920bc50aace",
     "version": 4
@@ -258,6 +262,10 @@
   "notediscovery": {
     "hash": "6a23162078ce9c41392753e5970c35dc23ceeac8c16d58a7c8b0c31a2e1eb9f5",
     "version": 4
+  },
+  "ntfy": {
+    "hash": "57660f0e8368f9c62981dbb5913aa4a31ae833186a416a2ba3fc3fcc0ef24d2c",
+    "version": 1
   },
   "omnitools": {
     "hash": "281138b6b579ec71f6fef80ad4d13d8dedff60a7fbdffd3ede6d28e0748368e3",
