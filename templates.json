@@ -2403,6 +2403,47 @@
     {
       "id": 72,
       "type": 3,
+      "title": "Pinry",
+      "name": "pinry",
+      "description": "Self-hosted alternative to Pinterest for saving images you like. Pin them from a link, an upload or a browser extension, then sort them with tags and boards that can be public or private. Source: https://github.com/pinry/pinry",
+      "categories": [
+        "Media",
+        "Tools"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/pinry/pinry/master/pinry-spa/public/favicon.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "PINRY_PUBLIC",
+          "label": "Who can see your pins",
+          "select": [
+            {
+              "text": "Anyone who can open the page",
+              "value": "True",
+              "default": true
+            },
+            {
+              "text": "Only people who are logged in",
+              "value": "False"
+            }
+          ]
+        },
+        {
+          "name": "PINRY_PORT",
+          "label": "Host port for the web UI",
+          "default": "8330"
+        }
+      ],
+      "note": "Open <code>http://&lt;your-host&gt;:8330</code> (or whichever port you picked) and sign up. The first account isn't an admin, as everyone who signs up is just a normal user.<br><br>Anyone who can open the page can sign up, and unless you changed it here, they can see your pins without logging in (apart from the ones you mark as private). Once you've made your account, you can stop any more sign-ups by adding <code>PINRY_SIGNUPS</code> to the stack's environment variables, set to <code>False</code>, and redeploying. The button's still there after that, but it won't do anything. Even if your pins are only for people who are logged in, the image files open for anyone who has the link.<br><br>Pinry can't fetch images from other machines on your own network, so upload those instead. Your browser gets the icons from jsDelivr, and the avatars from Gravatar (using a hash of your email).<br><br>Everything lives in the <code>pinry-data</code> volume. Docs: <a href=\"https://pinry.github.io/pinry/install-with-docker/\" target=\"_blank\">pinry.github.io/pinry/install-with-docker</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/pinry/compose.yml"
+      }
+    },
+    {
+      "id": 73,
+      "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
       "description": "Web editor and rendering server for PlantUML, turning plain-text descriptions into sequence, class, component and other diagrams as PNG, SVG or ASCII, with a link for each one you can embed in docs and wikis. Source: https://github.com/plantuml/plantuml-server",
@@ -2427,7 +2468,7 @@
       }
     },
     {
-      "id": 73,
+      "id": 74,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -2462,7 +2503,7 @@
       }
     },
     {
-      "id": 74,
+      "id": 75,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -2488,7 +2529,7 @@
       }
     },
     {
-      "id": 75,
+      "id": 76,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -2514,7 +2555,7 @@
       }
     },
     {
-      "id": 76,
+      "id": 77,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -2545,7 +2586,7 @@
       }
     },
     {
-      "id": 77,
+      "id": 78,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -2576,7 +2617,7 @@
       }
     },
     {
-      "id": 78,
+      "id": 79,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -2607,7 +2648,7 @@
       }
     },
     {
-      "id": 79,
+      "id": 80,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -2648,7 +2689,7 @@
       }
     },
     {
-      "id": 80,
+      "id": 81,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -2712,7 +2753,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 82,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -2760,7 +2801,7 @@
       }
     },
     {
-      "id": 82,
+      "id": 83,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -2791,7 +2832,7 @@
       }
     },
     {
-      "id": 83,
+      "id": 84,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -2826,7 +2867,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -2853,7 +2894,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -2891,7 +2932,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -2923,7 +2964,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -2948,7 +2989,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -2995,7 +3036,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 90,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -3045,7 +3086,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 91,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -3075,7 +3116,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 92,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -3100,7 +3141,7 @@
       }
     },
     {
-      "id": 92,
+      "id": 93,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -3126,7 +3167,7 @@
       }
     },
     {
-      "id": 93,
+      "id": 94,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -3161,7 +3202,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 95,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -3203,7 +3244,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 96,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -3234,7 +3275,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 97,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -3260,7 +3301,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 98,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -3296,7 +3337,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 99,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -3338,7 +3379,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 100,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -3386,7 +3427,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 101,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -3433,7 +3474,7 @@
       }
     },
     {
-      "id": 101,
+      "id": 102,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -3459,7 +3500,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 103,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -3495,7 +3536,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -3526,7 +3567,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -3556,7 +3597,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -3582,7 +3623,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -3608,7 +3649,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -3645,7 +3686,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -3696,7 +3737,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
