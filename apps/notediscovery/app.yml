@@ -30,9 +30,13 @@ login:
 
 note: |
   Open {url} and log in with the password. There's one password and no user accounts, so anyone you
-  give it to sees all the same notes. Notes are plain markdown files in the `notediscovery-data`
-  volume, with uploads in an `_attachments` folder beside each note and note templates in
-  `_templates`. Settings --> Your notes --> Download gets the lot as a zip. The share button on a
-  note makes a link that lets anyone who has it read that one note without logging in. To change the
-  password, edit it in the stack's environment variables and redeploy. Put it behind HTTPS before it
-  goes anywhere near the internet, since the password is sent as plain text otherwise.
+  give it to sees all the same notes.
+
+  Notes are plain markdown files in the `notediscovery-data` volume, with uploads in an
+  `_attachments` folder beside each note and note templates in `_templates`. Settings --> Your notes
+  --> Download gets the lot as a zip. The share button on a note makes a link that lets anyone who
+  has it read that one note without logging in.
+
+  To change the password, edit it in the stack's environment variables and redeploy. Put it behind
+  HTTPS before it goes anywhere near the internet, since the password is sent as plain text
+  otherwise.

@@ -41,11 +41,13 @@ login:
 
 note: |
   Give it a minute or so on first start, then open {url} and log in as `admin` with your password -
-  the login box asks for an email, but `admin` works. There's a demo project to poke at. Sign-ups
-  are closed, so invite people from a project's Members page, which hands you a link to send them.
-  To open sign-ups, add `TOLGEE_SIGNUPS` = `true` to the stack's environment variables and redeploy.
-  Once a day it sends Tolgee a count of your projects, languages, translations and users; add
-  `TOLGEE_TELEMETRY` = `false` the same way to stop that. Translations live in Postgres (the
-  `postgres-data` volume), screenshots and avatars in `tolgee-data`. Some features, like tasks,
-  glossaries, webhooks and SSO, need a paid licence, and machine translation wants your own key: add
-  `TOLGEE_DEEPL_KEY` the same way for DeepL.
+  the login box asks for an email, but `admin` works. There's a demo project to poke at.
+
+  Sign-ups are closed, so invite people from a project's Members page, which hands you a link to
+  send them. To open sign-ups, add `TOLGEE_SIGNUPS` = `true` to the stack's environment variables
+  and redeploy. Once a day it sends Tolgee a count of your projects, languages, translations and
+  users; add `TOLGEE_TELEMETRY` = `false` the same way to stop that.
+
+  Translations live in Postgres (the `postgres-data` volume), screenshots and avatars in
+  `tolgee-data`. Some features, like tasks, glossaries, webhooks and SSO, need a paid licence, and
+  machine translation wants your own key: add `TOLGEE_DEEPL_KEY` the same way for DeepL.

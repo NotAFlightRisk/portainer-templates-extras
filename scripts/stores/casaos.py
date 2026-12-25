@@ -76,7 +76,8 @@ def asks(_):
 
 def guide(app, platform=NAME):
     found = names(app)
-    notes = filled_in(app, f"http://<your-host>:{app.web_port}", SETTINGS, found)
+    address = f"http://<your-host>:{app.web_port}"
+    notes = filled_in(app, address, SETTINGS, found, kept_in="folder")
     return [*notes, *cant_change(off_its_port(app), platform, found)]
 
 

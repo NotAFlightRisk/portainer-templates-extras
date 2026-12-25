@@ -12,7 +12,7 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:29001` and start a pad. Anyone who can reach it can create and edit pads, so keep it off the open internet or put a login in front of it. The admin panel is at `/admin`, user `admin`. Pads are stored in Postgres, in the `postgres-data` volume.
+  Open `http://umbrel.local:29001` and start a pad. Anyone who can reach it can create and edit pads, so keep it off the open internet or put a login in front of it. The admin panel is at `/admin`, user `admin`. Pads are stored in Postgres, in the `postgres-data` folder.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

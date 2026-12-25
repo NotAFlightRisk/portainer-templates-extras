@@ -21,9 +21,12 @@ owner:
 
 note: |
   Open {url} to browse packages, and point npm at it with `npm config set registry {url}/`. Anything
-  it doesn't host comes from npmjs and gets cached. There's no admin: `npm login --registry {url}/`
-  makes an account the first time, and any account can publish and unpublish any package. Sign-ups
-  stay open and packages can be read without logging in, which is upstream's default and only
-  changes in its config.yaml, so keep it on your own network. Authors with an email get their avatar
-  from Gravatar in the web UI. Accounts, packages, the npmjs cache and the generated token secret
-  live in the `verdaccio-storage` volume.
+  it doesn't host comes from npmjs and gets cached.
+
+  There's no admin: `npm login --registry {url}/` makes an account the first time, and any account
+  can publish and unpublish any package. Sign-ups stay open and packages can be read without logging
+  in, which is upstream's default and only changes in its config.yaml, so keep it on your own
+  network.
+
+  Authors with an email get their avatar from Gravatar in the web UI. Accounts, packages, the npmjs
+  cache and the generated token secret live in the `verdaccio-storage` volume.

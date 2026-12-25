@@ -45,11 +45,13 @@ note: |
   away. Then open {url} and log in as `admin` with your password. It sends you to Setup first: add
   your company's name, country and currency (it starts in euros), then switch on the modules you
   want under Setup --> Modules. There are no sign-ups, you add everyone else under Users & Groups.
+
   Put the address you'll actually type in the browser in the address field too, since shared
   document links and links in emails use it, and they point at `localhost` until you do. To change
-  it later, edit the address in the stack's environment variables and redeploy. To update, redeploy
-  with the image re-pulled: it backs up the database into the documents volume and upgrades it on
-  start. The first time the home page loads after an install or update, your browser sends Dolibarr
-  an anonymous ping (a hashed id, versions, database type and country). Uploads, generated PDFs and
-  backups live in the `dolibarr-documents` volume, add-on modules in `dolibarr-custom`, everything
-  else in `db-data`.
+  it later, edit the address in the stack's environment variables and redeploy.
+
+  To update, redeploy with the image re-pulled: it backs up the database into the documents volume
+  and upgrades it on start. The first time the home page loads after an install or update, your
+  browser sends Dolibarr an anonymous ping (a hashed id, versions, database type and country).
+  Uploads, generated PDFs and backups live in the `dolibarr-documents` volume, add-on modules in
+  `dolibarr-custom`, everything else in `db-data`.

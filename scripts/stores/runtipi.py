@@ -66,7 +66,8 @@ def asks(app):
 
 
 def guide(app):
-    notes = filled_in(app, f"http://<your-host>:{app.web_port}", "its settings")
+    address = f"http://<your-host>:{app.web_port}"
+    notes = filled_in(app, address, "its settings", kept_in="folder")
     return [FILLED_IN, *notes] if any(s.is_address for s in app.settings) else notes
 
 

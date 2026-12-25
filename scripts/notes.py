@@ -11,8 +11,8 @@ MARKDOWN = re.compile(
 SETTINGS = "the stack's environment variables"
 
 
-def filled_in(app, address, settings, names=None):
-    """The note's paragraphs as Markdown, with where to find the app and its settings"""
+def filled_in(app, address, settings, names=None, kept_in="volume"):
+    """The note's paragraphs as Markdown, with where to find the app, its settings and its data"""
 
     def shown(match):
         return f"`{match[2]}`" if match[2] else match[0]
@@ -21,9 +21,9 @@ def filled_in(app, address, settings, names=None):
         return (names or {}).get(match[0], match[0])
 
     return [
-        re.sub(
-            NAME, called, MARKDOWN.sub(shown, text).replace(SETTINGS, settings)
-        ).replace("{url}", address)
+        re.sub(NAME, called, MARKDOWN.sub(shown, text).replace(SETTINGS, settings))
+        .replace("{url}", address)
+        .replace("volume", kept_in)
         for text in app.paragraphs
     ]
 

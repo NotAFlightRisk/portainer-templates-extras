@@ -27,10 +27,12 @@ owner:
 note: |
   Open {url} and you'll land on a setup page, where whoever gets there first creates the admin
   account. There are no open sign-ups after that, the admin adds everyone else from the user menu
-  under Settings --> Admin Dashboard --> Users. Checklists and notes are plain Markdown files in the
-  `jotty-data` volume, with users and sessions alongside them, and themes and custom CSS are in
-  `jotty-config`, so everything survives updates. It runs fine over plain http. If you put it behind
-  an HTTPS proxy, add `JOTTY_HTTPS` = `true` to the stack's environment variables and update the
-  stack, so the login cookie is marked secure. No analytics, but the server checks GitHub for new
-  releases, which you can switch off with Notify me of new updates under Admin Dashboard --> App
-  preferences.
+  under Settings --> Admin Dashboard --> Users.
+
+  Checklists and notes are plain Markdown files in the `jotty-data` volume, with users and sessions
+  alongside them, and themes and custom CSS are in `jotty-config`, so everything survives updates.
+
+  It runs fine over plain http. If you put it behind an HTTPS proxy, add `JOTTY_HTTPS` = `true` to
+  the stack's environment variables and update the stack, so the login cookie is marked secure. No
+  analytics, but the server checks GitHub for new releases, which you can switch off with Notify me
+  of new updates under Admin Dashboard --> App preferences.

@@ -63,7 +63,7 @@ The bits that trip people up:
 - `owner` is for images that don't run as root. Some platforms keep each volume in a folder, and an app can't save anything in one that belongs to somebody else. Leave it out unless `smoke.py --as umbrel` tells you what to put, like `wallos-db: "82:82"`. If an app only works with a real volume, use `skip: { folders: why it needs one }` instead.
 - `arm64: false` is for apps with an image that's only built for x86, so they don't get offered to anyone on a Raspberry Pi. `online.py` will tell you if it needs one.
 - `login` is for apps that come with an account. Give the `username` and `password`, or the names of the settings that they're in, and a `path` if you don't log in on the front page.
-- `note` is what people read before they deploy it. Say how the first login works and where the data lives, and write `{url}` for the address it's on. What to fill in, how to make the secrets and the link to the docs all get added for you. It's Markdown, but only bold, italics, `code` and links.
+- `note` is what people read before they deploy it. Say how the first login works and where the data lives, and write `{url}` for the address it's on. What to fill in, how to make the secrets and the link to the docs all get added for you. It's Markdown, but only bold, italics, `code` and links. If it gets long, then leave a blank line to start a new paragraph.
 
 ---
 

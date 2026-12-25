@@ -5,7 +5,7 @@
   "tagline": "Keep an eye on your subscriptions",
   "description": "Subscription tracker for keeping an eye on recurring bills, with stats, multiple currencies and reminders before things renew.",
   "tips": {
-    "before_install": "Open `http://<your-host>:8282` and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the `wallos-db` volume, and any logos you upload in `wallos-logos`.\n\nDocs: https://github.com/ellite/wallos#readme"
+    "before_install": "Open `http://<your-host>:8282` and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the `wallos-db` folder, and any logos you upload in `wallos-logos`.\n\nDocs: https://github.com/ellite/wallos#readme"
   },
   "thumbnail": "",
   "screenshot_link": [],
