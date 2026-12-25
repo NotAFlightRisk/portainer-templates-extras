@@ -14,7 +14,7 @@ ADDRESS, HOST = "${APP_PROTOCOL}://${APP_DOMAIN}", "${APP_HOST}"
 DATA = "${APP_DATA_DIR}/data"
 LONGEST = 32  # in bytes, as its secrets are all SHA-256 hashes
 FILLED_IN = (
-    "Runtipi fills in the address for you, so it isn't in the settings. That's your"
+    "Runtipi fills in the address itself, so skip any bits about setting it. It uses your"
     " server's IP address, or the app's domain if you give it one, so open it on that."
 )
 CATEGORIES = {
