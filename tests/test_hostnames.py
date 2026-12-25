@@ -20,6 +20,7 @@ class HostnamesTest(AppsTest):
             ("DB_HOST", "db", "other"),
             ("postgres__host", "db-2", "more"),
             ("DB_HOST", "db:5432", "other:5432"),
+            ("BACKEND", "db", "other"),
             ("BACKEND", "db:80", "other:80"),
             ("NODES", "db:80,db-2:81", "other:80,more:81"),
             ("CACHE", "http://db", "http://other"),
