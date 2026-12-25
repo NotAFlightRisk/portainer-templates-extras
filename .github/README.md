@@ -12,13 +12,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 112 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 112 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 112 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 112 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 107 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 111 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 111 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 113 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 113 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 113 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 113 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 108 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 112 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 112 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 48 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 48 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -105,6 +105,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/LibreChat-AI/LibreChat/main/client/public/assets/logo.svg" width="16" alt="" /> [LibreChat](https://github.com/LibreChat-AI/LibreChat) | One chat for OpenAI, Claude, Gemini and local models |  |
 | <img src="https://avatars.githubusercontent.com/u/77352747?s=256" width="16" alt="" /> [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) | Translate text and documents on your own server |  |
 | <img src="https://raw.githubusercontent.com/Kovah/LinkAce/2.x/public/apple-touch-icon.png" width="16" alt="" /> [LinkAce](https://github.com/Kovah/LinkAce) | Keep, tag and check on your bookmarks | Runtipi, Umbrel, ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/sissbruecker/linkding/master/assets/logo.svg" width="16" alt="" /> [linkding](https://github.com/sissbruecker/linkding) | Save, tag and search your bookmarks | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/livebook-dev/livebook/main/assets/public/images/logo.png" width="16" alt="" /> [Livebook](https://github.com/livebook-dev/livebook) | Interactive Elixir notebooks, saved as Markdown | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/LearningCircuit/local-deep-research/main/src/local_deep_research/web/static/favicon.png" width="16" alt="" /> [Local Deep Research](https://github.com/LearningCircuit/local-deep-research) | AI that researches a question and cites its sources |  |
 | <img src="https://raw.githubusercontent.com/hargata/lubelog/main/wwwroot/defaults/lubelogger_icon_192.png" width="16" alt="" /> [LubeLogger](https://github.com/hargata/lubelog) | Log your car's fuel, services and repairs |  |
