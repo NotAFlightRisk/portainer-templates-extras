@@ -10,7 +10,8 @@ export async function load() {
     panels: platforms.map((platform) => platformPanel(platform, apps)),
     table: platforms.map(({ id, name }) => {
       const { adding, secrets } = copy[id];
-      return { id, name, adding, secrets };
+      const total = apps.filter(({ on }) => !on[id].skip).length;
+      return { id, name, total, adding, secrets };
     })
   };
 }

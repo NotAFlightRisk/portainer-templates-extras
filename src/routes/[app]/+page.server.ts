@@ -20,6 +20,7 @@ export async function load({ params }) {
   if (!app) error(404, "That app isn't in the list");
 
   const ids = platforms.map(({ id }) => id);
+  const works = ids.filter((id) => !app.on[id].skip);
   const listed = await inMainList(app);
   const settings = app.settings
     .filter(({ advanced }) => !advanced)
@@ -55,7 +56,8 @@ export async function load({ params }) {
     listed,
     panels: platforms.map((platform) => appPanel(app, platform, listed)),
     truenasAsks: asked(app, 'truenas'),
-    guides: shared(ids, (id) => app.on[id].guide),
+    works: works.join(' '),
+    guides: shared(works, (id) => app.on[id].guide),
     settings,
     whereSettings: shared(withSettings, (id) => copy[id].settings ?? ''),
     opens: shared(ids, (id) => Boolean(copy[id].domain)),

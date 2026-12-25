@@ -6,6 +6,7 @@ export const ids = [
   'dokploy',
   'coolify',
   'truenas',
+  'runtipi',
   'docker-compose'
 ] as const;
 

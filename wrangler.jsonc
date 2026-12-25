@@ -1,7 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portainer-templates-extras",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "build", "not_found_handling": "404-page" },
+  "assets": {
+    "directory": "build",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/runtipi.git/git-upload-pack"]
+  },
+  "observability": { "enabled": true },
   "routes": [{ "pattern": "selfhosted-templates.peng.ly", "custom_domain": true }]
 }

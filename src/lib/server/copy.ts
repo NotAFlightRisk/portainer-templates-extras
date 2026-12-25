@@ -15,6 +15,8 @@ interface Copy {
   /** Where you fill things in, or what to say if it makes them up itself */
   fill?: string;
   made?: string;
+  /** Whether whatever it doesn't make is left on a form for you */
+  form?: boolean;
   deploy?: string;
   /** Whether it puts apps on a domain, and not on a port of your server */
   domain?: boolean;
@@ -122,6 +124,25 @@ export const copy: Record<PlatformId, Copy> = {
       "The passwords and keys never leave your browser. They're new each time you open the page, so stick with the ones that you pasted in.",
       'To change something later, hit `Edit` on the app and change it in there.',
       `We haven't got a TrueNAS to try these on, so please [tell us](${site.reportApp}) if one doesn't work.`
+    ]
+  },
+  runtipi: {
+    heading: 'Runtipi app store',
+    lead: 'Add our app store to Runtipi, and these {total} apps are there with the rest. It makes up most of the passwords and keys for you.',
+    adding: 'Paste in one URL',
+    secrets: 'Mostly made for you',
+    label: 'Appstore URL',
+    paste: 'go to `{where}`, call it `Selfhosted` and paste this in as the URL',
+    pick: 'Find {app} in the App Store and hit `Install`',
+    fill: 'On the form',
+    made: 'The passwords and keys are made for you',
+    form: true,
+    deploy: 'Hit `Install` at the bottom',
+    settings:
+      "They're on the form when you install it, and under `Settings` on its page after that.",
+    know: [
+      "You can have as many app stores as you like, so this won't replace anything.",
+      "To get the newest version of an app, hit `Restart` on its page. Runtipi only tells you about an update when we've changed how the app runs."
     ]
   },
   'docker-compose': {

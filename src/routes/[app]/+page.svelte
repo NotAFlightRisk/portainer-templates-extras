@@ -106,7 +106,7 @@
       {/key}
     </section>
 
-    <section class="notes">
+    <section class="notes" data-on={data.works}>
       <h2>Good to know</h2>
       {#each data.guides as { on, value } (on)}
         <div class="note" data-on={on}>
@@ -250,7 +250,7 @@
           {/each}
         </div>
         {#if app.web.port}
-          <div>
+          <div data-on={data.works}>
             <dt>Opens on</dt>
             {#each data.opens as { on, value: domain } (on)}
               <dd data-on={on}>
