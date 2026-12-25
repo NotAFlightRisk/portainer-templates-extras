@@ -19,6 +19,8 @@ export interface Setting {
 export interface OnPlatform {
   /** Why it won't work there, if it won't */
   skip: string | null;
+  /** Where the app ends up, if it's not on its usual port of your server */
+  address: string | null;
   settings: Record<string, { name: string; default: string }>;
   asks: string[];
   guide: string[];

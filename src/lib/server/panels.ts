@@ -199,7 +199,7 @@ const skippedTab = (app: App, { id, name }: Platform, why: string): Tab => ({
 /** How to get one app onto a platform, or why you can't */
 export function appPanel(app: App, platform: Platform, inMainList?: boolean): Panel {
   const { id, name, url } = platform;
-  const { skip } = app.on[id];
+  const { skip, address: own } = app.on[id];
   if (skip) return { id, name, tabs: [skippedTab(app, platform, skip)] };
   if (id === 'docker-compose') return { id, name, tabs: composeTabs(app) };
   if (id === 'truenas') return { id, name, tabs: [truenasTab(app, platform)] };
@@ -208,7 +208,7 @@ export function appPanel(app: App, platform: Platform, inMainList?: boolean): Pa
   const path = app.web.path.replace(/\/$/, '');
   const address = domain
     ? `${path && `\`${path}\` on `}its domain`
-    : `\`http://<your-host>:${app.web.port}${path}\``;
+    : `\`${own ?? `http://<your-host>:${app.web.port}`}${path}\``;
   const steps = [
     url ? `${say(pick, { app: app.name })}.` : `In ${name}, ${paste(platform)}.`,
     fillingIn(app, id),

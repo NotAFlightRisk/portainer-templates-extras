@@ -145,6 +145,25 @@ export const copy: Record<PlatformId, Copy> = {
       "To get the newest version of an app, hit `Restart` on its page. Runtipi only tells you about an update when we've changed how the app runs."
     ]
   },
+  umbrel: {
+    heading: 'Umbrel app store',
+    lead: 'Add our app store to Umbrel, and you can install any of these {total} apps without filling anything in. It makes up all of the passwords and keys for you.',
+    adding: 'Paste in one URL',
+    secrets: 'Made for you',
+    label: 'App store URL',
+    paste: 'go to `{where}`, paste this in as the URL and hit `Add`',
+    pick: 'Hit `Open` next to our store, and find {app}',
+    made: 'The passwords and keys are made for you. If you need one to log in, Umbrel shows you it when you open the app',
+    deploy: 'Hit `Install`',
+    settings:
+      'Right-click the app on your home screen and open `Settings`, then look for Environment variables under `Advanced`.',
+    know: [
+      "You can have as many app stores as you like, so this won't replace anything.",
+      'Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, open the settings of that app and turn off `Require Umbrel login`.',
+      'Each app is on its usual port with a 2 in front, so `9001` is `29001`. Umbrel has hundreds of apps of its own, and they already use a lot of the usual ones.',
+      "We've only tried these on umbrelOS 2."
+    ]
+  },
   'docker-compose': {
     heading: 'Docker Compose files',
     lead: "Each of these {total} apps is a normal Compose file, so you don't need a platform at all. The settings are in a `.env` next to it, which says what they're for.",

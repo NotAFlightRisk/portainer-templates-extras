@@ -17,6 +17,13 @@ describe('the steps for an app', () => {
     ]);
   });
 
+  it("send you to an app's own address, if a platform puts it on another port", () => {
+    const thing = app({ web: { port: '9001', path: '/admin' } });
+    thing.on.umbrel.address = 'http://umbrel.local:29001';
+    const [tab] = appPanel(thing, platform('umbrel', 'https://example.com/umbrel.git')).tabs;
+    expect(tab.steps?.[2]).toBe('Hit `Install`, and open `http://umbrel.local:29001/admin`.');
+  });
+
   it('have the command to make a password, if there is only one', () => {
     const [tab] = appPanel(app({}, { portainer: ['ADMIN_PASSWORD'] }), list, false).tabs;
     expect(tab.steps?.[1]).toBe(

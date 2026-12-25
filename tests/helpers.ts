@@ -32,6 +32,7 @@ export function app(extra: Partial<App> = {}, asks: Asks = {}): App {
   for (const id of ids)
     on[id] = {
       skip: null,
+      address: null,
       settings: {},
       asks: asks[id] ?? [],
       guide: [],
