@@ -35,6 +35,10 @@
     "hash": "7c56a3298ef3e92130b9e1b717593ec12105cbef439398cbabad8581cb4034ac",
     "version": 4
   },
+  "changedetection": {
+    "hash": "308228178a684aefba0ba325535aa9bd42339ef7772c3213859f05e2bb3f05f2",
+    "version": 1
+  },
   "chartdb": {
     "hash": "6e28e74b2a1357614918b4f1288d44d77dba01a449584374ca5ea3fb1516a4e3",
     "version": 4

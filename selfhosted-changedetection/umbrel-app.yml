@@ -1,0 +1,49 @@
+manifestVersion: 1.1
+id: selfhosted-changedetection
+name: changedetection.io
+tagline: Get an alert when a web page changes
+icon: https://raw.githubusercontent.com/dgtlmoon/changedetection.io/master/changedetectionio/static/favicons/android-chrome-256x256.png
+category: automation
+version: latest-9da4179
+port: 25400
+path: ''
+description: |-
+  Watches web pages and tells you when something on them changes, like a price, a restock or a bit of news. Shows you what's different, can watch just one part of a page, and sends alerts to email, Discord, Telegram, ntfy and lots more.
+
+  Open `http://umbrel.local:25400` and set a password under Settings --> General before anything else, as anyone can get in until you do. It starts with a couple of example pages, which you can delete.
+
+  Pages get read with a plain request, which is quick, but some of them come up empty or incomplete since they're built with JavaScript. For those, edit the page and pick Playwright Chromium under Request, which uses the `chrome` container.
+
+  It can't open pages or send alerts on your own network unless you let it, which is `ALLOW_IANA_RESTRICTED_ADDRESSES` in its environment variables. Set a password first, since anyone who can use it could then read things on your network through it.
+
+  Everything's in the `changedetection-data` folder, and it works fine over plain http.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://github.com/dgtlmoon/changedetection.io/wiki
+developer: dgtlmoon
+website: https://selfhosted-templates.peng.ly/changedetection
+repo: https://github.com/dgtlmoon/changedetection.io
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: ALLOW_IANA_RESTRICTED_ADDRESSES
+    services:
+      - changedetection
+    default: 'false'
+    note: Your own network. Whether it can open pages, and send alerts, on private addresses like 192.168.1.20.
+    options:
+      - 'false'
+      - 'true'
+  - name: DISABLE_VERSION_CHECK
+    services:
+      - changedetection
+    default: 'false'
+    note: Version check and stats. Once a day it sends its version, a random ID and how many pages you're watching.
+    options:
+      - 'false'
+      - 'true'

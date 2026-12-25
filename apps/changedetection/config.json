@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "changedetection",
+  "available": true,
+  "name": "changedetection.io",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Get an alert when a web page changes",
+  "author": "dgtlmoon",
+  "source": "https://github.com/dgtlmoon/changedetection.io",
+  "website": "https://selfhosted-templates.peng.ly/changedetection",
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "port": 5400,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "CHANGEDETECTION_LAN",
+      "label": "Your own network",
+      "type": "text",
+      "required": false,
+      "hint": "Whether it can open pages, and send alerts, on private addresses like 192.168.1.20. This is CHANGEDETECTION_LAN in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "Keep it out"
+        },
+        {
+          "value": "true",
+          "label": "Let it in"
+        }
+      ]
+    },
+    {
+      "env_variable": "CHANGEDETECTION_NO_STATS",
+      "label": "Version check and stats",
+      "type": "text",
+      "required": false,
+      "hint": "Once a day it sends its version, a random ID and how many pages you're watching.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "Send them"
+        },
+        {
+          "value": "true",
+          "label": "Don't send them"
+        }
+      ]
+    }
+  ]
+}

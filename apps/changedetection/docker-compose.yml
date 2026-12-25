@@ -1,0 +1,21 @@
+services:
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:latest
+    restart: unless-stopped
+    environment:
+      PLAYWRIGHT_DRIVER_URL: ws://chrome:3000
+      ALLOW_IANA_RESTRICTED_ADDRESSES: ${CHANGEDETECTION_LAN:-false}
+      DISABLE_VERSION_CHECK: ${CHANGEDETECTION_NO_STATS:-false}
+    volumes:
+      - ${APP_DATA_DIR}/data/changedetection-data:/datastore
+    depends_on:
+      - chrome
+    x-runtipi:
+      is_main: true
+      internal_port: 5000
+  chrome:
+    image: dgtlmoon/sockpuppetbrowser:latest
+    restart: unless-stopped
+x-runtipi:
+  schema_version: 2
+  overrides: []

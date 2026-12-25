@@ -1,0 +1,27 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-changedetection_changedetection_1
+      APP_PORT: 5000
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:latest@sha256:ec6510a6f983c9e472f88ab063c2b74b50d498b39ca57d0a1dd9c6051222b9be
+    restart: unless-stopped
+    environment:
+      PLAYWRIGHT_DRIVER_URL: ws://selfhosted-changedetection-chrome:3000
+      ALLOW_IANA_RESTRICTED_ADDRESSES: 'false'
+      DISABLE_VERSION_CHECK: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/changedetection-data:/datastore
+    depends_on:
+      - chrome
+    networks:
+      default:
+        aliases:
+          - selfhosted-changedetection-changedetection
+  chrome:
+    image: dgtlmoon/sockpuppetbrowser:latest@sha256:6f681d418f1fb4215ce3720968790b63fdd2385a087bafd90e37a812f16e66da
+    restart: unless-stopped
+    networks:
+      default:
+        aliases:
+          - selfhosted-changedetection-chrome
