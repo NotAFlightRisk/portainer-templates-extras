@@ -74,6 +74,7 @@
   "ghcr.io/teableio/teable:latest": "sha256:bcbfb2cdfe536032a69a3edae2c5ab725615f175006119f675b5cf6109012aae",
   "ghcr.io/thomiceli/opengist:1": "sha256:a6f90c5ce5f62b484e40646c84518fcb45b16da86e653913f7faef0f7f9509f0",
   "ghcr.io/toeverything/affine:stable": "sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099",
+  "ghcr.io/umami-software/umami:3": "sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0",
   "ghcr.io/usekaneo/kaneo:2": "sha256:eb007eff4e3f699556adf9763782bda876f912844e3defa8e65a1dda1ce5622e",
   "ghcr.io/we-promise/sure:stable": "sha256:e0b7770bfcbeb6ea02a9508bd53b12ee20822c1c43111c7e73a204210ab99d67",
   "gitea/gitea:28": "sha256:619803f3608fee9d3689e7747343f09ca341230a0c32122740802609b097fa3d",

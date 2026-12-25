@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "umami",
+  "available": true,
+  "name": "Umami",
+  "tipi_version": 1,
+  "version": "3",
+  "short_desc": "Privacy-friendly website stats, without the cookies",
+  "author": "umami-software",
+  "source": "https://github.com/umami-software/umami",
+  "website": "https://selfhosted-templates.peng.ly/umami",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3350,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "UMAMI_SECRET",
+      "label": "Secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "UMAMI_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "UMAMI_TWO_FACTOR_KEY",
+      "label": "Two-factor key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "UMAMI_SCRIPT_NAME",
+      "label": "Another name for the tracking script",
+      "type": "text",
+      "required": false,
+      "hint": "Like stats.js, as ad blockers know the usual one. This is UMAMI_SCRIPT_NAME in the notes."
+    },
+    {
+      "env_variable": "UMAMI_PRIVATE_MODE",
+      "label": "Don't contact any other servers",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to 1 to turn off usage stats, update checks and website icons. This is UMAMI_PRIVATE_MODE in the notes."
+    }
+  ]
+}

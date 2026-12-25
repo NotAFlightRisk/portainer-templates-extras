@@ -1,0 +1,47 @@
+manifestVersion: 1.1
+id: selfhosted-umami
+name: Umami
+tagline: Privacy-friendly website stats, without the cookies
+icon: https://raw.githubusercontent.com/umami-software/umami/master/public/apple-touch-icon.png
+category: files
+version: 3-51a93f9
+port: 23350
+path: ''
+description: |-
+  Website analytics that doesn't use cookies or collect anything personal. Shows visitors, pages, referrers, countries and devices live, and has custom events, funnels, retention, session replays, teams and pages you can share.
+
+  Open `http://umbrel.local:23350` and log in as `admin` with the password `umami`. It asks for a new password straight away, so do that before anyone else finds it. There's no sign-up page, so you add other people under Admin, in the menu under your name.
+
+  Next, add your site, and paste the tracking code from its settings into every page. If your site's on https then Umami has to be too, or browsers won't let it send anything. So a plain http address is fine for having a look around, but put it behind a proxy with HTTPS for the real thing.
+
+  Ad blockers block its script by name. To call it something else, add `TRACKER_SCRIPT_NAME` to its environment variables, like `stats.js`, then copy the tracking code again.
+
+  The two-factor key is only for two-factor logins, but once anyone's turned that on, it has to stay the same or they can't log in.
+
+  Umami tells its developers which version you're on, checks for new ones, and gets website icons from DuckDuckGo. Add `PRIVATE_MODE`, set to `1`, to stop all of that. Everything it collects is in the `umami-db` folder.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.umami.is
+developer: umami-software
+website: https://selfhosted-templates.peng.ly/umami
+repo: https://github.com/umami-software/umami
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+defaultPassword: umami
+storage:
+  dataRoot: data
+environment:
+  - name: TRACKER_SCRIPT_NAME
+    services:
+      - umami
+    default: ''
+    note: Another name for the tracking script. Like stats.js, as ad blockers know the usual one.
+  - name: PRIVATE_MODE
+    services:
+      - umami
+    default: ''
+    note: Don't contact any other servers. Set it to 1 to turn off usage stats, update checks and website icons.

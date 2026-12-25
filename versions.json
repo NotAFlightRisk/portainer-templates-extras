@@ -435,6 +435,10 @@
     "hash": "5f0ece8463bc1357c7c9760c18f9d55f61fb66a0d5e07251a6509ae36cd7a9c5",
     "version": 4
   },
+  "umami": {
+    "hash": "b7bbdd004b6ba9f13e181fcf60d92ee98e9608cfe41978f7ad487339b6866713",
+    "version": 1
+  },
   "uptime-kuma": {
     "hash": "32b9435a4c0a9c6ab42e9d1c7ee8c8c9f519516209e3f8c08376edc5ad5df7b5",
     "version": 1
