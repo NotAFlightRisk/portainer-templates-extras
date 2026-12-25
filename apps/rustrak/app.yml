@@ -1,0 +1,65 @@
+name: Rustrak
+tagline: Error tracking that works with the Sentry SDKs
+description: >-
+  Lightweight alternative to Sentry that works with the same SDKs. Collects your apps' errors, logs,
+  traces and session replays, checks your sites are up, and alerts you when something breaks.
+categories: [Development, Monitoring]
+source: https://github.com/rustrak/rustrak
+docs: https://rustrak.dev/getting-started/installation
+logo: https://raw.githubusercontent.com/rustrak/rustrak/main/apps/dashboard/public/apple-touch-icon.png
+
+web:
+  service: rustrak
+  port: 8080
+
+settings:
+  RUSTRAK_EMAIL:
+    label: Email
+    help: What you log in with. It's only used as a username.
+  RUSTRAK_PASSWORD:
+    label: Password
+    password: hex 16
+  RUSTRAK_SECRET_KEY:
+    label: Secret key
+    help: Signs the logins. At least 64 characters.
+    secret: hex 32
+  RUSTRAK_URL:
+    label: Address your apps can reach it on
+    help: >-
+      Like http://192.168.1.20:8420. It goes in the DSN that you copy into each app, so they know
+      where to send their errors.
+    url: full
+  RUSTRAK_TELEMETRY:
+    label: Anonymous usage stats
+    help: Sends the Rustrak developers its version, resource use and rough counts every six hours.
+    options: { "on": Send them, "off": Don't send them }
+  RUSTRAK_PORT:
+    label: Host port for the web UI
+  RUSTRAK_LAN_ALERTS:
+    label: Webhooks to your own network
+    options: { "off": "No", "on": "Yes" }
+    advanced: true
+
+login:
+  username: RUSTRAK_EMAIL
+  password: RUSTRAK_PASSWORD
+
+owner:
+  rustrak-data: "65532:65532"
+
+note: |
+  Open {url} and log in with your email and password (the email is `admin@example.com` if you left
+  it blank). They're only read on the first start, so after that you change the password under
+  Settings --> Profile. There are no sign-ups, you invite people under Settings --> Members.
+
+  Make a project, then copy the DSN it gives you into the Sentry SDK in your app. The DSN has the
+  address you filled in here, so if you left that blank it says `localhost`, and only apps running
+  straight on the same machine can use it. You can change the address in the stack's environment
+  variables later on, then copy the DSN again.
+
+  Alerts go to email, Slack or a webhook, which you add under Settings --> Integrations. Webhooks
+  can't go to anything on your own network until you add `RUSTRAK_LAN_ALERTS` to the stack's
+  environment variables, set to `on`, and redeploy.
+
+  Everything lives in the `rustrak-data` volume. The page checks the project's own site for new
+  versions.
