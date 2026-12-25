@@ -1,0 +1,58 @@
+name: Miniflux
+tagline: Fast, simple feed reader without the clutter
+description: >-
+  RSS reader that's all about the text. Fetches full articles, strips trackers, has filters, keyboard
+  shortcuts and search, saves to apps like Wallabag and linkding, and works with phone apps that
+  support Fever or Google Reader.
+categories: [Productivity, Media]
+source: https://github.com/miniflux/v2
+docs: https://miniflux.app/docs/
+logo: https://raw.githubusercontent.com/miniflux/v2/main/internal/ui/static/bin/icon-512.png
+
+web:
+  service: miniflux
+  port: 8080
+
+settings:
+  MINIFLUX_USERNAME:
+    label: Username
+  MINIFLUX_PASSWORD:
+    label: Password
+    help: At least 6 characters. Only used the first time it starts.
+    password: hex 16
+  MINIFLUX_DB_PASSWORD:
+    label: Database password
+    help: >-
+      Letters and numbers only, since it goes into a database URL. Keep it the same when you
+      redeploy, or Miniflux can't reach its database.
+    secret: hex 32
+  MINIFLUX_ADDRESS:
+    label: Address you'll open it on
+    help: Like https://feeds.example.com. Phone apps need it to load some of the pictures.
+    url: full
+  MINIFLUX_LAN_ACCESS:
+    label: Let it reach your own network?
+    help: For feeds from something like RSS-Bridge, or saving to an app that you host yourself.
+    options: { "false": "No", "true": "Yes" }
+  MINIFLUX_PORT:
+    label: Host port for the web UI
+
+login:
+  username: MINIFLUX_USERNAME
+  password: MINIFLUX_PASSWORD
+
+note: |
+  Open {url} and log in with your username (it's `admin` if you left that blank) and password. They're
+  only used to make that account, so change the password under Settings --> Authentication after that. If
+  you change the username here later on, you'll get a second admin. There's no sign-up page, and you add
+  other people under Settings --> Users.
+
+  Times are in UTC until you pick a time zone in the settings. It checks for new posts by itself, and you
+  can bring your feeds from another reader with Feeds --> Import.
+
+  For a phone app, turn on Fever or Google Reader under Settings --> Integrations and pick a username and
+  password for it there. Fill in the address too, or some of the pictures won't load in the app.
+
+  Feeds and other apps on your own network are blocked, unless you allow them when you deploy it. Read
+  posts are removed after 60 days and unread ones after 180, but starred ones are kept. Everything's in
+  the `miniflux-db` volume, and it works fine over plain http.
