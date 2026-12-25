@@ -12,13 +12,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 107 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 107 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 107 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 107 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 102 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 106 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 106 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 108 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 108 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 108 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 108 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 103 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 107 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 107 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 45 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 45 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -122,6 +122,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/theonedev/onedev/main/server-core/src/main/java/io/onedev/server/web/img/logo.png" width="16" alt="" /> [OneDev](https://github.com/theonedev/onedev) | Git server with issues, code review and CI built in |  |
 | <img src="https://raw.githubusercontent.com/lfnovo/open-notebook/main/logo.png" width="16" alt="" /> [Open Notebook](https://github.com/lfnovo/open-notebook) | Chat with your research, or turn it into a podcast | CapRover, ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/thomiceli/opengist/master/public/img/opengist.svg" width="16" alt="" /> [Opengist](https://github.com/thomiceli/opengist) | Pastebin where every snippet is a Git repo |  |
+| <img src="https://raw.githubusercontent.com/DuarteSantos8/openGym/main/website/brand/kit/icons/opengym-icon-rounded-512.png" width="16" alt="" /> [openGym](https://github.com/DuarteSantos8/openGym) | Gym tracker for your workouts, routines and body weight | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/OpenListTeam/Logo/main/logo.svg" width="16" alt="" /> [OpenList](https://github.com/OpenListTeam/OpenList) | All your cloud drives and storage in one place | CapRover |
 | <img src="https://raw.githubusercontent.com/clusterzx/paperless-ai/main/src/web/public/logo.png" width="16" alt="" /> [Paperless-AI](https://github.com/clusterzx/paperless-ai) | AI that tags and titles your Paperless documents |  |
 | <img src="https://avatars.githubusercontent.com/u/193336953?s=256" width="16" alt="" /> [Papra](https://github.com/papra-hq/papra) | Archive for receipts, contracts and other paperwork | ZimaOS, CasaOS |

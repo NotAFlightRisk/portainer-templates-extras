@@ -2145,6 +2145,37 @@
     {
       "id": 64,
       "type": 3,
+      "title": "openGym",
+      "name": "opengym",
+      "description": "Workout and body weight tracker: plan routines, log your sets, and see your progress and which muscles you've trained. Imports from Strong, Hevy and FitNotes, and has pictures for every exercise. Source: https://github.com/DuarteSantos8/openGym",
+      "categories": [
+        "Productivity",
+        "Tools"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/DuarteSantos8/openGym/main/website/brand/kit/icons/opengym-icon-rounded-512.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "OPENGYM_URL",
+          "label": "Address you'll open it on (required)",
+          "description": "Exactly what you'll type in the browser, port included and no slash at the end, like http://192.168.1.20:8120."
+        },
+        {
+          "name": "OPENGYM_PORT",
+          "label": "Host port for the web UI",
+          "default": "8120"
+        }
+      ],
+      "note": "Fill in the <b>address you'll open it on</b> before you deploy, since the stack won't start without it. The address has to be exactly what you'll type in the browser, like <code>http://192.168.1.20:8120</code>: the port you're using, and no slash at the end. openGym won't save anything from another address, so if it's wrong you can't make a profile, and it tells you which address it wants instead. To fix it, change the address in the stack's environment variables and redeploy.<br><br>Then open it and create a profile straight away, as the first one is the admin. Passkeys only work over HTTPS, so on plain http it asks for a password instead. <b>Continue without account</b> only saves to that browser, and not to your server.<br><br>Anyone who can open the page can sign up. To stop that, make your own profile first, then add <code>OPENGYM_INVITE_ONLY</code> to the stack's environment variables, set to <code>1</code>, and redeploy. You can then make invite codes under Settings --&gt; Account --&gt; Admin dashboard. The AI coach is in there too. It's off until you give it an API key, or the address of a local model like Ollama.<br><br>Everything lives in the <code>opengym-data</code> volume. No analytics, and the pictures of the exercises come with the app. Docs: <a href=\"https://github.com/DuarteSantos8/openGym/blob/main/docs/SELF_HOSTING.md\" target=\"_blank\">github.com/DuarteSantos8/openGym</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/opengym/compose.yml"
+      }
+    },
+    {
+      "id": 65,
+      "type": 3,
       "title": "OpenList",
       "name": "openlist",
       "description": "File list that puts your cloud drives and storage behind one web UI and WebDAV server, from OneDrive, Google Drive, Dropbox and S3 to SMB, FTP and local folders, with previews, share links and offline downloads. Source: https://github.com/OpenListTeam/OpenList",
@@ -2170,7 +2201,7 @@
       }
     },
     {
-      "id": 65,
+      "id": 66,
       "type": 3,
       "title": "Paperless-AI",
       "name": "paperless-ai",
@@ -2196,7 +2227,7 @@
       }
     },
     {
-      "id": 66,
+      "id": 67,
       "type": 3,
       "title": "Papra",
       "name": "papra",
@@ -2232,7 +2263,7 @@
       }
     },
     {
-      "id": 67,
+      "id": 68,
       "type": 3,
       "title": "Part-DB",
       "name": "part-db",
@@ -2267,7 +2298,7 @@
       }
     },
     {
-      "id": 68,
+      "id": 69,
       "type": 3,
       "title": "Password Pusher",
       "name": "password-pusher",
@@ -2303,7 +2334,7 @@
       }
     },
     {
-      "id": 69,
+      "id": 70,
       "type": 3,
       "title": "phpIPAM",
       "name": "phpipam",
@@ -2340,7 +2371,7 @@
       }
     },
     {
-      "id": 70,
+      "id": 71,
       "type": 3,
       "title": "PicoShare",
       "name": "picoshare",
@@ -2370,7 +2401,7 @@
       }
     },
     {
-      "id": 71,
+      "id": 72,
       "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
@@ -2396,7 +2427,7 @@
       }
     },
     {
-      "id": 72,
+      "id": 73,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -2431,7 +2462,7 @@
       }
     },
     {
-      "id": 73,
+      "id": 74,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -2457,7 +2488,7 @@
       }
     },
     {
-      "id": 74,
+      "id": 75,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -2483,7 +2514,7 @@
       }
     },
     {
-      "id": 75,
+      "id": 76,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -2514,7 +2545,7 @@
       }
     },
     {
-      "id": 76,
+      "id": 77,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -2545,7 +2576,7 @@
       }
     },
     {
-      "id": 77,
+      "id": 78,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -2576,7 +2607,7 @@
       }
     },
     {
-      "id": 78,
+      "id": 79,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -2617,7 +2648,7 @@
       }
     },
     {
-      "id": 79,
+      "id": 80,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -2665,7 +2696,7 @@
       }
     },
     {
-      "id": 80,
+      "id": 81,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -2696,7 +2727,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 82,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -2731,7 +2762,7 @@
       }
     },
     {
-      "id": 82,
+      "id": 83,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -2758,7 +2789,7 @@
       }
     },
     {
-      "id": 83,
+      "id": 84,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -2796,7 +2827,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -2828,7 +2859,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -2853,7 +2884,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -2900,7 +2931,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -2950,7 +2981,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -2980,7 +3011,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 90,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -3005,7 +3036,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 91,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -3031,7 +3062,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 92,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -3066,7 +3097,7 @@
       }
     },
     {
-      "id": 92,
+      "id": 93,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -3108,7 +3139,7 @@
       }
     },
     {
-      "id": 93,
+      "id": 94,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -3139,7 +3170,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 95,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -3165,7 +3196,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 96,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -3201,7 +3232,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 97,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -3243,7 +3274,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 98,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -3291,7 +3322,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 99,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -3338,7 +3369,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 100,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -3364,7 +3395,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 101,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -3400,7 +3431,7 @@
       }
     },
     {
-      "id": 101,
+      "id": 102,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -3431,7 +3462,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 103,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -3461,7 +3492,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -3487,7 +3518,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -3513,7 +3544,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -3550,7 +3581,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -3601,7 +3632,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
