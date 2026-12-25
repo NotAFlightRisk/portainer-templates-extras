@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "stirling-pdf",
+  "available": true,
+  "name": "Stirling PDF",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Edit, convert, merge and sign PDFs in your browser",
+  "author": "Stirling-Tools",
+  "source": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "website": "https://selfhosted-templates.peng.ly/stirling-pdf",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8360,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "STIRLING_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "STIRLING_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "STIRLING_ANALYTICS",
+      "label": "Share usage stats",
+      "type": "text",
+      "required": false,
+      "hint": "This is STIRLING_ANALYTICS in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

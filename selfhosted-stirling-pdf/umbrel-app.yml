@@ -1,0 +1,55 @@
+manifestVersion: 1.1
+id: selfhosted-stirling-pdf
+name: Stirling PDF
+tagline: Edit, convert, merge and sign PDFs in your browser
+icon: https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/main/docs/stirling.svg
+category: files
+version: latest-2717307
+port: 28360
+path: ''
+description: |-
+  PDF toolbox with 50-odd tools for editing, merging, splitting, compressing, converting, signing, redacting and running OCR on files. It all runs on your own server, and there's an API for doing it from scripts.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28360` and log in with your username (it's `admin` if you left that blank) and password. They're only read on the first start, which can take a few minutes on a slow server, so change the password in the app after that. You can add up to four more people for free, and any more than that needs a paid licence.
+
+  Files stay in your browser until you pick Save to server, which puts them in the `stirling-pdf-storage` folder. Accounts and settings are in `stirling-pdf-configs`, and saved signatures are in `stirling-pdf-custom`.
+
+  OCR knows English, French, German, Portuguese and Simplified Chinese. For another language, copy its `.traineddata` file into the `stirling-pdf-tessdata` folder and restart it.
+
+  Usage stats are off, unless you add `SYSTEM_ENABLEANALYTICS` to its environment variables, set to `true`. It works fine over plain http.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.stirlingpdf.com
+developer: Stirling-Tools
+website: https://selfhosted-templates.peng.ly/stirling-pdf
+repo: https://github.com/Stirling-Tools/Stirling-PDF
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: SECURITY_INITIALLOGIN_USERNAME
+    services:
+      - stirling-pdf
+    default: admin
+    note: Username.
+  - name: SECURITY_INITIALLOGIN_PASSWORD
+    services:
+      - stirling-pdf
+    default: made by Umbrel
+    note: Password.
+  - name: SYSTEM_ENABLEANALYTICS
+    services:
+      - stirling-pdf
+    default: 'false'
+    note: Share usage stats.
+    options:
+      - 'false'
+      - 'true'
