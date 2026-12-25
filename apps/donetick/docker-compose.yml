@@ -1,0 +1,17 @@
+services:
+  donetick:
+    image: donetick/donetick:latest
+    restart: unless-stopped
+    environment:
+      DT_SQLITE_PATH: /donetick-data/donetick.db
+      DT_SERVER_PUBLIC_HOST: ${APP_PROTOCOL}://${APP_DOMAIN}
+      DONETICK_DISABLE_SIGNUP: ${DONETICK_DISABLE_SIGNUP:-false}
+    volumes:
+      - ${APP_DATA_DIR}/data/donetick-donetick-data:/donetick-data
+      - ${APP_DATA_DIR}/data/donetick-config:/config
+    x-runtipi:
+      is_main: true
+      internal_port: 2021
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -1,0 +1,16 @@
+services:
+  2fauth:
+    image: 2fauth/2fauth:10
+    restart: unless-stopped
+    environment:
+      APP_KEY: ${TWOFAUTH_APP_KEY:?Set an app key of exactly 32 characters}
+      APP_URL: ${TWOFAUTH_URL:-}
+      ENFORCE_EMAIL_VERIFICATION: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/2fauth-data:/2fauth
+    x-runtipi:
+      is_main: true
+      internal_port: 8000
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "copyparty",
+  "available": true,
+  "name": "copyparty",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "File server with resumable uploads and WebDAV",
+  "author": "9001",
+  "source": "https://github.com/9001/copyparty",
+  "website": "https://selfhosted-templates.peng.ly/copyparty",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3923,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "COPYPARTY_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What you'll log in with. Pick a long one, or generate it with: openssl rand -hex 16"
+    }
+  ]
+}

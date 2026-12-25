@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "mathesar",
+  "available": true,
+  "name": "Mathesar",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Spreadsheet-style interface for Postgres",
+  "author": "mathesar-foundation",
+  "source": "https://github.com/mathesar-foundation/mathesar",
+  "website": "https://selfhosted-templates.peng.ly/mathesar",
+  "categories": [
+    "data",
+    "utilities"
+  ],
+  "port": 8250,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "MATHESAR_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

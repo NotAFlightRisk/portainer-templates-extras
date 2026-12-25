@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "firefly-iii",
+  "available": true,
+  "name": "Firefly III",
+  "tipi_version": 3,
+  "version": "version-6",
+  "short_desc": "See where your money goes, with budgets and reports",
+  "author": "firefly-iii",
+  "source": "https://github.com/firefly-iii/firefly-iii",
+  "website": "https://selfhosted-templates.peng.ly/firefly-iii",
+  "categories": [
+    "finance"
+  ],
+  "port": 8092,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "FIREFLY_APP_KEY",
+      "label": "App key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    },
+    {
+      "env_variable": "FIREFLY_CRON_TOKEN",
+      "label": "Cron token",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    },
+    {
+      "env_variable": "FIREFLY_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "FIREFLY_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Transaction dates and the nightly cron use it.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "FIREFLY_TRUSTED_PROXIES",
+      "label": "Trusted proxies",
+      "type": "text",
+      "required": false,
+      "hint": "Leave blank, unless it's behind a reverse proxy. Then set ** so Firefly III trusts the proxy's headers."
+    }
+  ]
+}

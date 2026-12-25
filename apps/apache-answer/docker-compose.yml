@@ -1,0 +1,14 @@
+services:
+  apache-answer:
+    image: apache/answer:latest
+    restart: unless-stopped
+    environment:
+      TZ: ${ANSWER_TZ:-UTC}
+    volumes:
+      - ${APP_DATA_DIR}/data/apache-answer-data:/data
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -1,0 +1,15 @@
+services:
+  dbgate:
+    image: dbgate/dbgate:latest
+    restart: unless-stopped
+    environment:
+      LOGIN: admin
+      PASSWORD: ${DBGATE_PASSWORD:?Set a password}
+    volumes:
+      - ${APP_DATA_DIR}/data/dbgate-data:/root/.dbgate
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+x-runtipi:
+  schema_version: 2
+  overrides: []

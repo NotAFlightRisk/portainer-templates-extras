@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "readeck",
+  "available": true,
+  "name": "Readeck",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Save web pages to read later",
+  "author": "readeck",
+  "source": "https://codeberg.org/readeck/readeck",
+  "website": "https://selfhosted-templates.peng.ly/readeck",
+  "categories": [
+    "utilities",
+    "books"
+  ],
+  "port": 8097,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

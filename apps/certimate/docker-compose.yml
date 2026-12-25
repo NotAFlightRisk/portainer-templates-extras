@@ -1,0 +1,15 @@
+services:
+  certimate:
+    image: certimate/certimate:v0.4
+    restart: unless-stopped
+    environment:
+      CERTIMATE_ADMIN_USERNAME: ${CERTIMATE_ADMIN_EMAIL:-admin@certimate.fun}
+      CERTIMATE_ADMIN_PASSWORD: ${CERTIMATE_ADMIN_PASSWORD:?Set a password for the admin account}
+    volumes:
+      - ${APP_DATA_DIR}/data/certimate-data:/app/pb_data
+    x-runtipi:
+      is_main: true
+      internal_port: 8090
+x-runtipi:
+  schema_version: 2
+  overrides: []

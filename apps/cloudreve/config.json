@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "cloudreve",
+  "available": true,
+  "name": "Cloudreve",
+  "tipi_version": 3,
+  "version": "v4",
+  "short_desc": "Your own cloud drive, with share links and WebDAV",
+  "author": "cloudreve",
+  "source": "https://github.com/cloudreve/cloudreve",
+  "website": "https://selfhosted-templates.peng.ly/cloudreve",
+  "categories": [
+    "utilities"
+  ],
+  "port": 5212,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

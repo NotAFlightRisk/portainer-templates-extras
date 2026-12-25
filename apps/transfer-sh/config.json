@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "transfer-sh",
+  "available": true,
+  "name": "transfer.sh",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Share files from the command line",
+  "author": "dutchcoders",
+  "source": "https://github.com/dutchcoders/transfer.sh",
+  "website": "https://selfhosted-templates.peng.ly/transfer-sh",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8075,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "TRANSFERSH_USER",
+      "label": "Upload username",
+      "type": "text",
+      "required": false,
+      "hint": "Goes with the upload password below.",
+      "default": "transfer"
+    },
+    {
+      "env_variable": "TRANSFERSH_PASSWORD",
+      "label": "Upload password",
+      "type": "password",
+      "required": true,
+      "hint": "Anyone uploading needs this, so strangers can't fill your disk. Downloads don't. Leave out $ signs. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "TRANSFERSH_PURGE_DAYS",
+      "label": "Delete uploads after this many days",
+      "type": "text",
+      "required": false,
+      "hint": "0 keeps everything until you delete it. Otherwise anything older is cleared out once an hour.",
+      "default": "0"
+    }
+  ]
+}

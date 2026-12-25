@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "flatnotes",
+  "available": true,
+  "name": "flatnotes",
+  "tipi_version": 3,
+  "version": "v5",
+  "short_desc": "Notes app that's just a folder of Markdown files",
+  "author": "dullage",
+  "source": "https://github.com/dullage/flatnotes",
+  "website": "https://selfhosted-templates.peng.ly/flatnotes",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8780,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "FLATNOTES_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "FLATNOTES_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What you'll log in with. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "FLATNOTES_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

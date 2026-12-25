@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "marimo",
+  "available": true,
+  "name": "marimo",
+  "tipi_version": 3,
+  "version": "latest-data",
+  "short_desc": "Python notebooks where every cell stays up to date",
+  "author": "marimo-team",
+  "source": "https://github.com/marimo-team/marimo",
+  "website": "https://selfhosted-templates.peng.ly/marimo",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 2718,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "MARIMO_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What you'll log in with. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "MARIMO_SESSION_SECRET",
+      "label": "Session secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

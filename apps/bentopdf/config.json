@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "bentopdf",
+  "available": true,
+  "name": "BentoPDF",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Merge, split, convert and edit PDFs in your browser",
+  "author": "alam00000",
+  "source": "https://github.com/alam00000/bentopdf",
+  "website": "https://selfhosted-templates.peng.ly/bentopdf",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8090,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "rss-bridge",
+  "available": true,
+  "name": "RSS-Bridge",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Make RSS feeds for sites that don't have one",
+  "author": "RSS-Bridge",
+  "source": "https://github.com/RSS-Bridge/rss-bridge",
+  "website": "https://selfhosted-templates.peng.ly/rss-bridge",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3150,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "RSSBRIDGE_TOKEN",
+      "label": "Access token (optional)",
+      "type": "password",
+      "required": false,
+      "hint": "Leave blank to keep it open. Set one and every page and feed needs it, as ?token= on the end of the URL. Pick a long one, or generate it with: openssl rand -hex 16"
+    }
+  ]
+}

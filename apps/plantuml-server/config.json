@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "plantuml-server",
+  "available": true,
+  "name": "PlantUML Server",
+  "tipi_version": 3,
+  "version": "jetty",
+  "short_desc": "Turn plain text into UML diagrams",
+  "author": "plantuml",
+  "source": "https://github.com/plantuml/plantuml-server",
+  "website": "https://selfhosted-templates.peng.ly/plantuml-server",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 8380,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "PLANTUML_LIMIT_SIZE",
+      "label": "Biggest PNG, in pixels",
+      "type": "text",
+      "required": false,
+      "hint": "This is PLANTUML_LIMIT_SIZE in the notes.",
+      "default": "4096"
+    }
+  ]
+}

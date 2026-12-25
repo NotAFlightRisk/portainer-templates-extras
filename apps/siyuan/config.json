@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "siyuan",
+  "available": true,
+  "name": "SiYuan",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Notes made of blocks you can link anywhere",
+  "author": "siyuan-note",
+  "source": "https://github.com/siyuan-note/siyuan",
+  "website": "https://selfhosted-templates.peng.ly/siyuan",
+  "categories": [
+    "utilities"
+  ],
+  "port": 6806,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SIYUAN_ACCESS_AUTH_CODE",
+      "label": "Access code",
+      "type": "password",
+      "required": true,
+      "hint": "What you type in to open your notes, and the only thing between them and anyone who can reach the port. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "SIYUAN_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Daily notes and timestamps use it.",
+      "default": "UTC"
+    }
+  ]
+}

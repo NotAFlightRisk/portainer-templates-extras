@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "databasus",
+  "available": true,
+  "name": "Databasus",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Scheduled database backups, with one-click restores",
+  "author": "databasus",
+  "source": "https://github.com/databasus/databasus",
+  "website": "https://selfhosted-templates.peng.ly/databasus",
+  "categories": [
+    "utilities",
+    "data"
+  ],
+  "port": 4005,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "DATABASUS_TELEMETRY_OFF",
+      "label": "Anonymous usage stats",
+      "type": "text",
+      "required": false,
+      "hint": "Sends the Databasus developers which database, storage and alert types you use, your backup sizes and how many users you have.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "Send them"
+        },
+        {
+          "value": "true",
+          "label": "Don't send them"
+        }
+      ]
+    }
+  ]
+}

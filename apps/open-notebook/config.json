@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "open-notebook",
+  "available": true,
+  "name": "Open Notebook",
+  "tipi_version": 3,
+  "version": "v1-latest",
+  "short_desc": "Chat with your research, or turn it into a podcast",
+  "author": "lfnovo",
+  "source": "https://github.com/lfnovo/open-notebook",
+  "website": "https://selfhosted-templates.peng.ly/open-notebook",
+  "categories": [
+    "ai",
+    "utilities"
+  ],
+  "port": 8502,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "OPEN_NOTEBOOK_PASSWORD",
+      "label": "Login password",
+      "type": "password",
+      "required": true,
+      "hint": "What you'll type on the login page. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "OPEN_NOTEBOOK_ENCRYPTION_KEY",
+      "label": "Encryption key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "OPEN_NOTEBOOK_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    }
+  ]
+}

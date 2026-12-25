@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "wakapi",
+  "available": true,
+  "name": "Wakapi",
+  "tipi_version": 3,
+  "version": "2",
+  "short_desc": "See how long you spend coding, and on what",
+  "author": "muety",
+  "source": "https://github.com/muety/wakapi",
+  "website": "https://selfhosted-templates.peng.ly/wakapi",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 3100,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "WAKAPI_PASSWORD_SALT",
+      "label": "Password salt",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "WAKAPI_COOKIE_KEY",
+      "label": "Cookie key",
+      "type": "random",
+      "encoding": "base64",
+      "min": 32
+    },
+    {
+      "env_variable": "WAKAPI_ALLOW_SIGNUP",
+      "label": "Let people sign up",
+      "type": "text",
+      "required": false,
+      "hint": "This is WAKAPI_ALLOW_SIGNUP in the notes.",
+      "default": "true"
+    }
+  ]
+}

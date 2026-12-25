@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "libretranslate",
+  "available": true,
+  "name": "LibreTranslate",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Translate text and documents on your own server",
+  "author": "LibreTranslate",
+  "source": "https://github.com/LibreTranslate/LibreTranslate",
+  "website": "https://selfhosted-templates.peng.ly/libretranslate",
+  "categories": [
+    "utilities",
+    "ai"
+  ],
+  "port": 5100,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LIBRETRANSLATE_LANGUAGES",
+      "label": "Languages",
+      "type": "text",
+      "required": false,
+      "hint": "Two-letter codes, comma separated, like en,es,fr,de,it,ja. Each one is a couple of hundred MB of models to download.",
+      "default": "en,es,fr,de"
+    }
+  ]
+}

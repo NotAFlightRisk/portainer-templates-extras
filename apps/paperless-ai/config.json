@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "paperless-ai",
+  "available": true,
+  "name": "Paperless-AI",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "AI that tags and titles your Paperless documents",
+  "author": "clusterzx",
+  "source": "https://github.com/clusterzx/paperless-ai",
+  "website": "https://selfhosted-templates.peng.ly/paperless-ai",
+  "categories": [
+    "utilities",
+    "ai"
+  ],
+  "port": 3900,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

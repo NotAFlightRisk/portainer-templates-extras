@@ -1,0 +1,91 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "flagsmith",
+  "available": true,
+  "name": "Flagsmith",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Switch features in your apps on and off",
+  "author": "Flagsmith",
+  "source": "https://github.com/Flagsmith/flagsmith",
+  "website": "https://selfhosted-templates.peng.ly/flagsmith",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 8600,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "FLAGSMITH_SECRET",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "FLAGSMITH_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "FLAGSMITH_SECURE_COOKIES",
+      "label": "Opening it over plain http?",
+      "type": "text",
+      "required": false,
+      "hint": "Flagsmith only keeps you logged in over HTTPS unless this is on. Switch it off once it's behind a reverse proxy with HTTPS.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "Yes, plain http"
+        },
+        {
+          "value": "true",
+          "label": "No, it's behind HTTPS"
+        }
+      ]
+    },
+    {
+      "env_variable": "FLAGSMITH_PREVENT_SIGNUP",
+      "label": "Turn off sign-ups",
+      "type": "text",
+      "required": false,
+      "hint": "Closes the invite link as well. This is FLAGSMITH_PREVENT_SIGNUP in the notes.",
+      "default": "false"
+    },
+    {
+      "env_variable": "FLAGSMITH_TELEMETRY",
+      "label": "Send Flagsmith usage counts",
+      "type": "text",
+      "required": false,
+      "hint": "This is FLAGSMITH_TELEMETRY in the notes.",
+      "default": "true"
+    },
+    {
+      "env_variable": "FLAGSMITH_UI_FLAGS_URL",
+      "label": "Where the dashboard gets its own flags",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to /api/v1/ to use your own server rather than their cloud. This is FLAGSMITH_UI_FLAGS_URL in the notes.",
+      "default": "https://edge.api.flagsmith.com/api/v1/"
+    },
+    {
+      "env_variable": "FLAGSMITH_UI_FLAGS_KEY",
+      "label": "Key for the dashboard's own flags",
+      "type": "password",
+      "required": false,
+      "hint": "The client-side key of the project you made for them. This is FLAGSMITH_UI_FLAGS_KEY in the notes.",
+      "default": "MXSepNNQEacBBzxAU7RagJ"
+    }
+  ]
+}

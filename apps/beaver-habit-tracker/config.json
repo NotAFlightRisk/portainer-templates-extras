@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "beaver-habit-tracker",
+  "available": true,
+  "name": "Beaver Habit Tracker",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Tick off your habits and see the streaks",
+  "author": "daya0576",
+  "source": "https://github.com/daya0576/beaverhabits",
+  "website": "https://selfhosted-templates.peng.ly/beaver-habit-tracker",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8190,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "BEAVER_SECRET",
+      "label": "Login secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "BEAVER_MAX_USERS",
+      "label": "Most accounts it will allow",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to however many there are now to close registration. -1 is no limit. This is BEAVER_MAX_USERS in the notes.",
+      "default": "-1"
+    }
+  ]
+}

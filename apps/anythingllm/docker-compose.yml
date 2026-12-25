@@ -1,0 +1,19 @@
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:latest
+    restart: unless-stopped
+    entrypoint:
+      - /bin/bash
+      - -c
+      - touch /app/server/storage/.env && ln -sf /app/server/storage/.env /app/server/.env && exec /bin/bash /usr/local/bin/docker-entrypoint.sh
+    environment:
+      STORAGE_DIR: /app/server/storage
+      ANYTHINGLLM_CHROMIUM_ARGS: --no-sandbox,--disable-setuid-sandbox
+    volumes:
+      - ${APP_DATA_DIR}/data/anythingllm-storage:/app/server/storage
+    x-runtipi:
+      is_main: true
+      internal_port: 3001
+x-runtipi:
+  schema_version: 2
+  overrides: []

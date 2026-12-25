@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "drawdb",
+  "available": true,
+  "name": "drawDB",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Draw database diagrams and export them as SQL",
+  "author": "drawdb-io",
+  "source": "https://github.com/drawdb-io/drawdb",
+  "website": "https://selfhosted-templates.peng.ly/drawdb",
+  "categories": [
+    "data",
+    "development",
+    "utilities"
+  ],
+  "port": 8098,
+  "url_suffix": "/editor",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

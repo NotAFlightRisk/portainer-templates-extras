@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "commafeed",
+  "available": true,
+  "name": "CommaFeed",
+  "tipi_version": 3,
+  "version": "latest-h2",
+  "short_desc": "RSS reader in the style of Google Reader",
+  "author": "Athou",
+  "source": "https://github.com/Athou/commafeed",
+  "website": "https://selfhosted-templates.peng.ly/commafeed",
+  "categories": [
+    "utilities",
+    "social"
+  ],
+  "port": 8082,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "COMMAFEED_SESSION_KEY",
+      "label": "Session key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    },
+    {
+      "env_variable": "COMMAFEED_BLOCK_LOCAL_ADDRESSES",
+      "label": "Refuse feeds on private addresses",
+      "type": "text",
+      "required": false,
+      "hint": "This is COMMAFEED_BLOCK_LOCAL_ADDRESSES in the notes.",
+      "default": "true"
+    }
+  ]
+}

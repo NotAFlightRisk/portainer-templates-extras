@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "ryot",
+  "available": true,
+  "name": "Ryot",
+  "tipi_version": 3,
+  "version": "v10",
+  "short_desc": "Track what you watch, read, play and train",
+  "author": "IgnisDa",
+  "source": "https://github.com/IgnisDa/ryot",
+  "website": "https://selfhosted-templates.peng.ly/ryot",
+  "categories": [
+    "media",
+    "books",
+    "utilities"
+  ],
+  "port": 8880,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "RYOT_ADMIN_TOKEN",
+      "label": "Admin token",
+      "type": "password",
+      "required": true,
+      "hint": "For admin jobs through the API, like resetting someone's password. Pick a long one, or generate it with: openssl rand -hex 32"
+    },
+    {
+      "env_variable": "RYOT_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "RYOT_TMDB_TOKEN",
+      "label": "TMDB read access token",
+      "type": "password",
+      "required": false,
+      "hint": "Needed to search films and shows. Free from themoviedb.org under Settings --> API, the long API Read Access Token."
+    },
+    {
+      "env_variable": "RYOT_SIGNUPS",
+      "label": "Let people sign up",
+      "type": "text",
+      "required": false,
+      "hint": "This is RYOT_SIGNUPS in the notes.",
+      "default": "true"
+    },
+    {
+      "env_variable": "RYOT_TELEMETRY_OFF",
+      "label": "Turn off telemetry",
+      "type": "text",
+      "required": false,
+      "hint": "This is RYOT_TELEMETRY_OFF in the notes.",
+      "default": "false"
+    }
+  ]
+}

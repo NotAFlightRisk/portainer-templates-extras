@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "homelable",
+  "available": true,
+  "name": "Homelable",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Live map of everything on your home network",
+  "author": "Pouzor",
+  "source": "https://github.com/Pouzor/homelable",
+  "website": "https://selfhosted-templates.peng.ly/homelable",
+  "categories": [
+    "network",
+    "utilities"
+  ],
+  "port": 3650,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "HOMELABLE_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What you log in with, as the user admin. Under 72 characters, and leave out $ signs and quotes. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "HOMELABLE_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

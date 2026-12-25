@@ -1,0 +1,36 @@
+services:
+  glpi:
+    image: glpi/glpi:12
+    restart: unless-stopped
+    environment:
+      GLPI_DB_HOST: db
+      GLPI_DB_PORT: '3306'
+      GLPI_DB_NAME: glpi
+      GLPI_DB_USER: glpi
+      GLPI_DB_PASSWORD: ${GLPI_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/glpi-data:/var/glpi
+    depends_on:
+      db:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: glpi
+      MARIADB_USER: glpi
+      MARIADB_PASSWORD: ${GLPI_DB_PASSWORD:?Set a database password}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/glpi-db:/var/lib/mysql
+    healthcheck:
+      test: mariadb-admin ping -h 127.0.0.1 -u glpi -p"$$MARIADB_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+x-runtipi:
+  schema_version: 2
+  overrides: []

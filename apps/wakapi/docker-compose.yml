@@ -1,0 +1,18 @@
+services:
+  wakapi:
+    image: ghcr.io/muety/wakapi:2
+    restart: unless-stopped
+    init: true
+    environment:
+      WAKAPI_PASSWORD_SALT: ${WAKAPI_PASSWORD_SALT:?Set a password salt}
+      WAKAPI_COOKIE_KEY: ${WAKAPI_COOKIE_KEY:-}
+      WAKAPI_PUBLIC_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      WAKAPI_ALLOW_SIGNUP: ${WAKAPI_ALLOW_SIGNUP:-true}
+    volumes:
+      - ${APP_DATA_DIR}/data/wakapi-data:/data
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+x-runtipi:
+  schema_version: 2
+  overrides: []

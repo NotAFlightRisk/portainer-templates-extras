@@ -1,0 +1,16 @@
+services:
+  notediscovery:
+    image: ghcr.io/gamosoft/notediscovery:latest
+    restart: unless-stopped
+    environment:
+      AUTHENTICATION_ENABLED: 'true'
+      AUTHENTICATION_PASSWORD: ${NOTEDISCOVERY_PASSWORD:?Set a password}
+      AUTHENTICATION_SECRET_KEY: ${NOTEDISCOVERY_SECRET_KEY:?Set a secret key}
+    volumes:
+      - ${APP_DATA_DIR}/data/notediscovery-data:/app/data
+    x-runtipi:
+      is_main: true
+      internal_port: 8000
+x-runtipi:
+  schema_version: 2
+  overrides: []

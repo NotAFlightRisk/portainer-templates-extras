@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "watcharr",
+  "available": true,
+  "name": "Watcharr",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Keep a list of what you've watched",
+  "author": "sbondCo",
+  "source": "https://github.com/sbondCo/Watcharr",
+  "website": "https://selfhosted-templates.peng.ly/watcharr",
+  "categories": [
+    "media"
+  ],
+  "port": 3080,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

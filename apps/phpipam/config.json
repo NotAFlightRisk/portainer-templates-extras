@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "phpipam",
+  "available": true,
+  "name": "phpIPAM",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Keep track of subnets, VLANs and IP addresses",
+  "author": "phpipam",
+  "source": "https://github.com/phpipam/phpipam",
+  "website": "https://selfhosted-templates.peng.ly/phpipam",
+  "categories": [
+    "network",
+    "utilities"
+  ],
+  "port": 9380,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "PHPIPAM_DB_PASSWORD",
+      "label": "Database password",
+      "type": "password",
+      "required": true,
+      "hint": "Also the database's root password, which the installer asks for once. Leave out $ signs and quotes. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "PHPIPAM_TZ",
+      "label": "Time zone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London, for the times on scans and changes.",
+      "default": "Etc/UTC"
+    },
+    {
+      "env_variable": "PHPIPAM_DISABLE_INSTALLER",
+      "label": "Switch off the installer",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to true once you're in. This is PHPIPAM_DISABLE_INSTALLER in the notes.",
+      "default": "false"
+    }
+  ]
+}

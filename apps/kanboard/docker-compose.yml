@@ -1,0 +1,13 @@
+services:
+  kanboard:
+    image: kanboard/kanboard:latest
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/kanboard-data:/var/www/app/data
+      - ${APP_DATA_DIR}/data/kanboard-plugins:/var/www/app/plugins
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -1,0 +1,13 @@
+services:
+  chartdb:
+    image: ghcr.io/chartdb/chartdb:latest
+    restart: unless-stopped
+    environment:
+      DISABLE_ANALYTICS: 'true'
+      HIDE_CHARTDB_CLOUD: 'true'
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

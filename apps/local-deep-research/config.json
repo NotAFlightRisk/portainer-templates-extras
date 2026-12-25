@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "local-deep-research",
+  "available": true,
+  "name": "Local Deep Research",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "AI that researches a question and cites its sources",
+  "author": "LearningCircuit",
+  "source": "https://github.com/LearningCircuit/local-deep-research",
+  "website": "https://selfhosted-templates.peng.ly/local-deep-research",
+  "categories": [
+    "ai",
+    "utilities"
+  ],
+  "port": 5050,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LOCAL_DEEP_RESEARCH_SIGNUPS",
+      "label": "Let people sign up",
+      "type": "text",
+      "required": false,
+      "hint": "This is LOCAL_DEEP_RESEARCH_SIGNUPS in the notes.",
+      "default": "true"
+    }
+  ]
+}

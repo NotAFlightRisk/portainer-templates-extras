@@ -1,0 +1,12 @@
+services:
+  rss-bridge:
+    image: rssbridge/rss-bridge:latest
+    restart: unless-stopped
+    environment:
+      RSSBRIDGE_authentication_token: ${RSSBRIDGE_TOKEN:-}
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

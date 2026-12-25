@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "snappymail",
+  "available": true,
+  "name": "SnappyMail",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Webmail for your own mail server",
+  "author": "the-djmaze",
+  "source": "https://github.com/the-djmaze/snappymail",
+  "website": "https://selfhosted-templates.peng.ly/snappymail",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8889,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

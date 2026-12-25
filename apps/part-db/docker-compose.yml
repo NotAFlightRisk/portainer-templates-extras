@@ -1,0 +1,19 @@
+services:
+  part-db:
+    image: jbtronics/part-db1:latest
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: sqlite:///%kernel.project_dir%/var/db/app.db
+      APP_SECRET: ${PARTDB_SECRET:?Set a secret}
+      INITIAL_ADMIN_PW: ${PARTDB_ADMIN_PASSWORD:?Set an admin password}
+      DB_AUTOMIGRATE: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/part-db-db:/var/www/html/var/db
+      - ${APP_DATA_DIR}/data/part-db-media:/var/www/html/public/media
+      - ${APP_DATA_DIR}/data/part-db-uploads:/var/www/html/uploads
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

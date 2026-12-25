@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "feishin",
+  "available": true,
+  "name": "Feishin",
+  "tipi_version": 3,
+  "version": "1",
+  "short_desc": "Web player for Navidrome, Jellyfin and OpenSubsonic",
+  "author": "jeffvli",
+  "source": "https://github.com/jeffvli/feishin",
+  "website": "https://selfhosted-templates.peng.ly/feishin",
+  "categories": [
+    "music",
+    "media"
+  ],
+  "port": 9190,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "FEISHIN_SERVER_TYPE",
+      "label": "Music server type",
+      "type": "text",
+      "required": false,
+      "hint": "navidrome, jellyfin or subsonic. This is FEISHIN_SERVER_TYPE in the notes."
+    },
+    {
+      "env_variable": "FEISHIN_SERVER_URL",
+      "label": "Music server address",
+      "type": "text",
+      "required": false,
+      "hint": "This is FEISHIN_SERVER_URL in the notes."
+    },
+    {
+      "env_variable": "FEISHIN_SERVER_NAME",
+      "label": "Music server name",
+      "type": "text",
+      "required": false,
+      "default": "My Server"
+    },
+    {
+      "env_variable": "FEISHIN_SERVER_LOCK",
+      "label": "Stop people picking another server",
+      "type": "text",
+      "required": false,
+      "hint": "This is FEISHIN_SERVER_LOCK in the notes.",
+      "default": "false"
+    }
+  ]
+}

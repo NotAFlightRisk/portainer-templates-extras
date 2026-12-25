@@ -1,0 +1,12 @@
+services:
+  plantuml-server:
+    image: plantuml/plantuml-server:jetty
+    restart: unless-stopped
+    environment:
+      PLANTUML_LIMIT_SIZE: ${PLANTUML_LIMIT_SIZE:-4096}
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

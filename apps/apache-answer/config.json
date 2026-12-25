@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "apache-answer",
+  "available": true,
+  "name": "Apache Answer",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Q&A site for your community or team",
+  "author": "apache",
+  "source": "https://github.com/apache/answer",
+  "website": "https://selfhosted-templates.peng.ly/apache-answer",
+  "categories": [
+    "social",
+    "utilities"
+  ],
+  "port": 9080,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "ANSWER_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. The site starts on it, and you can change it later in the admin.",
+      "default": "UTC"
+    }
+  ]
+}

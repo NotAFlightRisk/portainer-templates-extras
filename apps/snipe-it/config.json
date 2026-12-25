@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "snipe-it",
+  "available": true,
+  "name": "Snipe-IT",
+  "tipi_version": 3,
+  "version": "v8-latest",
+  "short_desc": "Keep track of laptops, licences and who has what",
+  "author": "grokability",
+  "source": "https://github.com/grokability/snipe-it",
+  "website": "https://selfhosted-templates.peng.ly/snipe-it",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8300,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SNIPEIT_APP_KEY",
+      "label": "App key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    },
+    {
+      "env_variable": "SNIPEIT_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    },
+    {
+      "env_variable": "SNIPEIT_TIMEZONE",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "For the dates it shows, like Europe/London.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "SNIPEIT_MAIL_HOST",
+      "label": "Mail server",
+      "type": "text",
+      "required": false,
+      "hint": "This is SNIPEIT_MAIL_HOST in the notes."
+    },
+    {
+      "env_variable": "SNIPEIT_MAIL_PORT",
+      "label": "Mail server port",
+      "type": "text",
+      "required": false,
+      "hint": "This is SNIPEIT_MAIL_PORT in the notes.",
+      "default": "587"
+    },
+    {
+      "env_variable": "SNIPEIT_MAIL_USER",
+      "label": "Mail username",
+      "type": "text",
+      "required": false,
+      "hint": "This is SNIPEIT_MAIL_USER in the notes."
+    },
+    {
+      "env_variable": "SNIPEIT_MAIL_PASSWORD",
+      "label": "Mail password",
+      "type": "password",
+      "required": false,
+      "hint": "This is SNIPEIT_MAIL_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "SNIPEIT_MAIL_FROM",
+      "label": "Address it sends from",
+      "type": "text",
+      "required": false,
+      "hint": "This is SNIPEIT_MAIL_FROM in the notes."
+    }
+  ]
+}

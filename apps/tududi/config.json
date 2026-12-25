@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "tududi",
+  "available": true,
+  "name": "tududi",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Organise life into areas, projects and tasks",
+  "author": "chrisvel",
+  "source": "https://github.com/chrisvel/tududi",
+  "website": "https://selfhosted-templates.peng.ly/tududi",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3002,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "TUDUDI_EMAIL",
+      "label": "Admin email",
+      "type": "text",
+      "required": false,
+      "hint": "What you'll log in with. Doesn't need to be a real address.",
+      "default": "admin@example.com"
+    },
+    {
+      "env_variable": "TUDUDI_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "TUDUDI_SESSION_SECRET",
+      "label": "Session secret",
+      "type": "password",
+      "required": true,
+      "hint": "Signs logins and encrypts saved notification settings. Generate one with: openssl rand -hex 64"
+    },
+    {
+      "env_variable": "TUDUDI_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "TUDUDI_VERSION",
+      "label": "Image tag",
+      "type": "text",
+      "required": false,
+      "hint": "This is TUDUDI_VERSION in the notes.",
+      "default": "latest"
+    },
+    {
+      "env_variable": "TUDUDI_SQLITE_MOVED",
+      "label": "Old SQLite data has been moved",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to true once you've downloaded a backup of it. This is TUDUDI_SQLITE_MOVED in the notes.",
+      "default": "false"
+    }
+  ]
+}

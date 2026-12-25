@@ -1,0 +1,36 @@
+services:
+  ryot:
+    image: ignisda/ryot:v10
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://ryot:${RYOT_DB_PASSWORD:?Set a database password}@postgres:5432/ryot
+      SERVER_ADMIN_ACCESS_TOKEN: ${RYOT_ADMIN_TOKEN:?Set an admin token}
+      FRONTEND_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      MOVIES_AND_SHOWS_TMDB_ACCESS_TOKEN: ${RYOT_TMDB_TOKEN:-}
+      USERS_ALLOW_REGISTRATION: ${RYOT_SIGNUPS:-true}
+      DISABLE_TELEMETRY: ${RYOT_TELEMETRY_OFF:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8000
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ryot
+      POSTGRES_USER: ryot
+      POSTGRES_PASSWORD: ${RYOT_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ryot -d ryot
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

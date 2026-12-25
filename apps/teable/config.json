@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "teable",
+  "available": true,
+  "name": "Teable",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Spreadsheet-style database, like Airtable",
+  "author": "teableio",
+  "source": "https://github.com/teableio/teable",
+  "website": "https://selfhosted-templates.peng.ly/teable",
+  "categories": [
+    "data",
+    "utilities"
+  ],
+  "port": 3500,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "TEABLE_SECRET",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "TEABLE_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "TEABLE_TELEMETRY_OFF",
+      "label": "Turn off telemetry",
+      "type": "text",
+      "required": false,
+      "hint": "This is TEABLE_TELEMETRY_OFF in the notes.",
+      "default": "false"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+services:
+  seerr:
+    image: ghcr.io/seerr-team/seerr:v3
+    restart: unless-stopped
+    environment:
+      TZ: ${SEERR_TZ:-UTC}
+    volumes:
+      - ${APP_DATA_DIR}/data/seerr-config:/app/config
+    x-runtipi:
+      is_main: true
+      internal_port: 5055
+x-runtipi:
+  schema_version: 2
+  overrides: []

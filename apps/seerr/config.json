@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "seerr",
+  "available": true,
+  "name": "Seerr",
+  "tipi_version": 3,
+  "version": "v3",
+  "short_desc": "Let people request films and shows",
+  "author": "seerr-team",
+  "source": "https://github.com/seerr-team/seerr",
+  "website": "https://selfhosted-templates.peng.ly/seerr",
+  "categories": [
+    "media"
+  ],
+  "port": 5055,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SEERR_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London",
+      "default": "UTC"
+    }
+  ]
+}

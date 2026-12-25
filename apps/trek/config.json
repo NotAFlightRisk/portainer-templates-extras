@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "trek",
+  "available": true,
+  "name": "TREK",
+  "tipi_version": 3,
+  "version": "5",
+  "short_desc": "Plan trips together on a map",
+  "author": "liketrek",
+  "source": "https://github.com/liketrek/TREK",
+  "website": "https://selfhosted-templates.peng.ly/trek",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8099,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "TREK_SECURE_COOKIES",
+      "label": "Opening it over plain http?",
+      "type": "text",
+      "required": false,
+      "hint": "TREK only sends its login cookie over HTTPS unless this is on. Switch it off once it's behind a reverse proxy with HTTPS.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "Yes, plain http"
+        },
+        {
+          "value": "true",
+          "label": "No, it's behind HTTPS"
+        }
+      ]
+    },
+    {
+      "env_variable": "TREK_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Reminders and scheduled jobs run on it.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "TREK_SERVICES",
+      "label": "TREK's own servers",
+      "type": "text",
+      "required": false,
+      "hint": "Used for address search and routing. off stops that. This is TREK_SERVICES in the notes.",
+      "default": "auto"
+    },
+    {
+      "env_variable": "TREK_PLACES_ENABLED",
+      "label": "Place search",
+      "type": "text",
+      "required": false,
+      "hint": "This is TREK_PLACES_ENABLED in the notes.",
+      "default": "true"
+    }
+  ]
+}

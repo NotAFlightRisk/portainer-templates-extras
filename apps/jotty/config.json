@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "jotty",
+  "available": true,
+  "name": "jotty·page",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Checklists and notes, saved as Markdown files",
+  "author": "fccview",
+  "source": "https://github.com/fccview/jotty",
+  "website": "https://selfhosted-templates.peng.ly/jotty",
+  "categories": [
+    "utilities"
+  ],
+  "port": 1122,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "JOTTY_HTTPS",
+      "label": "Behind an HTTPS proxy",
+      "type": "text",
+      "required": false,
+      "hint": "Marks the login cookie as secure. This is JOTTY_HTTPS in the notes.",
+      "default": "false"
+    }
+  ]
+}

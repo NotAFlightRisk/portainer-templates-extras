@@ -1,0 +1,37 @@
+services:
+  yourls:
+    image: yourls:1
+    restart: unless-stopped
+    environment:
+      YOURLS_SITE: ${APP_PROTOCOL}://${APP_DOMAIN}
+      YOURLS_USER: ${YOURLS_ADMIN_USER:-admin}
+      YOURLS_PASS: ${YOURLS_ADMIN_PASSWORD:?Set an admin password}
+      YOURLS_COOKIEKEY: ${YOURLS_COOKIE_KEY:-}
+      YOURLS_DB_HOST: db
+      YOURLS_DB_NAME: yourls
+      YOURLS_DB_USER: yourls
+      YOURLS_DB_PASS: ${YOURLS_DB_PASSWORD:?Set a database password}
+    depends_on:
+      db:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: yourls
+      MARIADB_USER: yourls
+      MARIADB_PASSWORD: ${YOURLS_DB_PASSWORD:?Set a database password}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/db-data:/var/lib/mysql
+    healthcheck:
+      test: mariadb-admin ping -h 127.0.0.1 -u yourls -p"$$MARIADB_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+x-runtipi:
+  schema_version: 2
+  overrides: []

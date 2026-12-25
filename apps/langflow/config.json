@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "langflow",
+  "available": true,
+  "name": "Langflow",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Build AI agents and workflows by dragging boxes",
+  "author": "langflow-ai",
+  "source": "https://github.com/langflow-ai/langflow",
+  "website": "https://selfhosted-templates.peng.ly/langflow",
+  "categories": [
+    "ai",
+    "automation",
+    "development"
+  ],
+  "port": 7860,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LANGFLOW_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "For signing in as langflow. Only used to create the account on the very first start. Pick a long one, or generate it with: openssl rand -hex 16 This is LANGFLOW_ADMIN_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "LANGFLOW_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "LANGFLOW_TELEMETRY_OFF",
+      "label": "Turn off telemetry",
+      "type": "text",
+      "required": false,
+      "hint": "This is LANGFLOW_TELEMETRY_OFF in the notes.",
+      "default": "false"
+    }
+  ]
+}

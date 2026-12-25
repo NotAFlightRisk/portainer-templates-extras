@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "2fauth",
+  "available": true,
+  "name": "2FAuth",
+  "tipi_version": 3,
+  "version": "10",
+  "short_desc": "Keep your two-factor codes in one place",
+  "author": "Bubka",
+  "source": "https://github.com/Bubka/2FAuth",
+  "website": "https://selfhosted-templates.peng.ly/2fauth",
+  "categories": [
+    "security"
+  ],
+  "port": 8200,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "TWOFAUTH_APP_KEY",
+      "label": "App key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    },
+    {
+      "env_variable": "TWOFAUTH_URL",
+      "label": "HTTPS address, for passkeys",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://2fa.example.com, with no slash at the end. This is TWOFAUTH_URL in the notes."
+    }
+  ]
+}

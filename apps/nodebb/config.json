@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "nodebb",
+  "available": true,
+  "name": "NodeBB",
+  "tipi_version": 3,
+  "version": "4.x",
+  "short_desc": "Forum with live replies, chat and plugins",
+  "author": "NodeBB",
+  "source": "https://github.com/NodeBB/NodeBB",
+  "website": "https://selfhosted-templates.peng.ly/nodebb",
+  "categories": [
+    "social",
+    "utilities"
+  ],
+  "port": 4567,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "NODEBB_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

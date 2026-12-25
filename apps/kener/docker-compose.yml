@@ -1,0 +1,32 @@
+services:
+  kener:
+    image: rajnandan1/kener:latest
+    restart: unless-stopped
+    environment:
+      ORIGIN: ${APP_PROTOCOL}://${APP_DOMAIN}
+      KENER_SECRET_KEY: ${KENER_SECRET:?Set a secret key}
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ${APP_DATA_DIR}/data/kener-data:/app/database
+    depends_on:
+      redis:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/redis-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

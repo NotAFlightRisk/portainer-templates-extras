@@ -1,0 +1,16 @@
+services:
+  papra:
+    image: ghcr.io/papra-hq/papra:latest
+    restart: unless-stopped
+    environment:
+      APP_BASE_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      AUTH_SECRET: ${PAPRA_AUTH_SECRET:?Set an auth secret}
+      AUTH_IS_REGISTRATION_ENABLED: ${PAPRA_SIGNUPS:-true}
+    volumes:
+      - ${APP_DATA_DIR}/data/papra-data:/app/app-data
+    x-runtipi:
+      is_main: true
+      internal_port: 1221
+x-runtipi:
+  schema_version: 2
+  overrides: []

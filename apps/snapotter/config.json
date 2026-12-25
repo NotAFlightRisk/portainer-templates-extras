@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "snapotter",
+  "available": true,
+  "name": "SnapOtter",
+  "tipi_version": 3,
+  "version": "2",
+  "short_desc": "Over 200 tools for images, PDFs, video and audio",
+  "author": "snapotter-hq",
+  "source": "https://github.com/snapotter-hq/SnapOtter",
+  "website": "https://selfhosted-templates.peng.ly/snapotter",
+  "categories": [
+    "utilities",
+    "media"
+  ],
+  "port": 1349,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SNAPOTTER_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    }
+  ]
+}

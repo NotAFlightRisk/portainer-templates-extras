@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "opengist",
+  "available": true,
+  "name": "Opengist",
+  "tipi_version": 3,
+  "version": "1",
+  "short_desc": "Pastebin where every snippet is a Git repo",
+  "author": "thomiceli",
+  "source": "https://github.com/thomiceli/opengist",
+  "website": "https://selfhosted-templates.peng.ly/opengist",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 6157,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "OPENGIST_SSH_PORT",
+      "label": "Host port for Git over SSH",
+      "type": "text",
+      "required": false,
+      "default": "2222"
+    },
+    {
+      "env_variable": "OPENGIST_URL",
+      "label": "HTTPS address, for passkeys",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://gist.example.com. This is OPENGIST_URL in the notes."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+services:
+  flatnotes:
+    image: dullage/flatnotes:v5
+    restart: unless-stopped
+    environment:
+      FLATNOTES_AUTH_TYPE: password
+      FLATNOTES_USERNAME: ${FLATNOTES_USERNAME:-admin}
+      FLATNOTES_PASSWORD: ${FLATNOTES_PASSWORD:?Set a password}
+      FLATNOTES_SECRET_KEY: ${FLATNOTES_SECRET_KEY:?Set a secret key}
+    volumes:
+      - ${APP_DATA_DIR}/data/flatnotes-data:/data
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

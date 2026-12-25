@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "warracker",
+  "available": true,
+  "name": "Warracker",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Never lose a receipt or miss a warranty",
+  "author": "sassanix",
+  "source": "https://github.com/sassanix/Warracker",
+  "website": "https://selfhosted-templates.peng.ly/warracker",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8005,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "WARRACKER_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

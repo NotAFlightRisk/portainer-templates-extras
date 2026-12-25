@@ -1,0 +1,33 @@
+services:
+  yamtrack:
+    image: ghcr.io/fuzzygrim/yamtrack:latest
+    restart: unless-stopped
+    environment:
+      SECRET: ${YAMTRACK_SECRET:?Set a secret key}
+      TZ: ${YAMTRACK_TZ:-UTC}
+      REGISTRATION: ${YAMTRACK_REGISTRATION:-true}
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ${APP_DATA_DIR}/data/yamtrack-db:/yamtrack/db
+    depends_on:
+      redis:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8000
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/redis-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

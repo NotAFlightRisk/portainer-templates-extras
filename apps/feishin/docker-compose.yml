@@ -1,0 +1,16 @@
+services:
+  feishin:
+    image: ghcr.io/jeffvli/feishin:1
+    restart: unless-stopped
+    environment:
+      ANALYTICS_DISABLED: 'true'
+      SERVER_TYPE: ${FEISHIN_SERVER_TYPE:-}
+      SERVER_URL: ${FEISHIN_SERVER_URL:-}
+      SERVER_NAME: ${FEISHIN_SERVER_NAME:-My Server}
+      SERVER_LOCK: ${FEISHIN_SERVER_LOCK:-false}
+    x-runtipi:
+      is_main: true
+      internal_port: 9180
+x-runtipi:
+  schema_version: 2
+  overrides: []

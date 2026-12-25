@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "ezbookkeeping",
+  "available": true,
+  "name": "ezBookkeeping",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Log what you spend and earn, on any device",
+  "author": "mayswind",
+  "source": "https://github.com/mayswind/ezbookkeeping",
+  "website": "https://selfhosted-templates.peng.ly/ezbookkeeping",
+  "categories": [
+    "finance"
+  ],
+  "port": 8100,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "EZBOOKKEEPING_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "EZBOOKKEEPING_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "EZBOOKKEEPING_SIGNUPS",
+      "label": "Let people sign up",
+      "type": "text",
+      "required": false,
+      "hint": "This is EZBOOKKEEPING_SIGNUPS in the notes.",
+      "default": "true"
+    }
+  ]
+}

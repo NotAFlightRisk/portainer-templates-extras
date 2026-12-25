@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "donetick",
+  "available": true,
+  "name": "Donetick",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Chores and tasks, shared out around the house",
+  "author": "donetick",
+  "source": "https://github.com/donetick/donetick",
+  "website": "https://selfhosted-templates.peng.ly/donetick",
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "port": 2021,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "DONETICK_DISABLE_SIGNUP",
+      "label": "Turn off sign-ups",
+      "type": "text",
+      "required": false,
+      "hint": "This is DONETICK_DISABLE_SIGNUP in the notes.",
+      "default": "false"
+    }
+  ]
+}

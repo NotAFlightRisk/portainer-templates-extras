@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "kaneo",
+  "available": true,
+  "name": "Kaneo",
+  "tipi_version": 5,
+  "version": "2",
+  "short_desc": "Project boards for small teams, with a backlog and Gantt charts",
+  "author": "usekaneo",
+  "source": "https://github.com/usekaneo/kaneo",
+  "website": "https://selfhosted-templates.peng.ly/kaneo",
+  "categories": [
+    "utilities"
+  ],
+  "port": 5173,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "KANEO_SECRET",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "KANEO_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "KANEO_DISABLE_REGISTRATION",
+      "label": "Turn off sign-ups",
+      "type": "text",
+      "required": false,
+      "hint": "This is KANEO_DISABLE_REGISTRATION in the notes.",
+      "default": "false"
+    },
+    {
+      "env_variable": "KANEO_NOTIFICATION_KEY",
+      "label": "Key for personal notifications",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "teedy",
+  "available": true,
+  "name": "Teedy",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Tag, search and share your scanned documents",
+  "author": "sismics",
+  "source": "https://github.com/sismics/docs",
+  "website": "https://selfhosted-templates.peng.ly/teedy",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8077,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "TEEDY_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    }
+  ]
+}

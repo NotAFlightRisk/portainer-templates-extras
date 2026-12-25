@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "part-db",
+  "available": true,
+  "name": "Part-DB",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Know which drawer every electronic part is in",
+  "author": "Part-DB",
+  "source": "https://github.com/Part-DB/Part-DB-server",
+  "website": "https://selfhosted-templates.peng.ly/part-db",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8280,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "PARTDB_SECRET",
+      "label": "App secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    },
+    {
+      "env_variable": "PARTDB_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "The password for the admin user, only read on the very first start. Leave out any $ signs, as they'd be read as variables. Pick a long one, or generate it with: openssl rand -hex 12"
+    }
+  ]
+}

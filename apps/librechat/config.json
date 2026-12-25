@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "librechat",
+  "available": true,
+  "name": "LibreChat",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "One chat for OpenAI, Claude, Gemini and local models",
+  "author": "LibreChat-AI",
+  "source": "https://github.com/LibreChat-AI/LibreChat",
+  "website": "https://selfhosted-templates.peng.ly/librechat",
+  "categories": [
+    "ai",
+    "utilities"
+  ],
+  "port": 3070,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LIBRECHAT_SIGNUPS",
+      "label": "Let people sign up",
+      "type": "text",
+      "required": false,
+      "hint": "This is LIBRECHAT_SIGNUPS in the notes.",
+      "default": "true"
+    },
+    {
+      "env_variable": "LIBRECHAT_OPENAI_ENDPOINT",
+      "label": "OpenAI-compatible address",
+      "type": "text",
+      "required": false,
+      "hint": "For Ollama, LM Studio and so on, like http://192.168.1.20:11434/v1. This is LIBRECHAT_OPENAI_ENDPOINT in the notes."
+    },
+    {
+      "env_variable": "LIBRECHAT_OPENAI_KEY",
+      "label": "OpenAI key for everyone",
+      "type": "password",
+      "required": false,
+      "hint": "Leave it as user_provided and people bring their own. This is LIBRECHAT_OPENAI_KEY in the notes.",
+      "default": "user_provided"
+    },
+    {
+      "env_variable": "LIBRECHAT_ANTHROPIC_KEY",
+      "label": "Anthropic key for everyone",
+      "type": "password",
+      "required": false,
+      "hint": "Leave it as user_provided and people bring their own. This is LIBRECHAT_ANTHROPIC_KEY in the notes.",
+      "default": "user_provided"
+    },
+    {
+      "env_variable": "LIBRECHAT_GOOGLE_KEY",
+      "label": "Google key for everyone",
+      "type": "password",
+      "required": false,
+      "hint": "Leave it as user_provided and people bring their own. This is LIBRECHAT_GOOGLE_KEY in the notes.",
+      "default": "user_provided"
+    }
+  ]
+}

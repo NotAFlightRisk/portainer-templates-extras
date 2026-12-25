@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "nogon",
+  "available": true,
+  "name": "Nogon",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Search everything you've read on the web",
+  "author": "asciimoo",
+  "source": "https://github.com/asciimoo/nogon",
+  "website": "https://selfhosted-templates.peng.ly/nogon",
+  "categories": [
+    "utilities"
+  ],
+  "port": 4433,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "NOGON_TOKEN",
+      "label": "Access token",
+      "type": "password",
+      "required": true,
+      "hint": "What you'll log in with, and what the browser extension sends. Pick a long one, or generate it with: openssl rand -hex 32"
+    }
+  ]
+}

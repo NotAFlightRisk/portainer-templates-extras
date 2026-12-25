@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "kanboard",
+  "available": true,
+  "name": "Kanboard",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Kanban boards that stay out of the way",
+  "author": "kanboard",
+  "source": "https://github.com/kanboard/kanboard",
+  "website": "https://selfhosted-templates.peng.ly/kanboard",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8094,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

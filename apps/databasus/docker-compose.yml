@@ -1,0 +1,14 @@
+services:
+  databasus:
+    image: databasus/databasus:latest
+    restart: unless-stopped
+    environment:
+      IS_DISABLE_ANONYMOUS_TELEMETRY: ${DATABASUS_TELEMETRY_OFF:-false}
+    volumes:
+      - ${APP_DATA_DIR}/data/databasus-databasus-data:/databasus-data
+    x-runtipi:
+      is_main: true
+      internal_port: 4005
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -1,0 +1,14 @@
+services:
+  grist:
+    image: gristlabs/grist:1
+    restart: unless-stopped
+    environment:
+      GRIST_SESSION_SECRET: ${GRIST_SESSION_SECRET:?Set a session secret}
+    volumes:
+      - ${APP_DATA_DIR}/data/grist-data:/persist
+    x-runtipi:
+      is_main: true
+      internal_port: 8484
+x-runtipi:
+  schema_version: 2
+  overrides: []

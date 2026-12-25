@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "mermaid-live-editor",
+  "available": true,
+  "name": "Mermaid Live Editor",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Write diagrams as text and see them as you type",
+  "author": "mermaid-js",
+  "source": "https://github.com/mermaid-js/mermaid-live-editor",
+  "website": "https://selfhosted-templates.peng.ly/mermaid-live-editor",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 8980,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

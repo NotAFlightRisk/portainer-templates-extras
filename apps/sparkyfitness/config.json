@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "sparkyfitness",
+  "available": true,
+  "name": "SparkyFitness",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Track food, exercise, sleep and weight",
+  "author": "CodeWithCJ",
+  "source": "https://github.com/CodeWithCJ/SparkyFitness",
+  "website": "https://selfhosted-templates.peng.ly/sparkyfitness",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3004,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SPARKYFITNESS_ENCRYPTION_KEY",
+      "label": "Encryption key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "SPARKYFITNESS_AUTH_SECRET",
+      "label": "Auth secret",
+      "type": "random",
+      "encoding": "base64",
+      "min": 32
+    },
+    {
+      "env_variable": "SPARKYFITNESS_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "SPARKYFITNESS_ADMIN_EMAIL",
+      "label": "Admin email",
+      "type": "text",
+      "required": false,
+      "hint": "Whoever signs up with this email gets the admin panel."
+    },
+    {
+      "env_variable": "SPARKYFITNESS_DISABLE_SIGNUP",
+      "label": "Turn off sign-ups",
+      "type": "text",
+      "required": false,
+      "hint": "This is SPARKYFITNESS_DISABLE_SIGNUP in the notes.",
+      "default": "false"
+    }
+  ]
+}

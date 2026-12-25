@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "onedev",
+  "available": true,
+  "name": "OneDev",
+  "tipi_version": 3,
+  "version": "17",
+  "short_desc": "Git server with issues, code review and CI built in",
+  "author": "theonedev",
+  "source": "https://github.com/theonedev/onedev",
+  "website": "https://selfhosted-templates.peng.ly/onedev",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 6610,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "ONEDEV_SSH_PORT",
+      "label": "Host port for Git over SSH",
+      "type": "text",
+      "required": false,
+      "default": "6611"
+    },
+    {
+      "env_variable": "ONEDEV_MAX_MEMORY_PERCENT",
+      "label": "Most RAM it can use (%)",
+      "type": "text",
+      "required": false,
+      "hint": "This is ONEDEV_MAX_MEMORY_PERCENT in the notes.",
+      "default": "50"
+    }
+  ]
+}

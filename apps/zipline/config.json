@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "zipline",
+  "available": true,
+  "name": "Zipline",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Host your screenshots and files, with short links",
+  "author": "diced",
+  "source": "https://github.com/diced/zipline",
+  "website": "https://selfhosted-templates.peng.ly/zipline",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3200,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "ZIPLINE_SECRET",
+      "label": "Secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "ZIPLINE_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

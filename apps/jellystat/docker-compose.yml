@@ -1,0 +1,39 @@
+services:
+  jellystat:
+    image: ghcr.io/jellystat/jellystat-api-core:latest
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: jellystat
+      DB_USERNAME: jellystat
+      DB_PASSWORD: ${JELLYSTAT_DB_PASSWORD:?Set a database password}
+      JWT_KEY: ${JELLYSTAT_JWT_SECRET:?Set a JWT secret}
+    volumes:
+      - ${APP_DATA_DIR}/data/jellystat-backups:/app/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    shm_size: 1gb
+    environment:
+      POSTGRES_DB: jellystat
+      POSTGRES_USER: jellystat
+      POSTGRES_PASSWORD: ${JELLYSTAT_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/jellystat-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U jellystat -d jellystat
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

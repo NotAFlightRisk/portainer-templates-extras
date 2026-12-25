@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "verdaccio",
+  "available": true,
+  "name": "Verdaccio",
+  "tipi_version": 3,
+  "version": "7",
+  "short_desc": "Private npm registry and cache",
+  "author": "verdaccio",
+  "source": "https://github.com/verdaccio/verdaccio",
+  "website": "https://selfhosted-templates.peng.ly/verdaccio",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 4873,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

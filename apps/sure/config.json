@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "sure",
+  "available": true,
+  "name": "Sure",
+  "tipi_version": 3,
+  "version": "stable",
+  "short_desc": "Your whole net worth in one place",
+  "author": "we-promise",
+  "source": "https://github.com/we-promise/sure",
+  "website": "https://selfhosted-templates.peng.ly/sure",
+  "categories": [
+    "finance"
+  ],
+  "port": 3400,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SURE_SECRET_KEY_BASE",
+      "label": "Secret key base",
+      "type": "password",
+      "required": true,
+      "hint": "Signs logins and encrypts saved bank and API credentials. Keep it the same when you redeploy, or saved credentials can't be read. Generate one with: openssl rand -hex 64"
+    },
+    {
+      "env_variable": "SURE_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "SURE_ONBOARDING",
+      "label": "Who can sign up",
+      "type": "text",
+      "required": false,
+      "hint": "This is SURE_ONBOARDING in the notes.",
+      "default": "open",
+      "options": [
+        {
+          "value": "open",
+          "label": "Anyone"
+        },
+        {
+          "value": "invite_only",
+          "label": "Only people you invite"
+        },
+        {
+          "value": "closed",
+          "label": "Nobody"
+        }
+      ]
+    }
+  ]
+}

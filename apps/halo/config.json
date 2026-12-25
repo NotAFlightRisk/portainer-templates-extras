@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "halo",
+  "available": true,
+  "name": "Halo",
+  "tipi_version": 3,
+  "version": "2",
+  "short_desc": "Website and blog you run from a web console",
+  "author": "halo-dev",
+  "source": "https://github.com/halo-dev/halo",
+  "website": "https://selfhosted-templates.peng.ly/halo",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8091,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "HALO_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "HALO_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Post dates on the site use it.",
+      "default": "UTC"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+services:
+  nodebb:
+    image: ghcr.io/nodebb/nodebb:4.x
+    restart: unless-stopped
+    environment:
+      database: postgres
+      postgres__host: db
+      postgres__port: '5432'
+      postgres__username: nodebb
+      postgres__password: ${NODEBB_DB_PASSWORD:?Set a database password}
+      postgres__database: nodebb
+    volumes:
+      - ${APP_DATA_DIR}/data/nodebb-config:/opt/config
+      - ${APP_DATA_DIR}/data/nodebb-modules:/usr/src/app/node_modules
+      - ${APP_DATA_DIR}/data/nodebb-build:/usr/src/app/build
+      - ${APP_DATA_DIR}/data/nodebb-uploads:/usr/src/app/public/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 4567
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nodebb
+      POSTGRES_USER: nodebb
+      POSTGRES_PASSWORD: ${NODEBB_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/db-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U nodebb -d nodebb
+      interval: 5s
+      timeout: 5s
+      retries: 20
+x-runtipi:
+  schema_version: 2
+  overrides: []

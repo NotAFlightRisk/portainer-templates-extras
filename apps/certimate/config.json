@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "certimate",
+  "available": true,
+  "name": "Certimate",
+  "tipi_version": 3,
+  "version": "v0.4",
+  "short_desc": "Get, renew and deploy SSL certificates automatically",
+  "author": "certimate-go",
+  "source": "https://github.com/certimate-go/certimate",
+  "website": "https://selfhosted-templates.peng.ly/certimate",
+  "categories": [
+    "security",
+    "automation"
+  ],
+  "port": 8290,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "CERTIMATE_ADMIN_EMAIL",
+      "label": "Admin email",
+      "type": "text",
+      "required": false,
+      "hint": "You log in with this.",
+      "default": "admin@certimate.fun"
+    },
+    {
+      "env_variable": "CERTIMATE_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "At least 10 characters, or its login page refuses it. Pick a long one, or generate it with: openssl rand -hex 16"
+    }
+  ]
+}

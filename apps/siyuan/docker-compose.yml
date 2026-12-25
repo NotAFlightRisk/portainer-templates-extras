@@ -1,0 +1,17 @@
+services:
+  siyuan:
+    image: b3log/siyuan:latest
+    restart: unless-stopped
+    command:
+      - serve
+    environment:
+      SIYUAN_ACCESS_AUTH_CODE: ${SIYUAN_ACCESS_AUTH_CODE:?Set an access code}
+      TZ: ${SIYUAN_TZ:-UTC}
+    volumes:
+      - ${APP_DATA_DIR}/data/siyuan-workspace:/siyuan/workspace
+    x-runtipi:
+      is_main: true
+      internal_port: 6806
+x-runtipi:
+  schema_version: 2
+  overrides: []

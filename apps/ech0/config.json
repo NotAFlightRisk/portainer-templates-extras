@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "ech0",
+  "available": true,
+  "name": "Ech0",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Personal microblog for short posts and photos",
+  "author": "lin-snow",
+  "source": "https://github.com/lin-snow/Ech0",
+  "website": "https://selfhosted-templates.peng.ly/ech0",
+  "categories": [
+    "social",
+    "utilities"
+  ],
+  "port": 6277,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

@@ -1,0 +1,15 @@
+services:
+  lubelogger:
+    image: ghcr.io/hargata/lubelogger:latest
+    restart: unless-stopped
+    environment:
+      LUBELOGGER_LOCALE_OVERRIDE: ${LUBELOGGER_LOCALE:-en-US}
+    volumes:
+      - ${APP_DATA_DIR}/data/lubelogger-data:/App/data
+      - ${APP_DATA_DIR}/data/lubelogger-DataProtection-Keys:/root/.aspnet/DataProtection-Keys
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

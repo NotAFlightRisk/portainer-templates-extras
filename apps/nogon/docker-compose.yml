@@ -1,0 +1,17 @@
+services:
+  nogon:
+    image: ghcr.io/asciimoo/nogon:latest
+    restart: unless-stopped
+    environment:
+      NOGON_DATA_DIR: /hister/data
+      NOGON__SERVER__ADDRESS: 0.0.0.0:4433
+      NOGON__SERVER__BASE_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      NOGON__APP__ACCESS_TOKEN: ${NOGON_TOKEN:?Set an access token}
+    volumes:
+      - ${APP_DATA_DIR}/data/nogon-data:/hister/data
+    x-runtipi:
+      is_main: true
+      internal_port: 4433
+x-runtipi:
+  schema_version: 2
+  overrides: []

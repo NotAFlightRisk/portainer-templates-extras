@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "yourls",
+  "available": true,
+  "name": "YOURLS",
+  "tipi_version": 3,
+  "version": "1",
+  "short_desc": "Make your own short links, with click stats",
+  "author": "YOURLS",
+  "source": "https://github.com/YOURLS/YOURLS",
+  "website": "https://selfhosted-templates.peng.ly/yourls",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8400,
+  "url_suffix": "/admin",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "YOURLS_ADMIN_USER",
+      "label": "Admin username",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "YOURLS_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "What you'll log in to the admin area with. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "YOURLS_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    },
+    {
+      "env_variable": "YOURLS_COOKIE_KEY",
+      "label": "Cookie key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

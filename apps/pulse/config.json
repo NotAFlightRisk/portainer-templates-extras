@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "pulse",
+  "available": true,
+  "name": "Pulse",
+  "tipi_version": 3,
+  "version": "6",
+  "short_desc": "Monitor Proxmox, Docker and servers on one page",
+  "author": "rcourtman",
+  "source": "https://github.com/rcourtman/Pulse",
+  "website": "https://selfhosted-templates.peng.ly/pulse",
+  "categories": [
+    "utilities"
+  ],
+  "port": 7655,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

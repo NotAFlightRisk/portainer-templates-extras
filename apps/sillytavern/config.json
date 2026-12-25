@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "sillytavern",
+  "available": true,
+  "name": "SillyTavern",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Chat with AI characters and write long stories",
+  "author": "SillyTavern",
+  "source": "https://github.com/SillyTavern/SillyTavern",
+  "website": "https://selfhosted-templates.peng.ly/sillytavern",
+  "categories": [
+    "ai"
+  ],
+  "port": 8030,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SILLYTAVERN_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What your browser will ask for when you open it. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "SILLYTAVERN_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "default": "user"
+    }
+  ]
+}

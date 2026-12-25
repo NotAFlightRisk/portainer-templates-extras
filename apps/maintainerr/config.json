@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "maintainerr",
+  "available": true,
+  "name": "Maintainerr",
+  "tipi_version": 3,
+  "version": "3",
+  "short_desc": "Clear out films and shows nobody watches",
+  "author": "Maintainerr",
+  "source": "https://github.com/Maintainerr/Maintainerr",
+  "website": "https://selfhosted-templates.peng.ly/maintainerr",
+  "categories": [
+    "media"
+  ],
+  "port": 6246,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "MAINTAINERR_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London, for when the rules run",
+      "default": "UTC"
+    }
+  ]
+}

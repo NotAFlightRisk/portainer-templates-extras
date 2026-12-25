@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "evcc",
+  "available": true,
+  "name": "evcc",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Charge your electric car from spare solar",
+  "author": "evcc-io",
+  "source": "https://github.com/evcc-io/evcc",
+  "website": "https://selfhosted-templates.peng.ly/evcc",
+  "categories": [
+    "automation"
+  ],
+  "port": 7070,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "EVCC_OCPP_PORT",
+      "label": "Host port for OCPP chargers",
+      "type": "text",
+      "required": false,
+      "default": "8887"
+    }
+  ]
+}

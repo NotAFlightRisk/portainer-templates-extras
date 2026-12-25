@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "jupyterlab",
+  "available": true,
+  "name": "JupyterLab",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Python notebooks for poking at data",
+  "author": "jupyter",
+  "source": "https://github.com/jupyter/docker-stacks",
+  "website": "https://selfhosted-templates.peng.ly/jupyterlab",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 8888,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

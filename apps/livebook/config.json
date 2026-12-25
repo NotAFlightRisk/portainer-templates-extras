@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "livebook",
+  "available": true,
+  "name": "Livebook",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Interactive Elixir notebooks, saved as Markdown",
+  "author": "livebook-dev",
+  "source": "https://github.com/livebook-dev/livebook",
+  "website": "https://selfhosted-templates.peng.ly/livebook",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 8590,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LIVEBOOK_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What you'll log in with, 12 characters or more. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "LIVEBOOK_SECRET_KEY_BASE",
+      "label": "Secret key",
+      "type": "password",
+      "required": true,
+      "hint": "Signs your login, so it survives restarts and updates. Generate one with: openssl rand -base64 48"
+    }
+  ]
+}

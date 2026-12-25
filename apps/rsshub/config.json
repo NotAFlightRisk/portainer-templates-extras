@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "rsshub",
+  "available": true,
+  "name": "RSSHub",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "RSS feeds for thousands of sites without one",
+  "author": "DIYgod",
+  "source": "https://github.com/DIYgod/RSSHub",
+  "website": "https://selfhosted-templates.peng.ly/rsshub",
+  "categories": [
+    "utilities"
+  ],
+  "port": 1200,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "RSSHUB_ACCESS_KEY",
+      "label": "Access key",
+      "type": "password",
+      "required": false,
+      "hint": "Optional. Set one and every feed url needs it, like /hackernews?key=yourkey. Leave blank and anyone who can reach it can use it. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "RSSHUB_TAG",
+      "label": "Image tag",
+      "type": "text",
+      "required": false,
+      "hint": "chromium-bundled is for the routes that need a browser. This is RSSHUB_TAG in the notes.",
+      "default": "latest"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "wbo",
+  "available": true,
+  "name": "WBO",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Whiteboard that everyone can draw on at once",
+  "author": "lovasoa",
+  "source": "https://github.com/lovasoa/whitebophir",
+  "website": "https://selfhosted-templates.peng.ly/wbo",
+  "categories": [
+    "utilities"
+  ],
+  "port": 5001,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

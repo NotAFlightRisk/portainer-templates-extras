@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "dolibarr",
+  "available": true,
+  "name": "Dolibarr",
+  "tipi_version": 3,
+  "version": "24",
+  "short_desc": "ERP and CRM for small businesses and freelancers",
+  "author": "Dolibarr",
+  "source": "https://github.com/Dolibarr/dolibarr",
+  "website": "https://selfhosted-templates.peng.ly/dolibarr",
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "port": 8480,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "DOLIBARR_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "For the admin login. No spaces. Only used on the very first start, change it in Dolibarr after that. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "DOLIBARR_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "DOLIBARR_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    }
+  ]
+}

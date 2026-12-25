@@ -1,0 +1,67 @@
+services:
+  reitti:
+    image: dedicatedcode/reitti:5
+    restart: unless-stopped
+    environment:
+      POSTGIS_PASSWORD: ${REITTI_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/reitti-data:/data
+    depends_on:
+      postgis:
+        condition: service_healthy
+        restart: true
+      redis:
+        condition: service_healthy
+      tile-cache:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+  postgis:
+    image: postgis/postgis:17-3.5-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: reitti
+      POSTGRES_PASSWORD: ${REITTI_DB_PASSWORD:?Set a database password}
+      POSTGRES_DB: reittidb
+    volumes:
+      - ${APP_DATA_DIR}/data/postgis-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U reitti -d reittidb
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/redis-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  tile-cache:
+    image: dedicatedcode/reitti-tile-cache:5
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/tile-cache-data:/var/cache/nginx
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fs
+        - -o
+        - /dev/null
+        - http://localhost/health
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

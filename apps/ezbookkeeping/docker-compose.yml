@@ -1,0 +1,40 @@
+services:
+  ezbookkeeping:
+    image: mayswind/ezbookkeeping:latest
+    restart: unless-stopped
+    environment:
+      EBK_SECURITY_SECRET_KEY: ${EZBOOKKEEPING_SECRET_KEY:?Set a secret key}
+      EBK_SERVER_ROOT_URL: ${APP_PROTOCOL}://${APP_DOMAIN}/
+      EBK_USER_ENABLE_REGISTER: ${EZBOOKKEEPING_SIGNUPS:-true}
+      EBK_DATABASE_TYPE: postgres
+      EBK_DATABASE_HOST: postgres:5432
+      EBK_DATABASE_NAME: ezbookkeeping
+      EBK_DATABASE_USER: ezbookkeeping
+      EBK_DATABASE_PASSWD: ${EZBOOKKEEPING_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/ezbookkeeping-storage:/ezbookkeeping/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ezbookkeeping
+      POSTGRES_USER: ezbookkeeping
+      POSTGRES_PASSWORD: ${EZBOOKKEEPING_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ezbookkeeping -d ezbookkeeping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

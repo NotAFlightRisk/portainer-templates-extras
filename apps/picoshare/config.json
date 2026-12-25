@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "picoshare",
+  "available": true,
+  "name": "PicoShare",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Upload a file and get a direct link to it",
+  "author": "mtlynch",
+  "source": "https://codefloe.com/mtlynch/picoshare",
+  "website": "https://selfhosted-templates.peng.ly/picoshare",
+  "categories": [
+    "utilities"
+  ],
+  "port": 4001,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "PICOSHARE_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What you'll log in with. Pick a long one, or generate it with: openssl rand -hex 16"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+services:
+  maintainerr:
+    image: ghcr.io/maintainerr/maintainerr:3
+    restart: unless-stopped
+    environment:
+      TZ: ${MAINTAINERR_TZ:-UTC}
+    volumes:
+      - ${APP_DATA_DIR}/data/maintainerr-data:/opt/data
+    x-runtipi:
+      is_main: true
+      internal_port: 6246
+x-runtipi:
+  schema_version: 2
+  overrides: []

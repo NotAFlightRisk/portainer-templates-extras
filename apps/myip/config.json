@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "myip",
+  "available": true,
+  "name": "MyIP",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Check your IP, DNS leaks and connection speed",
+  "author": "jason5ng32",
+  "source": "https://github.com/jason5ng32/MyIP",
+  "website": "https://selfhosted-templates.peng.ly/myip",
+  "categories": [
+    "network",
+    "utilities"
+  ],
+  "port": 18966,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

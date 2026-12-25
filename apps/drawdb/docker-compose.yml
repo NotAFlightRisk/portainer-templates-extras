@@ -1,0 +1,10 @@
+services:
+  drawdb:
+    image: ghcr.io/drawdb-io/drawdb:latest
+    restart: unless-stopped
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

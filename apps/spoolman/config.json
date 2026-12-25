@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "spoolman",
+  "available": true,
+  "name": "Spoolman",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Keep track of your 3D printer filament",
+  "author": "Donkie",
+  "source": "https://github.com/Donkie/Spoolman",
+  "website": "https://selfhosted-templates.peng.ly/spoolman",
+  "categories": [
+    "utilities"
+  ],
+  "port": 7912,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

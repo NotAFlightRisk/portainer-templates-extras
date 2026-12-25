@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "wallos",
+  "available": true,
+  "name": "Wallos",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Keep an eye on your subscriptions",
+  "author": "ellite",
+  "source": "https://github.com/ellite/wallos",
+  "website": "https://selfhosted-templates.peng.ly/wallos",
+  "categories": [
+    "finance"
+  ],
+  "port": 8282,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "WALLOS_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Used for renewal dates and reminders.",
+      "default": "UTC"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "dbgate",
+  "available": true,
+  "name": "DbGate",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Browse and edit all your databases in one place",
+  "author": "dbgate",
+  "source": "https://github.com/dbgate/dbgate",
+  "website": "https://selfhosted-templates.peng.ly/dbgate",
+  "categories": [
+    "data",
+    "development",
+    "utilities"
+  ],
+  "port": 3600,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "DBGATE_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "For logging in as admin. DbGate has no login at all without one, hence required. Pick a long one, or generate it with: openssl rand -hex 16"
+    }
+  ]
+}

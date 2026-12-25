@@ -1,0 +1,12 @@
+services:
+  myip:
+    image: jason5ng32/myip:latest
+    restart: unless-stopped
+    environment:
+      ALLOWED_DOMAINS: ${APP_HOST}
+    x-runtipi:
+      is_main: true
+      internal_port: 18966
+x-runtipi:
+  schema_version: 2
+  overrides: []

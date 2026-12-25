@@ -1,0 +1,15 @@
+services:
+  picoshare:
+    image: mtlynch/picoshare:latest
+    restart: unless-stopped
+    environment:
+      PORT: '4001'
+      PS_SHARED_SECRET: ${PICOSHARE_PASSWORD:?Set a password}
+    volumes:
+      - ${APP_DATA_DIR}/data/picoshare-data:/data
+    x-runtipi:
+      is_main: true
+      internal_port: 4001
+x-runtipi:
+  schema_version: 2
+  overrides: []

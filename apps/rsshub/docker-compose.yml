@@ -1,0 +1,12 @@
+services:
+  rsshub:
+    image: diygod/rsshub:${RSSHUB_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      ACCESS_KEY: ${RSSHUB_ACCESS_KEY:-}
+    x-runtipi:
+      is_main: true
+      internal_port: 1200
+x-runtipi:
+  schema_version: 2
+  overrides: []

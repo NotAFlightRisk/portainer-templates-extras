@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "anythingllm",
+  "available": true,
+  "name": "AnythingLLM",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Chat with your own documents, using any AI model",
+  "author": "Mintplex-Labs",
+  "source": "https://github.com/Mintplex-Labs/anything-llm",
+  "website": "https://selfhosted-templates.peng.ly/anythingllm",
+  "categories": [
+    "ai",
+    "utilities"
+  ],
+  "port": 3001,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

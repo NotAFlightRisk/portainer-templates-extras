@@ -1,0 +1,36 @@
+services:
+  warracker:
+    image: ghcr.io/sassanix/warracker/main:latest
+    restart: unless-stopped
+    environment:
+      DB_HOST: warracker-db
+      DB_NAME: warracker
+      DB_USER: warracker
+      DB_PASSWORD: ${WARRACKER_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/warracker-uploads:/data/uploads
+    depends_on:
+      warracker-db:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+  warracker-db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: warracker
+      POSTGRES_USER: warracker
+      POSTGRES_PASSWORD: ${WARRACKER_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/warracker-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U warracker -d warracker
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

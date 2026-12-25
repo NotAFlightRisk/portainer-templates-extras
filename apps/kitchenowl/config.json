@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "kitchenowl",
+  "available": true,
+  "name": "KitchenOwl",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Shopping lists and recipes for the household",
+  "author": "TomBursch",
+  "source": "https://github.com/TomBursch/kitchenowl",
+  "website": "https://selfhosted-templates.peng.ly/kitchenowl",
+  "categories": [
+    "utilities",
+    "finance"
+  ],
+  "port": 8070,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "KITCHENOWL_SECRET",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

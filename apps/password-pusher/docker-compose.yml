@@ -1,0 +1,18 @@
+services:
+  password-pusher:
+    image: pglombardo/pwpush:2
+    restart: unless-stopped
+    environment:
+      PWPUSH_MASTER_KEY: ${PWPUSH_MASTER_KEY:?Set a master key}
+      SECRET_KEY_BASE: ${PWPUSH_SECRET_KEY_BASE:-}
+      PWP__ALLOW_ANONYMOUS: ${PWPUSH_ANONYMOUS:-true}
+      PWP__DISABLE_SIGNUPS: ${PWPUSH_DISABLE_SIGNUPS:-false}
+      PWP__FILES__STORAGE: local
+    volumes:
+      - ${APP_DATA_DIR}/data/pwpush-storage:/opt/PasswordPusher/storage
+    x-runtipi:
+      is_main: true
+      internal_port: 5100
+x-runtipi:
+  schema_version: 2
+  overrides: []

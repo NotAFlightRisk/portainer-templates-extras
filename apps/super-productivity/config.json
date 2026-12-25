@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "super-productivity",
+  "available": true,
+  "name": "Super Productivity",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "To-do list with time tracking built in",
+  "author": "super-productivity",
+  "source": "https://github.com/super-productivity/super-productivity",
+  "website": "https://selfhosted-templates.peng.ly/super-productivity",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8095,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

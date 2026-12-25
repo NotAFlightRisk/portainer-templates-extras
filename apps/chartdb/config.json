@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "chartdb",
+  "available": true,
+  "name": "ChartDB",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Draw your database's diagram from a single query",
+  "author": "chartdb",
+  "source": "https://github.com/chartdb/chartdb",
+  "website": "https://selfhosted-templates.peng.ly/chartdb",
+  "categories": [
+    "data",
+    "development",
+    "utilities"
+  ],
+  "port": 8087,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

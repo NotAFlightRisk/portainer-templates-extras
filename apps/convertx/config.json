@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "convertx",
+  "available": true,
+  "name": "ConvertX",
+  "tipi_version": 5,
+  "version": "latest",
+  "short_desc": "Convert files between over a thousand formats",
+  "author": "C4illin",
+  "source": "https://github.com/C4illin/ConvertX",
+  "website": "https://selfhosted-templates.peng.ly/convertx",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3000,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "CONVERTX_HTTP_ALLOWED",
+      "label": "Opening it over plain http?",
+      "type": "text",
+      "required": false,
+      "hint": "ConvertX only sends its login cookie over HTTPS unless this is on. Switch it off once it's behind a reverse proxy with HTTPS.",
+      "default": "true",
+      "options": [
+        {
+          "value": "true",
+          "label": "Yes, plain http"
+        },
+        {
+          "value": "false",
+          "label": "No, it's behind HTTPS"
+        }
+      ]
+    },
+    {
+      "env_variable": "CONVERTX_AUTO_DELETE_HOURS",
+      "label": "Delete converted files after (hours)",
+      "type": "text",
+      "required": false,
+      "default": "24"
+    },
+    {
+      "env_variable": "CONVERTX_TZ",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "JWT_SECRET",
+      "label": "Login signing key",
+      "type": "password",
+      "required": false,
+      "hint": "Keeps people logged in when it restarts. Generate one with: openssl rand -hex 32 This is JWT_SECRET in the notes."
+    }
+  ]
+}

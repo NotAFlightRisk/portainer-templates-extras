@@ -1,0 +1,69 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "easy-appointments",
+  "available": true,
+  "name": "Easy!Appointments",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Let people book appointments with you online",
+  "author": "alextselegidis",
+  "source": "https://github.com/alextselegidis/easyappointments",
+  "website": "https://selfhosted-templates.peng.ly/easy-appointments",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8580,
+  "url_suffix": "/index.php/installation",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "EASYAPPOINTMENTS_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    },
+    {
+      "env_variable": "EASYAPPOINTMENTS_SMTP_HOST",
+      "label": "Mail server",
+      "type": "text",
+      "required": false,
+      "hint": "This is EASYAPPOINTMENTS_SMTP_HOST in the notes."
+    },
+    {
+      "env_variable": "EASYAPPOINTMENTS_SMTP_PORT",
+      "label": "Mail server port",
+      "type": "text",
+      "required": false,
+      "hint": "This is EASYAPPOINTMENTS_SMTP_PORT in the notes.",
+      "default": "587"
+    },
+    {
+      "env_variable": "EASYAPPOINTMENTS_SMTP_USER",
+      "label": "Mail username",
+      "type": "text",
+      "required": false,
+      "hint": "This is EASYAPPOINTMENTS_SMTP_USER in the notes."
+    },
+    {
+      "env_variable": "EASYAPPOINTMENTS_SMTP_PASSWORD",
+      "label": "Mail password",
+      "type": "password",
+      "required": false,
+      "hint": "This is EASYAPPOINTMENTS_SMTP_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "EASYAPPOINTMENTS_SMTP_SECURITY",
+      "label": "Mail encryption",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to ssl if you use port 465. This is EASYAPPOINTMENTS_SMTP_SECURITY in the notes."
+    }
+  ]
+}

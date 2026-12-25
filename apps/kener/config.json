@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "kener",
+  "available": true,
+  "name": "Kener",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Status page that does its own monitoring",
+  "author": "rajnandan1",
+  "source": "https://github.com/rajnandan1/kener",
+  "website": "https://selfhosted-templates.peng.ly/kener",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3700,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "KENER_SECRET",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

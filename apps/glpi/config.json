@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "glpi",
+  "available": true,
+  "name": "GLPI",
+  "tipi_version": 3,
+  "version": "12",
+  "short_desc": "Keep track of IT kit and handle support tickets",
+  "author": "glpi-project",
+  "source": "https://github.com/glpi-project/glpi",
+  "website": "https://selfhosted-templates.peng.ly/glpi",
+  "categories": [
+    "utilities"
+  ],
+  "port": 9280,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "GLPI_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    }
+  ]
+}

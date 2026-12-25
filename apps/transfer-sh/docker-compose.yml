@@ -1,0 +1,19 @@
+services:
+  transfer-sh:
+    image: dutchcoders/transfer.sh:latest
+    restart: unless-stopped
+    environment:
+      PROVIDER: local
+      BASEDIR: /data
+      HTTP_AUTH_USER: ${TRANSFERSH_USER:-transfer}
+      HTTP_AUTH_PASS: ${TRANSFERSH_PASSWORD:?Set an upload password}
+      PURGE_DAYS: ${TRANSFERSH_PURGE_DAYS:-0}
+      PURGE_INTERVAL: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/transfer-sh-data:/data
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

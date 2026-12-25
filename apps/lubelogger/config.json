@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "lubelogger",
+  "available": true,
+  "name": "LubeLogger",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Log your car's fuel, services and repairs",
+  "author": "hargata",
+  "source": "https://github.com/hargata/lubelog",
+  "website": "https://selfhosted-templates.peng.ly/lubelogger",
+  "categories": [
+    "utilities",
+    "finance"
+  ],
+  "port": 8180,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LUBELOGGER_LOCALE",
+      "label": "Locale",
+      "type": "text",
+      "required": false,
+      "hint": "Sets the currency, number and date format, like en-GB or de-DE.",
+      "default": "en-US"
+    }
+  ]
+}

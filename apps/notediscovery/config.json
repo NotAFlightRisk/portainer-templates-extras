@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "notediscovery",
+  "available": true,
+  "name": "NoteDiscovery",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Markdown notes with links, tags and a graph view",
+  "author": "gamosoft",
+  "source": "https://github.com/gamosoft/NoteDiscovery",
+  "website": "https://selfhosted-templates.peng.ly/notediscovery",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8020,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "NOTEDISCOVERY_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What you'll log in with. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "NOTEDISCOVERY_SECRET_KEY",
+      "label": "Session secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

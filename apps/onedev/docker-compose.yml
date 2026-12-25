@@ -1,0 +1,17 @@
+services:
+  onedev:
+    image: 1dev/server:17
+    restart: unless-stopped
+    environment:
+      max_memory_percent: ${ONEDEV_MAX_MEMORY_PERCENT:-50}
+      ssh_port: ${ONEDEV_SSH_PORT:-6611}
+    volumes:
+      - ${APP_DATA_DIR}/data/onedev-onedev:/opt/onedev
+    ports:
+      - ${ONEDEV_SSH_PORT:-6611}:${ONEDEV_SSH_PORT:-6611}
+    x-runtipi:
+      is_main: true
+      internal_port: 6610
+x-runtipi:
+  schema_version: 2
+  overrides: []

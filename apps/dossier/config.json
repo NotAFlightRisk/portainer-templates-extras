@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "dossier",
+  "available": true,
+  "name": "Dossier",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Track job applications, with a CV and letter for each",
+  "author": "AienTech",
+  "source": "https://github.com/AienTech/dossier",
+  "website": "https://selfhosted-templates.peng.ly/dossier",
+  "categories": [
+    "utilities",
+    "ai"
+  ],
+  "port": 3750,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "DOSSIER_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "What you sign in with. Make it a long one, and leave out $ signs and quotes. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "DOSSIER_SECRET",
+      "label": "Secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

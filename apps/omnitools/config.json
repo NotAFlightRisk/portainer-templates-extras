@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "omnitools",
+  "available": true,
+  "name": "OmniTools",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Over a hundred small file and text tools",
+  "author": "iib0011",
+  "source": "https://github.com/iib0011/omni-tools",
+  "website": "https://selfhosted-templates.peng.ly/omnitools",
+  "categories": [
+    "utilities",
+    "media"
+  ],
+  "port": 8920,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

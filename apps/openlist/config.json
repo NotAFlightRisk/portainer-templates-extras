@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "openlist",
+  "available": true,
+  "name": "OpenList",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "All your cloud drives and storage in one place",
+  "author": "OpenListTeam",
+  "source": "https://github.com/OpenListTeam/OpenList",
+  "website": "https://selfhosted-templates.peng.ly/openlist",
+  "categories": [
+    "utilities"
+  ],
+  "port": 5244,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

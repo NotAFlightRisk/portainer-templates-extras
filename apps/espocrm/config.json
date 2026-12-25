@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "espocrm",
+  "available": true,
+  "name": "EspoCRM",
+  "tipi_version": 3,
+  "version": "10",
+  "short_desc": "Keep track of customers, leads and sales",
+  "author": "espocrm",
+  "source": "https://github.com/espocrm/espocrm",
+  "website": "https://selfhosted-templates.peng.ly/espocrm",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8680,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "ESPOCRM_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "For the admin login. Only used on the very first start, change it in EspoCRM after that. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "ESPOCRM_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 32
+    }
+  ]
+}

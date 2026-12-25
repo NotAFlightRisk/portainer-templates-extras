@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "rustfs",
+  "available": true,
+  "name": "RustFS",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "S3-compatible storage for your files and apps",
+  "author": "rustfs",
+  "source": "https://github.com/rustfs/rustfs",
+  "website": "https://selfhosted-templates.peng.ly/rustfs",
+  "categories": [
+    "utilities"
+  ],
+  "port": 9011,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "RUSTFS_ADMIN_USER",
+      "label": "Admin user (access key)",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "RUSTFS_SECRET_KEY",
+      "label": "Admin password (secret key)",
+      "type": "password",
+      "required": true,
+      "hint": "To change it later, change it here and redeploy. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "RUSTFS_API_PORT",
+      "label": "Host port for the S3 API",
+      "type": "text",
+      "required": false,
+      "default": "9010"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+services:
+  openlist:
+    image: openlistteam/openlist:latest
+    restart: unless-stopped
+    user: 0:0
+    volumes:
+      - ${APP_DATA_DIR}/data/openlist-data:/opt/openlist/data
+      - ${APP_DATA_DIR}/data/openlist-files:/opt/openlist/files
+    x-runtipi:
+      is_main: true
+      internal_port: 5244
+x-runtipi:
+  schema_version: 2
+  overrides: []

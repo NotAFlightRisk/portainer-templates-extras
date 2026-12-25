@@ -1,0 +1,12 @@
+services:
+  cloudreve:
+    image: cloudreve/cloudreve:v4
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/cloudreve-data:/cloudreve/data
+    x-runtipi:
+      is_main: true
+      internal_port: 5212
+x-runtipi:
+  schema_version: 2
+  overrides: []

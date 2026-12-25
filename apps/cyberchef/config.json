@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "cyberchef",
+  "available": true,
+  "name": "CyberChef",
+  "tipi_version": 3,
+  "version": "11",
+  "short_desc": "Encode, decode and pick apart data in your browser",
+  "author": "gchq",
+  "source": "https://github.com/gchq/CyberChef",
+  "website": "https://selfhosted-templates.peng.ly/cyberchef",
+  "categories": [
+    "security",
+    "development",
+    "utilities"
+  ],
+  "port": 8088,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

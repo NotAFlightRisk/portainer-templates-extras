@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "grist",
+  "available": true,
+  "name": "Grist",
+  "tipi_version": 3,
+  "version": "1",
+  "short_desc": "Spreadsheet that works like a database",
+  "author": "gristlabs",
+  "source": "https://github.com/gristlabs/grist-core",
+  "website": "https://selfhosted-templates.peng.ly/grist",
+  "categories": [
+    "data",
+    "utilities"
+  ],
+  "port": 8484,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "GRIST_SESSION_SECRET",
+      "label": "Session secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

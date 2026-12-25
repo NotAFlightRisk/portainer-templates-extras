@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "nocobase",
+  "available": true,
+  "name": "NocoBase",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Build internal tools without writing code",
+  "author": "nocobase",
+  "source": "https://github.com/nocobase/nocobase",
+  "website": "https://selfhosted-templates.peng.ly/nocobase",
+  "categories": [
+    "data",
+    "utilities"
+  ],
+  "port": 13000,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "NOCOBASE_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "For signing in as admin@nocobase.com. Only used on the very first start. Pick a long one, or generate it with: openssl rand -hex 16 This is NOCOBASE_ADMIN_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "NOCOBASE_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    }
+  ]
+}

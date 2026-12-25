@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "password-pusher",
+  "available": true,
+  "name": "Password Pusher",
+  "tipi_version": 3,
+  "version": "2",
+  "short_desc": "Share passwords as links that expire",
+  "author": "pglombardo",
+  "source": "https://github.com/pglombardo/PasswordPusher",
+  "website": "https://selfhosted-templates.peng.ly/password-pusher",
+  "categories": [
+    "security",
+    "utilities"
+  ],
+  "port": 5150,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "PWPUSH_MASTER_KEY",
+      "label": "Master key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "PWPUSH_SECRET_KEY_BASE",
+      "label": "Login key",
+      "type": "password",
+      "required": false,
+      "hint": "Keeps people logged in through a restart. Leave it blank and every restart logs everyone out. Generate one with: openssl rand -hex 64"
+    },
+    {
+      "env_variable": "PWPUSH_ANONYMOUS",
+      "label": "Let people push without an account",
+      "type": "text",
+      "required": false,
+      "hint": "This is PWPUSH_ANONYMOUS in the notes.",
+      "default": "true"
+    },
+    {
+      "env_variable": "PWPUSH_DISABLE_SIGNUPS",
+      "label": "Turn off sign-ups",
+      "type": "text",
+      "required": false,
+      "hint": "This is PWPUSH_DISABLE_SIGNUPS in the notes.",
+      "default": "false"
+    }
+  ]
+}

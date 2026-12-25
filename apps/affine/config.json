@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "affine",
+  "available": true,
+  "name": "AFFiNE",
+  "tipi_version": 3,
+  "version": "stable",
+  "short_desc": "Docs, whiteboards and databases in one workspace",
+  "author": "toeverything",
+  "source": "https://github.com/toeverything/AFFiNE",
+  "website": "https://selfhosted-templates.peng.ly/affine",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3010,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

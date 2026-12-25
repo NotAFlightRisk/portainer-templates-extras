@@ -1,0 +1,30 @@
+services:
+  sillytavern:
+    image: ghcr.io/sillytavern/sillytavern:latest
+    restart: unless-stopped
+    environment:
+      SILLYTAVERN_WHITELISTMODE: 'false'
+      SILLYTAVERN_BASICAUTHMODE: 'true'
+      SILLYTAVERN_BASICAUTHUSER_USERNAME: ${SILLYTAVERN_USERNAME:-user}
+      SILLYTAVERN_BASICAUTHUSER_PASSWORD: ${SILLYTAVERN_PASSWORD:?Set a password}
+      SILLYTAVERN_HEARTBEATINTERVAL: '30'
+    volumes:
+      - ${APP_DATA_DIR}/data/sillytavern-config:/home/node/app/config
+      - ${APP_DATA_DIR}/data/sillytavern-data:/home/node/app/data
+      - ${APP_DATA_DIR}/data/sillytavern-plugins:/home/node/app/plugins
+      - ${APP_DATA_DIR}/data/sillytavern-extensions:/home/node/app/public/scripts/extensions/third-party
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - src/healthcheck.js
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
+    x-runtipi:
+      is_main: true
+      internal_port: 8000
+x-runtipi:
+  schema_version: 2
+  overrides: []

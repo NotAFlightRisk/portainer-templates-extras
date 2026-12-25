@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "mail-archiver",
+  "available": true,
+  "name": "Mail Archiver",
+  "tipi_version": 3,
+  "version": "latest",
+  "short_desc": "Searchable archive of all your email accounts",
+  "author": "s1t5",
+  "source": "https://github.com/s1t5/mail-archiver",
+  "website": "https://selfhosted-templates.peng.ly/mail-archiver",
+  "categories": [
+    "utilities"
+  ],
+  "port": 5005,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "MAILARCHIVER_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "The first password for the admin account, which it asks you to change when you first log in. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "MAILARCHIVER_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "MAILARCHIVER_CREDENTIAL_KEY",
+      "label": "Encryption key",
+      "type": "random",
+      "encoding": "base64",
+      "min": 32
+    },
+    {
+      "env_variable": "MAILARCHIVER_TIMEZONE",
+      "label": "Time zone",
+      "type": "text",
+      "required": false,
+      "hint": "For showing dates, as a name like Europe/London",
+      "default": "Etc/UTC"
+    }
+  ]
+}

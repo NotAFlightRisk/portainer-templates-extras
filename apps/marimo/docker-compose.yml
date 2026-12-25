@@ -1,0 +1,26 @@
+services:
+  marimo:
+    image: ghcr.io/marimo-team/marimo:latest-data
+    restart: unless-stopped
+    command:
+      - marimo
+      - -q
+      - edit
+      - --token-password
+      - ${MARIMO_PASSWORD:?Set a password}
+      - --port
+      - '8080'
+      - --host
+      - 0.0.0.0
+      - --headless
+    environment:
+      MARIMO_SESSION_SECRET: ${MARIMO_SESSION_SECRET:-}
+    volumes:
+      - ${APP_DATA_DIR}/data/marimo-notebooks:/app
+      - ${APP_DATA_DIR}/data/marimo-home:/home/appuser
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

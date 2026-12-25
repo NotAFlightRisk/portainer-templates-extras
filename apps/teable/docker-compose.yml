@@ -1,0 +1,37 @@
+services:
+  teable:
+    image: ghcr.io/teableio/teable:latest
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: ${APP_PROTOCOL}://${APP_DOMAIN}
+      SECRET_KEY: ${TEABLE_SECRET:?Set a secret key}
+      PRISMA_DATABASE_URL: postgresql://teable:${TEABLE_DB_PASSWORD:?Set a database password}@postgres:5432/teable
+      TELEMETRY_REPORT_DISABLED: ${TEABLE_TELEMETRY_OFF:-false}
+    volumes:
+      - ${APP_DATA_DIR}/data/teable-data:/app/.assets
+      - ${APP_DATA_DIR}/data/teable-cache:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: teable
+      POSTGRES_USER: teable
+      POSTGRES_PASSWORD: ${TEABLE_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U teable -d teable
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

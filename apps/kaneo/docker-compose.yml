@@ -1,0 +1,38 @@
+services:
+  kaneo:
+    image: ghcr.io/usekaneo/kaneo:2
+    restart: unless-stopped
+    environment:
+      KANEO_CLIENT_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      AUTH_SECRET: ${KANEO_SECRET:?Set a secret key}
+      POSTGRES_DB: kaneo
+      POSTGRES_USER: kaneo
+      POSTGRES_PASSWORD: ${KANEO_DB_PASSWORD:?Set a database password}
+      POSTGRES_HOST: postgres
+      DISABLE_REGISTRATION: ${KANEO_DISABLE_REGISTRATION:-false}
+      NOTIFICATION_SECRET_ENCRYPTION_KEY: ${KANEO_NOTIFICATION_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 5173
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kaneo
+      POSTGRES_USER: kaneo
+      POSTGRES_PASSWORD: ${KANEO_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U kaneo -d kaneo
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -1,0 +1,23 @@
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    restart: unless-stopped
+    environment:
+      LT_LOAD_ONLY: ${LIBRETRANSLATE_LANGUAGES:-en,es,fr,de}
+      LT_UPDATE_MODELS: 'true'
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - ./venv/bin/python scripts/healthcheck.py
+      interval: 10s
+      timeout: 4s
+      retries: 4
+      start_period: 5s
+    volumes:
+      - ${APP_DATA_DIR}/data/libretranslate-models:/home/libretranslate/.local
+    x-runtipi:
+      is_main: true
+      internal_port: 5000
+x-runtipi:
+  schema_version: 2
+  overrides: []
