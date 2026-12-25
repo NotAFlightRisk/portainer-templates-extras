@@ -18,7 +18,7 @@ def save(app, folder):
         try:
             (folder / path).write_bytes(fetch(url)[1])
             return
-        except (URLError, TimeoutError) as err:
+        except URLError as err:
             report(f"apps/{app.slug}/app.yml", f"{url} won't load ({err})", "warning")
 
 

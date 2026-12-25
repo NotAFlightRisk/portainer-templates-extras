@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 from unittest import mock
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -42,8 +42,10 @@ class LogoTest(unittest.TestCase):
 
 class HostErrorTest(unittest.TestCase):
     def counts(self, code):
-        error = HTTPError("https://example.com", code, "nope", {}, None)
-        with mock.patch.object(online, "fetch", side_effect=error):
+        return self.found(HTTPError("https://example.com", code, "nope", {}, None))
+
+    def found(self, error):
+        with mock.patch.object(online.urllib.request, "urlopen", side_effect=error):
             found = [
                 online.logo_problems("https://example.com/logo.png"),
                 online.image_problems("ghcr.io/you/app:1"),
@@ -54,6 +56,14 @@ class HostErrorTest(unittest.TestCase):
         self.assertEqual(self.counts(503), [(0, 1), (0, 1)])
         self.assertEqual(self.counts(429), [(0, 1), (0, 1)])
         self.assertEqual(self.counts(404), [(1, 0), (1, 0)])
+
+    def test_a_slow_host_warns_whichever_way_it_times_out(self):
+        for error in (TimeoutError("too slow"), URLError(TimeoutError("too slow"))):
+            with self.subTest(error=error):
+                self.assertEqual(self.found(error), [(0, 1), (0, 1)])
+
+    def test_a_logo_on_a_host_that_isnt_there_fails(self):
+        self.assertEqual(self.found(URLError("no such host"))[0], (1, 0))
 
 
 class MainListTest(unittest.TestCase):
