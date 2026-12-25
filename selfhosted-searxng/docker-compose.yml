@@ -1,0 +1,13 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-searxng_searxng_1
+      APP_PORT: 8080
+  searxng:
+    image: searxng/searxng:latest@sha256:12a3ae4fb007c08a874606c05d9ba6d1a54e071c7dd1774c7929b3a4e53c8464
+    restart: unless-stopped
+    environment:
+      SEARXNG_CONTACT_URL: ''
+    volumes:
+      - ${APP_DATA_DIR}/data/searxng-config:/etc/searxng
+      - ${APP_DATA_DIR}/data/searxng-cache:/var/cache/searxng

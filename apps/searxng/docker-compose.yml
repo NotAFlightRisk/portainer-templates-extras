@@ -1,0 +1,15 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      SEARXNG_CONTACT_URL: ${SEARXNG_CONTACT:-}
+    volumes:
+      - ${APP_DATA_DIR}/data/searxng-config:/etc/searxng
+      - ${APP_DATA_DIR}/data/searxng-cache:/var/cache/searxng
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+x-runtipi:
+  schema_version: 2
+  overrides: []

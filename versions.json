@@ -347,6 +347,10 @@
     "hash": "3a054806630bf41ce3e10ea9784384630b20acf877c22f42250e1bd8c5807c8f",
     "version": 5
   },
+  "searxng": {
+    "hash": "d85af93f011dbd34bf43ffeb35cdca82161d05ad3c864aa68fdb0c49e17516b3",
+    "version": 1
+  },
   "seerr": {
     "hash": "a90ed83a71fbe41f98b1c34b2aaff5bb32f60b92b4ce626ca4e03a6631d8a4e6",
     "version": 4

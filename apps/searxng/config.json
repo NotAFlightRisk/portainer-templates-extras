@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "searxng",
+  "available": true,
+  "name": "SearXNG",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Private search that asks Google, Bing and the rest for you",
+  "author": "searxng",
+  "source": "https://github.com/searxng/searxng",
+  "website": "https://selfhosted-templates.peng.ly/searxng",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8460,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SEARXNG_CONTACT",
+      "label": "Contact address",
+      "type": "text",
+      "required": false,
+      "hint": "Like mailto:you@example.com. Wikipedia, Wikidata and OpenStreetMap won't answer without one, and there's a link to it on every page."
+    }
+  ]
+}
