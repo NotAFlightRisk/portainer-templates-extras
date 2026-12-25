@@ -1,0 +1,60 @@
+name: n8n
+tagline: Connect your apps together and automate the boring bits
+description: >-
+  Workflow automation, a lot like Zapier. You join up steps on a canvas to move things between your
+  apps, run them on a schedule or when something happens, and drop in code or AI where you need it.
+categories: [Automation, Development]
+source: https://github.com/n8n-io/n8n
+docs: https://docs.n8n.io/hosting
+logo: https://raw.githubusercontent.com/n8n-io/n8n/master/packages/@n8n/backend-docs-site/public/favicon.svg
+
+web:
+  service: n8n
+  port: 5678
+
+settings:
+  N8N_RUNNERS_AUTH_TOKEN:
+    label: Runner token
+    help: Lets n8n talk to the container that runs your code steps.
+    secret: hex 32
+  N8N_ADDRESS:
+    label: Address you'll open it on
+    help: >-
+      Like https://n8n.example.com. It goes in the webhook links that you give to other apps, which
+      say localhost if this is blank.
+    url: full
+  N8N_TIMEZONE:
+    label: Time zone
+    help: Like Europe/London. Schedules run on this.
+  N8N_USAGE_STATS:
+    label: Usage stats
+    help: Sends the n8n developers details of how it's used.
+    options: { "true": Send them, "false": Don't send them }
+  N8N_WEB_PORT:
+    label: Host port for the web UI
+  N8N_SECURE_COOKIE:
+    label: Only allow logins over HTTPS
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+  N8N_PROXY_HOPS:
+    label: Number of reverse proxies in front of it
+    proxied: "1"
+    advanced: true
+
+owner:
+  n8n-data: "1000:1000"
+
+note: |
+  Open {url} and make your account, which will be the owner. There are no sign-ups after that, you
+  invite people under Settings.
+
+  Webhook links say `localhost` until you fill in the address, so do that if other apps need to
+  reach your workflows. It's also what services like Google send you back to when you connect them, and
+  most of those want a proper domain with HTTPS. If you've got that, add `N8N_SECURE_COOKIE` to the
+  stack's environment variables, set to `true`, and `N8N_PROXY_HOPS`, set to `1`.
+
+  Your workflows and saved logins are all in the `n8n-data` volume, along with the key that unlocks
+  them, so back that up. Code steps can use JavaScript or Python, and run in a container of their own.
+  Always update the two containers together, as they need to be on the same version.
+
+  It's free to use for yourself or inside your own company, but you can't sell it on as a service.
