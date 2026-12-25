@@ -1,0 +1,130 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "vikunja",
+  "available": true,
+  "name": "Vikunja",
+  "tipi_version": 1,
+  "version": "2",
+  "short_desc": "To-do lists and projects, on your own or with other people",
+  "author": "go-vikunja",
+  "source": "https://github.com/go-vikunja/vikunja",
+  "website": "https://selfhosted-templates.peng.ly/vikunja",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3456,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "VIKUNJA_SECRET",
+      "label": "Secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "VIKUNJA_ADDRESS",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://tasks.example.com. Share links and emails need it, but Vikunja then only works on that address, so leave it blank if you're not sure yet."
+    },
+    {
+      "env_variable": "VIKUNJA_SIGNUPS",
+      "label": "Let anyone sign up?",
+      "type": "text",
+      "required": false,
+      "hint": "This is VIKUNJA_SIGNUPS in the notes.",
+      "default": "true",
+      "options": [
+        {
+          "value": "true",
+          "label": "Yes"
+        },
+        {
+          "value": "false",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "env_variable": "VIKUNJA_CORS_ENABLE",
+      "label": "Allow the desktop app?",
+      "type": "text",
+      "required": false,
+      "hint": "It needs the address as well. This is VIKUNJA_CORS_ENABLE in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "VIKUNJA_MAILER_ENABLED",
+      "label": "Send emails?",
+      "type": "text",
+      "required": false,
+      "hint": "This is VIKUNJA_MAILER_ENABLED in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "VIKUNJA_MAILER_HOST",
+      "label": "SMTP server",
+      "type": "text",
+      "required": false,
+      "hint": "This is VIKUNJA_MAILER_HOST in the notes."
+    },
+    {
+      "env_variable": "VIKUNJA_MAILER_PORT",
+      "label": "SMTP port",
+      "type": "text",
+      "required": false,
+      "hint": "This is VIKUNJA_MAILER_PORT in the notes.",
+      "default": "587"
+    },
+    {
+      "env_variable": "VIKUNJA_MAILER_USERNAME",
+      "label": "SMTP username",
+      "type": "text",
+      "required": false,
+      "hint": "This is VIKUNJA_MAILER_USERNAME in the notes."
+    },
+    {
+      "env_variable": "VIKUNJA_MAILER_PASSWORD",
+      "label": "SMTP password",
+      "type": "password",
+      "required": false,
+      "hint": "This is VIKUNJA_MAILER_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "VIKUNJA_MAILER_FROMEMAIL",
+      "label": "Address the emails come from",
+      "type": "text",
+      "required": false,
+      "hint": "This is VIKUNJA_MAILER_FROMEMAIL in the notes."
+    }
+  ]
+}

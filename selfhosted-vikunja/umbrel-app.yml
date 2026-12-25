@@ -1,0 +1,87 @@
+manifestVersion: 1.1
+id: selfhosted-vikunja
+name: Vikunja
+tagline: To-do lists and projects, on your own or with other people
+icon: https://raw.githubusercontent.com/go-vikunja/vikunja/main/frontend/public/images/icons/android-chrome-512x512.png
+category: files
+version: 2-88055d1
+port: 23456
+path: ''
+description: |-
+  Task manager with lists, kanban boards, Gantt charts and tables. Has due dates, reminders, repeating tasks, labels, attachments and teams, works with CalDAV apps, and can import from TickTick, WeKan and Planka.
+
+  Open `http://umbrel.local:23456` and create an account. There's no admin, so everyone who signs up gets the same kind of account, and only sees what's theirs or shared with them. Sign-ups stay open, so once you've all got one, add `VIKUNJA_SERVICE_ENABLEREGISTRATION` to its environment variables, set to `false`.
+
+  Links for sharing a project with someone who hasn't got an account only work once you've filled in the address. The desktop app needs that too, along with `VIKUNJA_CORS_ENABLE` set to `true`.
+
+  Reminders show up under the bell at the top. To get them by email too, set `VIKUNJA_MAILER_ENABLED` to `true`, and add `VIKUNJA_MAILER_HOST`, `VIKUNJA_MAILER_USERNAME`, `VIKUNJA_MAILER_PASSWORD` and `VIKUNJA_MAILER_FROMEMAIL`. It uses port 587, unless you set `VIKUNJA_MAILER_PORT`. New accounts then have to confirm their email address before they can log in.
+
+  Everything's in the `vikunja-data` folder, attachments included. It works fine over plain http.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://vikunja.io/docs
+developer: go-vikunja
+website: https://selfhosted-templates.peng.ly/vikunja
+repo: https://github.com/go-vikunja/vikunja
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: VIKUNJA_SERVICE_PUBLICURL
+    services:
+      - vikunja
+    default: ''
+    note: Address you'll open it on. Like https://tasks.example.com. Share links and emails need it, but Vikunja then only works on that address, so leave it blank if you're not sure yet.
+  - name: VIKUNJA_SERVICE_ENABLEREGISTRATION
+    services:
+      - vikunja
+    default: 'true'
+    note: Let anyone sign up?
+    options:
+      - 'true'
+      - 'false'
+  - name: VIKUNJA_CORS_ENABLE
+    services:
+      - vikunja
+    default: 'false'
+    note: Allow the desktop app? It needs the address as well.
+    options:
+      - 'false'
+      - 'true'
+  - name: VIKUNJA_MAILER_ENABLED
+    services:
+      - vikunja
+    default: 'false'
+    note: Send emails?
+    options:
+      - 'false'
+      - 'true'
+  - name: VIKUNJA_MAILER_HOST
+    services:
+      - vikunja
+    default: ''
+    note: SMTP server.
+  - name: VIKUNJA_MAILER_PORT
+    services:
+      - vikunja
+    default: '587'
+    note: SMTP port.
+  - name: VIKUNJA_MAILER_USERNAME
+    services:
+      - vikunja
+    default: ''
+    note: SMTP username.
+  - name: VIKUNJA_MAILER_PASSWORD
+    services:
+      - vikunja
+    default: ''
+    note: SMTP password.
+  - name: VIKUNJA_MAILER_FROMEMAIL
+    services:
+      - vikunja
+    default: ''
+    note: Address the emails come from.

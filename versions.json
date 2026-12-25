@@ -467,6 +467,10 @@
     "hash": "b325975495e90a4b1e4786bbd9a6a3be6c11344b3606bb4454f8a8d1d0fc7f79",
     "version": 4
   },
+  "vikunja": {
+    "hash": "f54b6dd21cd9e630b4de0d5fc715e62acc57eee03a7ba650abdda0780147926c",
+    "version": 1
+  },
   "wakapi": {
     "hash": "518a469d5c50b3e969151aa5ac6824c39aa1446c33723d3f43cb536e9473bcd8",
     "version": 5
