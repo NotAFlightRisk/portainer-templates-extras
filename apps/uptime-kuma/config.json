@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "uptime-kuma",
+  "available": true,
+  "name": "Uptime Kuma",
+  "tipi_version": 1,
+  "version": "2",
+  "short_desc": "Get told when a website or server goes down",
+  "author": "louislam",
+  "source": "https://github.com/louislam/uptime-kuma",
+  "website": "https://selfhosted-templates.peng.ly/uptime-kuma",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3301,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}

@@ -87,6 +87,7 @@
   "libretranslate/libretranslate:latest": "sha256:c8c79a3cb672ca300b0b34f2091c3ccf8027676305abd0f2a357d595e7e78bba",
   "linkace/linkace:2.x": "sha256:1663fc1eac8c3662fd0213eb6c57275669c5e1eac484b5e2cce0afc5bed82130",
   "localdeepresearch/local-deep-research:latest": "sha256:baed001d001928304766c7c71f947b8e5024f2b0b6a452176a2b655c9609e429",
+  "louislam/uptime-kuma:2": "sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
   "lovasoa/wbo:latest": "sha256:b9bcc1804810de16ba325f4e7b14032a58cdd2fffdff72034aabefa953e47151",
   "mariadb:11.4": "sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0",
   "mathesar/mathesar:latest": "sha256:091757cb01fec9718d627aa672fdd565d76a2da6b53cdab6264e9fbc031472a4",
