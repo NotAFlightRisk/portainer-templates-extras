@@ -12,6 +12,11 @@
   }
   let { code, lang, label, html }: Props = $props();
 
+  // The first line goes under the copy button if there's no room next to it
+  const shown = $derived(
+    (html ?? highlight(code, lang)).replace(/^.*\n?/, '<span class="first">$&</span>')
+  );
+
   let copied = $state(false);
   let pre: HTMLPreElement;
 
@@ -29,8 +34,7 @@
 
 <div class="code">
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <pre bind:this={pre} class={{ wrap: lang === 'text' }} tabindex="0"><code
-      >{@html html ?? highlight(code, lang)}</code
+  <pre bind:this={pre} class={{ wrap: lang === 'text' }} tabindex="0"><code>{@html shown}</code
     ></pre>
   <button type="button" onclick={copy}>
     <Icon name={copied ? 'check' : 'copy'} />
@@ -57,7 +61,7 @@
     overflow: auto;
     color: rgb(255 255 255 / 0.9);
     font-size: 0.8125rem;
-    line-height: 1.85;
+    line-height: 1.85em;
     tab-size: 2;
     scrollbar-width: thin;
 
@@ -89,7 +93,10 @@
       color: var(--text-faint);
     }
 
-    & :global(.comment:first-child) {
+    &:not(.wrap) :global(.first) {
+      display: flow-root;
+      width: max-content;
+      max-width: 100%;
       white-space: pre-wrap;
     }
   }
