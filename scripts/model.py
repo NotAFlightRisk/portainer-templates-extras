@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parent.parent
 APPS = ROOT / "apps"
 SCHEMAS = ROOT / "scripts" / "schemas"
+SITE = "https://selfhosted-templates.peng.ly"
 NAME = r"[A-Za-z_][A-Za-z0-9_]*"
 VARIABLE = re.compile(rf"(?<!\$)\$(?:\{{({NAME})(?:(:?[-?+])([^}}]*))?\}}|({NAME}))")
 SHAPES = {"environment": dict, "ports": list, "volumes": list}
@@ -81,6 +82,15 @@ class Setting:
         made = self.secret or self.password
         return made.split() if made and made != "chosen" else None
 
+    @property
+    def how_to_make(self):
+        """The command for one, if it's something nobody has lying around"""
+        if not self.recipe:
+            return ""
+        kind, size = self.recipe
+        start = "Generate one" if self.secret else "Pick a long one, or generate it"
+        return f"{start} with: openssl rand -{kind} {size}"
+
 
 @dataclass(frozen=True)
 class App:
@@ -98,6 +108,7 @@ class App:
     docs: str = ""
     web: dict = field(default_factory=dict)
     login: dict = field(default_factory=dict)
+    version: int = 1
 
     @property
     def services(self):

@@ -7,16 +7,31 @@
 
 ## Usage
 
-The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Ours is for when you only want these, or want the newest ones before the main list picks them up. This is the URL you'll need:
+Find your platform, paste in the URL, and the apps show up in its list.
 
+<!-- platforms -->
+| Platform | Where to go | What to paste |
+| --- | --- | --- |
+| Portainer | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| Dockhand | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| Arcane | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+<!-- /platforms -->
+
+Portainer only takes one URL, so ours replaces the list you've got now, but it won't touch anything you've already installed. The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Ours is for when you only want these, or want the newest ones before the main list picks them up.
+
+### Just Docker
+
+Every app is a normal Compose file, so you don't need a platform at all. Here's Etherpad:
+
+```bash
+mkdir etherpad && cd etherpad
+curl -O https://selfhosted-templates.peng.ly/etherpad/compose.yml
+curl -o .env https://selfhosted-templates.peng.ly/etherpad/example.env
+nano .env
+docker compose up -d
 ```
-https://raw.githubusercontent.com/NotAFlightRisk/selfhosted-templates/main/templates.json
-```
 
-- In Portainer, head to Settings --> App Templates, paste it in and save. It only takes one URL, so ours replaces the list you've got now, but it won't touch anything you've already installed.
-- In Dockhand, it's Templates --> Sources --> Add source, and you can have both.
-
-Not using either? Pick an app on the [website](https://selfhosted-templates.peng.ly), which has install steps for each one.
+The `.env` starts with how to get going, then says what each setting is for. Fill in the ones marked as required, and the rest can stay as they are. There's a page for every app on the [website](https://selfhosted-templates.peng.ly) too, with other ways to install it.
 
 ---
 
@@ -159,11 +174,12 @@ Then the scripts you'll want:
 python scripts/build.py --check     # check every app
 python scripts/build.py --out dist  # build everything into dist/, to try it out
 python scripts/smoke.py wallos      # start an app in Docker with its defaults, check it answers
+python scripts/validate.py          # run what we build past each platform's own checks
 python scripts/online.py            # check logos, image tags, and clashes with the main list
 python -m unittest discover -s tests
 ```
 
-CI runs those checks and `ruff`, smoke tests whichever apps a PR touches, and makes sure nobody's renamed anything that people have already deployed. After a merge, `templates.json` and the table above get updated (so leave them out of your PR), and the website gets everything the build makes.
+CI runs those checks and `ruff`, smoke tests whichever apps a PR touches, and makes sure nobody's renamed anything that people have already deployed. After a merge, `templates.json` and the tables above get updated (so leave them out of your PR), and the website gets everything the build makes.
 
 ---
 

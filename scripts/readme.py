@@ -1,4 +1,4 @@
-"""The README's list of apps"""
+"""The README's lists of platforms and apps"""
 
 import re
 import sys
@@ -6,7 +6,17 @@ import sys
 from model import ROOT
 
 README = ROOT / ".github" / "README.md"
-APPS_TABLE = re.compile(r"(<!-- apps -->\n).*?(<!-- /apps -->)", re.DOTALL)
+
+
+def platforms_table(stores):
+    """Only the ones that take a URL, as the rest need more than a row to explain"""
+    rows = ["| Platform | Where to go | What to paste |", "| --- | --- | --- |"]
+    rows += [
+        f"| {store.NAME} | {store.HOW_TO_ADD} | `{store.URL}` |"
+        for store in stores
+        if hasattr(store, "URL")
+    ]
+    return "\n".join(rows) + "\n"
 
 
 def apps_table(apps):
@@ -18,10 +28,11 @@ def apps_table(apps):
     return "\n".join(rows) + "\n"
 
 
-def fill_in(readme, apps):
-    """The README with its table redone, everything else is left alone"""
-    table = apps_table(apps)
-    filled, found = APPS_TABLE.subn(lambda match: match[1] + table + match[2], readme)
-    if found != 1:
-        sys.exit(f"found {found} <!-- apps --> tables in the README, wanted one")
-    return filled
+def fill_in(readme, tables):
+    """The README with each <!-- name --> table redone, everything else is left alone"""
+    for name, table in tables.items():
+        marked = re.compile(rf"(<!-- {name} -->\n).*?(<!-- /{name} -->)", re.DOTALL)
+        readme, found = marked.subn(lambda m, new=table: m[1] + new + m[2], readme)
+        if found != 1:
+            sys.exit(f"found {found} <!-- {name} --> tables in the README, wanted one")
+    return readme
