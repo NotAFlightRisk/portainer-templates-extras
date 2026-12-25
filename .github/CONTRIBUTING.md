@@ -35,6 +35,7 @@ The bits that trip people up:
 - Named volumes only. A relative bind like `./config` resolves somewhere inside Portainer's own data folder, not this repo, and an absolute one reaches into the host.
 - Optional variables look like `${VAR:-default}`, required ones like `${VAR:?say what's missing}`. A variable that isn't in the compose file never reaches the app, so if your note tells people to add one, map it here too.
 - Give the database a healthcheck, make the app wait on it with `depends_on`, and pin the database to a major version (`postgres:17-alpine`).
+- If one service needs another, put its hostname in `environment` (like `DB_HOST: postgres`), even if the image knows it already. Some platforms rename every service, so the scripts have to know where to change it.
 - Pick names you're happy with. Once people have deployed it, renaming a service, volume or variable breaks their next update, or starts it off with no data.
 
 ---
@@ -72,7 +73,7 @@ python scripts/smoke.py <name>   # starts it in Docker with the defaults and che
 python scripts/online.py         # logo, image tag, and no clash with the main list
 ```
 
-Then open a PR titled `feat: add <app>` with just your two files in it. CI runs the same checks and starts your app for real, along with the versions that Dokploy, Coolify, TrueNAS and Runtipi get, and once more with its data in folders. Add `--as` and one of those (like `--as dokploy` or `--as folders`) to the `smoke.py` command if you need to try it yourself. Once it's merged, `templates.json`, the README and the website all get updated.
+Then open a PR titled `feat: add <app>` with just your two files in it. CI runs the same checks and starts your app for real, along with the versions that Dokploy, Coolify, TrueNAS and Runtipi get, and once more how home servers do it, with its data in folders and longer names for its services. Add `--as` and one of those (like `--as dokploy` or `--as folders`) to the `smoke.py` command if you need to try it yourself. Once it's merged, `templates.json`, the README and the website all get updated.
 
 If you can, also deploy it from Portainer itself. The template always points at this repo's compose file, so to try your own, add it as a Git stack from your fork instead (Stacks --> Add stack --> Repository). Then log in, and check your data survives a redeploy. It's the only test that catches everything.
 

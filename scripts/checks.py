@@ -3,6 +3,7 @@
 import re
 import string
 
+from hostnames import looks_for, unclear
 from model import split_port, variables, volume_source
 
 TAGGED_IMAGE = re.compile(r"[^\s@]+:(\$\{[^}]+\}|\w[\w.-]{0,127})")
@@ -145,6 +146,21 @@ def host_paths(app):
             yield f"{name} binds a host path, use a named volume"
 
 
+def hostnames(app):
+    """On platforms that rename the services, we have to know where one looks for another"""
+
+    def sources(name):
+        volumes = app.services.get(name, {}).get("volumes") or []
+        return {volume_source(volume) for volume in volumes}
+
+    for name, service in app.services.items():
+        for other in service.get("depends_on") or []:
+            if not (looks_for(service, other) or sources(name) & sources(other)):
+                yield f"{name} waits for {other}, so put its hostname in environment, even if the image knows it already"
+        for key, value in unclear(service, app.services.keys() - {name}).items():
+            yield f"{name} has {key}: {value}, which could be a hostname. If so, put the port on the end, or else rename the service"
+
+
 def ports(app):
     for name, service in app.services.items():
         for port in service.get("ports") or []:
@@ -157,7 +173,16 @@ def ports(app):
 
 RULES = {
     "app.yml": [slugs, notes, addresses, options, kinds, logins, owners, form],
-    "compose.yml": [version, images, names, restarts, host_access, host_paths, ports],
+    "compose.yml": [
+        version,
+        images,
+        names,
+        restarts,
+        host_access,
+        host_paths,
+        hostnames,
+        ports,
+    ],
 }
 
 

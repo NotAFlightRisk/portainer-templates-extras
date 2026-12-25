@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from checks import RULES
-from helpers import COMPOSE, DETAILS, AppsTest, with_env, with_settings
+from helpers import COMPOSE, DB, DETAILS, AppsTest, with_env, with_settings
 
 KEY = {"label": "Key"}
 
@@ -70,6 +70,11 @@ BREAKS = {
         {},
         COMPOSE + "    volumes: [./data:/data]\n",
         "app binds a host path, use a named volume",
+    ),
+    "hostnames": (
+        {},
+        COMPOSE + "    depends_on: [db]\n" + DB,
+        "app waits for db, so put its hostname in environment, even if the image knows it already",
     ),
     "ports": (
         {},

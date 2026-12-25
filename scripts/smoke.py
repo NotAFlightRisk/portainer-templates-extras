@@ -148,7 +148,7 @@ def main():
         dest="platform",
         choices=pretend.PLATFORMS,
         default="portainer",
-        help="start what we build for this one, or keep its data in folders (default: portainer)",
+        help="start what we build for this one, or how home servers do it (default: portainer)",
     )
     parser.add_argument("--timeout", type=int, default=240, help="seconds per app")
     parser.add_argument(

@@ -5,7 +5,10 @@ services:
     ports:
       - "${REITTI_PORT:-8130}:8080"
     environment:
+      POSTGIS_HOST: postgis
       POSTGIS_PASSWORD: ${REITTI_DB_PASSWORD:?Set a database password}
+      REDIS_HOST: redis
+      TILES_CACHE: http://tile-cache
     volumes:
       - reitti-data:/data
     depends_on:

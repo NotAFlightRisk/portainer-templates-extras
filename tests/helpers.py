@@ -30,6 +30,10 @@ COMPOSE = """services:
     ports:
       - "${THING_PORT:-8080}:8080"
 """
+DB = """  db:
+    image: postgres:17
+    restart: unless-stopped
+"""
 
 
 def with_settings(**settings):
