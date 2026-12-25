@@ -22,6 +22,7 @@ x-casaos:
   index: /
   port_map: '8282'
   scheme: http
-  icon: https://selfhosted-templates.peng.ly/zimaos/apps/ly.peng.selfhosted.wallos/logo.png
-  title: Wallos
+  icon: https://selfhosted-templates.peng.ly/zimaos/apps/ly.peng.selfhosted.wallos/assets/logo.png
+  title:
+    en_US: Wallos
   version: 1.0.1+a1962812

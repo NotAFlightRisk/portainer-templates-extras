@@ -25,18 +25,20 @@ def as_jpg(logo):
 
 def save(app, folder):
     """The app's own logo, or the copy we've already got online if that won't load"""
-    original = f"{dokploy.folder(app)}/{dokploy.logo(app)}"
+    original = dokploy.logo(app)
     wanted = {
-        original: bytes,
-        f"{zimaos.FOLDER}{zimaos.where(app, dokploy.logo(app))}": bytes,
-        f"{runtipi.folder(app)}/metadata/logo.jpg": as_jpg,
+        dokploy.folder(app): (original, bytes),
+        f"{zimaos.FOLDER}{zimaos.where(app, '')}": (f"assets/{original}", bytes),
+        runtipi.folder(app): ("metadata/logo.jpg", as_jpg),
     }
-    for url in (app.logo, f"{SITE}/{original}"):
+    for url in (app.logo, f"{SITE}/{dokploy.folder(app)}/{original}"):
         try:
             logo = fetch(url)[1]
-            for path, convert in wanted.items():
-                if (folder / path).parent.exists():
-                    (folder / path).write_bytes(convert(logo))
+            for place, (name, convert) in wanted.items():
+                if (folder / place).exists():
+                    path = folder / place / name
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_bytes(convert(logo))
             return
         except (URLError, pyvips.Error) as err:
             report(f"apps/{app.slug}/app.yml", f"{url} won't load ({err})", "warning")
