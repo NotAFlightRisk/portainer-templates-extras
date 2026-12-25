@@ -166,7 +166,12 @@ def main():
         default="portainer",
         help="start what we build for this one (default: portainer)",
     )
-    parser.add_argument("--timeout", type=int, default=240, help="seconds per app")
+    parser.add_argument(
+        "--timeout",
+        type=int,
+        default=240,
+        help="seconds to wait for each app to answer, then again for it to settle",
+    )
     parser.add_argument(
         "--prune",
         action="store_true",
