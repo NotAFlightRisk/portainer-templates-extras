@@ -20,12 +20,32 @@ body:
     validations:
       required: true
 
-  - type: input
-    id: portainer
+  - type: dropdown
+    id: platform
     attributes:
-      label: Portainer version
-      description: It's at the bottom of Portainer's sidebar.
-      placeholder: CE 2.45.2
+      label: Which platform?
+      options:
+        - Portainer
+        - Dockhand
+        - Arcane
+        - Dokploy
+        - Coolify
+        - CapRover
+        - TrueNAS
+        - Runtipi
+        - Umbrel
+        - ZimaOS
+        - CasaOS
+        - Docker Compose
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Platform version
+      description: It's usually in the sidebar or the settings. For Docker Compose, it's what `docker compose version` says.
+      placeholder: 2.45.2
     validations:
       required: true
 
@@ -44,7 +64,7 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: The container or stack logs from Portainer, if there are any. Formatted as code automatically.
+      description: The app's logs, if there are any. Formatted as code automatically.
       render: shell
     validations:
       required: false
