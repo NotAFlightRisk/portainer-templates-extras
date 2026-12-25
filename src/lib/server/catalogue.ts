@@ -47,11 +47,14 @@ let mainList: Promise<Set<string> | undefined> | undefined;
 export const inMainList = async ({ name }: App) =>
   (await (mainList ??= readMainList().catch(() => undefined)))?.has(squash(name));
 
-export const toCard = ({ slug, name, tagline, description, logo, categories }: App): Card => ({
+export const toCard = ({ slug, name, tagline, description, logo, categories, on }: App): Card => ({
   slug,
   name,
   tagline,
   description,
   logo,
-  categories
+  categories,
+  missing: Object.keys(on)
+    .filter(isPlatform)
+    .filter((id) => on[id].skip)
 });

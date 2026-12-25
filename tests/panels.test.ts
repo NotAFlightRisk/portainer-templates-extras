@@ -117,4 +117,12 @@ describe('the steps for a platform', () => {
     expect(without.code).toBeUndefined();
     expect(without.steps?.[0]).toBe("Pick one of the apps, and copy the file that's on its page.");
   });
+
+  it("don't mention passwords if there's nowhere to fill them in", () => {
+    const casaos = platform('casaos', 'https://example.com/casaos.zip');
+    expect(platformPanel(casaos, [app()]).tabs[0].steps).toEqual([
+      'Find an app in the App Store.',
+      'Hit `Install`, then `Next Steps`.'
+    ]);
+  });
 });

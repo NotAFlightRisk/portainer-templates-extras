@@ -186,6 +186,40 @@ export const copy: Record<PlatformId, Copy> = {
       "We've only tried these on umbrelOS 2."
     ]
   },
+  zimaos: {
+    heading: 'ZimaOS app store',
+    lead: 'Add our app store to ZimaOS, and you can install any of these {total} apps without filling anything in.',
+    adding: 'Paste in one URL',
+    secrets: 'None of its apps need any',
+    label: 'App store URL',
+    paste: 'go to `{where}`, paste this in as the URL and hit `Add`',
+    pick: 'Find {app} in the App Store',
+    deploy: 'Hit `Install`',
+    settings: "Hit the three dots on its icon and open `Manage`, and they're under Environment.",
+    know: [
+      "You can have as many app stores as you like, so this won't replace anything.",
+      'To update an app, go to `App Store --> My Apps --> Update`. We get the newest version of everything each Tuesday.',
+      "An app's data is in `/DATA/AppData`, in a folder that's named after it, like `selfhosted-wallos`.",
+      "We've only tried these on ZimaOS 1.8."
+    ]
+  },
+  casaos: {
+    heading: 'CasaOS app store',
+    lead: 'Add our app store to CasaOS, and you can install any of these {total} apps without filling anything in.',
+    adding: 'Paste in one URL',
+    secrets: 'None of its apps need any',
+    label: 'App store URL',
+    paste: 'go to `{where}`, paste this in as the URL and hit `Add`',
+    pick: 'Find {app} in the App Store',
+    deploy: 'Hit `Install`, then `Next Steps`',
+    settings:
+      "Hit the three dots on its icon and open `Settings`, and they're under Environment Variables.",
+    know: [
+      "You can have as many app stores as you like, so this won't replace anything.",
+      'To update an app, hit the three dots on its icon and then `Check then update`. We get the newest version of everything each Tuesday.',
+      "An app's data is in `/DATA/AppData`, in a folder that's named after it, like `selfhosted-wallos`."
+    ]
+  },
   'docker-compose': {
     heading: 'Docker Compose files',
     lead: "Each of these {total} apps is a normal Compose file, so you don't need a platform at all. The settings are in a `.env` next to it, which says what they're for.",

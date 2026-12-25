@@ -43,7 +43,10 @@ export interface App {
   on: Record<PlatformId, OnPlatform>;
 }
 
-export type Card = Pick<App, 'slug' | 'name' | 'tagline' | 'description' | 'logo' | 'categories'>;
+type Basics = 'slug' | 'name' | 'tagline' | 'description' | 'logo' | 'categories';
+
+/** An app in the list, and the platforms that it won't work on */
+export type Card = Pick<App, Basics> & { missing: PlatformId[] };
 
 export interface Platform {
   id: PlatformId;
