@@ -1,0 +1,53 @@
+manifestVersion: 1.1
+id: selfhosted-paperless-ngx
+name: Paperless-ngx
+tagline: Scan, search and organise all your paperwork
+icon: https://avatars.githubusercontent.com/u/99562962
+category: files
+version: latest-18f1fa2
+port: 28010
+path: ''
+description: |-
+  Document manager that reads your scans and PDFs, so that you can search for anything in them. Sorts them by sender, type and tags, learns how you file things, and can pick up new ones from a folder or your email.
+
+  Give it a few minutes to start, then open `http://umbrel.local:28010` and make your account, which will be the admin. Sign-ups close after that, and you add other people under Users & Groups.
+
+  Upload documents in the browser, or put them in the `paperless-consume` folder and they'll get picked up from there. The originals are kept in the `paperless-media` folder, and what it knows about them is in `paperless-db`, so back up both.
+
+  It can read English, German, French, Italian and Spanish already. For any others, add `PAPERLESS_OCR_LANGUAGES` to its environment variables, with their codes, like `pol`, and then put the same code in `PAPERLESS_OCR_LANGUAGE` too. It downloads them each time it starts.
+
+  It works fine over plain http, or behind a proxy with HTTPS. It can't read Word or Excel files, as that needs two more services. It takes about 1 GB of memory.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.paperless-ngx.com
+developer: paperless-ngx
+website: https://selfhosted-templates.peng.ly/paperless-ngx
+repo: https://github.com/paperless-ngx/paperless-ngx
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: PAPERLESS_OCR_LANGUAGE
+    services:
+      - paperless-ngx
+    default: eng
+    note: Language of your documents. A three letter code, like eng, deu, fra, ita or spa. Put a + between them if you've got more than one, like eng+deu.
+  - name: PAPERLESS_TIME_ZONE
+    services:
+      - paperless-ngx
+    default: UTC
+    note: Time zone. Like Europe/London
+  - name: PAPERLESS_OCR_LANGUAGES
+    services:
+      - paperless-ngx
+    default: ''
+    note: Extra languages to install. Three letter codes with spaces between them, like nld pol.
+  - name: PAPERLESS_URL
+    services:
+      - paperless-ngx
+    default: ''
+    note: Address you'll open it on. Like https://paperless.example.com. It won't answer on any other address after that.

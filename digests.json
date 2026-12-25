@@ -62,6 +62,7 @@
   "ghcr.io/mermaid-js/mermaid-live-editor:latest": "sha256:42a0cfba7abc2775b4fee9023634f89515058c950dbf51d9e6342d79a51d3026",
   "ghcr.io/muety/wakapi:2": "sha256:aae8ad1fcc0c369ed38d3ba0bcac66169b02c6b0773712249a297b36b9729a9c",
   "ghcr.io/nodebb/nodebb:4.x": "sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13",
+  "ghcr.io/paperless-ngx/paperless-ngx:latest": "sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517",
   "ghcr.io/papra-hq/papra:latest": "sha256:05f71d94948fb63b3db76154e292cf5a81521ee15f9f0289a39633b6f2f5e678",
   "ghcr.io/pouzor/homelable-backend:latest": "sha256:a1e0cf0c138dcf3d5d07036079fa33fef5b6d37d55410f7dce9a367ea3e5f431",
   "ghcr.io/pouzor/homelable-frontend:latest": "sha256:7daa0cab8c23be473b683f3759ca6cc1099af055cf09ab88108b4e1e14303864",
@@ -136,6 +137,7 @@
   "tolgee/tolgee:latest": "sha256:a85fb9aa173bff5ceaff27477e4d31620fa606f07cd745a87706a76c7f0ae831",
   "tombursch/kitchenowl:latest": "sha256:e7526a4df44c779dfd70da6e46d9ec77b2d934fbafd1e7ebbcab75e4d49d8ac1",
   "triliumnext/trilium:stable": "sha256:a023f1a6ffec527b0c4bff509f2f9a910aabeed7ec9be7858067646b99487bce",
+  "valkey/valkey:9-alpine": "sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
   "verdaccio/verdaccio:7": "sha256:246ec50392b5c89f78fd1b8670d047d264ee1ea392963b1b970309e57ece8b5a",
   "yourls:1": "sha256:3d82a209390147e8493cfc7ac36e4d28fd0d8a822aadd92ab9598a4d18156cf9"
 }

@@ -1,0 +1,63 @@
+services:
+  paperless-ngx:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    restart: unless-stopped
+    environment:
+      PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRET_KEY:?Set a secret key}
+      PAPERLESS_DBENGINE: postgresql
+      PAPERLESS_DBHOST: postgres
+      PAPERLESS_DBPASS: ${PAPERLESS_DB_PASSWORD:?Set a database password}
+      PAPERLESS_REDIS: redis://valkey:6379
+      PAPERLESS_TIME_ZONE: ${PAPERLESS_TZ:-UTC}
+      PAPERLESS_OCR_LANGUAGE: ${PAPERLESS_LANGUAGE:-eng}
+      PAPERLESS_OCR_LANGUAGES: ${PAPERLESS_EXTRA_LANGUAGES:-}
+      PAPERLESS_URL: ${PAPERLESS_ADDRESS:-}
+      PAPERLESS_PROXY_SSL_HEADER: '["HTTP_X_FORWARDED_PROTO", "https"]'
+    volumes:
+      - ${APP_DATA_DIR}/data/paperless-data:/usr/src/paperless/data
+      - ${APP_DATA_DIR}/data/paperless-media:/usr/src/paperless/media
+      - ${APP_DATA_DIR}/data/paperless-consume:/usr/src/paperless/consume
+      - ${APP_DATA_DIR}/data/paperless-export:/usr/src/paperless/export
+    healthcheck:
+      interval: 10s
+      start_period: 5m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8000
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: paperless
+      POSTGRES_USER: paperless
+      POSTGRES_PASSWORD: ${PAPERLESS_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/paperless-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U paperless -d paperless
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  valkey:
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/paperless-queue:/data
+    healthcheck:
+      test:
+        - CMD
+        - valkey-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -287,6 +287,10 @@
     "hash": "55298bc0da0e1fc303f77fe4933300af93be5157361dbfe34a539f0bfb73778d",
     "version": 4
   },
+  "paperless-ngx": {
+    "hash": "7244032b1885beb9c1f05999b1aadf134ea9626d35d17564676bc92e3e5bb286",
+    "version": 1
+  },
   "papra": {
     "hash": "3342bd4fa3e00b0fbce420c8b2a5f57315e2db6f58f8b5754b9c7cb55d840e92",
     "version": 5

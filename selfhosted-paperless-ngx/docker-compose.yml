@@ -1,0 +1,73 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-paperless-ngx_paperless-ngx_1
+      APP_PORT: 8000
+  paperless-ngx:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517
+    restart: unless-stopped
+    environment:
+      PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRET_KEY}
+      PAPERLESS_DBENGINE: postgresql
+      PAPERLESS_DBHOST: selfhosted-paperless-ngx-postgres
+      PAPERLESS_DBPASS: ${PAPERLESS_DB_PASSWORD}
+      PAPERLESS_REDIS: redis://selfhosted-paperless-ngx-valkey:6379
+      PAPERLESS_TIME_ZONE: UTC
+      PAPERLESS_OCR_LANGUAGE: eng
+      PAPERLESS_OCR_LANGUAGES: ''
+      PAPERLESS_URL: ''
+      PAPERLESS_PROXY_SSL_HEADER: '["HTTP_X_FORWARDED_PROTO", "https"]'
+    volumes:
+      - ${APP_DATA_DIR}/data/paperless-data:/usr/src/paperless/data
+      - ${APP_DATA_DIR}/data/paperless-media:/usr/src/paperless/media
+      - ${APP_DATA_DIR}/data/paperless-consume:/usr/src/paperless/consume
+      - ${APP_DATA_DIR}/data/paperless-export:/usr/src/paperless/export
+    healthcheck:
+      interval: 10s
+      start_period: 5m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-paperless-ngx-paperless-ngx
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: paperless
+      POSTGRES_USER: paperless
+      POSTGRES_PASSWORD: ${PAPERLESS_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/paperless-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U paperless -d paperless
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-paperless-ngx-postgres
+  valkey:
+    image: valkey/valkey:9-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/paperless-queue:/data
+    healthcheck:
+      test:
+        - CMD
+        - valkey-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+        aliases:
+          - selfhosted-paperless-ngx-valkey

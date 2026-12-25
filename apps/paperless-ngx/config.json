@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "paperless-ngx",
+  "available": true,
+  "name": "Paperless-ngx",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Scan, search and organise all your paperwork",
+  "author": "paperless-ngx",
+  "source": "https://github.com/paperless-ngx/paperless-ngx",
+  "website": "https://selfhosted-templates.peng.ly/paperless-ngx",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8010,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "PAPERLESS_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "PAPERLESS_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "PAPERLESS_LANGUAGE",
+      "label": "Language of your documents",
+      "type": "text",
+      "required": false,
+      "hint": "A three letter code, like eng, deu, fra, ita or spa. Put a + between them if you've got more than one, like eng+deu. This is PAPERLESS_LANGUAGE in the notes.",
+      "default": "eng"
+    },
+    {
+      "env_variable": "PAPERLESS_TZ",
+      "label": "Time zone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "PAPERLESS_EXTRA_LANGUAGES",
+      "label": "Extra languages to install",
+      "type": "text",
+      "required": false,
+      "hint": "Three letter codes with spaces between them, like nld pol. This is PAPERLESS_EXTRA_LANGUAGES in the notes."
+    },
+    {
+      "env_variable": "PAPERLESS_ADDRESS",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://paperless.example.com. It won't answer on any other address after that."
+    }
+  ]
+}
