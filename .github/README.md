@@ -12,13 +12,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 108 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 108 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 108 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 108 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 103 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 107 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 107 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 109 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 109 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 109 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 109 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 104 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 108 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 108 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 45 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 45 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -138,6 +138,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://avatars.githubusercontent.com/u/20958263?s=256" width="16" alt="" /> [RSS-Bridge](https://github.com/RSS-Bridge/rss-bridge) | Make RSS feeds for sites that don't have one |  |
 | <img src="https://raw.githubusercontent.com/DIYgod/RSSHub/master/public/logo.png" width="16" alt="" /> [RSSHub](https://github.com/DIYgod/RSSHub) | RSS feeds for thousands of sites without one |  |
 | <img src="https://raw.githubusercontent.com/rustfs/console/main/app/icon.svg" width="16" alt="" /> [RustFS](https://github.com/rustfs/rustfs) | S3-compatible storage for your files and apps | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/rustrak/rustrak/main/apps/dashboard/public/apple-touch-icon.png" width="16" alt="" /> [Rustrak](https://github.com/rustrak/rustrak) | Error tracking that works with the Sentry SDKs | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/IgnisDa/ryot/main/apps/frontend/public/icons/maskable_icon_x512.png" width="16" alt="" /> [Ryot](https://github.com/IgnisDa/ryot) | Track what you watch, read, play and train | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/seerr-team/seerr/develop/public/android-chrome-512x512.png" width="16" alt="" /> [Seerr](https://github.com/seerr-team/seerr) | Let people request films and shows |  |
 | <img src="https://raw.githubusercontent.com/SillyTavern/SillyTavern/release/public/img/apple-icon-512x512.png" width="16" alt="" /> [SillyTavern](https://github.com/SillyTavern/SillyTavern) | Chat with AI characters and write long stories | ZimaOS, CasaOS |

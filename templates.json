@@ -2650,6 +2650,70 @@
     {
       "id": 80,
       "type": 3,
+      "title": "Rustrak",
+      "name": "rustrak",
+      "description": "Lightweight alternative to Sentry that works with the same SDKs. Collects your apps' errors, logs, traces and session replays, checks your sites are up, and alerts you when something breaks. Source: https://github.com/rustrak/rustrak",
+      "categories": [
+        "Development",
+        "Monitoring"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/rustrak/rustrak/main/apps/dashboard/public/apple-touch-icon.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "RUSTRAK_EMAIL",
+          "label": "Email",
+          "description": "What you log in with. It's only used as a username.",
+          "default": "admin@example.com"
+        },
+        {
+          "name": "RUSTRAK_PASSWORD",
+          "label": "Password (required)",
+          "description": "Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "RUSTRAK_SECRET_KEY",
+          "label": "Secret key (required)",
+          "description": "Signs the logins. At least 64 characters. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "RUSTRAK_URL",
+          "label": "Address your apps can reach it on",
+          "description": "Like http://192.168.1.20:8420. It goes in the DSN that you copy into each app, so they know where to send their errors.",
+          "default": "http://localhost:8420"
+        },
+        {
+          "name": "RUSTRAK_TELEMETRY",
+          "label": "Anonymous usage stats",
+          "description": "Sends the Rustrak developers its version, resource use and rough counts every six hours.",
+          "select": [
+            {
+              "text": "Send them",
+              "value": "on",
+              "default": true
+            },
+            {
+              "text": "Don't send them",
+              "value": "off"
+            }
+          ]
+        },
+        {
+          "name": "RUSTRAK_PORT",
+          "label": "Host port for the web UI",
+          "default": "8420"
+        }
+      ],
+      "note": "Fill in the <b>password</b> and <b>secret key</b> before you deploy, since the stack won't start without them. Open <code>http://&lt;your-host&gt;:8420</code> (or whichever port you picked) and log in with your email and password (the email is <code>admin@example.com</code> if you left it blank). They're only read on the first start, so after that you change the password under Settings --&gt; Profile. There are no sign-ups, you invite people under Settings --&gt; Members.<br><br>Make a project, then copy the DSN it gives you into the Sentry SDK in your app. The DSN has the address you filled in here, so if you left that blank it says <code>localhost</code>, and only apps running straight on the same machine can use it. You can change the address in the stack's environment variables later on, then copy the DSN again.<br><br>Alerts go to email, Slack or a webhook, which you add under Settings --&gt; Integrations. Webhooks can't go to anything on your own network until you add <code>RUSTRAK_LAN_ALERTS</code> to the stack's environment variables, set to <code>on</code>, and redeploy.<br><br>Everything lives in the <code>rustrak-data</code> volume. The page checks the project's own site for new versions. Docs: <a href=\"https://rustrak.dev/getting-started/installation\" target=\"_blank\">rustrak.dev/getting-started/installation</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/rustrak/compose.yml"
+      }
+    },
+    {
+      "id": 81,
+      "type": 3,
       "title": "Ryot",
       "name": "ryot",
       "description": "Tracker for the films, shows, books, anime, music and podcasts you get through, plus your workouts: progress, ratings, reviews and stats in one place, with imports from Trakt, Goodreads, Jellyfin, Plex and more. Source: https://github.com/IgnisDa/ryot",
@@ -2696,7 +2760,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 82,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -2727,7 +2791,7 @@
       }
     },
     {
-      "id": 82,
+      "id": 83,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -2762,7 +2826,7 @@
       }
     },
     {
-      "id": 83,
+      "id": 84,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -2789,7 +2853,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -2827,7 +2891,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -2859,7 +2923,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -2884,7 +2948,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -2931,7 +2995,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -2981,7 +3045,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 90,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -3011,7 +3075,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 91,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -3036,7 +3100,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 92,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -3062,7 +3126,7 @@
       }
     },
     {
-      "id": 92,
+      "id": 93,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -3097,7 +3161,7 @@
       }
     },
     {
-      "id": 93,
+      "id": 94,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -3139,7 +3203,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 95,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -3170,7 +3234,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 96,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -3196,7 +3260,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 97,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -3232,7 +3296,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 98,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -3274,7 +3338,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 99,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -3322,7 +3386,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 100,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -3369,7 +3433,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 101,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -3395,7 +3459,7 @@
       }
     },
     {
-      "id": 101,
+      "id": 102,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -3431,7 +3495,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 103,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -3462,7 +3526,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -3492,7 +3556,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -3518,7 +3582,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -3544,7 +3608,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -3581,7 +3645,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -3632,7 +3696,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
