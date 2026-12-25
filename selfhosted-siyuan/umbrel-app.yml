@@ -12,7 +12,7 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:26806` and enter the access code. It takes half a minute or so to start. Every note, asset and setting lives in the `siyuan-workspace` volume. To change the code later, just change it here and redeploy.
+  Open `http://umbrel.local:26806` and enter the access code. It takes half a minute or so to start. Every note, asset and setting lives in the `siyuan-workspace` folder. To change the code later, just change it here and redeploy.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

@@ -3,7 +3,7 @@
   "id": "reitti",
   "available": true,
   "name": "Reitti",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "5",
   "short_desc": "Your own private location history, on a map",
   "author": "dedicatedcode",

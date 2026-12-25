@@ -3,7 +3,7 @@
   "id": "grist",
   "available": true,
   "name": "Grist",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "1",
   "short_desc": "Spreadsheet that works like a database",
   "author": "gristlabs",

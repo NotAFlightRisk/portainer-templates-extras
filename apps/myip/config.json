@@ -3,7 +3,7 @@
   "id": "myip",
   "available": true,
   "name": "MyIP",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "latest",
   "short_desc": "Check your IP, DNS leaks and connection speed",
   "author": "jason5ng32",

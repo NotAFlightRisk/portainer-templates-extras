@@ -3,7 +3,7 @@
   "id": "copyparty",
   "available": true,
   "name": "copyparty",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "File server with resumable uploads and WebDAV",
   "author": "9001",

@@ -3,7 +3,7 @@
   "id": "flatnotes",
   "available": true,
   "name": "flatnotes",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "v5",
   "short_desc": "Notes app that's just a folder of Markdown files",
   "author": "dullage",

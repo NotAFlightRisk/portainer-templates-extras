@@ -3,7 +3,7 @@
   "id": "zipline",
   "available": true,
   "name": "Zipline",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Host your screenshots and files, with short links",
   "author": "diced",

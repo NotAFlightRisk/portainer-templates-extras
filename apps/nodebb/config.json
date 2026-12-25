@@ -3,7 +3,7 @@
   "id": "nodebb",
   "available": true,
   "name": "NodeBB",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "4.x",
   "short_desc": "Forum with live replies, chat and plugins",
   "author": "NodeBB",

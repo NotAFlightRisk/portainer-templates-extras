@@ -3,7 +3,7 @@
   "id": "marimo",
   "available": true,
   "name": "marimo",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest-data",
   "short_desc": "Python notebooks where every cell stays up to date",
   "author": "marimo-team",

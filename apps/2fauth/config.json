@@ -3,7 +3,7 @@
   "id": "2fauth",
   "available": true,
   "name": "2FAuth",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "10",
   "short_desc": "Keep your two-factor codes in one place",
   "author": "Bubka",

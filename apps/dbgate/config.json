@@ -3,7 +3,7 @@
   "id": "dbgate",
   "available": true,
   "name": "DbGate",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Browse and edit all your databases in one place",
   "author": "dbgate",

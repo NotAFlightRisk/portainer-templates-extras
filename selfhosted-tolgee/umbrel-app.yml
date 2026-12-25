@@ -12,7 +12,11 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Give it a minute or so on first start, then open `http://umbrel.local:28085` and log in as `admin` with your password - the login box asks for an email, but `admin` works. There's a demo project to poke at. Sign-ups are closed, so invite people from a project's Members page, which hands you a link to send them. To open sign-ups, add `TOLGEE_AUTHENTICATION_REGISTRATIONSALLOWED` = `true` to its environment variables and redeploy. Once a day it sends Tolgee a count of your projects, languages, translations and users; add `TOLGEE_TELEMETRY_ENABLED` = `false` the same way to stop that. Translations live in Postgres (the `postgres-data` volume), screenshots and avatars in `tolgee-data`. Some features, like tasks, glossaries, webhooks and SSO, need a paid licence, and machine translation wants your own key: add `TOLGEE_MACHINETRANSLATION_DEEPL_AUTHKEY` the same way for DeepL.
+  Give it a minute or so on first start, then open `http://umbrel.local:28085` and log in as `admin` with your password - the login box asks for an email, but `admin` works. There's a demo project to poke at.
+
+  Sign-ups are closed, so invite people from a project's Members page, which hands you a link to send them. To open sign-ups, add `TOLGEE_AUTHENTICATION_REGISTRATIONSALLOWED` = `true` to its environment variables and redeploy. Once a day it sends Tolgee a count of your projects, languages, translations and users; add `TOLGEE_TELEMETRY_ENABLED` = `false` the same way to stop that.
+
+  Translations live in Postgres (the `postgres-data` folder), screenshots and avatars in `tolgee-data`. Some features, like tasks, glossaries, webhooks and SSO, need a paid licence, and machine translation wants your own key: add `TOLGEE_MACHINETRANSLATION_DEEPL_AUTHKEY` the same way for DeepL.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

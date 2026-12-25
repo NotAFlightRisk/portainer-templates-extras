@@ -10,7 +10,11 @@ path: ''
 description: |-
   Music player for a Navidrome, Jellyfin or OpenSubsonic server, with a modern library browser, a full-screen player, lyrics, scrobbling and a smart playlist editor for Navidrome, all in the browser.
 
-  Open `http://umbrel.local:29190`, pick Navidrome, Jellyfin or OpenSubsonic, type your music server's address the way your browser reaches it (like `http://192.168.1.10:4533`), then sign in with your account on that server. Feishin is only the player, so there's nothing to back up here: your servers and settings are saved in the browser, and the music streams straight from your server to it. Open Feishin over https and the server has to be https as well, or the browser blocks it. To set the server for everyone, so they only type a username and password, add `SERVER_TYPE` (navidrome, jellyfin or subsonic), `SERVER_URL` and `SERVER_LOCK` = `true` to its environment variables and update the stack. The page checks GitHub for new Feishin releases.
+  Open `http://umbrel.local:29190`, pick Navidrome, Jellyfin or OpenSubsonic, type your music server's address the way your browser reaches it (like `http://192.168.1.10:4533`), then sign in with your account on that server.
+
+  Feishin is only the player, so there's nothing to back up here: your servers and settings are saved in the browser, and the music streams straight from your server to it. Open Feishin over https and the server has to be https as well, or the browser blocks it.
+
+  To set the server for everyone, so they only type a username and password, add `SERVER_TYPE` (navidrome, jellyfin or subsonic), `SERVER_URL` and `SERVER_LOCK` = `true` to its environment variables and update the stack. The page checks GitHub for new Feishin releases.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

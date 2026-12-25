@@ -12,7 +12,11 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:28290` and log in with the admin email and password. Both only count on the first start, so to change them later, go to Settings --> Account. Certificates come from workflows: add your DNS provider's API key under Credentials, then go to Workflows --> Create workflow, pick the standard template and fill in each step. Go for the DNS-01 challenge, since HTTP-01 has to put a file on the website you want the certificate for. Schedules run on UTC, whatever your time zone. Everything's in the `certimate-data` volume, private keys and API keys included, so back it up and keep this off the open internet. The page checks GitHub for new versions.
+  Open `http://umbrel.local:28290` and log in with the admin email and password. Both only count on the first start, so to change them later, go to Settings --> Account.
+
+  Certificates come from workflows: add your DNS provider's API key under Credentials, then go to Workflows --> Create workflow, pick the standard template and fill in each step. Go for the DNS-01 challenge, since HTTP-01 has to put a file on the website you want the certificate for. Schedules run on UTC, whatever your time zone.
+
+  Everything's in the `certimate-data` folder, private keys and API keys included, so back it up and keep this off the open internet. The page checks GitHub for new versions.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

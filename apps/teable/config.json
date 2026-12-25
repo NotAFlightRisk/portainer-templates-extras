@@ -3,7 +3,7 @@
   "id": "teable",
   "available": true,
   "name": "Teable",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "latest",
   "short_desc": "Spreadsheet-style database, like Airtable",
   "author": "teableio",

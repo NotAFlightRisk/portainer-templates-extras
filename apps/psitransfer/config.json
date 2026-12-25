@@ -3,7 +3,7 @@
   "id": "psitransfer",
   "available": true,
   "name": "PsiTransfer",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "v2",
   "short_desc": "Send big files with a link that expires",
   "author": "psi-4ward",

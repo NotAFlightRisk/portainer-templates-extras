@@ -3,7 +3,7 @@
   "id": "lubelogger",
   "available": true,
   "name": "LubeLogger",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Log your car's fuel, services and repairs",
   "author": "hargata",

@@ -12,7 +12,7 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:23030`, enter the upload password, drop in some files, pick a retention and hit Upload. The download link works for anyone who has it, no password needed unless you set one on that upload under Settings. Uploads last a week by default, and anything still there after 75 days is deleted whatever was picked. If you set an admin password, `/admin` lists every upload with its size and downloads. Files live as plain files in the `psitransfer-data` volume, so they survive updates. To change either password, edit it in its environment variables and redeploy.
+  Open `http://umbrel.local:23030`, enter the upload password, drop in some files, pick a retention and hit Upload. The download link works for anyone who has it, no password needed unless you set one on that upload under Settings. Uploads last a week by default, and anything still there after 75 days is deleted whatever was picked. If you set an admin password, `/admin` lists every upload with its size and downloads. Files live as plain files in the `psitransfer-data` folder, so they survive updates. To change either password, edit it in its environment variables and redeploy.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

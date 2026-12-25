@@ -3,7 +3,7 @@
   "id": "flagsmith",
   "available": true,
   "name": "Flagsmith",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Switch features in your apps on and off",
   "author": "Flagsmith",

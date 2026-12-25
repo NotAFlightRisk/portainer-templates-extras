@@ -3,7 +3,7 @@
   "id": "jotty",
   "available": true,
   "name": "jotty·page",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Checklists and notes, saved as Markdown files",
   "author": "fccview",

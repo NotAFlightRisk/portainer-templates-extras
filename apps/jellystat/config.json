@@ -3,7 +3,7 @@
   "id": "jellystat",
   "available": true,
   "name": "Jellystat",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "See who watched what on Jellyfin and Emby",
   "author": "JellyStat",

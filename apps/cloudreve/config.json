@@ -3,7 +3,7 @@
   "id": "cloudreve",
   "available": true,
   "name": "Cloudreve",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "v4",
   "short_desc": "Your own cloud drive, with share links and WebDAV",
   "author": "cloudreve",

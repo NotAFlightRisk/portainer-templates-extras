@@ -3,7 +3,7 @@
   "id": "affine",
   "available": true,
   "name": "AFFiNE",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "stable",
   "short_desc": "Docs, whiteboards and databases in one workspace",
   "author": "toeverything",

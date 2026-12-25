@@ -12,7 +12,11 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  The first start takes a couple of minutes, then open `http://umbrel.local:27860` and sign in as `langflow` with your admin password. Changing `LANGFLOW_SUPERUSER_PASSWORD` later does nothing. Add your AI provider's key under Settings --> Model Providers (Ollama works too). The sign-up link makes accounts that stay locked until an admin switches them on, and the open-source version only does that through its API, so treat it as a one-person app. Any account can run its own Python on the server, so only switch on people you trust. Langflow sends anonymous usage stats to its makers. To stop it, add `DO_NOT_TRACK` set to `true` to its environment variables and redeploy. Uploaded files and its generated keys live in the `langflow-data` volume, your flows and settings in `postgres-data`.
+  The first start takes a couple of minutes, then open `http://umbrel.local:27860` and sign in as `langflow` with your admin password. Changing `LANGFLOW_SUPERUSER_PASSWORD` later does nothing.
+
+  Add your AI provider's key under Settings --> Model Providers (Ollama works too). The sign-up link makes accounts that stay locked until an admin switches them on, and the open-source version only does that through its API, so treat it as a one-person app. Any account can run its own Python on the server, so only switch on people you trust.
+
+  Langflow sends anonymous usage stats to its makers. To stop it, add `DO_NOT_TRACK` set to `true` to its environment variables and redeploy. Uploaded files and its generated keys live in the `langflow-data` folder, your flows and settings in `postgres-data`.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

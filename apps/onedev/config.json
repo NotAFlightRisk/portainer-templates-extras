@@ -3,7 +3,7 @@
   "id": "onedev",
   "available": true,
   "name": "OneDev",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "17",
   "short_desc": "Git server with issues, code review and CI built in",
   "author": "theonedev",

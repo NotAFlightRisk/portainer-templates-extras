@@ -3,7 +3,7 @@
   "id": "transfer-sh",
   "available": true,
   "name": "transfer.sh",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Share files from the command line",
   "author": "dutchcoders",

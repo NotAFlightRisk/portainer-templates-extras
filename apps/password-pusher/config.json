@@ -3,7 +3,7 @@
   "id": "password-pusher",
   "available": true,
   "name": "Password Pusher",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "2",
   "short_desc": "Share passwords as links that expire",
   "author": "pglombardo",

@@ -3,7 +3,7 @@
   "id": "verdaccio",
   "available": true,
   "name": "Verdaccio",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "7",
   "short_desc": "Private npm registry and cache",
   "author": "verdaccio",

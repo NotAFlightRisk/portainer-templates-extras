@@ -3,7 +3,7 @@
   "id": "mathesar",
   "available": true,
   "name": "Mathesar",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Spreadsheet-style interface for Postgres",
   "author": "mathesar-foundation",

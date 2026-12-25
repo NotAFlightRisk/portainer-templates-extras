@@ -3,7 +3,7 @@
   "id": "kitchenowl",
   "available": true,
   "name": "KitchenOwl",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Shopping lists and recipes for the household",
   "author": "TomBursch",

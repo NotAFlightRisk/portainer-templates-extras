@@ -10,7 +10,7 @@ path: ''
 description: |-
   Read-it-later app that saves the full text and images of web pages, with highlights, labels, collections, full-text search and e-book export.
 
-  Open `http://umbrel.local:28097` and create your account. Whoever gets there first becomes the admin, and there are no open sign-ups after that, the admin adds users under Settings --> Users. The [browser extension](https://readeck.org/en/extension) saves pages in one click. Readeck won't fetch pages on private addresses, so links to things on your LAN save without their content. The settings, generated secret key, SQLite database and every saved page live in the `readeck-readeck` volume.
+  Open `http://umbrel.local:28097` and create your account. Whoever gets there first becomes the admin, and there are no open sign-ups after that, the admin adds users under Settings --> Users. The [browser extension](https://readeck.org/en/extension) saves pages in one click. Readeck won't fetch pages on private addresses, so links to things on your LAN save without their content. The settings, generated secret key, SQLite database and every saved page live in the `readeck-readeck` folder.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**.
 

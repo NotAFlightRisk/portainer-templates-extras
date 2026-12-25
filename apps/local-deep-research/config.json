@@ -3,7 +3,7 @@
   "id": "local-deep-research",
   "available": true,
   "name": "Local Deep Research",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "AI that researches a question and cites its sources",
   "author": "LearningCircuit",

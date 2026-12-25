@@ -3,7 +3,7 @@
   "id": "espocrm",
   "available": true,
   "name": "EspoCRM",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "10",
   "short_desc": "Keep track of customers, leads and sales",
   "author": "espocrm",

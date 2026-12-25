@@ -3,7 +3,7 @@
   "id": "trek",
   "available": true,
   "name": "TREK",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "5",
   "short_desc": "Plan trips together on a map",
   "author": "liketrek",

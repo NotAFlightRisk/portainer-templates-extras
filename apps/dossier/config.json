@@ -3,7 +3,7 @@
   "id": "dossier",
   "available": true,
   "name": "Dossier",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "latest",
   "short_desc": "Track job applications, with a CV and letter for each",
   "author": "AienTech",

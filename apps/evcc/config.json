@@ -3,7 +3,7 @@
   "id": "evcc",
   "available": true,
   "name": "evcc",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Charge your electric car from spare solar",
   "author": "evcc-io",

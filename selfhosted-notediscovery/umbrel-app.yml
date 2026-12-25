@@ -12,7 +12,11 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:28020` and log in with the password. There's one password and no user accounts, so anyone you give it to sees all the same notes. Notes are plain markdown files in the `notediscovery-data` volume, with uploads in an `_attachments` folder beside each note and note templates in `_templates`. Settings --> Your notes --> Download gets the lot as a zip. The share button on a note makes a link that lets anyone who has it read that one note without logging in. To change the password, edit it in its environment variables and redeploy. Put it behind HTTPS before it goes anywhere near the internet, since the password is sent as plain text otherwise.
+  Open `http://umbrel.local:28020` and log in with the password. There's one password and no user accounts, so anyone you give it to sees all the same notes.
+
+  Notes are plain markdown files in the `notediscovery-data` folder, with uploads in an `_attachments` folder beside each note and note templates in `_templates`. Settings --> Your notes --> Download gets the lot as a zip. The share button on a note makes a link that lets anyone who has it read that one note without logging in.
+
+  To change the password, edit it in its environment variables and redeploy. Put it behind HTTPS before it goes anywhere near the internet, since the password is sent as plain text otherwise.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

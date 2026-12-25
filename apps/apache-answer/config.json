@@ -3,7 +3,7 @@
   "id": "apache-answer",
   "available": true,
   "name": "Apache Answer",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Q&A site for your community or team",
   "author": "apache",

@@ -3,7 +3,7 @@
   "id": "wakapi",
   "available": true,
   "name": "Wakapi",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "2",
   "short_desc": "See how long you spend coding, and on what",
   "author": "muety",

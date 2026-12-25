@@ -3,7 +3,7 @@
   "id": "paperless-ai",
   "available": true,
   "name": "Paperless-AI",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "AI that tags and titles your Paperless documents",
   "author": "clusterzx",

@@ -12,7 +12,11 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:28800` and log in as `admin` with the admin password. It's only read on the very first start, so change it later from the admin's own account page, not here. Everyone in the built-in organisation is an admin, so put your users in an organisation of their own, and give each app that should log in through Casdoor an application with its redirect URL. Apps find it at `/.well-known/openid-configuration`, and Casdoor names itself after whatever address they reach it on, so keep that the same everywhere. An update signs everyone out of Casdoor itself, as its sessions live in the container. Logos and pictures on its pages load from cdn.casbin.org. Users, apps and settings live in Postgres, in the `postgres-data` volume.
+  Open `http://umbrel.local:28800` and log in as `admin` with the admin password. It's only read on the very first start, so change it later from the admin's own account page, not here.
+
+  Everyone in the built-in organisation is an admin, so put your users in an organisation of their own, and give each app that should log in through Casdoor an application with its redirect URL. Apps find it at `/.well-known/openid-configuration`, and Casdoor names itself after whatever address they reach it on, so keep that the same everywhere.
+
+  An update signs everyone out of Casdoor itself, as its sessions live in the container. Logos and pictures on its pages load from cdn.casbin.org. Users, apps and settings live in Postgres, in the `postgres-data` folder.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

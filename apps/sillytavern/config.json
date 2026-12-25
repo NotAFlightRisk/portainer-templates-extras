@@ -3,7 +3,7 @@
   "id": "sillytavern",
   "available": true,
   "name": "SillyTavern",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Chat with AI characters and write long stories",
   "author": "SillyTavern",

@@ -3,7 +3,7 @@
   "id": "feishin",
   "available": true,
   "name": "Feishin",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "1",
   "short_desc": "Web player for Navidrome, Jellyfin and OpenSubsonic",
   "author": "jeffvli",

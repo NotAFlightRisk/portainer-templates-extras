@@ -3,7 +3,7 @@
   "id": "snapotter",
   "available": true,
   "name": "SnapOtter",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "2",
   "short_desc": "Over 200 tools for images, PDFs, video and audio",
   "author": "snapotter-hq",

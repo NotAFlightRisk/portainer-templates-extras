@@ -12,7 +12,9 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  The first start sets up the database, which takes a minute. Then open `http://umbrel.local:28280` and log in as `admin` with the admin password, and it'll ask you to pick a new one straight away. The password field is only read on that first start, so changing it later does nothing. There are no open sign-ups, and the admin adds everyone else from the sidebar under Tools --> System --> Users. Parts live in a SQLite database in the `part-db-db` volume, with uploaded files in `part-db-media` and `part-db-uploads`, and the database gets backed up into the uploads volume before each update changes it.
+  The first start sets up the database, which takes a minute. Then open `http://umbrel.local:28280` and log in as `admin` with the admin password, and it'll ask you to pick a new one straight away. The password field is only read on that first start, so changing it later does nothing.
+
+  There are no open sign-ups, and the admin adds everyone else from the sidebar under Tools --> System --> Users. Parts live in a SQLite database in the `part-db-db` folder, with uploaded files in `part-db-media` and `part-db-uploads`, and the database gets backed up into the uploads folder before each update changes it.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

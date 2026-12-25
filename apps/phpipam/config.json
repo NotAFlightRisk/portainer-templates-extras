@@ -3,7 +3,7 @@
   "id": "phpipam",
   "available": true,
   "name": "phpIPAM",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Keep track of subnets, VLANs and IP addresses",
   "author": "phpipam",

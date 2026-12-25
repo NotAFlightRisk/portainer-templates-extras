@@ -3,7 +3,7 @@
   "id": "convertx",
   "available": true,
   "name": "ConvertX",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "latest",
   "short_desc": "Convert files between over a thousand formats",
   "author": "C4illin",

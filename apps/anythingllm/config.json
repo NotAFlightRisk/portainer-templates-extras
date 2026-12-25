@@ -3,7 +3,7 @@
   "id": "anythingllm",
   "available": true,
   "name": "AnythingLLM",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Chat with your own documents, using any AI model",
   "author": "Mintplex-Labs",

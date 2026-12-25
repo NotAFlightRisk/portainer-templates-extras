@@ -3,7 +3,7 @@
   "id": "notediscovery",
   "available": true,
   "name": "NoteDiscovery",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Markdown notes with links, tags and a graph view",
   "author": "gamosoft",

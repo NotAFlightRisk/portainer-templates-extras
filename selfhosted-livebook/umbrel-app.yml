@@ -12,7 +12,7 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:28590` and log in. Charts and widgets load from port **8591** on the same host, so keep that one open too - it's fixed, and changing it breaks every output. Notebooks save to the `livebook-notebooks` volume (`/data` in the file picker), and settings live in `livebook-config`. Packages you pull in with `Mix.install` download again after an update, which is normal. Whoever logs in can run any code on the server, so keep it off the open internet unless it's behind HTTPS.
+  Open `http://umbrel.local:28590` and log in. Charts and widgets load from port **8591** on the same host, so keep that one open too - it's fixed, and changing it breaks every output. Notebooks save to the `livebook-notebooks` folder (`/data` in the file picker), and settings live in `livebook-config`. Packages you pull in with `Mix.install` download again after an update, which is normal. Whoever logs in can run any code on the server, so keep it off the open internet unless it's behind HTTPS.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

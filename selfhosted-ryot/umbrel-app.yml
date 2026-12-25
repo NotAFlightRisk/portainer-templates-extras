@@ -12,7 +12,11 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:28880` and sign up: the first account becomes the admin. Anyone who can reach it can sign up after that, so once you're in, add `USERS_ALLOW_REGISTRATION` = `false` to its environment variables and redeploy. Anime, manga, podcasts and workouts work straight away, and books and music do once you switch the search source to Open Library or MusicBrainz (the default ones want API keys). Films and shows need the TMDB token. Ryot sends page views and a few events to its developer's Umami analytics from your browser; add `DISABLE_TELEMETRY` = `true` the same way to stop it. Everything lives in Postgres, in the `postgres-data` volume.
+  Open `http://umbrel.local:28880` and sign up: the first account becomes the admin. Anyone who can reach it can sign up after that, so once you're in, add `USERS_ALLOW_REGISTRATION` = `false` to its environment variables and redeploy.
+
+  Anime, manga, podcasts and workouts work straight away, and books and music do once you switch the search source to Open Library or MusicBrainz (the default ones want API keys). Films and shows need the TMDB token.
+
+  Ryot sends page views and a few events to its developer's Umami analytics from your browser. To stop it, add `DISABLE_TELEMETRY` = `true` to its environment variables and redeploy. Everything lives in Postgres, in the `postgres-data` folder.
 
   `FRONTEND_URL` starts out as `http://umbrel.local:28880`, so change that if you open it on any other address.
 

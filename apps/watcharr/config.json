@@ -3,7 +3,7 @@
   "id": "watcharr",
   "available": true,
   "name": "Watcharr",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Keep a list of what you've watched",
   "author": "sbondCo",

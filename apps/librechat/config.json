@@ -3,7 +3,7 @@
   "id": "librechat",
   "available": true,
   "name": "LibreChat",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "One chat for OpenAI, Claude, Gemini and local models",
   "author": "LibreChat-AI",

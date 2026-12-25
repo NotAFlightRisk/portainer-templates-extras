@@ -3,7 +3,7 @@
   "id": "bytebase",
   "available": true,
   "name": "Bytebase",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "latest",
   "short_desc": "Review and roll out database changes as a team",
   "author": "bytebase",

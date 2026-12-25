@@ -10,7 +10,7 @@ path: ''
 description: |-
   Request manager for Jellyfin, Plex and Emby, where people ask for films and shows and Sonarr and Radarr fetch them. It's the merged successor to Overseerr and Jellyseerr.
 
-  Open `http://umbrel.local:25055` and the setup wizard walks you through connecting your media server, then Sonarr and Radarr. Settings and the request database live in the `seerr-config` volume. Coming from Overseerr or Jellyseerr? Seerr can take over their config, see the docs for how.
+  Open `http://umbrel.local:25055` and the setup wizard walks you through connecting your media server, then Sonarr and Radarr. Settings and the request database live in the `seerr-config` folder. Coming from Overseerr or Jellyseerr? Seerr can take over their config, see the docs for how.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

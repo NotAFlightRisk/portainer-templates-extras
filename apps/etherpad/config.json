@@ -3,7 +3,7 @@
   "id": "etherpad",
   "available": true,
   "name": "Etherpad",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "3",
   "short_desc": "Write documents together in real time",
   "author": "ether",

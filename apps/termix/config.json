@@ -3,7 +3,7 @@
   "id": "termix",
   "available": true,
   "name": "Termix",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "SSH terminal and server manager in the browser",
   "author": "Termix-SSH",

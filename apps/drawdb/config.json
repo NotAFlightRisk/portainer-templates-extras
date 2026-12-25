@@ -3,7 +3,7 @@
   "id": "drawdb",
   "available": true,
   "name": "drawDB",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Draw database diagrams and export them as SQL",
   "author": "drawdb-io",

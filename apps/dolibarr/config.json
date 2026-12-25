@@ -3,7 +3,7 @@
   "id": "dolibarr",
   "available": true,
   "name": "Dolibarr",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "24",
   "short_desc": "ERP and CRM for small businesses and freelancers",
   "author": "Dolibarr",

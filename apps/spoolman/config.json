@@ -3,7 +3,7 @@
   "id": "spoolman",
   "available": true,
   "name": "Spoolman",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Keep track of your 3D printer filament",
   "author": "Donkie",

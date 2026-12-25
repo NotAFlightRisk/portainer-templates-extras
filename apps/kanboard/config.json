@@ -3,7 +3,7 @@
   "id": "kanboard",
   "available": true,
   "name": "Kanboard",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Kanban boards that stay out of the way",
   "author": "kanboard",

@@ -3,7 +3,7 @@
   "id": "kener",
   "available": true,
   "name": "Kener",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "latest",
   "short_desc": "Status page that does its own monitoring",
   "author": "rajnandan1",
