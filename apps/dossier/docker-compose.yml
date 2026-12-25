@@ -6,6 +6,7 @@ services:
       - sh
       - -c
       - |
+        [ -x start.sh ] || exit 1
         hash=/data/.password-$$(printf %s "$$DOSSIER_SECRET$$DOSSIER_PASSWORD" | sha256sum | cut -c1-16)
         [ -s "$$hash" ] || { rm -f /data/.password-*; printf %s "$$DOSSIER_PASSWORD" | hash-password > "$$hash" 2>/dev/null; }
         export DOSSIER_PASSWORD="$$(cat "$$hash")"

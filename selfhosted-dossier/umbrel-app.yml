@@ -4,7 +4,7 @@ name: Dossier
 tagline: Track job applications, with a CV and letter for each
 icon: https://raw.githubusercontent.com/AienTech/dossier/main/src/app/icon.svg
 category: ai
-version: latest-2c34962
+version: latest-98ebdff
 port: 23750
 path: ''
 description: |-
