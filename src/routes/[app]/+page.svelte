@@ -17,7 +17,9 @@
   const { services, images, volumes } = $derived(data.stack);
   const withSettings = $derived(data.whereSettings.map(({ on }) => on).join(' '));
   const onPorts = $derived(
-    data.opens.filter(({ value: domain }) => !domain || services[0].ports.length > 1)
+    data.opens.filter(
+      ({ value: { address, fixed } }) => !fixed && (address || services[0].ports.length > 1)
+    )
   );
   const files = $derived(`${site.repo}/tree/main/apps/${app.slug}`);
   const report = $derived(`${site.reportApp}&title=${encodeURIComponent(`[Broken]: ${app.name}`)}`);
@@ -59,12 +61,12 @@
   {graph}
 />
 
-<!-- Some platforms keep the web page's port shut, and put it on a domain -->
+<!-- Some platforms put the web page on a domain or another port, and keep its own one shut -->
 {#snippet onServer(mapping: string)}
   {#if app.web.port && hostPort(mapping) === app.web.port}
-    {#each data.opens as { on, value: domain } (on)}
+    {#each data.opens as { on, value: { address } } (on)}
       <span data-on={on}>
-        {#if domain}<em>Its domain</em>{:else}<code>{app.web.port}</code>{/if}
+        {#if address}<code>{address.split(':').at(-1)}</code>{:else}<em>Its domain</em>{/if}
       </span>
     {/each}
   {:else}
@@ -252,14 +254,12 @@
         {#if app.web.port}
           <div data-on={data.works}>
             <dt>Opens on</dt>
-            {#each data.opens as { on, value: domain } (on)}
+            {#each data.opens as { on, value: { address } } (on)}
               <dd data-on={on}>
-                {#if domain}
-                  Its own domain
+                {#if address}
+                  <code>{address}{app.web.path.replace(/\/$/, '')}</code>
                 {:else}
-                  <code>
-                    http://&lt;your-host&gt;:{app.web.port}{app.web.path.replace(/\/$/, '')}
-                  </code>
+                  Its own domain
                 {/if}
               </dd>
             {/each}
