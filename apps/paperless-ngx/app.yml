@@ -1,0 +1,58 @@
+name: Paperless-ngx
+tagline: Scan, search and organise all your paperwork
+description: >-
+  Document manager that reads your scans and PDFs, so that you can search for anything in them. Sorts
+  them by sender, type and tags, learns how you file things, and can pick up new ones from a folder or
+  your email.
+categories: [Documents, Productivity]
+source: https://github.com/paperless-ngx/paperless-ngx
+docs: https://docs.paperless-ngx.com
+logo: https://avatars.githubusercontent.com/u/99562962
+
+web:
+  service: paperless-ngx
+  port: 8000
+
+settings:
+  PAPERLESS_SECRET_KEY:
+    label: Secret key
+    help: Signs the logins. Changing it logs everyone out.
+    secret: hex 32
+  PAPERLESS_DB_PASSWORD:
+    label: Database password
+    help: Keep it the same when you redeploy, or Paperless can't reach its database.
+    secret: hex 32
+  PAPERLESS_LANGUAGE:
+    label: Language of your documents
+    help: >-
+      A three letter code, like eng, deu, fra, ita or spa. Put a + between them if you've got more than
+      one, like eng+deu.
+  PAPERLESS_TZ:
+    label: Time zone
+    help: Like Europe/London
+  PAPERLESS_WEB_PORT:
+    label: Host port for the web UI
+  PAPERLESS_EXTRA_LANGUAGES:
+    label: Extra languages to install
+    help: Three letter codes with spaces between them, like nld pol.
+    advanced: true
+  PAPERLESS_ADDRESS:
+    label: Address you'll open it on
+    help: Like https://paperless.example.com. It won't answer on any other address after that.
+    url: full
+    advanced: true
+
+note: |
+  Give it a few minutes to start, then open {url} and make your account, which will be the admin.
+  Sign-ups close after that, and you add other people under Users & Groups.
+
+  Upload documents in the browser, or put them in the `paperless-consume` volume and they'll get
+  picked up from there. The originals are kept in the `paperless-media` volume, and what it knows about
+  them is in `paperless-db`, so back up both.
+
+  It can read English, German, French, Italian and Spanish already. For any others, add
+  `PAPERLESS_EXTRA_LANGUAGES` to the stack's environment variables, with their codes, like `pol`, and
+  then put the same code in `PAPERLESS_LANGUAGE` too. It downloads them each time it starts.
+
+  It works fine over plain http, or behind a proxy with HTTPS. It can't read Word or Excel files, as
+  that needs two more services. It takes about 1 GB of memory.
