@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "opengym",
+  "available": true,
+  "name": "openGym",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Gym tracker for your workouts, routines and body weight",
+  "author": "DuarteSantos8",
+  "source": "https://github.com/DuarteSantos8/openGym",
+  "website": "https://selfhosted-templates.peng.ly/opengym",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8120,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "OPENGYM_INVITE_ONLY",
+      "label": "Only let people sign up with an invite code",
+      "type": "text",
+      "required": false,
+      "hint": "This is OPENGYM_INVITE_ONLY in the notes.",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "Anyone can sign up"
+        },
+        {
+          "value": "1",
+          "label": "Invite code needed"
+        }
+      ]
+    }
+  ]
+}

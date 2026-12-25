@@ -41,6 +41,8 @@
   "ghcr.io/diced/zipline:latest": "sha256:e2628430fa0af22771d87697e6c0801400b573756590b33e59f851e239e3adb5",
   "ghcr.io/donkie/spoolman:latest": "sha256:1ebb4f6a62c2e72a07f18b07ebfdbd96322f5bc2eb72570af3088f68d7c393b1",
   "ghcr.io/drawdb-io/drawdb:latest": "sha256:8239ebdde4e23b35da2e68fc6ea158bffb6e59dad09abc7d1b1234d66ce6fbd4",
+  "ghcr.io/duartesantos8/opengym-api:latest": "sha256:a3ce0f7d77d6b7f5a4bc4388b366094621eb22ada1c0c49b8611af750fe89fb7",
+  "ghcr.io/duartesantos8/opengym-web:latest": "sha256:f513e0e257cfdc729a032bbb76e6c2edd2a634bb02f4ef657de0321c9d0d8ea9",
   "ghcr.io/fccview/jotty:latest": "sha256:120aa34a66ae5a496c9a56810737199a9df394b268ea657a9945537b8a93936a",
   "ghcr.io/fuzzygrim/yamtrack:latest": "sha256:78497b454b2b52d3b1062f6fd238351d714cff0895db4369e49ace36f4622e75",
   "ghcr.io/gamosoft/notediscovery:latest": "sha256:40b9573a4ee08df9c7a251b7b48c2a30a2ddf2cc1d49fa4e1b28d166a199ccfe",

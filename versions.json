@@ -251,6 +251,10 @@
     "hash": "5b575de4975c6aa2f52986420ff7acd80222726620b7cc71da3b9702e55016af",
     "version": 4
   },
+  "opengym": {
+    "hash": "d743786c07dba954d9d0189f679f068d161afa207604f9a57ef251a4a74cb39f",
+    "version": 1
+  },
   "openlist": {
     "hash": "99c8bd1c48b83c53c3034828dceb47a5064493e670efc6c569aa5a96d9375fab",
     "version": 4

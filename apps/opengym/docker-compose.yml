@@ -1,0 +1,29 @@
+services:
+  opengym:
+    image: ghcr.io/duartesantos8/opengym-web:latest
+    restart: unless-stopped
+    environment:
+      BACKEND: api
+    depends_on:
+      - api
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+  api:
+    image: ghcr.io/duartesantos8/opengym-api:latest
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - export RP_ID="$$(node -p 'new URL(process.env.ORIGIN).hostname')" && exec node server.js
+    environment:
+      ORIGIN: ${APP_PROTOCOL}://${APP_DOMAIN}
+      PASSWORD_LOGIN: '1'
+      FIRST_USER_ADMIN: '1'
+      TRUST_PROXY: '1'
+      INVITE_ONLY: ${OPENGYM_INVITE_ONLY:-0}
+    volumes:
+      - ${APP_DATA_DIR}/data/opengym-data:/data
+x-runtipi:
+  schema_version: 2
+  overrides: []

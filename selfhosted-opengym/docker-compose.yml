@@ -1,0 +1,35 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-opengym_opengym_1
+      APP_PORT: 80
+  opengym:
+    image: ghcr.io/duartesantos8/opengym-web:latest@sha256:f513e0e257cfdc729a032bbb76e6c2edd2a634bb02f4ef657de0321c9d0d8ea9
+    restart: unless-stopped
+    environment:
+      BACKEND: selfhosted-opengym-api
+    depends_on:
+      - api
+    networks:
+      default:
+        aliases:
+          - selfhosted-opengym-opengym
+  api:
+    image: ghcr.io/duartesantos8/opengym-api:latest@sha256:a3ce0f7d77d6b7f5a4bc4388b366094621eb22ada1c0c49b8611af750fe89fb7
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - export RP_ID="$$(node -p 'new URL(process.env.ORIGIN).hostname')" && exec node server.js
+    environment:
+      ORIGIN: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      PASSWORD_LOGIN: '1'
+      FIRST_USER_ADMIN: '1'
+      TRUST_PROXY: '1'
+      INVITE_ONLY: '0'
+    volumes:
+      - ${APP_DATA_DIR}/data/opengym-data:/data
+    networks:
+      default:
+        aliases:
+          - selfhosted-opengym-api
