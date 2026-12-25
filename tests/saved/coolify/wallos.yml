@@ -1,0 +1,21 @@
+# Wallos, from https://selfhosted-templates.peng.ly/wallos
+#
+# Open http://<your-domain> and register. The first account becomes the admin, and
+# sign-ups are closed after that. The database lives in the `wallos-db` volume, and any
+# logos you upload in `wallos-logos`.
+#
+# Docs: https://github.com/ellite/wallos#readme
+
+services:
+  wallos:
+    image: bellamy/wallos:latest
+    restart: unless-stopped
+    environment:
+      SERVICE_URL_WALLOS_80:
+      TZ: ${WALLOS_TZ:-UTC} # Timezone
+    volumes:
+      - wallos-db:/var/www/html/db
+      - wallos-logos:/var/www/html/images/uploads/logos
+volumes:
+  wallos-db:
+  wallos-logos:

@@ -10,10 +10,10 @@ from pathlib import Path
 from checks import check
 from model import ROOT, load_all, validator
 from readme import README, apps_table, fill_in, platforms_table
-from stores import arcane, compose, dockhand, dokploy, portainer
+from stores import arcane, compose, coolify, dockhand, dokploy, portainer
 from versions import recount
 
-STORES = [portainer, dockhand, arcane, dokploy, compose]
+STORES = [portainer, dockhand, arcane, dokploy, coolify, compose]
 
 
 def report(where, message, level="error"):
