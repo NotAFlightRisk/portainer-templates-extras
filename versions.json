@@ -71,6 +71,10 @@
     "hash": "62fcde9a0765e9c24f880c38a8021e3927e1aa53024f41fcd5d68b5c9d833435",
     "version": 4
   },
+  "docmost": {
+    "hash": "b9d9ba47c77264e5e827244aae095a20c0d26e05467a0fef7ebc68e3e953a80b",
+    "version": 1
+  },
   "dolibarr": {
     "hash": "4ece369be3ff667df44d94c5a64a5231769fc8723b38d9519c4b002b0dee214e",
     "version": 5

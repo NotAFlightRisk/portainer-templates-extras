@@ -1,0 +1,97 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "docmost",
+  "available": true,
+  "name": "Docmost",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Wiki that a whole team can write in at once",
+  "author": "docmost",
+  "source": "https://github.com/docmost/docmost",
+  "website": "https://selfhosted-templates.peng.ly/docmost",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8560,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "DOCMOST_SECRET",
+      "label": "Secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "DOCMOST_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "DOCMOST_TELEMETRY_OFF",
+      "label": "Turn off telemetry",
+      "type": "text",
+      "required": false,
+      "hint": "This is DOCMOST_TELEMETRY_OFF in the notes.",
+      "default": "false"
+    },
+    {
+      "env_variable": "MAIL_DRIVER",
+      "label": "How to send email",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to smtp. This is MAIL_DRIVER in the notes."
+    },
+    {
+      "env_variable": "MAIL_FROM_ADDRESS",
+      "label": "Address to send email from",
+      "type": "text",
+      "required": false,
+      "hint": "This is MAIL_FROM_ADDRESS in the notes."
+    },
+    {
+      "env_variable": "SMTP_HOST",
+      "label": "SMTP server",
+      "type": "text",
+      "required": false,
+      "hint": "This is SMTP_HOST in the notes."
+    },
+    {
+      "env_variable": "SMTP_PORT",
+      "label": "SMTP port",
+      "type": "text",
+      "required": false,
+      "hint": "This is SMTP_PORT in the notes."
+    },
+    {
+      "env_variable": "SMTP_USERNAME",
+      "label": "SMTP username",
+      "type": "text",
+      "required": false,
+      "hint": "This is SMTP_USERNAME in the notes."
+    },
+    {
+      "env_variable": "SMTP_PASSWORD",
+      "label": "SMTP password",
+      "type": "password",
+      "required": false,
+      "hint": "This is SMTP_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "SMTP_SECURE",
+      "label": "Use TLS from the start?",
+      "type": "text",
+      "required": false,
+      "hint": "Set it to true for port 465. This is SMTP_SECURE in the notes."
+    }
+  ]
+}

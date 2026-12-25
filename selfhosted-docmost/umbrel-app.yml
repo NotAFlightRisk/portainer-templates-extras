@@ -1,0 +1,80 @@
+manifestVersion: 1.1
+id: selfhosted-docmost
+name: Docmost
+tagline: Wiki that a whole team can write in at once
+icon: https://raw.githubusercontent.com/docmost/docmost/main/apps/client/public/icons/app-icon-512x512.png
+category: files
+version: latest-980a2ac
+port: 28560
+path: ''
+description: |-
+  Wiki and documentation tool that looks a lot like Notion, where people can edit the same page together. Has spaces, groups and permissions, comments, page history, search, attachments, and draw.io, Excalidraw and Mermaid diagrams.
+
+  Open `http://umbrel.local:28560` straight away and make your workspace, as the first person there becomes its owner. It can take a few minutes to start if your disk is slow. Nobody can sign up after that, so add people under Settings --> Members. If you haven't set up email, use Copy link next to their invite and send it to them yourself. That link starts with the address you filled in.
+
+  To send invites and password resets by email, add `MAIL_DRIVER` set to `smtp` to its environment variables, along with `MAIL_FROM_ADDRESS`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME` and `SMTP_PASSWORD`. If it's port 465, you'll need `SMTP_SECURE` set to `true` as well.
+
+  Some things need a paid licence, like templates, and they're greyed out without one. The draw.io editor loads from embed.diagrams.net.
+
+  Once a day it sends its developers how many users, spaces and pages you've got. Add `DISABLE_TELEMETRY` set to `true` the same way to stop that. Pages are in the `docmost-db` folder, and attachments are in `docmost-storage`. It works fine over plain http.
+
+  `APP_URL` starts out as `http://umbrel.local:28560`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docmost.com/docs/
+developer: docmost
+website: https://selfhosted-templates.peng.ly/docmost
+repo: https://github.com/docmost/docmost
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: APP_URL
+    services:
+      - docmost
+    default: http://umbrel.local:28560
+    note: Address you'll open it on. Like https://wiki.example.com. The links for inviting people use it.
+  - name: DISABLE_TELEMETRY
+    services:
+      - docmost
+    default: 'false'
+    note: Turn off telemetry.
+  - name: MAIL_DRIVER
+    services:
+      - docmost
+    default: ''
+    note: How to send email. Set it to smtp.
+  - name: MAIL_FROM_ADDRESS
+    services:
+      - docmost
+    default: ''
+    note: Address to send email from.
+  - name: SMTP_HOST
+    services:
+      - docmost
+    default: ''
+    note: SMTP server.
+  - name: SMTP_PORT
+    services:
+      - docmost
+    default: ''
+    note: SMTP port.
+  - name: SMTP_USERNAME
+    services:
+      - docmost
+    default: ''
+    note: SMTP username.
+  - name: SMTP_PASSWORD
+    services:
+      - docmost
+    default: ''
+    note: SMTP password.
+  - name: SMTP_SECURE
+    services:
+      - docmost
+    default: ''
+    note: Use TLS from the start? Set it to true for port 465.
