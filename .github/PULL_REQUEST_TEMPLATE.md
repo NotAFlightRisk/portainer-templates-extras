@@ -9,7 +9,7 @@
 
 ### New app checklist
 <!-- Delete this section if you're not adding an app -->
-- [ ] It isn't already in this list or the main portainer-templates list
+- [ ] It isn't already in this list
 - [ ] It uses the project's official image, with a tag they keep publishing
 - [ ] It deploys and works with the default values, and only secrets (plus its own address, if it needs one) have to be filled in
 - [ ] Every path it writes data to has a volume
