@@ -72,13 +72,18 @@ def in_folders(app, parent):
     return replace(app, compose=compose | {"services": services})
 
 
+def each_string(node, change):
+    """Part of a compose file, with change(text) in place of every bit of text in it"""
+    if isinstance(node, dict):
+        return {key: each_string(value, change) for key, value in node.items()}
+    if isinstance(node, list):
+        return [each_string(item, change) for item in node]
+    return change(node) if isinstance(node, str) else node
+
+
 def each_variable(node, change):
     """Part of a compose file, with change(match) in place of every variable in it"""
-    if isinstance(node, dict):
-        return {key: each_variable(value, change) for key, value in node.items()}
-    if isinstance(node, list):
-        return [each_variable(item, change) for item in node]
-    return VARIABLE.sub(change, node) if isinstance(node, str) else node
+    return each_string(node, lambda text: VARIABLE.sub(change, text))
 
 
 def swap(node, changes):

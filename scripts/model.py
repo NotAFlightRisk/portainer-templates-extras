@@ -92,6 +92,11 @@ class Setting:
         start = "Generate one" if self.secret else "Pick a long one, or generate it"
         return f"{start} with: openssl rand -{kind} {size}"
 
+    @property
+    def is_address(self):
+        """Whether it always has the app's address in it, and not only if somebody wants it to"""
+        return bool(self.url and (self.required or self.default))
+
     def address(self, full, host):
         """The app's address the way this setting wants it"""
         if self.url == "host":

@@ -1,0 +1,32 @@
+{
+  "oneClickApps": [
+    {
+      "name": "etherpad",
+      "displayName": "Etherpad",
+      "description": "Write documents together in real time",
+      "isOfficial": false,
+      "logoUrl": "https://raw.githubusercontent.com/ether/etherpad/develop/admin/public/brand.svg"
+    },
+    {
+      "name": "homelable",
+      "displayName": "Homelable",
+      "description": "Live map of everything on your home network",
+      "isOfficial": false,
+      "logoUrl": "https://raw.githubusercontent.com/Pouzor/homelable/main/docs/logo/icon-512.svg"
+    },
+    {
+      "name": "rustfs",
+      "displayName": "RustFS",
+      "description": "S3-compatible storage for your files and apps",
+      "isOfficial": false,
+      "logoUrl": "https://raw.githubusercontent.com/rustfs/console/main/app/icon.svg"
+    },
+    {
+      "name": "wallos",
+      "displayName": "Wallos",
+      "description": "Keep an eye on your subscriptions",
+      "isOfficial": false,
+      "logoUrl": "https://raw.githubusercontent.com/ellite/wallos/main/images/icon/android-chrome-512x512.png"
+    }
+  ]
+}

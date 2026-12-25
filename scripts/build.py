@@ -16,6 +16,7 @@ from model import ROOT, load_all, validator
 from readme import README, apps_table, fill_in, platforms_table
 from stores import (
     arcane,
+    caprover,
     compose,
     coolify,
     dockhand,
@@ -29,7 +30,16 @@ from stores import (
 from versions import recount
 
 IN_GIT = [runtipi, umbrel]
-ON_THE_SITE = [portainer, dockhand, arcane, dokploy, coolify, truenas, compose]
+ON_THE_SITE = [
+    portainer,
+    dockhand,
+    arcane,
+    dokploy,
+    coolify,
+    caprover,
+    truenas,
+    compose,
+]
 STORES = [*ON_THE_SITE[:-1], *IN_GIT, compose]
 
 

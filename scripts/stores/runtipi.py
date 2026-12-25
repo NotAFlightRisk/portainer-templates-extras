@@ -48,17 +48,12 @@ def made_up(setting):
     )
 
 
-def is_address(setting):
-    """Whether it's a URL that Runtipi knows, as it picks the port and the domain"""
-    return bool(setting.url and (setting.required or setting.default))
-
-
 def changeable(app):
     """Everything on its form, which leaves out the secrets that it makes"""
     return {
         setting.name: setting
         for setting in off_its_port(app).settings
-        if not (made_up(setting) or is_address(setting))
+        if not (made_up(setting) or setting.is_address)
     }
 
 
@@ -115,7 +110,7 @@ def config(app):
         "exposable": True,
         "dynamic_config": True,
         "force_pull": True,
-        "form_fields": [field(app, s) for s in settings if not is_address(s)],
+        "form_fields": [field(app, s) for s in settings if not s.is_address],
     }
 
 
@@ -124,7 +119,7 @@ def compose_file(app):
     addresses = {
         setting.name: setting.address(ADDRESS, HOST)
         for setting in app.settings
-        if is_address(setting)
+        if setting.is_address
     }
     compose = swap(app.compose, addresses)
     main = {"is_main": True, "internal_port": app.web["port"]}

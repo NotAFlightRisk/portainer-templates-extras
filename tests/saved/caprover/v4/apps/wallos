@@ -1,0 +1,38 @@
+{
+  "captainVersion": 4,
+  "services": {
+    "$$cap_appname": {
+      "image": "bellamy/wallos:latest",
+      "environment": {
+        "TZ": "$$cap_wallos_tz$$"
+      },
+      "volumes": [
+        "$$cap_appname-db:/var/www/html/db",
+        "$$cap_appname-logos:/var/www/html/images/uploads/logos"
+      ],
+      "caproverExtra": {
+        "containerHttpPort": 80,
+        "websocketSupport": true
+      }
+    }
+  },
+  "caproverOneClickApp": {
+    "displayName": "Wallos",
+    "isOfficial": false,
+    "description": "Keep an eye on your subscriptions",
+    "documentation": "https://github.com/ellite/wallos#readme",
+    "variables": [
+      {
+        "id": "$$cap_wallos_tz$$",
+        "label": "Timezone",
+        "defaultValue": "UTC",
+        "description": "Like Europe/London. Used for renewal dates and reminders.",
+        "validRegex": "/.+/"
+      }
+    ],
+    "instructions": {
+      "start": "Subscription tracker for keeping an eye on recurring bills, with stats, multiple currencies and reminders before things renew.\n\nDocs: https://github.com/ellite/wallos#readme",
+      "end": "Open `http://$$cap_appname.$$cap_root_domain` and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the `wallos-db` volume, and any logos you upload in `wallos-logos`."
+    }
+  }
+}

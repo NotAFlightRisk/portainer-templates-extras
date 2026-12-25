@@ -2,6 +2,8 @@
 
 import re
 
+from model import NAME
+
 MARKDOWN = re.compile(
     r"`([^`]+)`|(\{url\}(?:/[\w/?=-]*)?)|\[([^\]]+)\]\((https?://[^)\s\"]+)\)"
     r"|\*\*(.+?)\*\*|(?<!\w)_(.+?)_(?!\w)"
@@ -9,15 +11,31 @@ MARKDOWN = re.compile(
 SETTINGS = "the stack's environment variables"
 
 
-def filled_in(app, address, settings):
+def filled_in(app, address, settings, names=None):
     """The note's paragraphs as Markdown, with where to find the app and its settings"""
 
     def shown(match):
         return f"`{match[2]}`" if match[2] else match[0]
 
+    def called(match):
+        return (names or {}).get(match[0], match[0])
+
     return [
-        MARKDOWN.sub(shown, text).replace("{url}", address).replace(SETTINGS, settings)
+        re.sub(
+            NAME, called, MARKDOWN.sub(shown, text).replace(SETTINGS, settings)
+        ).replace("{url}", address)
         for text in app.paragraphs
+    ]
+
+
+def cant_change(app, platform, names):
+    """A line for each setting in the note that a platform has nowhere to change"""
+    return [
+        f"`{setting.name}` can't be changed on {platform}, so skip that bit."
+        for setting in app.settings
+        if not setting.required
+        and setting.name not in names
+        and f"`{setting.name}`" in app.note
     ]
 
 
