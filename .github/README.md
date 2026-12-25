@@ -11,6 +11,8 @@ Just the website. The templates themselves live on [`main`](https://github.com/N
 
 The site reads `templates.json` (and each stack's `compose.yml`) straight from `main` when a page is rendered, and nothing's cached for more than an hour. So a new template turns up here by itself within the hour - nothing in this branch needs touching.
 
+It also hosts the files that each platform reads, like `/templates.json` and `/wallos/compose.yml`. They're built from `main` and copied into `static/` on every deploy, so they're not in this branch either.
+
 For each app it checks whether the [main Portainer Templates list](https://github.com/lissy93/portainer-templates) has it yet. If so that's the URL it recommends, if not it points at ours, since Portainer only takes one.
 
 ---
@@ -39,7 +41,9 @@ npm run build && npm run preview
 
 ## Deploying
 
-It runs on [Cloudflare Workers](https://workers.cloudflare.com/), and every push to `website` deploys it once the checks pass. That needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the repo's secrets. For your own copy, swap the domain in `wrangler.jsonc`, then `npm run build && npx wrangler deploy`.
+It runs on [Cloudflare Workers](https://workers.cloudflare.com/). Every push to `website` deploys it once the checks pass, and so does a merge to `main` that changes an app. They both use [`deploy.yml`](https://github.com/NotAFlightRisk/selfhosted-templates/blob/main/.github/workflows/deploy.yml) on `main`, which needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the repo's secrets.
+
+For your own copy, swap the domain in `wrangler.jsonc`, then `npm run build && npx wrangler deploy`. If you want the platform files on it as well, run `python scripts/build.py --out <this folder>/static` from `main` before you build it.
 
 It builds for [Vercel](https://vercel.com/) too. Import the repo, and since the site isn't on the default branch, set the Ignored Build Step to `test ! -f package.json` so commits to `main` don't try to build it. Then point your domain at the `website` branch.
 
