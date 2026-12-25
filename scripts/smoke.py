@@ -1,6 +1,7 @@
 """Starts apps the way a platform would, with everything left alone, and checks they answer"""
 
 import argparse
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -11,18 +12,29 @@ from urllib.error import HTTPError, URLError
 
 import pretend
 from build import checked_apps
+from containers import access, docker, in_busybox, locked_out
 
 
-def docker(*args, **kwargs):
-    return subprocess.run(
-        ["docker", *args], check=True, text=True, capture_output=True, **kwargs
-    )
+def start(app, name, address, platform, folder):
+    pretend.write(app, platform, address, folder)
+    docker("compose", "-p", name, "--project-directory", folder, "up", "-d")
 
 
-def start(app, name, address, platform):
-    with tempfile.TemporaryDirectory() as folder:
-        pretend.write(app, platform, address, Path(folder))
-        docker("compose", "-p", name, "--project-directory", folder, "up", "-d")
+def as_volumes(app, name, address, folder):
+    """{volume: its owner and mode} when it's Docker that makes them"""
+    pretend.write(app, "portainer", address, folder)
+    compose = ["compose", "-p", name, "--project-directory", folder]
+    docker(*compose, "create")
+    made = {volume: access(f"{name}_{volume}") for volume in app.volumes}
+    docker(*compose, "down", "-v")
+    return made
+
+
+def make_folders(app, folder):
+    """An empty folder for each volume, which is root's unless app.yml says otherwise"""
+    for volume in app.volumes:
+        owner = app.owner.get(volume, "0:0")
+        in_busybox(folder / "data" / volume, f"chown {owner} .")
 
 
 def answers(url, name, timeout):
@@ -56,12 +68,15 @@ def logs(name):
     ).stdout
 
 
-def tidy(name, prune):
+def tidy(name, prune, folder):
     subprocess.run(
         ["docker", "compose", "-p", name, "down", "-v"],
         capture_output=True,
         check=False,
     )
+    if (folder / "data").exists():
+        in_busybox(folder, "rm -rf data")
+    shutil.rmtree(folder)
     if prune:
         subprocess.run(
             ["docker", "image", "prune", "-af"], capture_output=True, check=False
@@ -70,22 +85,31 @@ def tidy(name, prune):
 
 def smoke(app, platform, timeout, prune):
     name, address = f"smoke-{app.slug}", f"http://127.0.0.1:{app.web_port}"
+    folder, volumes = Path(tempfile.mkdtemp()), {}
     try:
-        start(app, name, address, platform)
+        if platform == "folders":
+            volumes = as_volumes(app, name, address, folder)
+            make_folders(app, folder)
+        start(app, name, address, platform, folder)
         if not app.web:
             print(f"✓ {app.name} started, no web page to check")
             return True
         url = address + app.web.get("path", "/")
-        if answers(url, name, timeout):
-            print(f"✓ {app.name} answers on {url}")
-            return True
-        print(f"✗ {app.name} never answered on {url}\n{logs(name)}")
-        return False
+        if not answers(url, name, timeout):
+            print(f"✗ {app.name} never answered on {url}\n{logs(name)}")
+            for volume, (uid, gid, _) in volumes.items():
+                print(f"  Docker would give {volume} to {uid}:{gid}")
+            return False
+        if stuck := locked_out(name, volumes):
+            print(f"✗ {app.name} can't save anything, so app.yml needs owner: {stuck}")
+            return False
+        print(f"✓ {app.name} answers on {url}")
+        return True
     except subprocess.CalledProcessError as err:
         print(f"✗ {app.name} wouldn't start\n{err.stderr}")
         return False
     finally:
-        tidy(name, prune)
+        tidy(name, prune, folder)
 
 
 def main():
@@ -98,7 +122,7 @@ def main():
         dest="platform",
         choices=pretend.PLATFORMS,
         default="portainer",
-        help="start what we build for this one (default: portainer)",
+        help="start what we build for this one, or keep its data in folders (default: portainer)",
     )
     parser.add_argument("--timeout", type=int, default=240, help="seconds per app")
     parser.add_argument(

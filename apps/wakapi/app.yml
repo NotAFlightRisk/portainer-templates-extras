@@ -32,6 +32,9 @@ settings:
     label: Let people sign up
     advanced: true
 
+owner:
+  wakapi-data: "65532:65532"
+
 note: |
   Open {url} and sign up. The first account is the admin. Sign-ups stay open, so once you've made
   yours add `WAKAPI_ALLOW_SIGNUP` = `false` to the stack's environment variables and update the

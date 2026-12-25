@@ -44,6 +44,9 @@ settings:
     help: Set it to ssl if you use port 465.
     advanced: true
 
+owner:
+  easyappointments-storage: "33:33"
+
 note: |
   The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:8580`:
   the port you're using, and no slash at the end. Easy!Appointments builds every page and link from

@@ -42,6 +42,9 @@ settings:
     label: Turn off sign-ups
     advanced: true
 
+owner:
+  sparkyfitness-db: "70:70"
+
 note: |
   The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:3004`:
   the port you're using, and no slash at the end. SparkyFitness only accepts logins from that

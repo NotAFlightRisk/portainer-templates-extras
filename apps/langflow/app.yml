@@ -32,6 +32,9 @@ login:
   username: langflow
   password: LANGFLOW_ADMIN_PASSWORD
 
+owner:
+  langflow-data: "1000:0"
+
 note: |
   The first start takes a couple of minutes, then open {url} and sign in as `langflow` with your
   admin password. Changing `LANGFLOW_ADMIN_PASSWORD` later does nothing. Add your AI provider's key

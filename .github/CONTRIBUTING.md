@@ -57,6 +57,7 @@ The bits that trip people up:
   - `password: hex 16` is for ones people need to see, like what they log in with, or a token that goes in a URL. If it has to come from somewhere else, like an API key, use `password: chosen`.
 - Secrets aside, the only thing worth making someone fill in is the address they'll open the app on, and only for apps that build every link from it or refuse any other address. Name it `<APP>_URL`, make it required in the compose file, mark it `url: full` (or `url: host` if it's just the host name), and say in the `note` exactly what to type and what breaks if it's wrong.
 - `proxied` is the value a setting needs behind a reverse proxy, like Etherpad's `ETHERPAD_TRUST_PROXY`.
+- `owner` is for images that don't run as root. Some platforms keep each volume in a folder, and an app can't save anything in one that belongs to somebody else. Leave it out unless `smoke.py --as folders` tells you what to put, like `wallos-db: "82:82"`.
 - `login` is for apps that come with an account. Give the `username` and `password`, or the names of the settings that they're in, and a `path` if you don't log in on the front page.
 - `note` is what people read before they deploy it. Say how the first login works and where the data lives, and write `{url}` for the address it's on. What to fill in, how to make the secrets and the link to the docs all get added for you. It's Markdown, but only bold, italics, `code` and links.
 
@@ -70,7 +71,7 @@ python scripts/smoke.py <name>   # starts it in Docker with the defaults and che
 python scripts/online.py         # logo, image tag, and no clash with the main list
 ```
 
-Then open a PR titled `feat: add <app>` with just your two files in it. CI runs the same checks and starts your app for real, along with the versions that Dokploy, Coolify and TrueNAS get. Add `--as dokploy`, `--as coolify` or `--as truenas` to the `smoke.py` command if you need to try one of those yourself. Once it's merged, `templates.json`, the README and the website all get updated.
+Then open a PR titled `feat: add <app>` with just your two files in it. CI runs the same checks and starts your app for real, along with the versions that Dokploy, Coolify and TrueNAS get, and once more with its data in folders. Add `--as dokploy`, `--as coolify`, `--as truenas` or `--as folders` to the `smoke.py` command if you need to try one of those yourself. Once it's merged, `templates.json`, the README and the website all get updated.
 
 If you can, also deploy it from Portainer itself. The template always points at this repo's compose file, so to try your own, add it as a Git stack from your fork instead (Stacks --> Add stack --> Repository). Then log in, and check your data survives a redeploy. It's the only test that catches everything.
 

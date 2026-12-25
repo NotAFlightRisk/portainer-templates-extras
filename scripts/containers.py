@@ -1,0 +1,51 @@
+"""Asks Docker who an app runs as, and whether they can write to the folders its data is in"""
+
+import json
+import subprocess
+from pathlib import Path
+
+
+def docker(*args, **kwargs):
+    return subprocess.run(
+        ["docker", *args], check=True, text=True, capture_output=True, **kwargs
+    )
+
+
+def in_busybox(source, command):
+    """Runs something as root in a volume or a folder, making it first if it isn't there"""
+    # With -w instead of cd, Docker hands an empty volume over to root
+    shell = ["busybox", "sh", "-c", f"cd /it && {command}"]
+    return docker("run", "--rm", "-v", f"{source}:/it", *shell).stdout
+
+
+def access(source):
+    """(uid, gid, mode) of a volume or a folder"""
+    uid, gid, mode = in_busybox(source, "stat -c '%u %g %a' .").split()
+    return int(uid), int(gid), int(mode, 8)
+
+
+def can_write(user, place):
+    (uid, gid), (owner, group, mode) = user, place
+    bit = 0o200 if uid == owner else 0o020 if gid == group else 0o002
+    return uid == 0 or bool(mode & bit)
+
+
+def users(container):
+    """(uid, gid) for everything that's running in a container"""
+    lines = docker("top", container, "-eo", "pid,uid,gid").stdout.splitlines()[1:]
+    return {tuple(map(int, line.split()[1:])) for line in lines}
+
+
+def locked_out(name, volumes):
+    """{volume: uid:gid} for anyone who could write to it, until it was a folder"""
+    project = f"label=com.docker.compose.project={name}"
+    ids = docker("ps", "-q", "--filter", project).stdout.split()
+    return {
+        volume: f"{user[0]}:{user[1]}"
+        for container in json.loads(docker("inspect", *ids).stdout)
+        for mount in container["Mounts"]
+        if (volume := Path(mount["Source"]).name) in volumes
+        for user in users(container["Id"])
+        if can_write(user, volumes[volume])
+        and not can_write(user, access(mount["Source"]))
+    }

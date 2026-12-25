@@ -3,7 +3,7 @@
 import re
 import string
 
-from model import split_port, variables
+from model import split_port, variables, volume_source
 
 TAGGED_IMAGE = re.compile(r"[^\s@]+:(\$\{[^}]+\}|\w[\w.-]{0,127})")
 SECRET_NAME = re.compile(
@@ -82,6 +82,12 @@ def logins(app):
         yield f"{password.name} is what people log in with, so mark it as a password"
 
 
+def owners(app):
+    for volume in app.owner:
+        if volume not in app.volumes:
+            yield f"owner has {volume}, but compose.yml has no volume called that"
+
+
 def form(app):
     """Portainer sends every field on its form, even the ones left blank"""
     used = variables(app.compose)
@@ -132,12 +138,6 @@ def host_access(app):
             yield f"{name} asks for host access ({', '.join(risky)})"
 
 
-def volume_source(volume):
-    if isinstance(volume, dict):
-        return str(volume.get("source", ""))
-    return volume.split(":")[0] if isinstance(volume, str) and ":" in volume else ""
-
-
 def host_paths(app):
     for name, service in app.services.items():
         sources = [volume_source(volume) for volume in service.get("volumes") or []]
@@ -156,7 +156,7 @@ def ports(app):
 
 
 RULES = {
-    "app.yml": [slugs, notes, addresses, options, kinds, logins, form],
+    "app.yml": [slugs, notes, addresses, options, kinds, logins, owners, form],
     "compose.yml": [version, images, names, restarts, host_access, host_paths, ports],
 }
 

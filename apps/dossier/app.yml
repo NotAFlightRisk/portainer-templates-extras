@@ -28,6 +28,9 @@ settings:
 login:
   password: DOSSIER_PASSWORD
 
+owner:
+  dossier-data: "1000:1000"
+
 note: |
   Open {url} and sign in with the password, there's no username as it's made for one person. A setup
   guide walks you through picking an AI, importing your resume and choosing where to look for jobs,

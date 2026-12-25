@@ -52,6 +52,11 @@
         "path": { "$ref": "#/$defs/path" }
       }
     },
+    "owner": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "pattern": "^\\d+:\\d+$" }
+    },
     "note": { "$ref": "#/$defs/text" }
   },
   "$defs": {

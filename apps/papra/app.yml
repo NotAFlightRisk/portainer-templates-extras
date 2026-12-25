@@ -30,6 +30,9 @@ settings:
     label: Let people sign up
     advanced: true
 
+owner:
+  papra-data: "999:999"
+
 note: |
   The address has to be exactly what you'll type in the browser, like `http://192.168.1.20:1221`:
   the port you're using, and no slash at the end. Papra only accepts logins from that address, so if

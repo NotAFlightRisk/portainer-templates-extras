@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import yaml
 from model import VARIABLE, Loader, variables
-from rewrite import to_yaml
+from rewrite import in_folders, to_yaml
 from stores import coolify, dokploy, truenas
 from stores.compose import quoted
 
@@ -88,11 +88,18 @@ def as_truenas(app, address):
     return VARIABLE.sub(lambda m: values[m[1]], truenas.compose_file(app)), ""
 
 
+def as_folders(app, address):
+    """(compose file, .env) with its data in folders, which is how home servers like it"""
+    _, env = as_portainer(app, address)
+    return to_yaml(in_folders(app, "./data").compose), env
+
+
 PLATFORMS = {
     "portainer": as_portainer,
     "dokploy": as_dokploy,
     "coolify": as_coolify,
     "truenas": as_truenas,
+    "folders": as_folders,
 }
 BEHIND_A_PROXY = {"dokploy", "coolify"}
 

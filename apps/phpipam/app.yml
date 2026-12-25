@@ -29,6 +29,9 @@ settings:
     help: Set it to true once you're in.
     advanced: true
 
+owner:
+  phpipam-logo: "200:200"
+
 note: |
   The database password is its root password too, and phpIPAM's installer asks for it once. Open
   {url} and the installer comes up: pick New phpipam installation --> Automatic database

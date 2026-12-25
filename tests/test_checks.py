@@ -35,6 +35,11 @@ BREAKS = {
         COMPOSE,
         "login.password is THING_PASSWORD, which isn't in settings",
     ),
+    "owners": (
+        {"owner": {"thing-data": "1000:1000"}},
+        COMPOSE,
+        "owner has thing-data, but compose.yml has no volume called that",
+    ),
     "form": (
         with_settings(MODE=KEY),
         with_env("MODE: ${MODE-a}"),

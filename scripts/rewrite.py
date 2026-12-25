@@ -3,7 +3,7 @@
 from dataclasses import replace
 
 import yaml
-from model import VARIABLE, split_port, variables
+from model import VARIABLE, split_port, variables, volume_source
 
 
 class Dumper(yaml.SafeDumper):
@@ -51,6 +51,22 @@ def behind_proxy(app):
         if setting.name in used
     ]
     return replace(app, compose=compose, settings=settings)
+
+
+def in_folders(app, parent):
+    """The app with every volume as a folder in there, for platforms that keep data in plain sight"""
+
+    def moved(volume):
+        return f"{parent}/{volume}" if volume_source(volume) in app.volumes else volume
+
+    services = {
+        name: service | {"volumes": [moved(volume) for volume in service["volumes"]]}
+        if service.get("volumes")
+        else service
+        for name, service in app.services.items()
+    }
+    compose = {key: value for key, value in app.compose.items() if key != "volumes"}
+    return replace(app, compose=compose | {"services": services})
 
 
 def each_variable(node, change):

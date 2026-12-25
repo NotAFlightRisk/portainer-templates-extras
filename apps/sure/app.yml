@@ -31,6 +31,9 @@ settings:
     options: { open: Anyone, invite_only: Only people you invite, closed: Nobody }
     advanced: true
 
+owner:
+  sure-storage: "1000:1000"
+
 note: |
   Give it a minute on first start while it sets up the database, then open {url} and pick "create
   your account". The first account becomes the super admin. Sign-ups stay open after that, and

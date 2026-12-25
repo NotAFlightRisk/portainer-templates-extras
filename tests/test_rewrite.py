@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import COMPOSE, DETAILS, AppsTest, with_settings
 from model import Loader
-from rewrite import behind_proxy, swap, to_yaml
+from rewrite import behind_proxy, in_folders, swap, to_yaml
 
 
 class ToYamlTest(unittest.TestCase):
@@ -54,6 +54,17 @@ class BehindProxyTest(AppsTest):
         made = behind_proxy(self.load(DETAILS, compose)).compose
         self.assertEqual([*made], ["services"])
         self.assertTrue(made["services"]["app"]["init"])
+
+
+class InFoldersTest(AppsTest):
+    def test_only_the_named_volumes_move(self):
+        mounts = "    volumes: [thing-data:/data, /tmp/cache]\n"
+        compose = COMPOSE + mounts + "volumes:\n  thing-data:\n"
+        app = in_folders(self.load(DETAILS, compose), "./data")
+        self.assertEqual(
+            app.services["app"]["volumes"], ["./data/thing-data:/data", "/tmp/cache"]
+        )
+        self.assertNotIn("volumes", app.compose)
 
 
 if __name__ == "__main__":

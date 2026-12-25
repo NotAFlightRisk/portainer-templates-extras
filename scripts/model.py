@@ -114,6 +114,7 @@ class App:
     docs: str = ""
     web: dict = field(default_factory=dict)
     login: dict = field(default_factory=dict)
+    owner: dict = field(default_factory=dict)
     version: int = 1
 
     @property
@@ -123,6 +124,10 @@ class App:
     @property
     def images(self):
         return [defaulted(service["image"]) for service in self.services.values()]
+
+    @property
+    def volumes(self):
+        return [*(self.compose.get("volumes") or {})]
 
     @property
     def web_port(self):
@@ -168,6 +173,13 @@ def defaulted(text):
 def split_port(port):
     """['8080', '80'] for "${APP_PORT:-8080}:80/tcp", with the defaults filled in"""
     return defaulted(str(port)).split("/")[0].split(":")[-2:]
+
+
+def volume_source(volume):
+    """What comes before the colon in "app-data:/data", or nothing if there isn't one"""
+    if isinstance(volume, dict):
+        return str(volume.get("source", ""))
+    return volume.split(":")[0] if isinstance(volume, str) and ":" in volume else ""
 
 
 def published(service):

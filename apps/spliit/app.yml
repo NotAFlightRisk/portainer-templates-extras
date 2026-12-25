@@ -23,6 +23,9 @@ settings:
   SPLIIT_PORT:
     label: Host port for the web UI
 
+owner:
+  postgres-data: "70:70"
+
 note: |
   Open {url} and create a group. There are no accounts: anyone who can reach it can make a group,
   and anyone with a group's link can see and edit it, so share links with care and keep it off the

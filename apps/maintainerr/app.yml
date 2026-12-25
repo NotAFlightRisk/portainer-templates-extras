@@ -20,6 +20,9 @@ settings:
     label: Timezone
     help: Like Europe/London, for when the rules run
 
+owner:
+  maintainerr-data: "1000:1000"
+
 note: |
   Open {url} and pick your media server, then add Sonarr, Radarr and Seerr under Services if you use
   them. There's no login at all, so anyone who can reach it can change your rules and delete your

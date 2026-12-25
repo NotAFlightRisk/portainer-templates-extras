@@ -33,6 +33,9 @@ settings:
     label: Turn off sign-ups
     advanced: true
 
+owner:
+  pwpush-storage: "1000:1000"
+
 note: |
   Open {url}, which goes straight to a first-run page for the admin account. It wants a boot code
   from the container's logs: search them for _Boot Code_. After that, anyone who can reach it can
