@@ -157,13 +157,13 @@ Then the scripts you'll want:
 
 ```bash
 python scripts/build.py --check     # check every app
-python scripts/build.py --out dist  # build templates.json into dist/, to try it out
+python scripts/build.py --out dist  # build everything into dist/, to try it out
 python scripts/smoke.py wallos      # start an app in Docker with its defaults, check it answers
 python scripts/online.py            # check logos, image tags, and clashes with the main list
 python -m unittest discover -s tests
 ```
 
-CI runs those checks and `ruff`, smoke tests whichever apps a PR touches, and makes sure nobody's renamed anything that people have already deployed. `templates.json` and the table above get updated after each merge, so leave them out of your PR.
+CI runs those checks and `ruff`, smoke tests whichever apps a PR touches, and makes sure nobody's renamed anything that people have already deployed. After a merge, `templates.json` and the table above get updated (so leave them out of your PR), and the website gets everything the build makes.
 
 ---
 

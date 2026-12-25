@@ -78,10 +78,43 @@ jobs:
             fi
           done
           exit 1
+      - name: Put the apps that changed up a version
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token || github.token }}
+          API: repos/${{ github.repository }}/git
+        run: |
+          if git fetch -q origin refs/stores/latest; then
+            parent=$(git rev-parse FETCH_HEAD)
+            git show FETCH_HEAD:versions.json | tee before.json > versions.json
+          fi
+          python scripts/build.py --check --versions versions.json
+          if cmp -s before.json versions.json; then exit 0; fi
+          tree=$(jq -n --rawfile content versions.json \
+            '{tree: [{path: "versions.json", mode: "100644", type: "blob", $content}]}' \
+            | gh api "$API/trees" --input - --jq .sha)
+          commit=$(gh api "$API/commits" -f message="chore: update versions.json" \
+            -f tree="$tree" ${parent:+-f "parents[]=$parent"} --jq .sha)
+          if [ "$parent" ]; then
+            gh api -X PATCH "$API/refs/stores/latest" -f sha="$commit" --silent
+          else
+            gh api "$API/refs" -f ref=refs/stores/latest -f sha="$commit" --silent
+          fi
+
+  deploy:
+    name: 🕸️ Website
+    needs: lists
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy.yml # zizmor: ignore[self-repository] actionlint can't read $/ yet
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
   tag:
     name: 🔖 Tag
-    needs: lists
+    needs: [lists, deploy]
+    if: ${{ !failure() && !cancelled() }}
     permissions:
       contents: write
     uses: ./.github/workflows/tag.yml # zizmor: ignore[self-repository] actionlint can't read $/ yet
