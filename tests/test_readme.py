@@ -33,7 +33,8 @@ class ReadmeTest(AppsTest):
             platforms_table([arcane, compose]),
             "| Platform | Where to go | What to paste |\n"
             "| --- | --- | --- |\n"
-            "| Arcane | Templates --> Registries --> Add Registry"
+            "| [Arcane](https://selfhosted-templates.peng.ly/arcane)"
+            " | Templates --> Registries --> Add Registry"
             " | `https://selfhosted-templates.peng.ly/arcane.json` |\n",
         )
 
