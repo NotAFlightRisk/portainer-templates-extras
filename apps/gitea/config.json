@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "gitea",
+  "available": true,
+  "name": "Gitea",
+  "tipi_version": 1,
+  "version": "28",
+  "short_desc": "Host your own Git repos, with issues and pull requests",
+  "author": "go-gitea",
+  "source": "https://github.com/go-gitea/gitea",
+  "website": "https://selfhosted-templates.peng.ly/gitea",
+  "categories": [
+    "development",
+    "utilities"
+  ],
+  "port": 3250,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "GITEA_SSH_PORT",
+      "label": "Host port for Git over SSH",
+      "type": "text",
+      "required": false,
+      "default": "2223"
+    },
+    {
+      "env_variable": "GITEA__server__ROOT_URL",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://git.example.com/. Only for moving it to a new address after it's set up. This is GITEA__server__ROOT_URL in the notes."
+    }
+  ]
+}

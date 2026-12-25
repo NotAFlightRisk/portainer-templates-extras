@@ -127,6 +127,10 @@
     "hash": "bc4837c2a6bf8324b250ed7b4c7d3955cb4c8dfa05e79bc30e1e69376bd2ed3f",
     "version": 4
   },
+  "gitea": {
+    "hash": "78debdd00d7380334cbc9518084720c30ba574bb2e3ddadca97da7343a200a6c",
+    "version": 1
+  },
   "glpi": {
     "hash": "9a29973bc1c3b9afd6a0dfe2b1ff8ab4067209041a972c1e30751160875d18cb",
     "version": 4
