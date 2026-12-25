@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "excalidraw",
+  "available": true,
+  "name": "Excalidraw",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Whiteboard for sketching diagrams that look hand-drawn",
+  "author": "excalidraw",
+  "source": "https://github.com/excalidraw/excalidraw",
+  "website": "https://selfhosted-templates.peng.ly/excalidraw",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8490,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}
