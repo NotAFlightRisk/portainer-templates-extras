@@ -211,7 +211,9 @@
           <p>
             The volumes are where the data lives, so keep them when you update.
             {#each onPorts as { on } (on)}
-              <span data-on={on}>If something else is using a port already, just change it.</span>
+              <span data-on={on}>
+                If something else is using a port on your server already, change that one.
+              </span>
             {/each}
           </p>
           <div class="table">
