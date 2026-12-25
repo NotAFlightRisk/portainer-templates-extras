@@ -13,7 +13,7 @@ from urllib.error import HTTPError, URLError
 
 import pretend
 from build import STORES, checked_apps
-from containers import access, docker, in_busybox, locked_out
+from containers import access, containers, docker, in_busybox, locked_out, steady
 from stores import skips, slug, umbrel
 
 BY_NAME = {slug(store): store for store in STORES}
@@ -74,6 +74,19 @@ def answers(url, name, timeout):
     return False
 
 
+def unsteady(name, timeout):
+    """Containers that never manage to stay up, as the web page can answer without them"""
+    deadline = time.monotonic() + timeout
+    while True:
+        found = [each for each in containers(name) if not steady(each["State"])]
+        if not found or time.monotonic() > deadline:
+            return [
+                f"{each['Name'][1:]} ({each['State']['Status']}, {each['RestartCount']} restarts, {each['State'].get('Health')})"
+                for each in found
+            ]
+        time.sleep(3)
+
+
 def logs(name):
     return subprocess.run(
         ["docker", "compose", "-p", name, "logs", "--tail", "40"],
@@ -124,6 +137,10 @@ def smoke(app, platform, timeout, prune):
             print(f"✗ {app.name} never answered on {url}\n{logs(name)}")
             for volume, (uid, gid, _) in volumes.items():
                 print(f"  Docker would give {volume} to {uid}:{gid}")
+            return False
+        if down := unsteady(name, timeout):
+            print(f"✗ {app.name} answers, but {', '.join(down)} won't stay up")
+            print(logs(name))
             return False
         if stuck := locked_out(name, volumes):
             print(f"✗ {app.name} can't save anything, so app.yml needs owner: {stuck}")
