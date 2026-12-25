@@ -79,7 +79,9 @@
       <header>
         <AppLogo src={app.logo} title={app.name} size={56} eager />
         <div class="title">
-          <h1>{app.name}</h1>
+          <h1>
+            {#each app.name.split(/\b(?=[A-Z])/) as word}{word}<wbr />{/each}
+          </h1>
           <p class="categories">{app.categories.join(' / ')}</p>
         </div>
       </header>

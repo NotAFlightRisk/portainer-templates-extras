@@ -41,7 +41,7 @@
       }
     }
 
-    @media (max-width: 40rem) {
+    @media (max-width: 35rem) {
       grid-template-columns: auto 1fr;
       grid-template-rows: auto;
       grid-template-areas:
@@ -49,7 +49,6 @@
         'tagline tagline'
         'categories categories';
       align-items: center;
-      column-gap: var(--space-m);
       padding: var(--space-m);
 
       & .tagline {
