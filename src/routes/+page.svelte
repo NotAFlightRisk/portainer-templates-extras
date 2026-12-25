@@ -7,6 +7,7 @@
   import LogoStrip from '#lib/components/LogoStrip.svelte';
   import Picker from '#lib/components/Picker.svelte';
   import Seo from '#lib/components/Seo.svelte';
+  import { chosen } from '#lib/platform.svelte.js';
   import { moreApps, site } from '#lib/site.js';
   import type { Card } from '#lib/types.js';
   import type { Snapshot } from './$types';
@@ -17,11 +18,14 @@
 
   let query = $state('');
   let category = $state('');
+  let works = $state(true);
 
-  export const snapshot: Snapshot<{ query: string; category: string }> = {
-    capture: () => ({ query, category }),
-    restore: (saved) => ({ query, category } = saved)
+  export const snapshot: Snapshot<{ query: string; category: string; works: boolean }> = {
+    capture: () => ({ query, category, works }),
+    restore: (saved) => ({ query, category, works } = saved)
   };
+
+  const platform = $derived(data.table.find(({ id }) => id === chosen.id) ?? data.table[0]);
 
   const categories = $derived([...new Set(data.apps.flatMap((app) => app.categories))].sort());
   const words = $derived(query.toLowerCase().split(/\s+/).filter(Boolean));
@@ -29,9 +33,10 @@
     const text = [name, tagline, description, ...categories].join(' ').toLowerCase();
     return words.every((word) => text.includes(word));
   };
-  const shown = $derived(
+  const found = $derived(
     data.apps.filter((app) => (!category || app.categories.includes(category)) && matches(app))
   );
+  const shown = $derived(found.filter(({ missing }) => !works || !missing.includes(platform.id)));
 
   const graph = $derived([
     {
@@ -113,6 +118,12 @@
           {/each}
         </select>
       </label>
+      {#if platform.total < total}
+        <label class="works">
+          <input type="checkbox" bind:checked={works} />
+          Only what works on {platform.name}
+        </label>
+      {/if}
     </form>
 
     <p class="count" aria-live="polite">
@@ -125,6 +136,10 @@
           <li><AppCard {app} /></li>
         {/each}
       </ul>
+    {:else if found.length}
+      <p class="empty">
+        That won't work on {platform.name}, but you can untick the box above to see it anyway.
+      </p>
     {:else}
       <p class="empty">
         Nothing matches that. Try another word, or <a href={site.requestApp}>ask for the app</a> and someone
@@ -313,6 +328,25 @@
     font: 600 var(--text-s) / 1.4 var(--font-sans);
     appearance: none;
     cursor: pointer;
+  }
+
+  .works {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding-inline: var(--space-xs);
+    min-height: 2.25rem;
+    color: var(--text-muted);
+    font-size: var(--text-s);
+    cursor: pointer;
+
+    & input {
+      width: 1.1rem;
+      height: 1.1rem;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: inherit;
+    }
   }
 
   .count {

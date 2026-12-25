@@ -63,8 +63,8 @@ function platformTab(platform: Platform, apps: App[]): Tab {
   if (url) {
     const passwords = form
       ? `${fill}, fill in any passwords that it asks for. The rest are made for you`
-      : (made ?? `${fill}, fill in any passwords that it needs`);
-    const steps = [say(pick, { app: 'an app' }), passwords, deploy];
+      : (made ?? (fill && `${fill}, fill in any passwords that it needs`));
+    const steps = [say(pick, { app: 'an app' }), passwords, deploy].filter(Boolean);
     return {
       id,
       label,

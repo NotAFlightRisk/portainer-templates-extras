@@ -9,6 +9,8 @@ export const ids = [
   'truenas',
   'runtipi',
   'umbrel',
+  'zimaos',
+  'casaos',
   'docker-compose'
 ] as const;
 

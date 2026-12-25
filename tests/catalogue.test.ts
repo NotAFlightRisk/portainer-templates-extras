@@ -38,6 +38,16 @@ describe('the list of apps', () => {
   });
 });
 
+describe("an app's card", () => {
+  it("has the platforms that it won't work on, if they have a page", async () => {
+    const { toCard } = await load(new Response());
+    const thing = app();
+    thing.on.casaos.skip = 'it needs a password';
+    Object.assign(thing.on, { newer: thing.on.casaos });
+    expect(toCard(thing).missing).toEqual(['casaos']);
+  });
+});
+
 describe('which apps the main list has', () => {
   const found = async (mainList: Response) => {
     const { inMainList } = await load(mainList);
