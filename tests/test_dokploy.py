@@ -1,9 +1,9 @@
 import json
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 
-import tomllib
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -50,6 +50,11 @@ class DokployTest(AppsTest):
             with self.subTest(kind=kind, default=default):
                 found = self.value({"url": kind}, f"${{KEY:-{default}}}")
                 self.assertEqual(found, expected)
+
+    def test_an_address_you_only_need_for_https_is_left_for_you_to_add(self):
+        details = with_settings(KEY={"label": "Key", "url": "full", "advanced": True})
+        template, _ = self.made(details, with_env("A: ${KEY:-}"))
+        self.assertIn("\n#KEY=\n", template)
 
     def test_apps_are_told_about_the_proxy(self):
         self.assertEqual(self.value({"proxied": "true"}, "${KEY:-false}"), "true")

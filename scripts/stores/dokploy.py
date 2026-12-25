@@ -44,7 +44,7 @@ def filled(setting):
     if setting.secret or (setting.required and setting.recipe):
         kind, size = setting.recipe
         value = f"${{hash:{int(size) * 2}}}" if kind == "hex" else f"${{base64:{size}}}"
-    elif setting.url:
+    elif setting.url and (setting.required or setting.default):
         value = setting.address(f"http://{HOST}", HOST)
     else:
         value = setting.proxied

@@ -22,7 +22,7 @@ class LogosTest(AppsTest):
         app = self.load()
         path = self.folder / "dokploy" / "blueprints" / "thing" / "logo.png"
         path.parent.mkdir(parents=True)
-        with patch.object(logos, "fetch", fetch):
+        with patch.object(logos, "fetch", fetch), patch.object(logos, "report"):
             logos.save(app, self.folder)
         return path.read_bytes() if path.exists() else None
 

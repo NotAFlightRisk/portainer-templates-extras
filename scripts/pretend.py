@@ -4,9 +4,9 @@ import base64
 import json
 import re
 import secrets
+import tomllib
 from urllib.parse import urlsplit
 
-import tomllib
 from stores import dokploy
 from stores.compose import quoted
 
@@ -42,7 +42,8 @@ def as_dokploy(app, address):
     """(compose file, .env) with the domain and the secrets it makes up"""
     files, folder = dokploy.files([app]), dokploy.folder(app)
     env = "\n".join(tomllib.loads(files[f"{folder}/template.toml"])["config"]["env"])
-    env = env.replace(dokploy.HOST, urlsplit(address).netloc)
+    env = env.replace(f"http://{dokploy.HOST}", address)
+    env = env.replace(dokploy.HOST, urlsplit(address).hostname)
     env = re.sub(r"\$\{hash:(\d+)\}", lambda m: generate("hex", int(m[1]) / 2), env)
     env = re.sub(r"\$\{base64:(\d+)\}", lambda m: generate("base64", m[1]), env)
     return files[f"{folder}/docker-compose.yml"], env

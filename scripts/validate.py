@@ -74,7 +74,11 @@ def starts(app, platform):
     """What docker compose has to say about a platform's version of the app, if anything"""
     with tempfile.TemporaryDirectory() as folder:
         pretend.write(app, platform, ADDRESS, Path(folder))
-        return config("--project-directory", folder).stderr.strip()
+        done = config("--project-directory", folder)
+        failed = (
+            f"docker compose stopped with {done.returncode}" if done.returncode else ""
+        )
+        return done.stderr.strip() or failed
 
 
 def dokploy(apps, folder):
