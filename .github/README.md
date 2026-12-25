@@ -12,15 +12,15 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 127 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 127 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 127 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 127 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 121 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 126 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 126 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
-| [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 54 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
-| [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 54 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 128 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 128 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 128 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 128 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 122 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 127 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 127 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 55 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
+| [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 55 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
 
 Portainer and Dokploy only take one URL, so ours replaces the list you've got now, but it won't touch anything you've already installed. The main [Portainer Templates](https://portainer-templates.as93.net) list pulls in every app here too, so if you're using that, you've already got them. Ours is for when you only want these, or want the newest ones before the main list picks them up.
@@ -86,6 +86,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/espocrm/espocrm/master/client/img/favicon-196.png" width="16" alt="" /> [EspoCRM](https://github.com/espocrm/espocrm) | Keep track of customers, leads and sales | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/ether/etherpad/develop/src/etherpad_icon.svg" width="16" alt="" /> [Etherpad](https://github.com/ether/etherpad) | Write documents together in real time | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/evcc-io/evcc/master/assets/public/meta/android-chrome-512x512.png" width="16" alt="" /> [evcc](https://github.com/evcc-io/evcc) | Charge your electric car from spare solar |  |
+| <img src="https://raw.githubusercontent.com/excalidraw/excalidraw/master/public/favicon.svg" width="16" alt="" /> [Excalidraw](https://github.com/excalidraw/excalidraw) | Whiteboard for sketching diagrams that look hand-drawn |  |
 | <img src="https://raw.githubusercontent.com/mayswind/ezbookkeeping/main/public/touchicon.png" width="16" alt="" /> [ezBookkeeping](https://github.com/mayswind/ezbookkeeping) | Log what you spend and earn, on any device | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/jeffvli/feishin/development/assets/icons/256x256.png" width="16" alt="" /> [Feishin](https://github.com/jeffvli/feishin) | Web player for Navidrome, Jellyfin and OpenSubsonic |  |
 | <img src="https://raw.githubusercontent.com/firefly-iii/firefly-iii/main/public/images/logo.png" width="16" alt="" /> [Firefly III](https://github.com/firefly-iii/firefly-iii) | See where your money goes, with budgets and reports | ZimaOS, CasaOS |
