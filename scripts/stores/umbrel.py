@@ -1,14 +1,13 @@
 """An app store for Umbrel, which makes the secrets up and has every app on the same network"""
 
 import hashlib
-import re
 from dataclasses import replace
 from functools import partial
 
 from hostnames import renamed
-from model import NAME as VARIABLE_NAME
-from model import SITE, VARIABLE, defaulted
-from notes import filled_in
+from inside import found_in, names, switches
+from model import SITE, defaulted
+from notes import cant_change, filled_in
 from rewrite import behind_proxy, in_folders, swap, to_yaml
 
 NAME = "Umbrel"
@@ -91,10 +90,6 @@ def made_up(setting):
     return bool(setting.secret and setting.recipe and not setting.bare)
 
 
-def is_address(setting):
-    return bool(setting.url and (setting.required or setting.default))
-
-
 def is_password(setting):
     return bool(setting.password and setting.required)
 
@@ -103,29 +98,17 @@ def value(setting):
     """What a setting is until somebody changes it, as there's no form to ask them on"""
     if made_up(setting):
         return f"${{{setting.name}}}"
-    if is_address(setting):
+    if setting.is_address:
         return setting.address(ADDRESS, HOST)
     return "${APP_PASSWORD}" if setting.required else setting.default
-
-
-def found_in(app):
-    """{setting: {variable: [service]}} for the ones that are all there is in a variable"""
-    settings, found = {setting.name for setting in app.settings}, {}
-    for service, spec in app.services.items():
-        for name, text in (spec.get("environment") or {}).items():
-            match = VARIABLE.fullmatch(f"${name}" if text is None else str(text))
-            setting = match and (match[1] or match[4])
-            if setting in settings and match[2] != ":+":
-                found.setdefault(setting, {}).setdefault(name, []).append(service)
-    return found
 
 
 def changeable(app):
     """Umbrel changes a container's own variables, so they go by the names that it has for them"""
     app = behind_proxy(app)
-    login, found = app.login.get("password"), found_in(app)
+    login, found = app.login.get("password"), names(app)
     return {
-        setting.name: replace(setting, name=next(iter(found[setting.name])))
+        setting.name: replace(setting, name=found[setting.name])
         for setting in app.settings
         if setting.name in found
         and not made_up(setting)
@@ -142,24 +125,14 @@ def address(app):
 
 
 def guide(app):
-    changes = changeable(app)
-    names = {name: next(iter(found)) for name, found in found_in(app).items()}
-    notes = [
-        re.sub(VARIABLE_NAME, lambda m: names.get(m[0], m[0]), text)
-        for text in filled_in(app, address(app), SETTINGS)
-    ]
-    stuck = [
-        f"`{setting.name}` can't be changed on Umbrel, so skip that bit."
-        for setting in behind_proxy(app).settings
-        if not setting.required
-        and setting.name not in names
-        and f"`{setting.name}`" in app.note
-    ]
+    changes, found = changeable(app), names(app)
+    notes = filled_in(app, address(app), SETTINGS, found)
+    stuck = cant_change(behind_proxy(app), NAME, found)
     moved = [
         f"`{setting.name}` starts out as `{setting.address(address(app), 'umbrel.local')}`,"
         " so change that if you open it on any other address."
         for setting in changes.values()
-        if is_address(setting)
+        if setting.is_address
     ]
     password = [PASSWORD] if any(map(is_password, app.settings)) else []
     locked = LOCKED + (WHERE if changes else "")
@@ -234,7 +207,7 @@ def suggested(app, setting, name, services):
     label = setting.label if setting.label.endswith("?") else f"{setting.label}."
     note = f"{label} {setting.help}".strip()
     default = "made by Umbrel" if is_password(setting) else setting.default
-    if is_address(setting):
+    if setting.is_address:
         default = setting.address(address(app), "umbrel.local")
     about = {
         "name": name,
@@ -246,26 +219,26 @@ def suggested(app, setting, name, services):
     return about | ({"options": options} if options else {})
 
 
-def switched_on(app, names):
-    """Variables that wait for somebody to fill in a setting, which Umbrel can't do for them"""
-    for service, spec in app.services.items():
-        for name, text in (spec.get("environment") or {}).items():
-            match = VARIABLE.fullmatch(str(text))
-            if match and match[2] == ":+" and match[1] in names:
-                note = f"Set this to {match[3]} once you've filled in {names[match[1]].name}."
-                yield {"name": name, "services": [service], "default": "", "note": note}
-
-
 def environment(app):
-    names, proxied = changeable(app), behind_proxy(app)
+    changes, proxied = changeable(app), behind_proxy(app)
     found = found_in(proxied)
     settings = [
         suggested(app, setting, name, services)
         for setting in proxied.settings
-        if setting.name in names
+        if setting.name in changes
         for name, services in found[setting.name].items()
     ]
-    return settings + [*switched_on(proxied, names)]
+    switched_on = [
+        {
+            "name": name,
+            "services": [service],
+            "default": "",
+            "note": f"Set this to {word} once you've filled in {changes[setting].name}.",
+        }
+        for service, name, setting, word in switches(proxied)
+        if setting in changes
+    ]
+    return settings + switched_on
 
 
 def manifest(app, files):

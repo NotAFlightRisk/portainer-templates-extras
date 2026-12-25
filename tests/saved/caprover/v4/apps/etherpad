@@ -1,0 +1,77 @@
+{
+  "captainVersion": 4,
+  "services": {
+    "$$cap_appname": {
+      "image": "etherpad/etherpad:3",
+      "environment": {
+        "NODE_ENV": "production",
+        "ADMIN_PASSWORD": "$$cap_etherpad_admin_password$$",
+        "DB_TYPE": "postgres",
+        "DB_HOST": "srv-captain--$$cap_appname-postgres",
+        "DB_PORT": 5432,
+        "DB_NAME": "etherpad",
+        "DB_USER": "etherpad",
+        "DB_PASS": "$$cap_etherpad_db_password$$",
+        "TRUST_PROXY": "$$cap_etherpad_trust_proxy$$"
+      },
+      "volumes": [
+        "$$cap_appname-var:/opt/etherpad-lite/var",
+        "$$cap_appname-plugins:/opt/etherpad-lite/src/plugin_packages"
+      ],
+      "depends_on": [
+        "$$cap_appname-postgres"
+      ],
+      "caproverExtra": {
+        "containerHttpPort": 9001,
+        "websocketSupport": true
+      }
+    },
+    "$$cap_appname-postgres": {
+      "image": "postgres:17-alpine",
+      "environment": {
+        "POSTGRES_DB": "etherpad",
+        "POSTGRES_USER": "etherpad",
+        "POSTGRES_PASSWORD": "$$cap_etherpad_db_password$$"
+      },
+      "volumes": [
+        "$$cap_appname-postgres-data:/var/lib/postgresql/data"
+      ],
+      "caproverExtra": {
+        "notExposeAsWebApp": true
+      }
+    }
+  },
+  "caproverOneClickApp": {
+    "displayName": "Etherpad",
+    "isOfficial": false,
+    "description": "Write documents together in real time",
+    "documentation": "https://docs.etherpad.org",
+    "variables": [
+      {
+        "id": "$$cap_etherpad_admin_password$$",
+        "label": "Admin password",
+        "defaultValue": "$$cap_gen_random_hex(64)",
+        "description": "For the admin panel at /admin, where you sign in as admin.",
+        "validRegex": "/.+/"
+      },
+      {
+        "id": "$$cap_etherpad_db_password$$",
+        "label": "Database password",
+        "defaultValue": "$$cap_gen_random_hex(64)",
+        "description": "Keep it the same when you redeploy, or Etherpad can't reach its database.",
+        "validRegex": "/.+/"
+      },
+      {
+        "id": "$$cap_etherpad_trust_proxy$$",
+        "label": "Behind a reverse proxy?",
+        "defaultValue": "true",
+        "description": "It can be `false` (No) or `true` (Yes).",
+        "validRegex": "/.+/"
+      }
+    ],
+    "instructions": {
+      "start": "Collaborative text editor where everyone types in the same document at once, with history, chat and plugins. This one runs on Postgres.\n\nThe password's already on the form, so save it somewhere before you deploy it.\n\nDocs: https://docs.etherpad.org",
+      "end": "Admin password: `$$cap_etherpad_admin_password$$`\n\nOpen `http://$$cap_appname.$$cap_root_domain` and start a pad. Anyone who can reach it can create and edit pads, so keep it off the open internet or put a login in front of it. The admin panel is at `/admin`, user `admin`. Pads are stored in Postgres, in the `postgres-data` volume."
+    }
+  }
+}

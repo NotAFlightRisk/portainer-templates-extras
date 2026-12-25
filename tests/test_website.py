@@ -6,10 +6,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import DETAILS, AppsTest, with_env, with_settings
-from stores import coolify, dokploy, portainer, runtipi, truenas, umbrel
+from stores import caprover, coolify, dokploy, portainer, runtipi, truenas, umbrel
 from website import files
 
-STORES = [portainer, dokploy, coolify, truenas, runtipi, umbrel]
+STORES = [portainer, dokploy, coolify, caprover, truenas, runtipi, umbrel]
 
 
 class WebsiteTest(AppsTest):
@@ -32,6 +32,7 @@ class WebsiteTest(AppsTest):
                 "portainer": everything,
                 "dokploy": ["TOKEN"],
                 "coolify": ["TOKEN"],
+                "caprover": ["TOKEN"],
                 "truenas": everything,
                 "runtipi": ["TOKEN"],
                 "umbrel": [],
@@ -53,6 +54,7 @@ class WebsiteTest(AppsTest):
                 "portainer": port,
                 "dokploy": {},
                 "coolify": {},
+                "caprover": {},
                 "truenas": {},
                 "runtipi": {},
                 "umbrel": {},

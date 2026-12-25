@@ -1,0 +1,63 @@
+{
+  "captainVersion": 5,
+  "services": {
+    "$$cap_appname": {
+      "image": "ghcr.io/pouzor/homelable-frontend:latest",
+      "environment": {
+        "BACKEND_UPSTREAM": "srv-captain--$$cap_appname-backend:8000"
+      },
+      "depends_on": [
+        "$$cap_appname-backend"
+      ],
+      "caproverExtra": {
+        "containerHttpPort": 80,
+        "websocketSupport": true
+      }
+    },
+    "$$cap_appname-backend": {
+      "image": "ghcr.io/pouzor/homelable-backend:latest",
+      "command": [
+        "sh",
+        "-c",
+        "export AUTH_PASSWORD_HASH=\"$(python scripts/hash_password.py \"$HOMELABLE_PASSWORD\")\" && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+      ],
+      "environment": {
+        "SECRET_KEY": "$$cap_homelable_secret_key$$",
+        "HOMELABLE_PASSWORD": "$$cap_homelable_password$$",
+        "CORS_ORIGINS": "[\"http://$$cap_appname.$$cap_root_domain\"]"
+      },
+      "volumes": [
+        "$$cap_appname-data:/app/data"
+      ],
+      "caproverExtra": {
+        "notExposeAsWebApp": true
+      }
+    }
+  },
+  "caproverOneClickApp": {
+    "displayName": "Homelable",
+    "isOfficial": false,
+    "description": "Live map of everything on your home network",
+    "documentation": "https://github.com/Pouzor/homelable",
+    "variables": [
+      {
+        "id": "$$cap_homelable_password$$",
+        "label": "Password",
+        "defaultValue": "$$cap_gen_random_hex(32)",
+        "description": "What you log in with, as the user admin. Under 72 characters, and leave out $ signs and quotes.",
+        "validRegex": "/.+/"
+      },
+      {
+        "id": "$$cap_homelable_secret_key$$",
+        "label": "Secret key",
+        "defaultValue": "$$cap_gen_random_hex(64)",
+        "description": "Signs the logins.",
+        "validRegex": "/.+/"
+      }
+    ],
+    "instructions": {
+      "start": "Network diagram for your homelab: scan for devices, arrange them on a canvas with the links between them, and see live which are up. Imports from Proxmox, UniFi, Unraid, Tailscale and more.\n\nThe password's already on the form, so save it somewhere before you deploy it.\n\nIt needs CapRover 1.17 or newer.\n\nDocs: https://github.com/Pouzor/homelable",
+      "end": "Password: `$$cap_homelable_password$$`\n\nSet the **address** to exactly what you'll type into your browser, `http://` and port included. With the wrong address it all still works, but devices going up or down don't show until you reload the page. Then open `http://$$cap_appname.$$cap_root_domain` and log in as **admin** with your password. To change the password later, edit it in its App Configs and redeploy. The canvas starts off with a made-up demo network, which you can delete. To map your own, click Scan Network, put in your range (like `192.168.1.0/24`), then add what it finds from Device Inventory. It scans from inside Docker, so it can see the devices on your network but not their MAC addresses, which means that a device whose IP changes shows up as a new one. One-off imports from Proxmox, Unraid, Tailscale and so on ask for their login in the import window, but syncing them on a schedule needs settings that this template leaves out. Floor plan images have to be under 1 MB for now. Everything lives in the `homelable-data` volume. No analytics, but the page checks GitHub for new versions, and any brand icons you pick load from jsDelivr.\n\nIf you turn on HTTPS, change the address in its App Configs. That's `CORS_ORIGINS` in `$$cap_appname-backend`."
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "captainVersion": 4,
+  "services": {
+    "$$cap_appname": {
+      "image": "rustfs/rustfs:latest",
+      "environment": {
+        "RUSTFS_ACCESS_KEY": "$$cap_rustfs_admin_user$$",
+        "RUSTFS_SECRET_KEY": "$$cap_rustfs_secret_key$$",
+        "RUSTFS_OBS_LOG_DIRECTORY": ""
+      },
+      "volumes": [
+        "$$cap_appname-data:/data"
+      ],
+      "ports": [
+        "$$cap_rustfs_api_port$$:9000"
+      ],
+      "caproverExtra": {
+        "containerHttpPort": 9001,
+        "websocketSupport": true
+      }
+    }
+  },
+  "caproverOneClickApp": {
+    "displayName": "RustFS",
+    "isOfficial": false,
+    "description": "S3-compatible storage for your files and apps",
+    "documentation": "https://docs.rustfs.com/installation/docker/",
+    "variables": [
+      {
+        "id": "$$cap_rustfs_admin_user$$",
+        "label": "Admin user (access key)",
+        "defaultValue": "admin",
+        "description": "",
+        "validRegex": "/.+/"
+      },
+      {
+        "id": "$$cap_rustfs_secret_key$$",
+        "label": "Admin password (secret key)",
+        "defaultValue": "$$cap_gen_random_hex(32)",
+        "description": "To change it later, change it here and redeploy.",
+        "validRegex": "/.+/"
+      },
+      {
+        "id": "$$cap_rustfs_api_port$$",
+        "label": "Host port for the S3 API",
+        "defaultValue": "9010",
+        "description": "",
+        "validRegex": "/.+/"
+      }
+    ],
+    "instructions": {
+      "start": "S3-compatible object storage written in Rust, an open-source alternative to MinIO, with a web console for browsing buckets and managing users, policies and access keys.\n\nThe password's already on the form, so save it somewhere before you deploy it.\n\nDocs: https://docs.rustfs.com/installation/docker/",
+      "end": "Admin password (secret key): `$$cap_rustfs_secret_key$$`\n\nOpen the console at `http://$$cap_appname.$$cap_root_domain` and log in with the admin user as the account (`admin` unless you changed it) and the secret key as the key. S3 clients and SDKs go to `http://<your-host>:9010`, with path-style addressing and region `us-east-1`. Buckets start private. Rather than hand the admin's keys to other apps, make them their own user under Users. Changing the secret key on the form and redeploying changes the admin's password, and other users carry on as they were. Everything lives in the `rustfs-data` volume, as a single drive with no redundancy, so back it up like any other data."
+    }
+  }
+}

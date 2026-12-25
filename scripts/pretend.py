@@ -10,13 +10,14 @@ import tomllib
 from urllib.parse import urlsplit
 
 import yaml
-from model import VARIABLE, Loader, variables
+from model import VARIABLE, Loader, variables, volume_source
 from rewrite import to_yaml
-from stores import coolify, dokploy, runtipi, truenas, umbrel
+from stores import caprover, coolify, dokploy, runtipi, truenas, umbrel
 from stores.compose import quoted
 
 STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
 COOLIFY_KEY = re.compile(r"SERVICE_(HEX|REALBASE64)_(32|64|128)_[A-Z0-9]+")
+CAPROVER_HEX = re.compile(r"\$\$cap_gen_random_hex\((\d+)\)")
 
 
 def generate(kind, size):
@@ -82,6 +83,40 @@ def as_coolify(app, address):
     for service in compose["services"].values():
         service["env_file"] = ".env"
     return to_yaml(compose), env
+
+
+def caprover_form(template, name):
+    """(template, {variable: value}) once you've named it and hit Deploy, with the rest left alone"""
+    template = json.loads(
+        CAPROVER_HEX.sub(lambda m: secrets.token_hex(128)[: int(m[1])], template)
+    )
+    fields = template["caproverOneClickApp"]["variables"]
+    values = {field["id"]: field["defaultValue"] for field in fields}
+    blank = [f["id"] for f in fields if "validRegex" in f and not f["defaultValue"]]
+    fields.insert(0, {"id": caprover.APP, "label": "App Name"})
+    return template, {caprover.APP: name} | values | dict.fromkeys(blank, STAND_IN)
+
+
+def as_caprover(app, address):
+    """(compose file, empty .env) with every service under the name that it gets there"""
+    text = caprover.files([app])[caprover.where(app)]
+    text = text.replace(f"http://{caprover.DOMAIN}", address)
+    text = text.replace(caprover.DOMAIN, urlsplit(address).hostname)
+    template, values = caprover_form(text, app.slug)
+    text = json.dumps(template["services"])
+    for name, value in values.items():
+        text = text.replace(name, json.dumps(value)[1:-1])
+    services, volumes = json.loads(text), {}
+    for name, spec in services.items():
+        web = spec.pop("caproverExtra").get("containerHttpPort")
+        spec["ports"] = spec.get("ports", []) + (
+            [f"{app.web_port}:{web}"] if web else []
+        )
+        spec["networks"] = {"default": {"aliases": [f"srv-captain--{name}"]}}
+        spec["restart"] = "unless-stopped"
+        volumes |= {volume_source(v): {} for v in spec.get("volumes", [])}
+    compose = {"services": services, "volumes": volumes}
+    return to_yaml(compose).replace("$", "$$"), ""
 
 
 def as_truenas(app, address):
@@ -158,6 +193,7 @@ PLATFORMS = {
     "portainer": as_portainer,
     "dokploy": as_dokploy,
     "coolify": as_coolify,
+    "caprover": as_caprover,
     "truenas": as_truenas,
     "runtipi": as_runtipi,
     "umbrel": as_umbrel,
