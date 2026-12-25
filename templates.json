@@ -2447,6 +2447,54 @@
     {
       "id": 73,
       "type": 3,
+      "title": "Paperless-ngx",
+      "name": "paperless-ngx",
+      "description": "Document manager that reads your scans and PDFs, so that you can search for anything in them. Sorts them by sender, type and tags, learns how you file things, and can pick up new ones from a folder or your email. Source: https://github.com/paperless-ngx/paperless-ngx",
+      "categories": [
+        "Documents",
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://avatars.githubusercontent.com/u/99562962",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "PAPERLESS_SECRET_KEY",
+          "label": "Secret key (required)",
+          "description": "Signs the logins. Changing it logs everyone out. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "PAPERLESS_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Keep it the same when you redeploy, or Paperless can't reach its database. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "PAPERLESS_LANGUAGE",
+          "label": "Language of your documents",
+          "description": "A three letter code, like eng, deu, fra, ita or spa. Put a + between them if you've got more than one, like eng+deu.",
+          "default": "eng"
+        },
+        {
+          "name": "PAPERLESS_TZ",
+          "label": "Time zone",
+          "description": "Like Europe/London",
+          "default": "UTC"
+        },
+        {
+          "name": "PAPERLESS_WEB_PORT",
+          "label": "Host port for the web UI",
+          "default": "8010"
+        }
+      ],
+      "note": "Fill in the <b>secret key</b> and <b>database password</b> before you deploy, since the stack won't start without them. Give it a few minutes to start, then open <code>http://&lt;your-host&gt;:8010</code> (or whichever port you picked) and make your account, which will be the admin. Sign-ups close after that, and you add other people under Users &amp; Groups.<br><br>Upload documents in the browser, or put them in the <code>paperless-consume</code> volume and they'll get picked up from there. The originals are kept in the <code>paperless-media</code> volume, and what it knows about them is in <code>paperless-db</code>, so back up both.<br><br>It can read English, German, French, Italian and Spanish already. For any others, add <code>PAPERLESS_EXTRA_LANGUAGES</code> to the stack's environment variables, with their codes, like <code>pol</code>, and then put the same code in <code>PAPERLESS_LANGUAGE</code> too. It downloads them each time it starts.<br><br>It works fine over plain http, or behind a proxy with HTTPS. It can't read Word or Excel files, as that needs two more services. It takes about 1 GB of memory. Docs: <a href=\"https://docs.paperless-ngx.com\" target=\"_blank\">docs.paperless-ngx.com</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/paperless-ngx/compose.yml"
+      }
+    },
+    {
+      "id": 74,
+      "type": 3,
       "title": "Papra",
       "name": "papra",
       "description": "Document archive for receipts, contracts, payslips and all the other paperwork you need to keep: upload them, search their text (scans included), and tag them by hand or with rules, in separate organisations for home and work. Source: https://github.com/papra-hq/papra",
@@ -2481,7 +2529,7 @@
       }
     },
     {
-      "id": 74,
+      "id": 75,
       "type": 3,
       "title": "Part-DB",
       "name": "part-db",
@@ -2516,7 +2564,7 @@
       }
     },
     {
-      "id": 75,
+      "id": 76,
       "type": 3,
       "title": "Password Pusher",
       "name": "password-pusher",
@@ -2552,7 +2600,7 @@
       }
     },
     {
-      "id": 76,
+      "id": 77,
       "type": 3,
       "title": "phpIPAM",
       "name": "phpipam",
@@ -2589,7 +2637,7 @@
       }
     },
     {
-      "id": 77,
+      "id": 78,
       "type": 3,
       "title": "PicoShare",
       "name": "picoshare",
@@ -2619,7 +2667,7 @@
       }
     },
     {
-      "id": 78,
+      "id": 79,
       "type": 3,
       "title": "Pinry",
       "name": "pinry",
@@ -2660,7 +2708,7 @@
       }
     },
     {
-      "id": 79,
+      "id": 80,
       "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
@@ -2686,7 +2734,7 @@
       }
     },
     {
-      "id": 80,
+      "id": 81,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -2721,7 +2769,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 82,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -2747,7 +2795,7 @@
       }
     },
     {
-      "id": 82,
+      "id": 83,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -2773,7 +2821,7 @@
       }
     },
     {
-      "id": 83,
+      "id": 84,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -2804,7 +2852,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -2835,7 +2883,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -2866,7 +2914,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -2907,7 +2955,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -2971,7 +3019,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -3019,7 +3067,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 90,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -3050,7 +3098,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 91,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -3081,7 +3129,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 92,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -3116,7 +3164,7 @@
       }
     },
     {
-      "id": 92,
+      "id": 93,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -3143,7 +3191,7 @@
       }
     },
     {
-      "id": 93,
+      "id": 94,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -3181,7 +3229,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 95,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -3213,7 +3261,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 96,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -3238,7 +3286,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 97,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -3285,7 +3333,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 98,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -3335,7 +3383,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 99,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -3365,7 +3413,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 100,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -3390,7 +3438,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 101,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -3426,7 +3474,7 @@
       }
     },
     {
-      "id": 101,
+      "id": 102,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -3452,7 +3500,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 103,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -3487,7 +3535,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -3529,7 +3577,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -3560,7 +3608,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -3586,7 +3634,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -3622,7 +3670,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -3664,7 +3712,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -3712,7 +3760,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -3738,7 +3786,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -3785,7 +3833,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -3826,7 +3874,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -3851,7 +3899,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -3877,7 +3925,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -3913,7 +3961,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -3944,7 +3992,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -3974,7 +4022,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -4000,7 +4048,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -4026,7 +4074,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -4063,7 +4111,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -4114,7 +4162,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
