@@ -28,18 +28,15 @@ export const catalogue = () => (loaded ??= read());
 
 /** How the main list tells titles apart, so "Super Productivity" is "super-productivity" */
 const squash = (title: string) => title.toLowerCase().replace(/[^a-z0-9]/g, '');
-const ourRepo = /\/NotAFlightRisk\/(portainer-templates-extras|selfhosted-templates)\b/i;
+/** It adds these when it has two of the same app */
+const suffix = /\s*\((container|stack|swarm|edge)\)$/i;
 
-interface Listed {
-  title: string;
-  maintainer?: string;
-}
-
-/** The apps that the main list took from us */
+/** Every app in the main list, whoever it came from */
 async function readMainList() {
-  const { templates } = (await get(`${site.mainList}/templates.json`)) as { templates: Listed[] };
-  const ours = templates.filter(({ maintainer }) => maintainer && ourRepo.test(maintainer));
-  return new Set(ours.map(({ title }) => squash(title)));
+  const { templates } = (await get(`${site.mainList}/templates.json`)) as {
+    templates: { title: string }[];
+  };
+  return new Set(templates.map(({ title }) => squash(title.replace(suffix, ''))));
 }
 
 let mainList: Promise<Set<string> | undefined> | undefined;
