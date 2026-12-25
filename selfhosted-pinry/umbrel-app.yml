@@ -1,0 +1,49 @@
+manifestVersion: 1.1
+id: selfhosted-pinry
+name: Pinry
+tagline: Pin and share images on your own boards
+icon: https://raw.githubusercontent.com/pinry/pinry/master/pinry-spa/public/favicon.png
+category: media
+version: latest-5d3f5db
+port: 28330
+path: ''
+description: |-
+  Self-hosted alternative to Pinterest for saving images you like. Pin them from a link, an upload or a browser extension, then sort them with tags and boards that can be public or private.
+
+  Open `http://umbrel.local:28330` and sign up. The first account isn't an admin, as everyone who signs up is just a normal user.
+
+  Anyone who can open the page can sign up, and unless you changed it here, they can see your pins without logging in (apart from the ones you mark as private). Once you've made your account, you can stop any more sign-ups by adding `SIGNUPS` to its environment variables, set to `False`, and redeploying. The button's still there after that, but it won't do anything. Even if your pins are only for people who are logged in, the image files open for anyone who has the link.
+
+  Pinry can't fetch images from other machines on your own network, so upload those instead. Your browser gets the icons from jsDelivr, and the avatars from Gravatar (using a hash of your email).
+
+  Everything lives in the `pinry-data` folder.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://pinry.github.io/pinry/install-with-docker/
+developer: pinry
+website: https://selfhosted-templates.peng.ly/pinry
+repo: https://github.com/pinry/pinry
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: PUBLIC
+    services:
+      - pinry
+    default: 'True'
+    note: Who can see your pins.
+    options:
+      - 'True'
+      - 'False'
+  - name: SIGNUPS
+    services:
+      - pinry
+    default: 'True'
+    note: Let people sign up.
+    options:
+      - 'True'
+      - 'False'

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "pinry",
+  "available": true,
+  "name": "Pinry",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Pin and share images on your own boards",
+  "author": "pinry",
+  "source": "https://github.com/pinry/pinry",
+  "website": "https://selfhosted-templates.peng.ly/pinry",
+  "categories": [
+    "media",
+    "utilities"
+  ],
+  "port": 8330,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "PINRY_PUBLIC",
+      "label": "Who can see your pins",
+      "type": "text",
+      "required": false,
+      "default": "True",
+      "options": [
+        {
+          "value": "True",
+          "label": "Anyone who can open the page"
+        },
+        {
+          "value": "False",
+          "label": "Only people who are logged in"
+        }
+      ]
+    },
+    {
+      "env_variable": "PINRY_SIGNUPS",
+      "label": "Let people sign up",
+      "type": "text",
+      "required": false,
+      "hint": "This is PINRY_SIGNUPS in the notes.",
+      "default": "True",
+      "options": [
+        {
+          "value": "True",
+          "label": "Yes"
+        },
+        {
+          "value": "False",
+          "label": "No"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+services:
+  pinry:
+    image: getpinry/pinry:latest
+    restart: unless-stopped
+    command:
+      - bash
+      - -c
+      - bash docker/scripts/bootstrap.sh && sed -i "s/^PUBLIC = .*/PUBLIC = $$PUBLIC/; s/^ALLOW_NEW_REGISTRATIONS = .*/ALLOW_NEW_REGISTRATIONS = $$SIGNUPS/" /data/local_settings.py && exec docker/scripts/start.sh
+    environment:
+      PUBLIC: ${PINRY_PUBLIC:-True}
+      SIGNUPS: ${PINRY_SIGNUPS:-True}
+    volumes:
+      - ${APP_DATA_DIR}/data/pinry-data:/data
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

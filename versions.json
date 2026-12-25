@@ -283,6 +283,10 @@
     "hash": "7df1a244f1bc235811083e58e2592f54b92e255500af8d2594ec4476a34cc018",
     "version": 5
   },
+  "pinry": {
+    "hash": "e385392f8623aeb9bf900a1e3f6055654ba2eb690a07826e80bf400bada25989",
+    "version": 1
+  },
   "plantuml-server": {
     "hash": "72a98d76914227e233fac4a8381cb73d2895e9e84a033f3a7a43f752f6743f3a",
     "version": 3
