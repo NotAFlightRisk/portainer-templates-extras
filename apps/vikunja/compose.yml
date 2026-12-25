@@ -1,0 +1,25 @@
+services:
+  vikunja:
+    image: vikunja/vikunja:2
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - "${VIKUNJA_PORT:-3456}:3456"
+    environment:
+      VIKUNJA_SERVICE_SECRET: ${VIKUNJA_SECRET:?Set a secret}
+      VIKUNJA_SERVICE_PUBLICURL: ${VIKUNJA_ADDRESS:-}
+      VIKUNJA_SERVICE_ENABLEREGISTRATION: ${VIKUNJA_SIGNUPS:-true}
+      VIKUNJA_CORS_ENABLE: ${VIKUNJA_CORS_ENABLE:-false}
+      VIKUNJA_MAILER_ENABLED: ${VIKUNJA_MAILER_ENABLED:-false}
+      VIKUNJA_MAILER_HOST: ${VIKUNJA_MAILER_HOST:-}
+      VIKUNJA_MAILER_PORT: ${VIKUNJA_MAILER_PORT:-587}
+      VIKUNJA_MAILER_USERNAME: ${VIKUNJA_MAILER_USERNAME:-}
+      VIKUNJA_MAILER_PASSWORD: ${VIKUNJA_MAILER_PASSWORD:-}
+      VIKUNJA_MAILER_FROMEMAIL: ${VIKUNJA_MAILER_FROMEMAIL:-}
+      VIKUNJA_DATABASE_PATH: /data/vikunja.db
+      VIKUNJA_FILES_BASEPATH: /data/files
+    volumes:
+      - vikunja-data:/data
+
+volumes:
+  vikunja-data:
