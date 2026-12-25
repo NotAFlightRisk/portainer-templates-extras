@@ -32,8 +32,11 @@ def fetch(url, headers=None):
     request = urllib.request.Request(
         url, headers={"User-Agent": "curl/8", **(headers or {})}
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.headers, response.read()
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.headers, response.read()
+    except TimeoutError as err:
+        raise URLError(err) from err
 
 
 def split_image(image):
@@ -113,9 +116,9 @@ def logo_problems(url):
     """(errors, warnings) for one logo: it has to be an image, and small enough for a 56px tile"""
     try:
         headers, body = fetch(url)
-    except (HTTPError, URLError) as err:
-        problem = f"logo {url} failed ({err})"
-        if isinstance(err, HTTPError) and (err.code == 429 or err.code >= 500):
+    except URLError as err:
+        problem, code = f"logo {url} failed ({err})", getattr(err, "code", 0)
+        if code == 429 or code >= 500 or isinstance(err.reason, TimeoutError):
             return [], [f"{problem}, so not checked"]
         return [problem], []
     kind = headers.get("Content-Type", "")
