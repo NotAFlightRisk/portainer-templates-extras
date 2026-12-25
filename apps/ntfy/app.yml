@@ -1,0 +1,59 @@
+name: ntfy
+tagline: Send notifications to your phone from any script or app
+description: >-
+  Push notification server that you send to with a plain web request, so it works from any script, cron
+  job or app. Has apps for Android and iPhone, a web app, attachments, buttons, priorities and
+  scheduled messages.
+categories: [Messaging, Automation]
+source: https://github.com/binwiederhier/ntfy
+docs: https://docs.ntfy.sh/config
+logo: https://raw.githubusercontent.com/binwiederhier/ntfy/main/web/public/static/images/ntfy.png
+
+web:
+  service: ntfy
+  port: 80
+
+settings:
+  NTFY_ADMIN_PASSWORD:
+    label: Admin password
+    help: Only used the first time it starts.
+    password: hex 16
+  NTFY_AUTH_DEFAULT_ACCESS:
+    label: What people can do without logging in
+    options: { "deny-all": Nothing, "read-write": Read and send, "read-only": Only read, "write-only": Only send }
+  NTFY_BASE_URL:
+    label: Address you'll open it on
+    help: Like https://ntfy.example.com, with no slash on the end. Attachments are off without it.
+    url: full
+  NTFY_PORT:
+    label: Host port for the web UI
+  NTFY_UPSTREAM_BASE_URL:
+    label: Server that wakes up iPhones
+    help: Set it to https://ntfy.sh. It needs the address as well.
+    advanced: true
+  NTFY_BEHIND_PROXY:
+    label: Behind a reverse proxy?
+    options: { "false": "No", "true": "Yes" }
+    proxied: "true"
+    advanced: true
+
+login:
+  username: admin
+  password: NTFY_ADMIN_PASSWORD
+
+note: |
+  Open {url} and log in as `admin`, with the password you set. In the phone app, add this address as
+  the default server in the settings, then log in there too. Anything you send to `{url}/backups`
+  goes to everyone who's subscribed to `backups`, and you can call that part whatever you like.
+
+  Nobody can read or send anything without logging in, unless you change that when you deploy it.
+  There's no page for adding people, so run `ntfy user add sam` in the container's console, then
+  `ntfy access sam backups read-write` to let them use a topic.
+
+  Attachments only work once you've filled in the address. For notifications to arrive straight away
+  on an iPhone, you also need to add `NTFY_UPSTREAM_BASE_URL` to the stack's environment variables, set
+  to `https://ntfy.sh`. That server then gets told that there's a new message, but not what's in it.
+
+  Browsers only show notifications over HTTPS, but the phone apps are fine without it. If it's behind a
+  proxy, set `NTFY_BEHIND_PROXY` to `true`. Messages are kept for 12 hours and attachments for 3, in the
+  `ntfy-data` volume.
