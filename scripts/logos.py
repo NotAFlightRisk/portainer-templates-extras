@@ -9,7 +9,7 @@ import pyvips
 from build import checked_apps, report
 from model import SITE
 from online import fetch
-from stores import dokploy, runtipi
+from stores import dokploy, runtipi, zimaos
 
 SIZE, WHITE = 512, [255, 255, 255]
 
@@ -26,7 +26,11 @@ def as_jpg(logo):
 def save(app, folder):
     """The app's own logo, or the copy we've already got online if that won't load"""
     original = f"{dokploy.folder(app)}/{dokploy.logo(app)}"
-    wanted = {original: bytes, f"{runtipi.folder(app)}/metadata/logo.jpg": as_jpg}
+    wanted = {
+        original: bytes,
+        f"{zimaos.FOLDER}{zimaos.where(app, dokploy.logo(app))}": bytes,
+        f"{runtipi.folder(app)}/metadata/logo.jpg": as_jpg,
+    }
     for url in (app.logo, f"{SITE}/{original}"):
         try:
             logo = fetch(url)[1]

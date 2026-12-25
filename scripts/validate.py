@@ -14,7 +14,7 @@ import yaml
 from build import IN_GIT, build, checked_apps, made_by, report, write
 from jsonschema import Draft7Validator
 from online import fetch
-from stores import runtipi, takes
+from stores import casaos, runtipi, takes
 from stores.dokploy import folder as blueprint
 
 ARCANE_SCHEMA = "https://registry.getarcane.app/schema.json"
@@ -137,6 +137,10 @@ def runtipi_apps(apps, folder):
     return each(takes(runtipi, apps), problem)
 
 
+def casaos_apps(apps, _):
+    return each(takes(casaos, apps), lambda app: starts(app, "casaos"))
+
+
 CHECKS = {
     "Docker Compose": compose,
     "Arcane": arcane,
@@ -144,6 +148,7 @@ CHECKS = {
     "Coolify": coolify,
     "TrueNAS": truenas,
     "Runtipi": runtipi_apps,
+    "CasaOS": casaos_apps,
 }
 
 

@@ -17,7 +17,11 @@ from containers import access, docker, in_busybox, locked_out
 from stores import skips, slug, umbrel
 
 BY_NAME = {slug(store): store for store in STORES}
-FOLDERS = {"runtipi": "chmod 777 .", "umbrel": f"chown {umbrel.OWNER} ."}
+FOLDERS = {
+    "runtipi": "chmod 777 .",
+    "umbrel": f"chown {umbrel.OWNER} .",
+    "casaos": "chmod 777 .",
+}
 
 
 def start(name, folder):

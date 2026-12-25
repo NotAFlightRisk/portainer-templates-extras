@@ -17,6 +17,7 @@ from readme import README, apps_table, fill_in, platforms_table
 from stores import (
     arcane,
     caprover,
+    casaos,
     compose,
     coolify,
     dockhand,
@@ -26,11 +27,11 @@ from stores import (
     takes,
     truenas,
     umbrel,
+    zimaos,
 )
 from versions import recount
 
-IN_GIT = [runtipi, umbrel]
-ON_THE_SITE = [
+STORES = [
     portainer,
     dockhand,
     arcane,
@@ -38,9 +39,15 @@ ON_THE_SITE = [
     coolify,
     caprover,
     truenas,
+    runtipi,
+    umbrel,
+    zimaos,
+    casaos,
     compose,
 ]
-STORES = [*ON_THE_SITE[:-1], *IN_GIT, compose]
+CLONED = [runtipi, umbrel]
+IN_GIT = [*CLONED, casaos]
+ON_THE_SITE = [store for store in STORES if store not in CLONED]
 
 
 def report(where, message, level="error"):
@@ -62,7 +69,7 @@ def checked_apps():
 
 
 def made_by(stores, apps):
-    """{path: text} for the apps that each platform can take"""
+    """{path: contents} for the apps that each platform can take"""
     return {
         path: text
         for store in stores
@@ -90,17 +97,19 @@ def with_versions(apps, path):
     return [replace(app, version=after[app.slug]["version"]) for app in apps]
 
 
-def git_servers(commit):
-    """{path: text} for the site to answer git with, when it asks what there is to download"""
-    addresses = [urlsplit(store.URL).path.lstrip("/") for store in IN_GIT]
-    return {f"{path}/info/refs": git_server.refs(commit) for path in addresses}
+def on_github(commit):
+    """{path: text} for the site to send people to that commit with, whether or not they're git"""
+    addresses = [urlsplit(store.URL).path.lstrip("/") for store in CLONED]
+    refs = {f"{path}/info/refs": git_server.refs(commit) for path in addresses}
+    return refs | {"_redirects": casaos.redirect(commit)}
 
 
 def write(files, folder):
-    for path, text in files.items():
+    for path, contents in files.items():
+        data = contents.encode() if isinstance(contents, str) else contents
         (folder / path).parent.mkdir(parents=True, exist_ok=True)
-        (folder / path).write_text(text)
-        if text.startswith("#!"):
+        (folder / path).write_bytes(data)
+        if data.startswith(b"#!"):
             (folder / path).chmod(0o755)
 
 
@@ -132,7 +141,7 @@ def main():
         apps = [replace(app, digests=digests) for app in apps]
     files, in_git = build(apps), made_by(IN_GIT, apps)
     if args.out:
-        write(files | (git_servers(args.commit) if args.commit else {}), args.out)
+        write(files | (on_github(args.commit) if args.commit else {}), args.out)
     elif args.git:
         write(in_git, args.git)
     elif not args.check:
