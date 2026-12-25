@@ -1,0 +1,15 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    ports:
+      - "${SEARXNG_WEB_PORT:-8460}:8080"
+    environment:
+      SEARXNG_CONTACT_URL: ${SEARXNG_CONTACT:-}
+    volumes:
+      - searxng-config:/etc/searxng
+      - searxng-cache:/var/cache/searxng
+
+volumes:
+  searxng-config:
+  searxng-cache:
