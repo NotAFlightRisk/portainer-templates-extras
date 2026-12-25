@@ -32,7 +32,7 @@ def path(app):
 
 def changeable(app):
     """None of them, as it's all in the YAML under the app's own names"""
-    return []
+    return {}
 
 
 def asks(app):

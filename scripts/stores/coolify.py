@@ -1,6 +1,7 @@
 """A compose file to paste into Coolify, which makes up each secret and picks the address"""
 
 import re
+from dataclasses import replace
 
 from model import NAME as VARIABLE_NAME
 from model import SITE, VARIABLE, strings, variables
@@ -41,15 +42,20 @@ def made_up(setting):
     return key and f"SERVICE_{key}_{squashed(setting.name)}"
 
 
+def is_address(setting):
+    """Whether it's a URL that Coolify fills in with the app's domain"""
+    return setting.url and (setting.required or setting.default)
+
+
 def reference(setting, web):
     """A setting the way Coolify wants it, where any words after a :? become the value"""
     if made_up(setting):
         return f"${{{made_up(setting)}}}"
-    if setting.url and (setting.required or setting.default):
+    if is_address(setting):
         return setting.address(f"${{SERVICE_URL_{web}}}", f"${{SERVICE_FQDN_{web}}}")
     if setting.required:
         return f"${{{setting.name}:?}}"
-    return f"${{{setting.name}:-{setting.proxied or setting.default}}}"
+    return f"${{{setting.name}:-{setting.default}}}"
 
 
 def noticed(app, web):
@@ -69,7 +75,12 @@ def noticed(app, web):
 
 
 def changeable(app):
-    return behind_proxy(app).settings
+    """Whatever it makes up gets another name, and an app's address isn't a setting at all"""
+    return {
+        setting.name: replace(setting, name=made_up(setting) or setting.name)
+        for setting in behind_proxy(app).settings
+        if made_up(setting) or not is_address(setting)
+    }
 
 
 def asks(app):

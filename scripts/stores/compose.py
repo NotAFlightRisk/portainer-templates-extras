@@ -67,8 +67,8 @@ def env_file(app, address):
 
 
 def changeable(app):
-    """The settings that somebody can change"""
-    return app.settings
+    """{name: setting} for all the settings there are, each as this platform has it"""
+    return {setting.name: setting for setting in app.settings}
 
 
 def asks(app):
