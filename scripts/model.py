@@ -119,6 +119,7 @@ class App:
     skip: dict = field(default_factory=dict)
     arm64: bool = True
     version: int = 1
+    digests: dict = field(default_factory=dict)
 
     @property
     def services(self):

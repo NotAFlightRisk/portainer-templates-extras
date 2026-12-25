@@ -6,10 +6,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import DETAILS, AppsTest, with_env, with_settings
-from stores import coolify, dokploy, portainer, runtipi, truenas
+from stores import coolify, dokploy, portainer, runtipi, truenas, umbrel
 from website import files
 
-STORES = [portainer, dokploy, coolify, truenas, runtipi]
+STORES = [portainer, dokploy, coolify, truenas, runtipi, umbrel]
 
 
 class WebsiteTest(AppsTest):
@@ -34,6 +34,7 @@ class WebsiteTest(AppsTest):
                 "coolify": ["TOKEN"],
                 "truenas": everything,
                 "runtipi": ["TOKEN"],
+                "umbrel": [],
             },
         )
 
@@ -54,8 +55,14 @@ class WebsiteTest(AppsTest):
                 "coolify": {},
                 "truenas": {},
                 "runtipi": {},
+                "umbrel": {},
             },
         )
+
+    def test_it_says_if_an_app_ends_up_on_another_port(self):
+        on = self.on()
+        self.assertIsNone(on["portainer"]["address"])
+        self.assertEqual(on["umbrel"]["address"], "http://umbrel.local:28080")
 
     def test_settings_are_what_you_would_find_on_that_platform(self):
         details = with_settings(

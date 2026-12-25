@@ -112,8 +112,18 @@ class RulesTest(AppsTest):
 
     def test_names_that_only_differ_by_case_and_punctuation_clash(self):
         self.add()
-        self.add(DETAILS | {"name": "THING!"}, slug="thing-two")
+        other = COMPOSE.replace(":-8080", ":-8081")
+        self.add(DETAILS | {"name": "THING!"}, other, slug="thing-two")
         self.assertEqual(self.problems(), ["same name as apps/thing"])
+
+    def test_two_apps_cant_end_up_on_the_same_port_on_umbrel(self):
+        self.add()
+        for port, problems in {"28080": 1, "8080": 1, "18080": 0}.items():
+            with self.subTest(port=port):
+                other = COMPOSE.replace(":-8080", f":-{port}")
+                self.add(DETAILS | {"name": "Zebra"}, other, slug="thing-two")
+                clash = ["same port on Umbrel as apps/thing"] * problems
+                self.assertEqual(self.problems(), clash)
 
     def test_every_image_needs_a_tag(self):
         for image in ("you/thing", "localhost:5000/thing"):

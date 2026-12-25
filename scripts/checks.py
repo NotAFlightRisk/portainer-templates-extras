@@ -5,6 +5,7 @@ import string
 
 from hostnames import looks_for, unclear
 from model import split_port, variables, volume_source
+from stores import umbrel
 
 TAGGED_IMAGE = re.compile(r"[^\s@]+:(\$\{[^}]+\}|\w[\w.-]{0,127})")
 SECRET_NAME = re.compile(
@@ -195,14 +196,21 @@ def title_key(title):
     )
 
 
-def clashes(apps):
-    """Apps the main list would take for the same one"""
-    taken, problems = {}, []
+def doubles(apps, file, what, key):
+    """Every app that has the same one of something as an app before it"""
+    taken = {}
     for app in apps:
-        first = taken.setdefault(title_key(app.name), app.slug)
+        first = taken.setdefault(key(app), app.slug)
         if first != app.slug:
-            problems.append((f"apps/{app.slug}/app.yml", f"same name as apps/{first}"))
-    return problems
+            yield f"apps/{app.slug}/{file}", f"same {what} as apps/{first}"
+
+
+def clashes(apps):
+    """Apps the main list would take for the same one, or that Umbrel would give the same port"""
+    names = doubles(apps, "app.yml", "name", lambda app: title_key(app.name))
+    with_web = [app for app in apps if app.web]
+    ports = doubles(with_web, "compose.yml", "port on Umbrel", umbrel.port)
+    return [*names, *ports]
 
 
 def check(apps):

@@ -6,6 +6,8 @@ on:
     paths:
       - 'apps/**'
       - 'scripts/**'
+  schedule:
+    - cron: '23 3 * * 2'
   workflow_dispatch:
 
 permissions:
@@ -82,14 +84,18 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token || github.token }}
           BOT: 357864854+notaflightrisk[bot]
+          EVERY: ${{ github.event_name != 'push' && '--all' || '' }}
         run: |
           if git fetch -q --depth=1 origin refs/stores/latest; then
             parent=$(git rev-parse FETCH_HEAD)
-            git show FETCH_HEAD:versions.json > versions.json
+            for file in versions.json digests.json; do
+              git show "FETCH_HEAD:$file" > "$file" || rm "$file"
+            done
           fi
-          python scripts/build.py --git stores --versions versions.json
+          python scripts/digests.py digests.json ${EVERY:+"$EVERY"}
+          python scripts/build.py --git stores --versions versions.json --digests digests.json
           python scripts/logos.py stores
-          mv versions.json stores
+          mv versions.json digests.json stores
           export GIT_INDEX_FILE="$RUNNER_TEMP/index"
           git --work-tree=stores add --all
           tree=$(git write-tree)
