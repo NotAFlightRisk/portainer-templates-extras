@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "syncthing",
+  "available": true,
+  "name": "Syncthing",
+  "tipi_version": 1,
+  "version": "2",
+  "short_desc": "Keep folders in sync between your own devices",
+  "author": "syncthing",
+  "source": "https://github.com/syncthing/syncthing",
+  "website": "https://selfhosted-templates.peng.ly/syncthing",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8384,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "SYNCTHING_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "SYNCTHING_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "SYNCTHING_SYNC_PORT",
+      "label": "Host port for syncing",
+      "type": "text",
+      "required": false,
+      "hint": "Used for both TCP and UDP.",
+      "default": "22000"
+    }
+  ]
+}

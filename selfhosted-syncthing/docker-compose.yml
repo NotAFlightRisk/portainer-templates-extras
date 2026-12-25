@@ -1,0 +1,31 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-syncthing_syncthing_1
+      APP_PORT: 8384
+  syncthing:
+    image: syncthing/syncthing:2@sha256:49a99e4b6c1304ecd7b726a0fc04c6481a51aa47b5b1cecfb7b595f2ef4f9078
+    hostname: syncthing
+    restart: unless-stopped
+    entrypoint:
+      - /bin/entrypoint.sh
+      - /bin/sh
+      - -c
+    command:
+      - |
+        set -e
+        if [ ! -f "$$STHOMEDIR/config.xml" ]; then
+          printf '%s\n' "$$SYNCTHING_PASSWORD" | syncthing generate --gui-user="$$SYNCTHING_USERNAME" --gui-password=-
+        fi
+        unset SYNCTHING_USERNAME SYNCTHING_PASSWORD
+        exec syncthing --no-browser
+    environment:
+      SYNCTHING_USERNAME: admin
+      SYNCTHING_PASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/syncthing-data:/var/syncthing
+    healthcheck:
+      interval: 10s
+    ports:
+      - 22000:22000/tcp
+      - 22000:22000/udp
