@@ -1,0 +1,40 @@
+name: changedetection.io
+tagline: Get an alert when a web page changes
+description: >-
+  Watches web pages and tells you when something on them changes, like a price, a restock or a
+  bit of news. Shows you what's different, can watch just one part of a page, and sends alerts to
+  email, Discord, Telegram, ntfy and lots more.
+categories: [Monitoring, Automation]
+source: https://github.com/dgtlmoon/changedetection.io
+docs: https://github.com/dgtlmoon/changedetection.io/wiki
+logo: https://raw.githubusercontent.com/dgtlmoon/changedetection.io/master/changedetectionio/static/favicons/android-chrome-256x256.png
+
+web:
+  service: changedetection
+  port: 5000
+
+settings:
+  CHANGEDETECTION_LAN:
+    label: Your own network
+    help: Whether it can open pages, and send alerts, on private addresses like 192.168.1.20.
+    options: { "false": Keep it out, "true": Let it in }
+  CHANGEDETECTION_NO_STATS:
+    label: Version check and stats
+    help: Once a day it sends its version, a random ID and how many pages you're watching.
+    options: { "false": Send them, "true": Don't send them }
+  CHANGEDETECTION_PORT:
+    label: Host port for the web UI
+
+note: |
+  Open {url} and set a password under Settings --> General before anything else, as anyone can get in
+  until you do. It starts with a couple of example pages, which you can delete.
+
+  Pages get read with a plain request, which is quick, but some of them come up empty or incomplete
+  since they're built with JavaScript. For those, edit the page and pick Playwright Chromium under
+  Request, which uses the `chrome` container.
+
+  It can't open pages or send alerts on your own network unless you let it, which is
+  `CHANGEDETECTION_LAN` in the stack's environment variables. Set a password first, since anyone who
+  can use it could then read things on your network through it.
+
+  Everything's in the `changedetection-data` volume, and it works fine over plain http.
