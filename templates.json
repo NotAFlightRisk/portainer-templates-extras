@@ -3654,6 +3654,49 @@
     {
       "id": 106,
       "type": 3,
+      "title": "Syncthing",
+      "name": "syncthing",
+      "description": "File syncing that goes straight between your devices, with no cloud in the middle. Everything's encrypted on the way, it can keep old versions of files that get changed or deleted, and there are apps for Windows, macOS, Linux and Android. Source: https://github.com/syncthing/syncthing",
+      "categories": [
+        "File Sharing",
+        "Storage",
+        "Backup"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/syncthing/syncthing/main/assets/logo-only.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "SYNCTHING_USERNAME",
+          "label": "Username",
+          "default": "admin"
+        },
+        {
+          "name": "SYNCTHING_PASSWORD",
+          "label": "Password (required)",
+          "description": "Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "SYNCTHING_PORT",
+          "label": "Host port for the web UI",
+          "default": "8384"
+        },
+        {
+          "name": "SYNCTHING_SYNC_PORT",
+          "label": "Host port for syncing",
+          "description": "Used for both TCP and UDP.",
+          "default": "22000"
+        }
+      ],
+      "note": "Fill in the <b>password</b> before you deploy, since the stack won't start without it. Open <code>http://&lt;your-host&gt;:8384</code> (or whichever port you picked) and log in with your username (it's <code>admin</code> if you left that blank) and password. They're only read on the first start, so change them under Actions --&gt; Settings --&gt; GUI after that.<br><br>You'll need Syncthing on your other devices too. Add this one there with its ID, from Actions --&gt; Show ID, then say yes when it asks about them here. They won't find it on your own network by themselves, so open its Advanced tab on each of them and put <code>tcp://&lt;your-server&gt;:22000</code> in the addresses box (or whichever sync port you picked). Without that it still works, but usually through a public relay, which is a lot slower.<br><br>When you add a folder, start its path with <code>~/</code>, like <code>~/Photos</code>. That's the <code>syncthing-data</code> volume, which has your files, settings and this device's ID in it, and Syncthing can't save anywhere else.<br><br>It uses Syncthing's own servers to find your devices, and sends crash reports to its developers. You can turn those off with <code>crashReportingEnabled</code> under Actions --&gt; Advanced --&gt; Options. It asks before it sends any usage stats. Docs: <a href=\"https://docs.syncthing.net\" target=\"_blank\">docs.syncthing.net</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/syncthing/compose.yml"
+      }
+    },
+    {
+      "id": 107,
+      "type": 3,
       "title": "Teable",
       "name": "teable",
       "description": "Spreadsheet-style database in the vein of Airtable, built on Postgres: grid, kanban, calendar, gallery and form views, file attachments, formulas, real-time collaboration and an API. Source: https://github.com/teableio/teable",
@@ -3694,7 +3737,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -3725,7 +3768,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -3751,7 +3794,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -3787,7 +3830,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -3829,7 +3872,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -3877,7 +3920,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -3903,7 +3946,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -3950,7 +3993,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -3991,7 +4034,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -4016,7 +4059,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -4042,7 +4085,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -4078,7 +4121,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -4109,7 +4152,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -4139,7 +4182,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -4165,7 +4208,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -4191,7 +4234,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -4228,7 +4271,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -4279,7 +4322,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
