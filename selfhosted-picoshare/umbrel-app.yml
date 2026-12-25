@@ -12,7 +12,7 @@ description: |-
 
   Umbrel makes up the password, and shows you it when you open the app.
 
-  Open `http://umbrel.local:24001`, click Log In and enter the password. To change it, edit it in its environment variables and redeploy. Share links are built from the address you're on, and anyone with a link can download the file without logging in. Uploads expire after 30 days unless you pick otherwise, and you can change that default under System --> Settings. Guest Links make an upload page for someone else, with optional limits on size and number of files. Everything, files included, lives in a SQLite database in the `picoshare-data` volume.
+  Open `http://umbrel.local:24001`, click Log In and enter the password. To change it, edit it in its environment variables and redeploy. If it's behind a proxy then switch HTTPS on first, as PicoShare sends everyone there. Share links are built from the address you're on, and anyone with a link can download the file without logging in. Uploads expire after 30 days unless you pick otherwise, and you can change that default under System --> Settings. Guest Links make an upload page for someone else, with optional limits on size and number of files. Everything, files included, lives in a SQLite database in the `picoshare-data` volume.
 
   Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
 

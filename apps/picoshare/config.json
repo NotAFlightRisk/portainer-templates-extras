@@ -3,7 +3,7 @@
   "id": "picoshare",
   "available": true,
   "name": "PicoShare",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "short_desc": "Upload a file and get a direct link to it",
   "author": "mtlynch",
