@@ -1,8 +1,11 @@
-"""Asks Docker who an app runs as, and whether they can write to the folders its data is in"""
+"""Asks Docker how an app's containers are doing, who runs them, and what they can write to"""
 
 import json
 import subprocess
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+
+STEADY = timedelta(seconds=15)
 
 
 def docker(*args, **kwargs):
@@ -16,6 +19,26 @@ def in_busybox(source, command):
     # With -w instead of cd, Docker hands an empty volume over to root
     shell = ["busybox", "sh", "-c", f"cd /it && {command}"]
     return docker("run", "--rm", "-v", f"{source}:/it", *shell).stdout
+
+
+def containers(name):
+    """What Docker knows about each of an app's containers, even the ones that have stopped"""
+    project = f"label=com.docker.compose.project={name}"
+    ids = docker("ps", "-aq", "--filter", project).stdout.split()
+    return json.loads(docker("inspect", *ids).stdout)
+
+
+def trouble(state):
+    """What's up with a container that isn't healthy, or hasn't stayed up for long yet"""
+    if state["Status"] != "running":
+        return state["Status"]
+    health = state.get("Health") or {"Status": "healthy"}
+    if health["Status"] == "starting":
+        return "still waiting on its healthcheck"
+    if health["Status"] == "unhealthy":
+        return f"unhealthy, with {health['Log'][-1]['Output'].strip()!r}"
+    up = datetime.now(UTC) - datetime.fromisoformat(state["StartedAt"])
+    return None if up >= STEADY else "restarting"
 
 
 def access(source):
@@ -38,11 +61,9 @@ def users(container):
 
 def locked_out(name, volumes):
     """{volume: uid:gid} for anyone who could write to it, until it was a folder"""
-    project = f"label=com.docker.compose.project={name}"
-    ids = docker("ps", "-q", "--filter", project).stdout.split()
     return {
         volume: f"{user[0]}:{user[1]}"
-        for container in json.loads(docker("inspect", *ids).stdout)
+        for container in containers(name)
         for mount in container["Mounts"]
         if (volume := Path(mount["Source"]).name) in volumes
         for user in users(container["Id"])

@@ -1,6 +1,7 @@
 """Starts apps the way a platform would, with everything left alone, and checks they answer"""
 
 import argparse
+import json
 import shlex
 import shutil
 import subprocess
@@ -12,9 +13,10 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 
 import pretend
+import yaml
 from build import STORES, checked_apps
-from containers import access, docker, in_busybox, locked_out
-from stores import skips, slug, umbrel
+from containers import access, containers, docker, in_busybox, locked_out, trouble
+from stores import caprover, skips, slug, umbrel
 
 BY_NAME = {slug(store): store for store in STORES}
 FOLDERS = {
@@ -47,6 +49,21 @@ def make_folders(app, folder, platform):
         in_busybox(folder, f"APP_DATA_ROOT=/it/data sh -c {shlex.quote(hook)}")
 
 
+def try_commands(name, folder):
+    """CapRover runs them on an empty app first, as root and with the volumes attached"""
+    services = yaml.safe_load((folder / "compose.yml").read_text())["services"]
+    ours = [each for each in services if {"command", "entrypoint"} & {*services[each]}]
+    if not ours:
+        return
+    override = folder / "compose.override.yml"
+    empty = {each: {"image": "busybox"} for each in ours}
+    override.write_text(json.dumps({"services": empty}))
+    compose = ["docker", "compose", "-p", name, "--project-directory", folder]
+    command = [*compose, "up", "-d", "--no-deps", *ours]
+    subprocess.run(command, capture_output=True, check=False)
+    override.unlink()
+
+
 def restart(name, folder):
     """Runtipi lets everyone into every file each time that it starts an app"""
     in_busybox(folder / "data", "chmod -R 777 .")
@@ -72,6 +89,20 @@ def answers(url, name, timeout):
             return False
         time.sleep(3)
     return False
+
+
+def unwell(name, timeout):
+    """What's still wrong after a while, as the web page can answer without some containers"""
+    deadline = time.monotonic() + timeout
+    while True:
+        found = [
+            f"{each['Config']['Labels']['com.docker.compose.service']} is {problem}"
+            for each in containers(name)
+            if (problem := trouble(each["State"]))
+        ]
+        if not found or time.monotonic() > deadline:
+            return found
+        time.sleep(3)
 
 
 def logs(name):
@@ -111,6 +142,8 @@ def smoke(app, platform, timeout, prune):
         if platform in FOLDERS:
             make_folders(app, folder, platform)
         pretend.write(app, platform, address, folder)
+        if platform == "caprover":
+            try_commands(name, folder)
         start(name, folder)
         if not app.web:
             print(f"✓ {app.name} started, no web page to check")
@@ -124,6 +157,10 @@ def smoke(app, platform, timeout, prune):
             print(f"✗ {app.name} never answered on {url}\n{logs(name)}")
             for volume, (uid, gid, _) in volumes.items():
                 print(f"  Docker would give {volume} to {uid}:{gid}")
+            return False
+        waits = platform == "caprover" and caprover.slow(app)
+        if problems := unwell(name, timeout * 2 if waits else timeout):
+            print(f"✗ {app.name} answers, but {', '.join(problems)}\n{logs(name)}")
             return False
         if stuck := locked_out(name, volumes):
             print(f"✗ {app.name} can't save anything, so app.yml needs owner: {stuck}")
@@ -149,7 +186,12 @@ def main():
         default="portainer",
         help="start what we build for this one (default: portainer)",
     )
-    parser.add_argument("--timeout", type=int, default=240, help="seconds per app")
+    parser.add_argument(
+        "--timeout",
+        type=int,
+        default=240,
+        help="seconds to wait for each app to answer, then again for it to settle",
+    )
     parser.add_argument(
         "--prune",
         action="store_true",
