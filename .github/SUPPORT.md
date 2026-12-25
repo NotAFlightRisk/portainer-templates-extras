@@ -4,7 +4,7 @@ Need a hand? Here's where to go 👇
 
 ## Before you ask
 
-Have a look at the [README](./README.md), especially [Usage](./README.md#usage), and the note on the app's deploy form. Then search [existing issues](https://github.com/NotAFlightRisk/selfhosted-templates/issues?q=is%3Aissue), because someone's likely hit the same thing.
+Have a look at the [README](./README.md), especially [Usage](./README.md#usage), and at the notes on the app's page on the [website](https://selfhosted-templates.peng.ly). Then search [existing issues](https://github.com/NotAFlightRisk/selfhosted-templates/issues?q=is%3Aissue), because someone's likely hit the same thing.
 
 ---
 

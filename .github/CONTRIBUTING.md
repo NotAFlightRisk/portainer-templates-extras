@@ -86,10 +86,10 @@ To see what the form and note look like, run `python scripts/build.py --out dist
 1. **Open an issue first** for anything bigger than an app. Saves you writing code we might not merge.
 2. **Fork it**, and branch off `main`.
 3. **Keep it focused.** One app, or one fix, per PR.
-4. **Run the checks above.** If you've touched the scripts, run `python scripts/validate.py`, `python -m unittest discover -s tests` and `ruff check` too. If you meant to change what a platform gets, `python tests/test_samples.py` saves new copies for the tests to compare with. CI then tries that platform for real - it installs it, adds a few apps, updates them and checks their data's still there (all but TrueNAS, as that needs a whole machine to itself). `python scripts/try_on.py <platform>` does the same for you, but use a spare machine, as a few of them take over the whole thing.
+4. **Run the checks above.** If you've touched the scripts, run `python scripts/validate.py`, `python -m unittest discover -s tests` and `ruff check` too. If you meant to change what a platform gets, `python tests/test_samples.py` saves new copies for the tests to compare with. CI then tries that platform for real - it installs it, adds a few apps, updates them and checks their data's still there (all but TrueNAS and ZimaOS, as they each need a whole machine to themselves). `python scripts/try_on.py <platform>` does the same for you, but use a spare machine, as a few of them take over the whole thing.
 5. **Open the PR**, fill in the template, and link the issue it closes.
 
-Dont worry about getting it perfect first time, we're happy to help get it over the line.
+Don't worry about getting it perfect first time, we're happy to help get it over the line.
 
 ---
 
