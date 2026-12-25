@@ -12,7 +12,11 @@ from model import ROOT, Loader, published, variables, volume_source
 def names(compose):
     services = compose["services"]
     mounts = [mount for s in services.values() for mount in s.get("volumes") or []]
-    ports = [port for s in services.values() for port in published(s).values()]
+    ports = [
+        f"{port} on {name}"
+        for name, service in services.items()
+        for port in published(service).values()
+    ]
     return {
         "service": set(services),
         "volume": {volume_source(mount) for mount in mounts} - {""},
