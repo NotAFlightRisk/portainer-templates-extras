@@ -1,0 +1,58 @@
+services:
+  docmost:
+    image: docmost/docmost:latest
+    restart: unless-stopped
+    ports:
+      - "${DOCMOST_PORT:-8560}:3000"
+    environment:
+      APP_URL: ${DOCMOST_ADDRESS:-http://localhost:8560}
+      APP_SECRET: ${DOCMOST_SECRET:?Set a secret}
+      DATABASE_URL: postgresql://docmost:${DOCMOST_DB_PASSWORD:?Set a database password}@postgres:5432/docmost
+      REDIS_URL: redis://redis:6379
+      DISABLE_TELEMETRY: ${DOCMOST_TELEMETRY_OFF:-false}
+      MAIL_DRIVER:
+      MAIL_FROM_ADDRESS:
+      SMTP_HOST:
+      SMTP_PORT:
+      SMTP_USERNAME:
+      SMTP_PASSWORD:
+      SMTP_SECURE:
+    volumes:
+      - docmost-storage:/app/data/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: docmost
+      POSTGRES_USER: docmost
+      POSTGRES_PASSWORD: ${DOCMOST_DB_PASSWORD:?Set a database password}
+    volumes:
+      - docmost-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docmost -d docmost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - docmost-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  docmost-storage:
+  docmost-db:
+  docmost-redis:
