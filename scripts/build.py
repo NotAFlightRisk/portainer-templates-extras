@@ -1,25 +1,26 @@
-"""Checks every app, then builds templates.json and the README's list from them"""
+"""Checks every app, then builds each platform's files and the README's lists from them"""
 
 import argparse
 import json
 import os
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from checks import check
 from model import ROOT, load_all, validator
-from readme import README, fill_in
-from stores import compose, portainer
+from readme import README, apps_table, fill_in, platforms_table
+from stores import arcane, compose, dockhand, portainer
 from versions import recount
 
-STORES = [portainer, compose]
+STORES = [portainer, dockhand, arcane, compose]
 
 
-def report(where, message):
+def report(where, message, level="error"):
     if os.environ.get("GITHUB_ACTIONS"):
-        print(f"::error file={where}::{message}")
+        print(f"::{level} file={where}::{message}")
     else:
-        print(f"✗ {where}: {message}")
+        print(f"{'✗' if level == 'error' else '⚠'} {where}: {message}")
 
 
 def checked_apps():
@@ -45,10 +46,12 @@ def build(apps):
     return files
 
 
-def update_versions(path, apps):
+def with_versions(apps, path):
+    """The apps with their version filled in, and the ones that changed put up by one"""
     before = json.loads(path.read_text()) if path.exists() else {}
-    after = recount(apps, before, compose.files)
+    after = recount(apps, before, arcane.files)
     path.write_text(json.dumps(after, indent=2, sort_keys=True) + "\n")
+    return [replace(app, version=after[app.slug]["version"]) for app in apps]
 
 
 def write(files, folder):
@@ -71,14 +74,15 @@ def main():
     )
     args = parser.parse_args()
     apps = checked_apps()
-    files = build(apps)
     if args.versions:
-        update_versions(args.versions, apps)
+        apps = with_versions(apps, args.versions)
+    files = build(apps)
     if args.out:
         write(files, args.out)
     elif not args.check:
         write(portainer.files(apps), ROOT)
-        README.write_text(fill_in(README.read_text(), apps))
+        tables = {"platforms": platforms_table(STORES), "apps": apps_table(apps)}
+        README.write_text(fill_in(README.read_text(), tables))
         print("Leave templates.json and the README out of your PR, a bot updates them")
     print(f"✓ {len(apps)} apps, all fine")
 

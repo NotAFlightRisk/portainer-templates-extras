@@ -1,0 +1,33 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+from build import build, write
+from model import load_all
+
+TESTS = Path(__file__).parent
+SAVED = TESTS / "saved"
+
+
+def built():
+    """What every platform gets for the sample apps, bar the compose files we don't touch"""
+    apps, _ = load_all(TESTS / "samples")
+    files = build(apps).items()
+    return {path: text for path, text in files if not path.endswith("/compose.yml")}
+
+
+class SamplesTest(unittest.TestCase):
+    maxDiff = None
+
+    def test_every_platform_gets_what_we_saved_for_it(self):
+        saved = {path for path in SAVED.rglob("*") if path.is_file()}
+        self.assertEqual({SAVED / path for path in built()}, saved)
+        for path, text in built().items():
+            with self.subTest(path=path):
+                self.assertEqual(text, (SAVED / path).read_text())
+
+
+if __name__ == "__main__":
+    write(built(), SAVED)

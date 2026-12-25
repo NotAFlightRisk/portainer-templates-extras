@@ -9,21 +9,9 @@ from helpers import DETAILS, AppsTest, with_env, with_settings
 from model import load_all, validator
 from stores.portainer import files
 
-SAMPLES = Path(__file__).parent / "samples"
-
 
 def templates(apps):
     return json.loads(files(apps)["templates.json"])["templates"]
-
-
-class SamplesTest(unittest.TestCase):
-    maxDiff = None
-
-    def test_samples_come_out_as_saved(self):
-        apps, problems = load_all(SAMPLES)
-        self.assertEqual(problems, [])
-        saved = json.loads((SAMPLES / "portainer.json").read_text())
-        self.assertEqual(templates(apps), saved["templates"])
 
 
 class TemplateTest(AppsTest):

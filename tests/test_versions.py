@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from helpers import COMPOSE, DETAILS, AppsTest
 from model import load_all
-from stores.compose import files
+from stores.arcane import files
 from versions import recount
 
 

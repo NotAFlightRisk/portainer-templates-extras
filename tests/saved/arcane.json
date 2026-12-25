@@ -1,0 +1,72 @@
+{
+  "$schema": "https://registry.getarcane.app/schema.json",
+  "name": "Selfhosted Templates",
+  "description": "Ready-to-run self-hosted apps that aren't in the usual lists",
+  "version": "1.0.4",
+  "author": "NotAFlightRisk",
+  "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+  "templates": [
+    {
+      "id": "etherpad",
+      "name": "Etherpad",
+      "description": "Collaborative text editor where everyone types in the same document at once, with history, chat and plugins. This one runs on Postgres.",
+      "version": "1.0.1",
+      "author": "NotAFlightRisk",
+      "compose_url": "https://selfhosted-templates.peng.ly/etherpad/compose.yml",
+      "env_url": "https://selfhosted-templates.peng.ly/etherpad/example.env",
+      "documentation_url": "https://selfhosted-templates.peng.ly/etherpad",
+      "icon_url": "https://raw.githubusercontent.com/ether/etherpad/develop/admin/public/brand.svg",
+      "content_hash": "e07d386ac56638e2ff6afd0abe6c58d1b2ec1d3e97063c5d3d3e359cb2a9fbe7",
+      "tags": [
+        "documents",
+        "productivity"
+      ]
+    },
+    {
+      "id": "homelable",
+      "name": "Homelable",
+      "description": "Network diagram for your homelab: scan for devices, arrange them on a canvas with the links between them, and see live which are up. Imports from Proxmox, UniFi, Unraid, Tailscale and more.",
+      "version": "1.0.1",
+      "author": "NotAFlightRisk",
+      "compose_url": "https://selfhosted-templates.peng.ly/homelable/compose.yml",
+      "env_url": "https://selfhosted-templates.peng.ly/homelable/example.env",
+      "documentation_url": "https://selfhosted-templates.peng.ly/homelable",
+      "icon_url": "https://raw.githubusercontent.com/Pouzor/homelable/main/docs/logo/icon-512.svg",
+      "content_hash": "1a91f2e159ea25207a5dea90afd05f6df3a6c52161d4c979dfdc2b86527e9373",
+      "tags": [
+        "networking",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "rustfs",
+      "name": "RustFS",
+      "description": "S3-compatible object storage written in Rust, an open-source alternative to MinIO, with a web console for browsing buckets and managing users, policies and access keys.",
+      "version": "1.0.1",
+      "author": "NotAFlightRisk",
+      "compose_url": "https://selfhosted-templates.peng.ly/rustfs/compose.yml",
+      "env_url": "https://selfhosted-templates.peng.ly/rustfs/example.env",
+      "documentation_url": "https://selfhosted-templates.peng.ly/rustfs",
+      "icon_url": "https://raw.githubusercontent.com/rustfs/console/main/app/icon.svg",
+      "content_hash": "f9266ee56e8d0f34979db9bac20225b80e928994e7bc0a6ebf296e1593e1c66d",
+      "tags": [
+        "storage"
+      ]
+    },
+    {
+      "id": "wallos",
+      "name": "Wallos",
+      "description": "Subscription tracker for keeping an eye on recurring bills, with stats, multiple currencies and reminders before things renew.",
+      "version": "1.0.1",
+      "author": "NotAFlightRisk",
+      "compose_url": "https://selfhosted-templates.peng.ly/wallos/compose.yml",
+      "env_url": "https://selfhosted-templates.peng.ly/wallos/example.env",
+      "documentation_url": "https://selfhosted-templates.peng.ly/wallos",
+      "icon_url": "https://raw.githubusercontent.com/ellite/wallos/main/images/icon/android-chrome-512x512.png",
+      "content_hash": "d31566a4adaf350c11e5656d533b1287244669e23095006af94698740057adf0",
+      "tags": [
+        "finance"
+      ]
+    }
+  ]
+}

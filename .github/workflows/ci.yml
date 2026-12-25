@@ -28,6 +28,9 @@ jobs:
           - label: templates
             emoji: ✅
             run: python scripts/build.py --out dist
+          - label: stores
+            emoji: 🧱
+            run: python scripts/validate.py
           - label: names
             emoji: 🔒
             run: python scripts/names.py "$BASE"

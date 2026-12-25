@@ -4,25 +4,13 @@ import html
 import json
 import re
 
+from model import SITE
+from notes import to_html
+
+NAME = "Portainer"
+URL = f"{SITE}/templates.json"
+HOW_TO_ADD = "Settings --> App Templates"
 REPO = "https://github.com/NotAFlightRisk/selfhosted-templates"
-MARKDOWN = re.compile(
-    r"`([^`]+)`|(\{url\}(?:/[\w/?=-]*)?)|\[([^\]]+)\]\((https?://[^)\s\"]+)\)"
-    r"|\*\*(.+?)\*\*|(?<!\w)_(.+?)_(?!\w)"
-)
-
-
-def to_html(text):
-    """Already escaped Markdown as HTML, for the few things a note can have in it"""
-
-    def tag(match):
-        code, url, words, link, bold, italics = match.groups()
-        if code or url:
-            return f"<code>{code or url}</code>"
-        if link:
-            return f'<a href="{link}" target="_blank">{to_html(words)}</a>'
-        return f"<b>{to_html(bold)}</b>" if bold else f"<i>{to_html(italics)}</i>"
-
-    return MARKDOWN.sub(tag, text)
 
 
 def listed(names):
@@ -62,24 +50,14 @@ def note(app):
     return shown.replace("{url}", f"http://&lt;your-host&gt;:{app.web_port}")
 
 
-def help_text(setting):
-    """What the field's for, and how to make one if it's something nobody has lying around"""
-    parts = [setting.help]
-    if setting.recipe:
-        kind, size = setting.recipe
-        start = "Generate one" if setting.secret else "Pick a long one, or generate it"
-        parts.append(f"{start} with: openssl rand -{kind} {size}")
-    return " ".join(filter(None, parts))
-
-
 def field(setting):
     """One line of the deploy form"""
     shown = {
         "name": setting.name,
         "label": f"{setting.label} (required)" if setting.required else setting.label,
     }
-    if help_text(setting):
-        shown["description"] = help_text(setting)
+    if setting.help or setting.recipe:
+        shown["description"] = f"{setting.help} {setting.how_to_make}".strip()
     if setting.options:
         shown["select"] = [
             {"text": text, "value": value}
