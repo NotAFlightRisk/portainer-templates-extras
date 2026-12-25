@@ -3476,6 +3476,31 @@
     {
       "id": 102,
       "type": 3,
+      "title": "Uptime Kuma",
+      "name": "uptime-kuma",
+      "description": "Uptime monitor that checks your websites, servers, ports, DNS records, databases and more, tells you when one goes down through any of 90-odd services, and makes public status pages. Source: https://github.com/louislam/uptime-kuma",
+      "categories": [
+        "Monitoring"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/louislam/uptime-kuma/master/public/icon.svg",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "KUMA_PORT",
+          "label": "Host port for the web UI",
+          "default": "3301"
+        }
+      ],
+      "note": "Open <code>http://&lt;your-host&gt;:3301</code> (or whichever port you picked) and pick a database, then make your admin account. SQLite is the simple choice, and Embedded MariaDB is there for when you've got a lot to monitor. Both need no setting up. There's only the one account, but whoever opens it first gets to make it, so do that straight away.<br><br>In a monitor, <code>localhost</code> means the Uptime Kuma container, so use your server's IP to check something else that's running on it.<br><br>Everything's in the <code>uptime-kuma-data</code> volume. It works over plain http, and if you put it behind a proxy then that needs to allow WebSockets. It checks its own site for new versions every two days, unless you untick Show update if available under Settings --&gt; About. Docs: <a href=\"https://github.com/louislam/uptime-kuma/wiki\" target=\"_blank\">github.com/louislam/uptime-kuma/wiki</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/uptime-kuma/compose.yml"
+      }
+    },
+    {
+      "id": 103,
+      "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
       "description": "Private npm registry and caching proxy: publish your own packages to it, and install everything else through it so npmjs downloads get cached locally. Works with npm, yarn and pnpm. Source: https://github.com/verdaccio/verdaccio",
@@ -3500,7 +3525,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -3536,7 +3561,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -3567,7 +3592,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -3597,7 +3622,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -3623,7 +3648,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -3649,7 +3674,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -3686,7 +3711,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -3737,7 +3762,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
