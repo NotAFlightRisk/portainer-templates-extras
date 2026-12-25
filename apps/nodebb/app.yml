@@ -22,6 +22,12 @@ settings:
   NODEBB_PORT:
     label: Host port
 
+owner:
+  nodebb-config: "1001:1001"
+  nodebb-modules: "1001:1001"
+  nodebb-build: "1001:1001"
+  nodebb-uploads: "1001:1001"
+
 note: |
   Open {url} straight away, as whoever finishes the installer first makes the admin account. The
   database is already sorted, so it only asks for the address and an admin login. Keep the address
