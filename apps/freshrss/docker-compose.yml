@@ -1,0 +1,15 @@
+services:
+  freshrss:
+    image: freshrss/freshrss:1
+    restart: unless-stopped
+    environment:
+      CRON_MIN: 7,37
+    volumes:
+      - ${APP_DATA_DIR}/data/freshrss-data:/var/www/FreshRSS/data
+      - ${APP_DATA_DIR}/data/freshrss-extensions:/var/www/FreshRSS/extensions
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

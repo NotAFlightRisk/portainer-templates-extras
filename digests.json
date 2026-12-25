@@ -34,6 +34,7 @@
   "evcc/evcc:latest": "sha256:4ab9d053d1628fa7df7f4be1b564554596482e6069b613f9b0205a07b30958f6",
   "fireflyiii/core:version-6": "sha256:7dcdf25e2cbed5370c4e42ddd641835f04e30fd11818befc88a3831b08214613",
   "flagsmith/flagsmith:latest": "sha256:9dbfbf42f03dffa03d1a6248dccfb7d67d2c71fb6a3ef30af00714525f2ac660",
+  "freshrss/freshrss:1": "sha256:53369190b19f3df7a1eff4fbc950b32fb4adf38562869161ce4d6311c9d00c43",
   "getpinry/pinry:latest": "sha256:33c3513be20ed1bc38105d78866bd4ad98db289cb416f2724ac74953d2767784",
   "ghcr.io/aientech/dossier:latest": "sha256:fb58521c7ca775b84b0dbabbda7ecac96c5b46d79976147078413f81cf9d66df",
   "ghcr.io/alam00000/bentopdf-simple:latest": "sha256:f96da8c4a347880b891d66aa2ebfa6b63f76277dafcfcdfa40c8e6b92c59ef44",

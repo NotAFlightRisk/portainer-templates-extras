@@ -127,6 +127,10 @@
     "hash": "bc4837c2a6bf8324b250ed7b4c7d3955cb4c8dfa05e79bc30e1e69376bd2ed3f",
     "version": 4
   },
+  "freshrss": {
+    "hash": "438266805c685581cb39a81e4d40390763f99f76fe844e260d2e61d74fdc7fd3",
+    "version": 1
+  },
   "gitea": {
     "hash": "78debdd00d7380334cbc9518084720c30ba574bb2e3ddadca97da7343a200a6c",
     "version": 1

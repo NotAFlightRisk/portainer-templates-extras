@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "freshrss",
+  "available": true,
+  "name": "FreshRSS",
+  "tipi_version": 1,
+  "version": "1",
+  "short_desc": "Read all your RSS feeds in one place",
+  "author": "FreshRSS",
+  "source": "https://github.com/FreshRSS/FreshRSS",
+  "website": "https://selfhosted-templates.peng.ly/freshrss",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8340,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}
