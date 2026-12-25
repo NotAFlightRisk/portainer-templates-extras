@@ -1,0 +1,50 @@
+name: selfhosted-wallos
+services:
+  wallos:
+    image: bellamy/wallos:latest
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: '8282'
+        protocol: tcp
+    environment:
+      TZ: $TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/wallos-db
+        target: /var/www/html/db
+      - type: bind
+        source: /DATA/AppData/$AppID/wallos-logos
+        target: /var/www/html/images/uploads/logos
+x-casaos:
+  id: ly.peng.selfhosted.wallos
+  main: wallos
+  index: /
+  port_map: '8282'
+  scheme: http
+  icon: https://raw.githubusercontent.com/ellite/wallos/main/images/icon/android-chrome-512x512.png
+  title:
+    en_us: Wallos
+  version: 1.0.1
+  tagline:
+    en_us: Keep an eye on your subscriptions
+  description:
+    en_us: Subscription tracker for keeping an eye on recurring bills, with stats, multiple currencies and reminders before things renew.
+  tips:
+    before_install:
+      en_us: |-
+        Open `http://<your-host>:8282` and register. The first account becomes the admin, and sign-ups are closed after that. The database lives in the `wallos-db` volume, and any logos you upload in `wallos-logos`.
+
+        Docs: https://github.com/ellite/wallos#readme
+  thumbnail: ''
+  screenshot_link: []
+  author: Selfhosted Templates
+  developer: ellite
+  category: Finance
+  architectures:
+    - amd64
+    - arm64
+  website: https://selfhosted-templates.peng.ly/wallos
+  repo: https://github.com/ellite/wallos
+  support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+  docs: https://github.com/ellite/wallos#readme

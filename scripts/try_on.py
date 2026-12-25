@@ -14,7 +14,7 @@ from pathlib import Path
 import git_server
 import keepsakes
 from browser import Browser, wait_for
-from build import IN_GIT, STORES, build, checked_apps, git_servers, made_by, write
+from build import IN_GIT, STORES, build, checked_apps, made_by, on_github, write
 from model import SITE
 from platforms import replaced
 from stores import slug, takes
@@ -55,9 +55,12 @@ def serve(apps):
     address = f"http://{SPARE_IP}:8765"
     folder, repo = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
     for where, files in ((folder, build(apps)), (repo, made_by(IN_GIT, apps))):
-        moved = {path: text.replace(SITE, address) for path, text in files.items()}
+        moved = {
+            path: text.replace(SITE, address) if isinstance(text, str) else text
+            for path, text in files.items()
+        }
         write(moved, where)
-    write(git_servers(git_server.commit(repo)), folder)
+    write(on_github(git_server.commit(repo)), folder)
     handler = partial(Site, directory=folder, repo=repo)
     server = ThreadingHTTPServer(("", 8765), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()

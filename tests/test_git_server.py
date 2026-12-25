@@ -10,7 +10,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from build import git_servers, write
+from build import on_github, write
 from git_server import commit
 from try_on import Site
 
@@ -32,7 +32,7 @@ class GitServerTest(unittest.TestCase):
     @mock.patch.object(Site, "log_message")
     def test_git_can_clone_from_a_file_and_one_download(self, _):
         write({"apps/thing/config.json": "hello"}, self.repo)
-        write(git_servers(commit(self.repo)), self.site)
+        write(on_github(commit(self.repo)), self.site)
         command = ["git", "clone", "-q", "--depth=1", self.serve(), self.clone]
         subprocess.run(command, check=True)
         cloned = self.clone / "apps" / "thing" / "config.json"

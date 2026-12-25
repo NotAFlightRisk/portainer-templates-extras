@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "app_count": 1,
+  "base_url": "https://selfhosted-templates.peng.ly/zimaos",
+  "apps": [
+    {
+      "id": "ly.peng.selfhosted.wallos",
+      "title": "Wallos",
+      "tagline": "Keep an eye on your subscriptions",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "Selfhosted Templates",
+      "developer": "ellite",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "thumbnail": "",
+      "version": "1.0.1+a1962812",
+      "icon": "/apps/ly.peng.selfhosted.wallos/logo.png",
+      "compose_url": "/apps/ly.peng.selfhosted.wallos/docker-compose.yml",
+      "meta_url": "/apps/ly.peng.selfhosted.wallos/meta.json",
+      "content_hash": "7c1df8e2"
+    }
+  ]
+}

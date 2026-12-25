@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 import yaml
 from model import VARIABLE, Loader, variables, volume_source
 from rewrite import to_yaml
-from stores import caprover, coolify, dokploy, runtipi, truenas, umbrel
+from stores import caprover, casaos, coolify, dokploy, runtipi, truenas, umbrel
 from stores.compose import quoted
 
 STAND_IN = "smoke-test-only".ljust(32, "0")  # some apps want keys exactly 32 long
@@ -189,6 +189,12 @@ def as_umbrel(app, address):
     )
 
 
+def as_casaos(app, _):
+    """(compose file, empty .env) with its data in here, which is the same on ZimaOS"""
+    compose = casaos.compose_file(app).replace(casaos.DATA, "./data")
+    return compose.replace("$TZ", "Europe/London"), ""
+
+
 PLATFORMS = {
     "portainer": as_portainer,
     "dokploy": as_dokploy,
@@ -197,6 +203,7 @@ PLATFORMS = {
     "truenas": as_truenas,
     "runtipi": as_runtipi,
     "umbrel": as_umbrel,
+    "casaos": as_casaos,
 }
 OPENS_ITS_PORT = {"dokploy", "coolify", "runtipi"}
 

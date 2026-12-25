@@ -73,7 +73,7 @@ python scripts/smoke.py <name>   # starts it in Docker with the defaults and che
 python scripts/online.py         # logo, image tag, and no clash with the main list
 ```
 
-Then open a PR titled `feat: add <app>` with just your two files in it. CI runs the same checks and starts your app for real, along with the versions that Dokploy, Coolify, CapRover, TrueNAS, Runtipi and Umbrel get. Add `--as` and one of those (like `--as dokploy`) to the `smoke.py` command if you need to try it yourself. Once it's merged, `templates.json`, the README and the website all get updated.
+Then open a PR titled `feat: add <app>` with just your two files in it. CI runs the same checks and starts your app for real, along with the versions that Dokploy, Coolify, CapRover, TrueNAS, Runtipi, Umbrel and CasaOS get. Add `--as` and one of those (like `--as dokploy`) to the `smoke.py` command if you need to try it yourself. Once it's merged, `templates.json`, the README and the website all get updated.
 
 If you can, also deploy it from Portainer itself. The template always points at this repo's compose file, so to try your own, add it as a Git stack from your fork instead (Stacks --> Add stack --> Repository). Then log in, and check your data survives a redeploy. It's the only test that catches everything.
 

@@ -1,0 +1,27 @@
+name: selfhosted-wallos
+services:
+  wallos:
+    image: bellamy/wallos:latest
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: '8282'
+        protocol: tcp
+    environment:
+      TZ: $TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/wallos-db
+        target: /var/www/html/db
+      - type: bind
+        source: /DATA/AppData/$AppID/wallos-logos
+        target: /var/www/html/images/uploads/logos
+x-casaos:
+  id: ly.peng.selfhosted.wallos
+  main: wallos
+  index: /
+  port_map: '8282'
+  scheme: http
+  icon: https://selfhosted-templates.peng.ly/zimaos/apps/ly.peng.selfhosted.wallos/logo.png
+  title: Wallos
+  version: 1.0.1+a1962812

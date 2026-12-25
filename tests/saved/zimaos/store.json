@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "store_id": "selfhosted-templates",
+  "name": "Selfhosted Templates",
+  "description": "Self-hosted apps that are ready to run, and set up to keep your data",
+  "maintainer": "NotAFlightRisk",
+  "url": "https://selfhosted-templates.peng.ly"
+}
