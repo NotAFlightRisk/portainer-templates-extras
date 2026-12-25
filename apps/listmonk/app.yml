@@ -1,0 +1,47 @@
+name: listmonk
+tagline: Newsletters and mailing lists, sent through your own mail server
+description: >-
+  Newsletter and mailing list manager with sign-up forms, templates, a drag and drop editor, a public
+  archive, and stats for opens and clicks. It sends through any SMTP server.
+categories: [Email]
+source: https://github.com/knadh/listmonk
+docs: https://listmonk.app/docs/
+logo: https://raw.githubusercontent.com/knadh/listmonk/master/static/public/static/favicon.png
+
+web:
+  service: listmonk
+  port: 9000
+
+settings:
+  LISTMONK_USERNAME:
+    label: Username
+    help: At least 3 characters.
+  LISTMONK_PASSWORD:
+    label: Password
+    help: At least 8 characters. Only used the first time it starts.
+    password: hex 16
+  LISTMONK_DB_PASSWORD:
+    label: Database password
+    help: Keep it the same when you redeploy, or listmonk can't reach its database.
+    secret: hex 32
+  LISTMONK_PORT:
+    label: Host port for the web UI
+
+login:
+  username: LISTMONK_USERNAME
+  password: LISTMONK_PASSWORD
+
+note: |
+  Open {url}, click Login, and use your username (it's `admin` if you left that blank) and password.
+  They're only used to make that account, so change them under Users after that.
+
+  Before you send anything, go to Settings --> General and set the Root URL to the address you open it on,
+  like `http://192.168.1.20:8540`. Pictures and the unsubscribe links in your emails all use it. Your
+  readers need to be able to open that address too, so if they're not on your network then it has to be a
+  public one. Your mail server goes under Settings --> SMTP.
+
+  The front page is public, with a sign-up form for any list that you've made public, and an archive of the
+  emails you've chosen to publish. Both can be turned off in the settings.
+
+  It checks for new versions once a day, which you can turn off under Settings --> General. Your lists and
+  settings are in the `listmonk-db` volume, and uploads are in `listmonk-uploads`.
