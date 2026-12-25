@@ -13,6 +13,10 @@ HOW_TO_ADD = "Settings --> App Stores --> Add appstore"
 ADDRESS, HOST = "${APP_PROTOCOL}://${APP_DOMAIN}", "${APP_HOST}"
 DATA = "${APP_DATA_DIR}/data"
 LONGEST = 32  # in bytes, as its secrets are all SHA-256 hashes
+FILLED_IN = (
+    "Runtipi fills in the address itself, so skip any bits about setting it. It uses your"
+    " server's IP address, or the app's domain if you give it one, so open it on that."
+)
 CATEGORIES = {
     "AI": "ai",
     "Automation": "automation",
@@ -62,7 +66,8 @@ def asks(app):
 
 
 def guide(app):
-    return filled_in(app, f"http://<your-host>:{app.web_port}", "its settings")
+    notes = filled_in(app, f"http://<your-host>:{app.web_port}", "its settings")
+    return [FILLED_IN, *notes] if any(s.is_address for s in app.settings) else notes
 
 
 def field(app, setting):
