@@ -1,0 +1,46 @@
+name: Linkwarden
+tagline: Save links, with a copy of each page in case it goes away
+description: >-
+  Bookmark manager that keeps a screenshot, a PDF and a readable copy of every page you save. Sort links
+  into collections, share them with other people, search all the text inside, and highlight as you read.
+categories: [Productivity, Web]
+source: https://github.com/linkwarden/linkwarden
+docs: https://docs.linkwarden.app/self-hosting/installation
+logo: https://raw.githubusercontent.com/linkwarden/linkwarden/main/apps/web/public/icon.png
+
+web:
+  service: linkwarden
+  port: 3000
+
+settings:
+  LINKWARDEN_SECRET:
+    label: Secret
+    help: Signs everyone's logins. Changing it logs everyone out.
+    secret: hex 32
+  LINKWARDEN_DB_PASSWORD:
+    label: Database password
+    help: Letters and numbers only, since it goes into a database URL.
+    secret: hex 32
+  LINKWARDEN_SEARCH_KEY:
+    label: Search key
+    help: Linkwarden's password for its search engine, at least 16 characters.
+    secret: hex 32
+  LINKWARDEN_LAN_ACCESS:
+    label: Let it save pages from your own network?
+    options: { "false": "No", "true": "Yes" }
+  LINKWARDEN_PORT:
+    label: Host port for the web UI
+  LINKWARDEN_CLOSE_SIGNUPS:
+    label: Close sign-ups
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+
+note: |
+  The first start takes a minute or two. Then open {url} straight away and sign up, as the first
+  account is the admin. Anyone else who can reach it can sign up too, so once everyone's in, add
+  `LINKWARDEN_CLOSE_SIGNUPS` set to `true` to the stack's environment variables and redeploy.
+
+  It opens each page in a browser of its own to save it, so give it a couple of GB of memory. The
+  copies are in the `linkwarden-data` volume, and your links are in `linkwarden-db`.
+
+  Site icons come from Google, and your browser checks linkwarden.app for news about new versions.

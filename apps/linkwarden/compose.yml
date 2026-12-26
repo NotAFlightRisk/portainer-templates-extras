@@ -1,0 +1,52 @@
+services:
+  linkwarden:
+    image: ghcr.io/linkwarden/linkwarden:latest
+    restart: unless-stopped
+    ports:
+      - "${LINKWARDEN_PORT:-8660}:3000"
+    environment:
+      DATABASE_URL: postgresql://linkwarden:${LINKWARDEN_DB_PASSWORD:?Set a database password}@postgres:5432/linkwarden
+      AUTH_SECRET: ${LINKWARDEN_SECRET:?Set a secret}
+      MEILI_HOST: http://meilisearch:7700
+      MEILI_MASTER_KEY: ${LINKWARDEN_SEARCH_KEY:?Set a search key}
+      NEXT_PUBLIC_DISABLE_REGISTRATION: ${LINKWARDEN_CLOSE_SIGNUPS:-false}
+      ALLOW_PRIVATE_NETWORK_ACCESS: ${LINKWARDEN_LAN_ACCESS:-false}
+    volumes:
+      - linkwarden-data:/data/data
+    healthcheck:
+      start_period: 3m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      meilisearch:
+        condition: service_started
+
+  meilisearch:
+    image: getmeili/meilisearch:v1
+    restart: unless-stopped
+    environment:
+      MEILI_MASTER_KEY: ${LINKWARDEN_SEARCH_KEY:?Set a search key}
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_UPGRADE_DB: "true"
+    volumes:
+      - linkwarden-search:/meili_data
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: linkwarden
+      POSTGRES_USER: linkwarden
+      POSTGRES_PASSWORD: ${LINKWARDEN_DB_PASSWORD:?Set a database password}
+    volumes:
+      - linkwarden-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linkwarden -d linkwarden"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  linkwarden-data:
+  linkwarden-search:
+  linkwarden-db:
