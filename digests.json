@@ -156,6 +156,7 @@
   "tolgee/tolgee:latest": "sha256:a85fb9aa173bff5ceaff27477e4d31620fa606f07cd745a87706a76c7f0ae831",
   "tombursch/kitchenowl:latest": "sha256:e7526a4df44c779dfd70da6e46d9ec77b2d934fbafd1e7ebbcab75e4d49d8ac1",
   "triliumnext/trilium:stable": "sha256:a023f1a6ffec527b0c4bff509f2f9a910aabeed7ec9be7858067646b99487bce",
+  "vabene1111/recipes:2": "sha256:03b17d8e70b94ea940df0e2d4ce39eacf25f89e8e1d15faeab44d69db6aea2d4",
   "valkey/valkey:9-alpine": "sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c",
   "verdaccio/verdaccio:7": "sha256:246ec50392b5c89f78fd1b8670d047d264ee1ea392963b1b970309e57ece8b5a",
   "vikunja/vikunja:2": "sha256:16a1048ae97df4a591b5f58e7481445c96a1fbc66bf63c0d76533259612f200a",

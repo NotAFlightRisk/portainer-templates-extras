@@ -1,0 +1,44 @@
+manifestVersion: 1.1
+id: selfhosted-tandoor
+name: Tandoor Recipes
+tagline: Keep your recipes, plan meals and write shopping lists
+icon: https://raw.githubusercontent.com/TandoorRecipes/recipes/develop/cookbook/static/assets/logo_color_512.png
+category: files
+version: 2-f5fb8a7
+port: 28640
+path: ''
+description: |-
+  Recipe manager for your whole household. Imports recipes from websites and other apps, scales the ingredients, plans your meals, and turns them into a shopping list that everyone can tick off.
+
+  The first start takes a couple of minutes, and you'll get an error page until it's done. Then open `http://umbrel.local:28640` and make the admin account straight away, since anyone who gets there first can.
+
+  Nobody else can sign up after that, unless you send them an invite link from Database --> Invite Link. That also lets them see your recipes. To let anyone join, with a space of their own, add `ENABLE_SIGNUP` set to `1` to its environment variables.
+
+  Your recipes are in the `tandoor-db` folder, and their pictures in `tandoor-media`. Anyone who has the exact link to a picture can open it without logging in.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.tandoor.dev/install/docker/
+developer: TandoorRecipes
+website: https://selfhosted-templates.peng.ly/tandoor
+repo: https://github.com/TandoorRecipes/recipes
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: TZ
+    services:
+      - tandoor
+    default: UTC
+    note: Timezone. Like Europe/London.
+  - name: ENABLE_SIGNUP
+    services:
+      - tandoor
+    default: '0'
+    note: Let anyone make an account?
+    options:
+      - '0'
+      - '1'

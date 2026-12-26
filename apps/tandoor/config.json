@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "tandoor",
+  "available": true,
+  "name": "Tandoor Recipes",
+  "tipi_version": 1,
+  "version": "2",
+  "short_desc": "Keep your recipes, plan meals and write shopping lists",
+  "author": "TandoorRecipes",
+  "source": "https://github.com/TandoorRecipes/recipes",
+  "website": "https://selfhosted-templates.peng.ly/tandoor",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8640,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "TANDOOR_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "TANDOOR_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "TANDOOR_TIMEZONE",
+      "label": "Timezone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "TANDOOR_SIGNUPS",
+      "label": "Let anyone make an account?",
+      "type": "text",
+      "required": false,
+      "hint": "This is TANDOOR_SIGNUPS in the notes.",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "No"
+        },
+        {
+          "value": "1",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}
