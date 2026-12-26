@@ -1,0 +1,68 @@
+name: PLANKA
+tagline: Kanban boards for you and your team, a lot like Trello
+description: >-
+  Project boards that update live for everyone on them. Has lists, cards, labels, due dates, checklists,
+  comments, attachments and custom fields, and can send notifications to about 100 different services.
+categories: [Project Management, Productivity]
+source: https://github.com/plankanban/planka
+docs: https://docs.planka.cloud/
+logo: https://raw.githubusercontent.com/plankanban/planka/master/client/public/logo512.png
+
+web:
+  service: planka
+  port: 1337
+
+settings:
+  PLANKA_URL:
+    label: Address you'll open it on
+    help: The full address that goes in your browser, like http://192.168.1.10:3050 or https://boards.example.com.
+    url: full
+  PLANKA_ADMIN_EMAIL:
+    label: Admin email
+    help: Pick one you'll keep. If you change it later, you'll get a second admin.
+  PLANKA_ADMIN_PASSWORD:
+    label: Admin password
+    password: hex 16
+  PLANKA_SECRET_KEY:
+    label: Secret key
+    help: Signs everyone's logins. If it ever changes, you'll all have to log in again.
+    secret: hex 32
+  PLANKA_DB_PASSWORD:
+    label: Database password
+    help: >-
+      Letters and numbers only, since it goes into a database URL. Keep it the same when you redeploy, or
+      PLANKA can't reach its database.
+    secret: hex 32
+  PLANKA_PORT:
+    label: Host port for the web UI
+  PLANKA_TRUST_PROXY:
+    label: Is it behind a reverse proxy?
+    options: { "false": "No", "true": "Yes" }
+    proxied: "true"
+    advanced: true
+
+login:
+  username: PLANKA_ADMIN_EMAIL
+  password: PLANKA_ADMIN_PASSWORD
+
+owner:
+  planka-data: "1000:1000"
+
+note: |
+  The address has to be exactly what's in your browser's address bar, with the `http://` or `https://`
+  and the port if there is one, like `http://192.168.1.10:3050`. On any other address, it just
+  spins forever once you've logged in.
+
+  Open {url} and log in with your admin email (it's `admin@example.com` if you left that blank) and
+  password. That account can't be edited inside PLANKA, so to change its password, change it here and
+  redeploy. There's no sign-up page, and you add everyone else under Administration --> Users.
+
+  Everyone has to accept some terms the first time they log in. They're only an example, so don't worry
+  about them unless you want to write your own.
+
+  Boards and accounts are in the `planka-db` volume, and attachments and pictures are in `planka-data`, so
+  back up both. It works fine over plain http.
+
+  If you put it behind a reverse proxy, let websockets through, and add `PLANKA_TRUST_PROXY` to the
+  stack's environment variables, set to `true`. It's free for your own team, but you can't sell it as a
+  service.
