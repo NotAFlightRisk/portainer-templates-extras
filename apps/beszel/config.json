@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "beszel",
+  "available": true,
+  "name": "Beszel",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Keep an eye on all your servers from one page",
+  "author": "henrygd",
+  "source": "https://github.com/henrygd/beszel",
+  "website": "https://selfhosted-templates.peng.ly/beszel",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8630,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "BESZEL_HUB_APP_URL",
+      "label": "Address you'll open it on",
+      "type": "text",
+      "required": false,
+      "hint": "Like https://beszel.example.com. Used for the links in its alerts. This is BESZEL_HUB_APP_URL in the notes."
+    }
+  ]
+}

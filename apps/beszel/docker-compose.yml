@@ -1,0 +1,24 @@
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    restart: unless-stopped
+    environment:
+      BESZEL_HUB_APP_URL:
+    volumes:
+      - ${APP_DATA_DIR}/data/beszel-data:/beszel_data
+    healthcheck:
+      test:
+        - CMD
+        - /beszel
+        - health
+        - --url
+        - http://localhost:8090
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    x-runtipi:
+      is_main: true
+      internal_port: 8090
+x-runtipi:
+  schema_version: 2
+  overrides: []

@@ -23,6 +23,10 @@
     "hash": "12c09f95733b7e3a49c82233a299504b01872cb561b245a6617a25abfb45775c",
     "version": 3
   },
+  "beszel": {
+    "hash": "77dba6b3dddda056e79250a86879cd2c04929296ad23dfa5de635bc8f7ea72bf",
+    "version": 1
+  },
   "bytebase": {
     "hash": "4c6d396ff7231c4d6ba16c19cca452162039e42a4bfacff499d0fc18893fc116",
     "version": 5
