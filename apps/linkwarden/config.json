@@ -1,0 +1,82 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "linkwarden",
+  "available": true,
+  "name": "Linkwarden",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Save links, with a copy of each page in case it goes away",
+  "author": "linkwarden",
+  "source": "https://github.com/linkwarden/linkwarden",
+  "website": "https://selfhosted-templates.peng.ly/linkwarden",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8660,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "LINKWARDEN_SECRET",
+      "label": "Secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "LINKWARDEN_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "LINKWARDEN_SEARCH_KEY",
+      "label": "Search key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "LINKWARDEN_LAN_ACCESS",
+      "label": "Let it save pages from your own network?",
+      "type": "text",
+      "required": false,
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "LINKWARDEN_CLOSE_SIGNUPS",
+      "label": "Close sign-ups",
+      "type": "text",
+      "required": false,
+      "hint": "This is LINKWARDEN_CLOSE_SIGNUPS in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

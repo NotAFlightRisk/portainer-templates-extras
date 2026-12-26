@@ -62,6 +62,7 @@
   "ghcr.io/karakeep-app/karakeep-chrome:release": "sha256:262d67285177e3cb00dd3746a5eb863330847f4826fb1888624396eeea6a78fc",
   "ghcr.io/karakeep-app/karakeep:release": "sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2",
   "ghcr.io/librechat-ai/librechat:latest": "sha256:4a3967a47031c1fdba8302a6a341be7671101e40b617f7934ba25aac69fcea2b",
+  "ghcr.io/linkwarden/linkwarden:latest": "sha256:10136c166f73e45e7db677bec1a8051353fff44dbef45875621719464f52da0d",
   "ghcr.io/livebook-dev/livebook:latest": "sha256:26386588f9c77a75a5405e4e895ee1bbce95b0f63fc5a09f71426753d5d51cf7",
   "ghcr.io/lukegus/termix:latest": "sha256:7d91608715874d2739ddb3f8a5510046ee155fee125559d08174b4b24380a314",
   "ghcr.io/maintainerr/maintainerr:3": "sha256:89dc965ed21a531b30580219ba3b9903bcc201427f8abf2efc5ff2b2ffec4e2f",

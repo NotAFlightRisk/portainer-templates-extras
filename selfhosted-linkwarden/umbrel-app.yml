@@ -1,0 +1,47 @@
+manifestVersion: 1.1
+id: selfhosted-linkwarden
+name: Linkwarden
+tagline: Save links, with a copy of each page in case it goes away
+icon: https://raw.githubusercontent.com/linkwarden/linkwarden/main/apps/web/public/icon.png
+category: files
+version: latest-081462b
+port: 28660
+path: ''
+description: |-
+  Bookmark manager that keeps a screenshot, a PDF and a readable copy of every page you save. Sort links into collections, share them with other people, search all the text inside, and highlight as you read.
+
+  The first start takes a minute or two. Then open `http://umbrel.local:28660` straight away and sign up, as the first account is the admin. Anyone else who can reach it can sign up too, so once everyone's in, add `NEXT_PUBLIC_DISABLE_REGISTRATION` set to `true` to its environment variables and redeploy.
+
+  It opens each page in a browser of its own to save it, so give it a couple of GB of memory. The copies are in the `linkwarden-data` folder, and your links are in `linkwarden-db`.
+
+  Site icons come from Google, and your browser checks linkwarden.app for news about new versions.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.linkwarden.app/self-hosting/installation
+developer: linkwarden
+website: https://selfhosted-templates.peng.ly/linkwarden
+repo: https://github.com/linkwarden/linkwarden
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: ALLOW_PRIVATE_NETWORK_ACCESS
+    services:
+      - linkwarden
+    default: 'false'
+    note: Let it save pages from your own network?
+    options:
+      - 'false'
+      - 'true'
+  - name: NEXT_PUBLIC_DISABLE_REGISTRATION
+    services:
+      - linkwarden
+    default: 'false'
+    note: Close sign-ups.
+    options:
+      - 'false'
+      - 'true'
