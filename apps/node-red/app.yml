@@ -1,0 +1,50 @@
+name: Node-RED
+tagline: Wire up devices, APIs and services by dragging boxes around
+description: >-
+  Automation you build by joining up blocks in your browser. Take a message from a sensor, a website or
+  a schedule, change it however you like, and send it on. There are thousands of add-ons, and it's a
+  favourite for smart homes and MQTT.
+categories: [Automation, Home Automation, Development]
+source: https://github.com/node-red/node-red
+docs: https://nodered.org/docs/getting-started/docker
+logo: https://raw.githubusercontent.com/node-red/node-red/main/packages/node_modules/@node-red/editor-client/src/images/node-red-icon.svg
+
+web:
+  service: node-red
+  port: 1880
+
+settings:
+  NODE_RED_USERNAME:
+    label: Username
+  NODE_RED_PASSWORD:
+    label: Password
+    help: For the editor. Anyone who gets in can run code on it, so make it a good one.
+    password: hex 16
+  NODE_RED_TIMEZONE:
+    label: Time zone
+    help: Like Europe/London. Anything you set for a certain time of day goes by this.
+  NODE_RED_PORT:
+    label: Host port for the web UI
+
+login:
+  username: NODE_RED_USERNAME
+  password: NODE_RED_PASSWORD
+
+owner:
+  node-red-data: "1000:1000"
+
+note: |
+  Open {url} and log in with your username (it's `admin` if you left that blank) and password. To change
+  either of them later, change it here and redeploy.
+
+  The login only covers the editor. Any web pages or webhooks that you make with an `http in` block, and
+  any dashboards, are open to everyone who can reach the port. So keep it on your own network, or put a
+  reverse proxy with a login in front.
+
+  Your flows, saved passwords and any add-ons you install are in the `node-red-data` volume, along with
+  the key that unlocks those passwords, so back all of it up. The rest of the settings are in
+  `settings.js` in there too. It can't see USB sticks like Zigbee ones, so use something like
+  Zigbee2MQTT for those and connect it over MQTT.
+
+  The first time you log in, it asks if you'd like update notifications. Those send the developers some
+  anonymous stats, and nothing's sent unless you say yes. It works fine over plain http.

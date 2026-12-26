@@ -1,0 +1,22 @@
+services:
+  node-red:
+    image: nodered/node-red:5
+    restart: unless-stopped
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        login="$$(node -p 'const { NODE_RED_USERNAME: username, NODE_RED_PASSWORD: password } = process.env; JSON.stringify({ type: "credentials", users: [{ username, password: require("bcryptjs").hashSync(password, 8), permissions: "*" }] })')"
+        unset NODE_RED_USERNAME NODE_RED_PASSWORD
+        exec ./entrypoint.sh -D "adminAuth=$$login"
+    ports:
+      - "${NODE_RED_PORT:-1880}:1880"
+    environment:
+      NODE_RED_USERNAME: ${NODE_RED_USERNAME:-admin}
+      NODE_RED_PASSWORD: ${NODE_RED_PASSWORD:?Set a password}
+      TZ: ${NODE_RED_TIMEZONE:-UTC}
+    volumes:
+      - node-red-data:/data
+
+volumes:
+  node-red-data:
