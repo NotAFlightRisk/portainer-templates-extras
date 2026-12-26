@@ -1,0 +1,42 @@
+name: Tandoor Recipes
+tagline: Keep your recipes, plan meals and write shopping lists
+description: >-
+  Recipe manager for your whole household. Imports recipes from websites and other apps, scales the
+  ingredients, plans your meals, and turns them into a shopping list that everyone can tick off.
+categories: [Productivity]
+source: https://github.com/TandoorRecipes/recipes
+docs: https://docs.tandoor.dev/install/docker/
+logo: https://raw.githubusercontent.com/TandoorRecipes/recipes/develop/cookbook/static/assets/logo_color_512.png
+
+web:
+  service: tandoor
+  port: 80
+
+settings:
+  TANDOOR_SECRET_KEY:
+    label: Secret key
+    help: Signs its logins, so changing it signs everyone out.
+    secret: hex 32
+  TANDOOR_DB_PASSWORD:
+    label: Database password
+    secret: hex 32
+  TANDOOR_TIMEZONE:
+    label: Timezone
+    help: Like Europe/London.
+  TANDOOR_WEB_PORT:
+    label: Host port for the web UI
+  TANDOOR_SIGNUPS:
+    label: Let anyone make an account?
+    options: { "0": "No", "1": "Yes" }
+    advanced: true
+
+note: |
+  The first start takes a couple of minutes, and you'll get an error page until it's done. Then open
+  {url} and make the admin account straight away, since anyone who gets there first can.
+
+  Nobody else can sign up after that, unless you send them an invite link from Database --> Invite
+  Link. That also lets them see your recipes. To let anyone join, with a space of their own, add
+  `TANDOOR_SIGNUPS` set to `1` to the stack's environment variables.
+
+  Your recipes are in the `tandoor-db` volume, and their pictures in `tandoor-media`. Anyone who has the
+  exact link to a picture can open it without logging in.
