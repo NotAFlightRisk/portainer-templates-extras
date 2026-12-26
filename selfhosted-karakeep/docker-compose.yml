@@ -1,0 +1,58 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-karakeep_karakeep_1
+      APP_PORT: 3000
+  karakeep:
+    image: ghcr.io/karakeep-app/karakeep:release@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /data
+      NEXTAUTH_URL: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      NEXTAUTH_SECRET: ${KARAKEEP_SECRET}
+      DISABLE_SIGNUPS: 'false'
+      MEILI_ADDR: http://selfhosted-karakeep-meilisearch:7700
+      MEILI_MASTER_KEY: ${KARAKEEP_SEARCH_KEY}
+      BROWSER_WEB_URL: http://selfhosted-karakeep-chrome:9222
+      CRAWLER_ALLOWED_INTERNAL_HOSTNAMES: ''
+      OPENAI_API_KEY: ''
+      OPENAI_BASE_URL:
+      OLLAMA_BASE_URL:
+      INFERENCE_TEXT_MODEL:
+      INFERENCE_IMAGE_MODEL:
+    volumes:
+      - ${APP_DATA_DIR}/data/karakeep-data:/data
+    depends_on:
+      - chrome
+      - meilisearch
+    networks:
+      default:
+        aliases:
+          - selfhosted-karakeep-karakeep
+  chrome:
+    image: ghcr.io/karakeep-app/karakeep-chrome:release@sha256:262d67285177e3cb00dd3746a5eb863330847f4826fb1888624396eeea6a78fc
+    restart: unless-stopped
+    init: true
+    command:
+      - --disable-gpu
+      - --disable-dev-shm-usage
+      - --hide-scrollbars
+      - --disable-blink-features=AutomationControlled
+      - --window-size=1440,900
+    networks:
+      default:
+        aliases:
+          - selfhosted-karakeep-chrome
+  meilisearch:
+    image: getmeili/meilisearch:v1@sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
+    restart: unless-stopped
+    environment:
+      MEILI_MASTER_KEY: ${KARAKEEP_SEARCH_KEY}
+      MEILI_NO_ANALYTICS: 'true'
+      MEILI_UPGRADE_DB: 'true'
+    volumes:
+      - ${APP_DATA_DIR}/data/karakeep-search:/meili_data
+    networks:
+      default:
+        aliases:
+          - selfhosted-karakeep-meilisearch

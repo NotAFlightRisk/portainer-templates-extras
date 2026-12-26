@@ -1,0 +1,75 @@
+manifestVersion: 1.1
+id: selfhosted-karakeep
+name: Karakeep
+tagline: Save links, notes and pictures, and find them again later
+icon: https://raw.githubusercontent.com/karakeep-app/karakeep/main/apps/mobile/assets/icon.png
+category: files
+version: release-cb28bc7
+port: 23950
+path: ''
+description: |-
+  Bookmark manager for links, notes, images and PDFs. Keeps a readable copy and a screenshot of each page, searches all of the text inside them, and can tag everything for you with AI. Has browser extensions, and apps for iPhone and Android.
+
+  Open `http://umbrel.local:23950` straight away and click Sign up, as the first account is the admin. After that, anyone who can open it can still sign up. To stop that, add `DISABLE_SIGNUPS` set to `true` to its environment variables. You can add people yourself under Admin settings --> Users.
+
+  If you give it an OpenAI key, then whatever you save gets sent to OpenAI to be tagged. To use Ollama instead, leave the key blank and add `OLLAMA_BASE_URL` the same way, like `http://192.168.1.20:11434`, with the names of your models in `INFERENCE_TEXT_MODEL` and `INFERENCE_IMAGE_MODEL`. For anything else that works like OpenAI, it's `OPENAI_BASE_URL` and a key.
+
+  It won't save pages from your own network unless their names or addresses are in `CRAWLER_ALLOWED_INTERNAL_HOSTNAMES`, like `nas.local,192.168.1.20`.
+
+  It comes with its own Chrome for reading pages and taking screenshots of them, so it needs about 1 GB of memory. Everything you save is in the `karakeep-data` folder, and `karakeep-search` is only the search index. It works fine over plain http, and the admin page checks GitHub for new versions.
+
+  `NEXTAUTH_URL` starts out as `http://umbrel.local:23950`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.karakeep.app/installation/docker
+developer: karakeep-app
+website: https://selfhosted-templates.peng.ly/karakeep
+repo: https://github.com/karakeep-app/karakeep
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+storage:
+  dataRoot: data
+environment:
+  - name: NEXTAUTH_URL
+    services:
+      - karakeep
+    default: http://umbrel.local:23950
+    note: Address you'll open it on. Like https://links.example.com. Links to your public lists use it.
+  - name: OPENAI_API_KEY
+    services:
+      - karakeep
+    default: ''
+    note: OpenAI key. Only for tagging things with AI, so you can leave it blank.
+  - name: DISABLE_SIGNUPS
+    services:
+      - karakeep
+    default: 'false'
+    note: Close sign-ups.
+  - name: CRAWLER_ALLOWED_INTERNAL_HOSTNAMES
+    services:
+      - karakeep
+    default: ''
+    note: Hosts on your own network it can save pages from. Like nas.local,192.168.1.20
+  - name: OPENAI_BASE_URL
+    services:
+      - karakeep
+    default: ''
+    note: Address of something that works like OpenAI.
+  - name: OLLAMA_BASE_URL
+    services:
+      - karakeep
+    default: ''
+    note: Ollama address. Like http://192.168.1.20:11434
+  - name: INFERENCE_TEXT_MODEL
+    services:
+      - karakeep
+    default: ''
+    note: Model for text.
+  - name: INFERENCE_IMAGE_MODEL
+    services:
+      - karakeep
+    default: ''
+    note: Model for pictures.

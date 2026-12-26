@@ -1,0 +1,90 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "karakeep",
+  "available": true,
+  "name": "Karakeep",
+  "tipi_version": 1,
+  "version": "release",
+  "short_desc": "Save links, notes and pictures, and find them again later",
+  "author": "karakeep-app",
+  "source": "https://github.com/karakeep-app/karakeep",
+  "website": "https://selfhosted-templates.peng.ly/karakeep",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3950,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "KARAKEEP_SECRET",
+      "label": "Secret",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "KARAKEEP_SEARCH_KEY",
+      "label": "Search key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "KARAKEEP_OPENAI_KEY",
+      "label": "OpenAI key",
+      "type": "password",
+      "required": false,
+      "hint": "Only for tagging things with AI, so you can leave it blank."
+    },
+    {
+      "env_variable": "KARAKEEP_CLOSE_SIGNUPS",
+      "label": "Close sign-ups",
+      "type": "text",
+      "required": false,
+      "hint": "This is KARAKEEP_CLOSE_SIGNUPS in the notes.",
+      "default": "false"
+    },
+    {
+      "env_variable": "KARAKEEP_LAN_HOSTS",
+      "label": "Hosts on your own network it can save pages from",
+      "type": "text",
+      "required": false,
+      "hint": "Like nas.local,192.168.1.20 This is KARAKEEP_LAN_HOSTS in the notes."
+    },
+    {
+      "env_variable": "OPENAI_BASE_URL",
+      "label": "Address of something that works like OpenAI",
+      "type": "text",
+      "required": false,
+      "hint": "This is OPENAI_BASE_URL in the notes."
+    },
+    {
+      "env_variable": "OLLAMA_BASE_URL",
+      "label": "Ollama address",
+      "type": "text",
+      "required": false,
+      "hint": "Like http://192.168.1.20:11434 This is OLLAMA_BASE_URL in the notes."
+    },
+    {
+      "env_variable": "INFERENCE_TEXT_MODEL",
+      "label": "Model for text",
+      "type": "text",
+      "required": false,
+      "hint": "This is INFERENCE_TEXT_MODEL in the notes."
+    },
+    {
+      "env_variable": "INFERENCE_IMAGE_MODEL",
+      "label": "Model for pictures",
+      "type": "text",
+      "required": false,
+      "hint": "This is INFERENCE_IMAGE_MODEL in the notes."
+    }
+  ]
+}
