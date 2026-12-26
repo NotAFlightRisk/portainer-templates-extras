@@ -75,6 +75,10 @@
     "hash": "b9d9ba47c77264e5e827244aae095a20c0d26e05467a0fef7ebc68e3e953a80b",
     "version": 1
   },
+  "docuseal": {
+    "hash": "908e269ae55e4caeba90c93c2db4e9a2310c0830b3ab971614294b24d474eed3",
+    "version": 1
+  },
   "dolibarr": {
     "hash": "4ece369be3ff667df44d94c5a64a5231769fc8723b38d9519c4b002b0dee214e",
     "version": 5

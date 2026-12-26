@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "docuseal",
+  "available": true,
+  "name": "DocuSeal",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Get documents filled in and signed online",
+  "author": "docusealco",
+  "source": "https://github.com/docusealco/docuseal",
+  "website": "https://selfhosted-templates.peng.ly/docuseal",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8620,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": []
+}
