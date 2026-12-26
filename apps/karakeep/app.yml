@@ -1,0 +1,71 @@
+name: Karakeep
+tagline: Save links, notes and pictures, and find them again later
+description: >-
+  Bookmark manager for links, notes, images and PDFs. Keeps a readable copy and a screenshot of each
+  page, searches all of the text inside them, and can tag everything for you with AI. Has browser
+  extensions, and apps for iPhone and Android.
+categories: [Productivity, Web]
+source: https://github.com/karakeep-app/karakeep
+docs: https://docs.karakeep.app/installation/docker
+logo: https://raw.githubusercontent.com/karakeep-app/karakeep/main/apps/mobile/assets/icon.png
+
+web:
+  service: karakeep
+  port: 3000
+
+settings:
+  KARAKEEP_SECRET:
+    label: Secret
+    help: Signs everyone's logins. Changing it logs everyone out.
+    secret: hex 32
+  KARAKEEP_SEARCH_KEY:
+    label: Search key
+    help: Karakeep's password for its search engine, at least 16 characters.
+    secret: hex 32
+  KARAKEEP_ADDRESS:
+    label: Address you'll open it on
+    help: Like https://links.example.com. Links to your public lists use it.
+    url: full
+  KARAKEEP_OPENAI_KEY:
+    label: OpenAI key
+    help: Only for tagging things with AI, so you can leave it blank.
+    password: chosen
+  KARAKEEP_PORT:
+    label: Host port for the web UI
+  KARAKEEP_CLOSE_SIGNUPS:
+    label: Close sign-ups
+    advanced: true
+  KARAKEEP_LAN_HOSTS:
+    label: Hosts on your own network it can save pages from
+    help: Like nas.local,192.168.1.20
+    advanced: true
+  OPENAI_BASE_URL:
+    label: Address of something that works like OpenAI
+    advanced: true
+  OLLAMA_BASE_URL:
+    label: Ollama address
+    help: Like http://192.168.1.20:11434
+    advanced: true
+  INFERENCE_TEXT_MODEL:
+    label: Model for text
+    advanced: true
+  INFERENCE_IMAGE_MODEL:
+    label: Model for pictures
+    advanced: true
+
+note: |
+  Open {url} straight away and click Sign up, as the first account is the admin. After that, anyone who can
+  open it can still sign up. To stop that, add `KARAKEEP_CLOSE_SIGNUPS` set to `true` to the stack's
+  environment variables. You can add people yourself under Admin settings --> Users.
+
+  If you give it an OpenAI key, then whatever you save gets sent to OpenAI to be tagged. To use Ollama
+  instead, leave the key blank and add `OLLAMA_BASE_URL` the same way, like `http://192.168.1.20:11434`, with
+  the names of your models in `INFERENCE_TEXT_MODEL` and `INFERENCE_IMAGE_MODEL`. For anything else that works
+  like OpenAI, it's `OPENAI_BASE_URL` and a key.
+
+  It won't save pages from your own network unless their names or addresses are in `KARAKEEP_LAN_HOSTS`, like
+  `nas.local,192.168.1.20`.
+
+  It comes with its own Chrome for reading pages and taking screenshots of them, so it needs about 1 GB of
+  memory. Everything you save is in the `karakeep-data` volume, and `karakeep-search` is only the search index.
+  It works fine over plain http, and the admin page checks GitHub for new versions.
