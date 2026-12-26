@@ -1,0 +1,84 @@
+manifestVersion: 1.1
+id: selfhosted-mealie
+name: Mealie
+tagline: Save recipes from any site and plan your meals
+icon: https://raw.githubusercontent.com/mealie-recipes/mealie/mealie-next/frontend/public/icons/android-chrome-512x512.png
+category: files
+version: latest-5027af5
+port: 29925
+path: ''
+description: |-
+  Recipe manager and meal planner for the whole household. Paste a link and it saves just the recipe, and it can put the ingredients on a shopping list. Has cookbooks, a weekly meal plan, and separate households that can share recipes.
+
+  Open `http://umbrel.local:29925` and log in as `changeme@example.com` with the password `MyPassword`. The login page shows those to everyone, so do it straight after deploying. It then asks for your own username, email and password, and the old ones stop working. It'll offer to add an AI provider too, but that's only for extras like reading recipes from photos, so you can skip it.
+
+  Nobody can sign up on their own. To add someone, click on your name, then Get Invite Link, and send them the link.
+
+  It can't load recipes from your own network, or send webhooks to it. To allow that, add `HTTP_ALLOW_LIST` to its environment variables, with names or addresses like `nas.local,192.168.1.0/24`.
+
+  To send invites and password resets by email, add `SMTP_HOST` and `SMTP_FROM_EMAIL` the same way, along with `SMTP_USER` and `SMTP_PASSWORD` if your mail server needs a login. It uses port 587, so for port 465 set `SMTP_PORT` to `465` and `SMTP_AUTH_STRATEGY` to `SSL`.
+
+  Everything's in the `mealie-data` folder. It works over plain http, but it can only keep your screen on while you cook if it's on HTTPS. The Site Settings page checks GitHub for new versions.
+
+  `BASE_URL` starts out as `http://umbrel.local:29925`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.mealie.io/documentation/getting-started/installation/installation-checklist/
+developer: mealie-recipes
+website: https://selfhosted-templates.peng.ly/mealie
+repo: https://github.com/mealie-recipes/mealie
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: changeme@example.com
+defaultPassword: MyPassword
+storage:
+  dataRoot: data
+environment:
+  - name: BASE_URL
+    services:
+      - mealie
+    default: http://umbrel.local:29925
+    note: Address you'll open it on. Like https://recipes.example.com. Links in emails and notifications use it.
+  - name: TZ
+    services:
+      - mealie
+    default: UTC
+    note: Time zone. Like Europe/London. Each night it marks that day's meals as made, and this decides when.
+  - name: HTTP_ALLOW_LIST
+    services:
+      - mealie
+    default: ''
+    note: Hosts on your own network it can reach. Like nas.local,192.168.1.0/24
+  - name: SMTP_HOST
+    services:
+      - mealie
+    default: ''
+    note: SMTP server.
+  - name: SMTP_PORT
+    services:
+      - mealie
+    default: ''
+    note: SMTP port. It's 587 if you leave this out.
+  - name: SMTP_AUTH_STRATEGY
+    services:
+      - mealie
+    default: ''
+    note: SMTP encryption. TLS, SSL or NONE. Use SSL for port 465.
+  - name: SMTP_FROM_EMAIL
+    services:
+      - mealie
+    default: ''
+    note: Address to send email from.
+  - name: SMTP_USER
+    services:
+      - mealie
+    default: ''
+    note: SMTP username.
+  - name: SMTP_PASSWORD
+    services:
+      - mealie
+    default: ''
+    note: SMTP password.

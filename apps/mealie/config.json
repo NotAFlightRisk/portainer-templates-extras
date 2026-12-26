@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "mealie",
+  "available": true,
+  "name": "Mealie",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Save recipes from any site and plan your meals",
+  "author": "mealie-recipes",
+  "source": "https://github.com/mealie-recipes/mealie",
+  "website": "https://selfhosted-templates.peng.ly/mealie",
+  "categories": [
+    "utilities"
+  ],
+  "port": 9925,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "MEALIE_TIMEZONE",
+      "label": "Time zone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Each night it marks that day's meals as made, and this decides when.",
+      "default": "UTC"
+    },
+    {
+      "env_variable": "MEALIE_LAN_HOSTS",
+      "label": "Hosts on your own network it can reach",
+      "type": "text",
+      "required": false,
+      "hint": "Like nas.local,192.168.1.0/24 This is MEALIE_LAN_HOSTS in the notes."
+    },
+    {
+      "env_variable": "SMTP_HOST",
+      "label": "SMTP server",
+      "type": "text",
+      "required": false,
+      "hint": "This is SMTP_HOST in the notes."
+    },
+    {
+      "env_variable": "SMTP_PORT",
+      "label": "SMTP port",
+      "type": "text",
+      "required": false,
+      "hint": "It's 587 if you leave this out. This is SMTP_PORT in the notes."
+    },
+    {
+      "env_variable": "SMTP_AUTH_STRATEGY",
+      "label": "SMTP encryption",
+      "type": "text",
+      "required": false,
+      "hint": "TLS, SSL or NONE. Use SSL for port 465. This is SMTP_AUTH_STRATEGY in the notes."
+    },
+    {
+      "env_variable": "SMTP_FROM_EMAIL",
+      "label": "Address to send email from",
+      "type": "text",
+      "required": false,
+      "hint": "This is SMTP_FROM_EMAIL in the notes."
+    },
+    {
+      "env_variable": "SMTP_USER",
+      "label": "SMTP username",
+      "type": "text",
+      "required": false,
+      "hint": "This is SMTP_USER in the notes."
+    },
+    {
+      "env_variable": "SMTP_PASSWORD",
+      "label": "SMTP password",
+      "type": "password",
+      "required": false,
+      "hint": "This is SMTP_PASSWORD in the notes."
+    }
+  ]
+}
