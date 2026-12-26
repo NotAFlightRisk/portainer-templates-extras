@@ -1,0 +1,29 @@
+name: DocuSeal
+tagline: Get documents filled in and signed online
+description: >-
+  Document signing, like DocuSign but on your own server. Drag signature, date and text fields onto a
+  PDF, send it to one or more people, and they fill it in and sign it from any browser. Has reusable
+  templates and an API.
+categories: [Documents, Productivity]
+source: https://github.com/docusealco/docuseal
+docs: https://www.docuseal.com/docs
+logo: https://raw.githubusercontent.com/docusealco/docuseal/master/public/apple-icon-180x180.png
+
+web:
+  service: docuseal
+  port: 3000
+
+settings:
+  DOCUSEAL_PORT:
+    label: Host port for the web UI
+
+note: |
+  Open {url} straight away, since whoever gets there first makes the admin account. It asks for the
+  app's address too, and every signing link starts with that, so give it one that the people signing
+  can open. You can change it later under Settings --> Account.
+
+  It works without email, as you can copy a signing link and send it to someone yourself. To have it
+  send them for you, add your mail server under Settings --> Email. Text messages and anything marked
+  Pro need a paid plan.
+
+  Everything's in the `docuseal-data` volume, which is the database, your documents and its secret key.
