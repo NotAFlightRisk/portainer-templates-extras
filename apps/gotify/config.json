@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "gotify",
+  "available": true,
+  "name": "Gotify",
+  "tipi_version": 1,
+  "version": "3",
+  "short_desc": "Send yourself messages from scripts, servers and apps",
+  "author": "gotify",
+  "source": "https://github.com/gotify/server",
+  "website": "https://selfhosted-templates.peng.ly/gotify",
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "port": 8610,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "GOTIFY_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "hint": "Only used the first time it starts.",
+      "default": "admin"
+    },
+    {
+      "env_variable": "GOTIFY_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "GOTIFY_SIGNUPS",
+      "label": "Let anyone make an account?",
+      "type": "text",
+      "required": false,
+      "hint": "This is GOTIFY_SIGNUPS in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

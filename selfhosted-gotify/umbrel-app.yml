@@ -1,0 +1,55 @@
+manifestVersion: 1.1
+id: selfhosted-gotify
+name: Gotify
+tagline: Send yourself messages from scripts, servers and apps
+icon: https://raw.githubusercontent.com/gotify/server/master/ui/public/static/mstile-310x310.png
+category: automation
+version: 3-b19d733
+port: 28610
+path: ''
+description: |-
+  Notification server for messages from your own scripts and apps, which show up straight away in the browser or on Android. Each app that sends gets its own token and icon, there's support for plugins, and it's one small container.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:28610` and log in with the username (it's `admin` if you left that blank) and password you set. They're only used to make that account, so change your password in Gotify's own settings after that.
+
+  To send something, make an app on the Apps page and copy its token, then run `curl "http://umbrel.local:28610/message?token=<token>" -F "title=Hello" -F "message=It works"`. Plenty of other apps can send to Gotify by themselves, and they just need the address and a token.
+
+  There's an app for Android, but not for iPhone. Browsers only show notifications over HTTPS, and everything else works fine without it. Nobody can sign up by themselves, so add people on the Users page, or add `GOTIFY_REGISTRATION` to its environment variables, set to `true`.
+
+  It's all in the `gotify-data` folder, as one SQLite database plus any pictures and plugins.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://gotify.net/docs/
+developer: gotify
+website: https://selfhosted-templates.peng.ly/gotify
+repo: https://github.com/gotify/server
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: GOTIFY_DEFAULTUSER_NAME
+    services:
+      - gotify
+    default: admin
+    note: Username. Only used the first time it starts.
+  - name: GOTIFY_DEFAULTUSER_PASS
+    services:
+      - gotify
+    default: made by Umbrel
+    note: Password. Only used the first time it starts.
+  - name: GOTIFY_REGISTRATION
+    services:
+      - gotify
+    default: 'false'
+    note: Let anyone make an account?
+    options:
+      - 'false'
+      - 'true'

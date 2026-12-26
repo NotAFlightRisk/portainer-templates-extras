@@ -147,6 +147,10 @@
     "hash": "9a29973bc1c3b9afd6a0dfe2b1ff8ab4067209041a972c1e30751160875d18cb",
     "version": 4
   },
+  "gotify": {
+    "hash": "5a5a3f28177576f8305f58e691a8487f455798ff627a42510b34e9267f35a123",
+    "version": 1
+  },
   "grist": {
     "hash": "f47dbcfa5891dde18cb8a569addf1e2025012eedeed9197e2cd3703d719e2119",
     "version": 4

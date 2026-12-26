@@ -1,0 +1,16 @@
+services:
+  gotify:
+    image: gotify/server:3
+    restart: unless-stopped
+    environment:
+      GOTIFY_DEFAULTUSER_NAME: ${GOTIFY_USERNAME:-admin}
+      GOTIFY_DEFAULTUSER_PASS: ${GOTIFY_PASSWORD:?Set a password}
+      GOTIFY_REGISTRATION: ${GOTIFY_SIGNUPS:-false}
+    volumes:
+      - ${APP_DATA_DIR}/data/gotify-data:/app/data
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+x-runtipi:
+  schema_version: 2
+  overrides: []

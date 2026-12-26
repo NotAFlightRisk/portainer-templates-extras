@@ -1,0 +1,14 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-gotify_gotify_1
+      APP_PORT: 80
+  gotify:
+    image: gotify/server:3@sha256:0d136716127ca81f2ffd451b9aaf98c3e9e335e50c0c16d5a49180b5a40468eb
+    restart: unless-stopped
+    environment:
+      GOTIFY_DEFAULTUSER_NAME: admin
+      GOTIFY_DEFAULTUSER_PASS: ${APP_PASSWORD}
+      GOTIFY_REGISTRATION: 'false'
+    volumes:
+      - ${APP_DATA_DIR}/data/gotify-data:/app/data
