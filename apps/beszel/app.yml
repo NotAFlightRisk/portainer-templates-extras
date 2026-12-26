@@ -1,0 +1,35 @@
+name: Beszel
+tagline: Keep an eye on all your servers from one page
+description: >-
+  Server monitoring that's light and quick to set up. A small agent on each server sends back its CPU,
+  memory, disks, network, temperatures and Docker containers, and you get history, charts and alerts.
+categories: [Monitoring, Dashboard]
+source: https://github.com/henrygd/beszel
+docs: https://beszel.dev/guide/getting-started
+logo: https://raw.githubusercontent.com/henrygd/beszel/main/internal/site/public/static/icon.png
+
+web:
+  service: beszel
+  port: 8090
+
+settings:
+  BESZEL_PORT:
+    label: Host port for the web UI
+  BESZEL_HUB_APP_URL:
+    label: Address you'll open it on
+    help: Like https://beszel.example.com. Used for the links in its alerts.
+    url: full
+    advanced: true
+
+note: |
+  Open {url} straight away, since whoever gets there first makes the admin account.
+
+  This is only the hub, so it won't show anything until there's an agent on each server you want to
+  watch, this one included. Click Add System, and it gives you a compose file or a command to run on
+  that server, with the key already in it.
+
+  Alerts can go to ntfy, Gotify, Discord and plenty more, under Settings --> Notifications. The links
+  in them go to `http://localhost:8090` until you add `BESZEL_HUB_APP_URL` to the stack's environment
+  variables, set to the address you open it on.
+
+  The history and settings are in the `beszel-data` volume.
