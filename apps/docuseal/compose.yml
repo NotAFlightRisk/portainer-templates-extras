@@ -1,0 +1,11 @@
+services:
+  docuseal:
+    image: docuseal/docuseal:latest
+    restart: unless-stopped
+    ports:
+      - "${DOCUSEAL_PORT:-8620}:3000"
+    volumes:
+      - docuseal-data:/data/docuseal
+
+volumes:
+  docuseal-data:
