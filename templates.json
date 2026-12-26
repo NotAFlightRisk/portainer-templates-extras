@@ -1370,6 +1370,69 @@
     {
       "id": 40,
       "type": 3,
+      "title": "Healthchecks",
+      "name": "healthchecks",
+      "description": "Keeps an eye on cron jobs, backups and anything else that runs on a schedule. Each job visits its own link when it finishes, and if one goes quiet, you get a message by email, Slack, Discord, ntfy, a webhook and plenty more. Source: https://github.com/healthchecks/healthchecks",
+      "categories": [
+        "Monitoring",
+        "Automation"
+      ],
+      "platform": "linux",
+      "logo": "https://avatars.githubusercontent.com/u/13053880",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "HEALTHCHECKS_URL",
+          "label": "Address you'll open it on (required)",
+          "description": "The full address that goes in your browser, like http://192.168.1.10:8570 or https://checks.example.com."
+        },
+        {
+          "name": "HEALTHCHECKS_EMAIL",
+          "label": "Your email",
+          "description": "What you'll log in with.",
+          "default": "admin@example.com"
+        },
+        {
+          "name": "HEALTHCHECKS_PASSWORD",
+          "label": "Password (required)",
+          "description": "Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+        },
+        {
+          "name": "HEALTHCHECKS_SECRET_KEY",
+          "label": "Secret key (required)",
+          "description": "If it ever changes, you'll have to log in again. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "HEALTHCHECKS_LAN_ACCESS",
+          "label": "Let it reach your own network?",
+          "description": "For sending alerts to something that you host yourself, like ntfy or Gotify.",
+          "select": [
+            {
+              "text": "No",
+              "value": "False",
+              "default": true
+            },
+            {
+              "text": "Yes",
+              "value": "True"
+            }
+          ]
+        },
+        {
+          "name": "HEALTHCHECKS_PORT",
+          "label": "Host port for the web UI",
+          "default": "8570"
+        }
+      ],
+      "note": "Fill in the <b>address you'll open it on</b>, <b>password</b> and <b>secret key</b> before you deploy, since the stack won't start without them. The address has to be exactly what you'll type in your browser, with the <code>http://</code> or <code>https://</code> and the port if there is one, like <code>http://192.168.1.10:8570</code>. The links that your jobs visit are made from it, and it turns away anyone who comes in on another host name. So pick one that your other machines can reach, and not <code>localhost</code>.<br><br>Open <code>http://&lt;your-host&gt;:8570</code> (or whichever port you picked) and log in with your email (it's <code>admin@example.com</code> if you left that blank) and password. They're only used to make that account, so to change your password after that, go to Account --&gt; Site Administration --&gt; Change password. There's no sign-up page.<br><br>Add a check, then put its link at the end of your job, like <code>&amp;&amp; curl -fsS &lt;link&gt;</code>. Then pick where the alerts go under Integrations. Telegram and a few others need keys that aren't set up here.<br><br>It can't send any email until you give it a server to use, so until then there's no email alerts, login links or invites, and it can't send the codes that Account Settings asks for. To set one up, add <code>HEALTHCHECKS_SMTP_HOST</code>, <code>HEALTHCHECKS_SMTP_PORT</code>, <code>HEALTHCHECKS_SMTP_USERNAME</code>, <code>HEALTHCHECKS_SMTP_PASSWORD</code> and <code>HEALTHCHECKS_SMTP_FROM</code> to the stack's environment variables.<br><br>It's all in the <code>healthchecks-data</code> volume, as one SQLite database. It works fine over plain http. If you put it behind a reverse proxy, make sure it sends <code>X-Forwarded-Proto</code>, or you won't be able to log in. Docs: <a href=\"https://healthchecks.io/docs/self_hosted/\" target=\"_blank\">healthchecks.io/docs/self_hosted</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/healthchecks/compose.yml"
+      }
+    },
+    {
+      "id": 41,
+      "type": 3,
       "title": "Homebox",
       "name": "homebox",
       "description": "Home inventory for keeping tabs on your things, from tools to insurance papers. Give each one a place, photos, receipts, serial numbers and warranty dates, print QR code labels for your boxes, and get a nudge when something needs looking after. Source: https://github.com/sysadminsmedia/homebox",
@@ -1404,7 +1467,7 @@
       }
     },
     {
-      "id": 41,
+      "id": 42,
       "type": 3,
       "title": "Homelable",
       "name": "homelable",
@@ -1446,7 +1509,7 @@
       }
     },
     {
-      "id": 42,
+      "id": 43,
       "type": 3,
       "title": "Jellystat",
       "name": "jellystat",
@@ -1482,7 +1545,7 @@
       }
     },
     {
-      "id": 43,
+      "id": 44,
       "type": 3,
       "title": "jotty·page",
       "name": "jotty",
@@ -1507,7 +1570,7 @@
       }
     },
     {
-      "id": 44,
+      "id": 45,
       "type": 3,
       "title": "JupyterLab",
       "name": "jupyterlab",
@@ -1533,7 +1596,7 @@
       }
     },
     {
-      "id": 45,
+      "id": 46,
       "type": 3,
       "title": "Kanboard",
       "name": "kanboard",
@@ -1559,7 +1622,7 @@
       }
     },
     {
-      "id": 46,
+      "id": 47,
       "type": 3,
       "title": "Kaneo",
       "name": "kaneo",
@@ -1600,7 +1663,7 @@
       }
     },
     {
-      "id": 47,
+      "id": 48,
       "type": 3,
       "title": "Karakeep",
       "name": "karakeep",
@@ -1647,7 +1710,7 @@
       }
     },
     {
-      "id": 48,
+      "id": 49,
       "type": 3,
       "title": "Kener",
       "name": "kener",
@@ -1682,7 +1745,7 @@
       }
     },
     {
-      "id": 49,
+      "id": 50,
       "type": 3,
       "title": "KitchenOwl",
       "name": "kitchenowl",
@@ -1713,7 +1776,7 @@
       }
     },
     {
-      "id": 50,
+      "id": 51,
       "type": 3,
       "title": "Langflow",
       "name": "langflow",
@@ -1750,7 +1813,7 @@
       }
     },
     {
-      "id": 51,
+      "id": 52,
       "type": 3,
       "title": "LibreChat",
       "name": "librechat",
@@ -1776,7 +1839,7 @@
       }
     },
     {
-      "id": 52,
+      "id": 53,
       "type": 3,
       "title": "LibreTranslate",
       "name": "libretranslate",
@@ -1808,7 +1871,7 @@
       }
     },
     {
-      "id": 53,
+      "id": 54,
       "type": 3,
       "title": "LinkAce",
       "name": "linkace",
@@ -1844,7 +1907,7 @@
       }
     },
     {
-      "id": 54,
+      "id": 55,
       "type": 3,
       "title": "linkding",
       "name": "linkding",
@@ -1880,7 +1943,7 @@
       }
     },
     {
-      "id": 55,
+      "id": 56,
       "type": 3,
       "title": "listmonk",
       "name": "listmonk",
@@ -1921,7 +1984,7 @@
       }
     },
     {
-      "id": 56,
+      "id": 57,
       "type": 3,
       "title": "Livebook",
       "name": "livebook",
@@ -1957,7 +2020,7 @@
       }
     },
     {
-      "id": 57,
+      "id": 58,
       "type": 3,
       "title": "Local Deep Research",
       "name": "local-deep-research",
@@ -1983,7 +2046,7 @@
       }
     },
     {
-      "id": 58,
+      "id": 59,
       "type": 3,
       "title": "LubeLogger",
       "name": "lubelogger",
@@ -2015,7 +2078,7 @@
       }
     },
     {
-      "id": 59,
+      "id": 60,
       "type": 3,
       "title": "Mail Archiver",
       "name": "mail-archiver",
@@ -2062,7 +2125,7 @@
       }
     },
     {
-      "id": 60,
+      "id": 61,
       "type": 3,
       "title": "Maintainerr",
       "name": "maintainerr",
@@ -2093,7 +2156,7 @@
       }
     },
     {
-      "id": 61,
+      "id": 62,
       "type": 3,
       "title": "marimo",
       "name": "marimo",
@@ -2129,7 +2192,7 @@
       }
     },
     {
-      "id": 62,
+      "id": 63,
       "type": 3,
       "title": "Mathesar",
       "name": "mathesar",
@@ -2160,7 +2223,7 @@
       }
     },
     {
-      "id": 63,
+      "id": 64,
       "type": 3,
       "title": "Mealie",
       "name": "mealie",
@@ -2197,7 +2260,7 @@
       }
     },
     {
-      "id": 64,
+      "id": 65,
       "type": 3,
       "title": "Memos",
       "name": "memos",
@@ -2222,7 +2285,7 @@
       }
     },
     {
-      "id": 65,
+      "id": 66,
       "type": 3,
       "title": "Mermaid Live Editor",
       "name": "mermaid-live-editor",
@@ -2248,7 +2311,7 @@
       }
     },
     {
-      "id": 66,
+      "id": 67,
       "type": 3,
       "title": "Miniflux",
       "name": "miniflux",
@@ -2311,7 +2374,7 @@
       }
     },
     {
-      "id": 67,
+      "id": 68,
       "type": 3,
       "title": "MyIP",
       "name": "myip",
@@ -2342,7 +2405,7 @@
       }
     },
     {
-      "id": 68,
+      "id": 69,
       "type": 3,
       "title": "n8n",
       "name": "n8n",
@@ -2400,7 +2463,7 @@
       }
     },
     {
-      "id": 69,
+      "id": 70,
       "type": 3,
       "title": "NocoBase",
       "name": "nocobase",
@@ -2436,7 +2499,7 @@
       }
     },
     {
-      "id": 70,
+      "id": 71,
       "type": 3,
       "title": "NocoDB",
       "name": "nocodb",
@@ -2478,7 +2541,7 @@
       }
     },
     {
-      "id": 71,
+      "id": 72,
       "type": 3,
       "title": "Node-RED",
       "name": "node-red",
@@ -2521,7 +2584,7 @@
       }
     },
     {
-      "id": 72,
+      "id": 73,
       "type": 3,
       "title": "NodeBB",
       "name": "nodebb",
@@ -2552,7 +2615,7 @@
       }
     },
     {
-      "id": 73,
+      "id": 74,
       "type": 3,
       "title": "Nogon",
       "name": "nogon",
@@ -2588,7 +2651,7 @@
       }
     },
     {
-      "id": 74,
+      "id": 75,
       "type": 3,
       "title": "NoteDiscovery",
       "name": "notediscovery",
@@ -2624,7 +2687,7 @@
       }
     },
     {
-      "id": 75,
+      "id": 76,
       "type": 3,
       "title": "ntfy",
       "name": "ntfy",
@@ -2683,7 +2746,7 @@
       }
     },
     {
-      "id": 76,
+      "id": 77,
       "type": 3,
       "title": "OmniTools",
       "name": "omnitools",
@@ -2710,7 +2773,7 @@
       }
     },
     {
-      "id": 77,
+      "id": 78,
       "type": 3,
       "title": "OneDev",
       "name": "onedev",
@@ -2741,7 +2804,7 @@
       }
     },
     {
-      "id": 78,
+      "id": 79,
       "type": 3,
       "title": "Open Notebook",
       "name": "open-notebook",
@@ -2783,7 +2846,7 @@
       }
     },
     {
-      "id": 79,
+      "id": 80,
       "type": 3,
       "title": "Opengist",
       "name": "opengist",
@@ -2814,7 +2877,7 @@
       }
     },
     {
-      "id": 80,
+      "id": 81,
       "type": 3,
       "title": "openGym",
       "name": "opengym",
@@ -2845,7 +2908,7 @@
       }
     },
     {
-      "id": 81,
+      "id": 82,
       "type": 3,
       "title": "OpenList",
       "name": "openlist",
@@ -2872,7 +2935,7 @@
       }
     },
     {
-      "id": 82,
+      "id": 83,
       "type": 3,
       "title": "Paperless-AI",
       "name": "paperless-ai",
@@ -2898,7 +2961,7 @@
       }
     },
     {
-      "id": 83,
+      "id": 84,
       "type": 3,
       "title": "Paperless-ngx",
       "name": "paperless-ngx",
@@ -2946,7 +3009,7 @@
       }
     },
     {
-      "id": 84,
+      "id": 85,
       "type": 3,
       "title": "Papra",
       "name": "papra",
@@ -2982,7 +3045,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 86,
       "type": 3,
       "title": "Part-DB",
       "name": "part-db",
@@ -3017,7 +3080,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 87,
       "type": 3,
       "title": "Password Pusher",
       "name": "password-pusher",
@@ -3053,7 +3116,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 88,
       "type": 3,
       "title": "phpIPAM",
       "name": "phpipam",
@@ -3090,7 +3153,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 89,
       "type": 3,
       "title": "PicoShare",
       "name": "picoshare",
@@ -3120,7 +3183,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 90,
       "type": 3,
       "title": "Pinry",
       "name": "pinry",
@@ -3161,7 +3224,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 91,
       "type": 3,
       "title": "PLANKA",
       "name": "planka",
@@ -3213,7 +3276,7 @@
       }
     },
     {
-      "id": 91,
+      "id": 92,
       "type": 3,
       "title": "PlantUML Server",
       "name": "plantuml-server",
@@ -3239,7 +3302,7 @@
       }
     },
     {
-      "id": 92,
+      "id": 93,
       "type": 3,
       "title": "PsiTransfer",
       "name": "psitransfer",
@@ -3274,7 +3337,7 @@
       }
     },
     {
-      "id": 93,
+      "id": 94,
       "type": 3,
       "title": "Pulse",
       "name": "pulse",
@@ -3300,7 +3363,7 @@
       }
     },
     {
-      "id": 94,
+      "id": 95,
       "type": 3,
       "title": "Readeck",
       "name": "readeck",
@@ -3326,7 +3389,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 96,
       "type": 3,
       "title": "Reitti",
       "name": "reitti",
@@ -3357,7 +3420,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 97,
       "type": 3,
       "title": "RSS-Bridge",
       "name": "rss-bridge",
@@ -3388,7 +3451,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 98,
       "type": 3,
       "title": "RSSHub",
       "name": "rsshub",
@@ -3419,7 +3482,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 99,
       "type": 3,
       "title": "RustFS",
       "name": "rustfs",
@@ -3460,7 +3523,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 100,
       "type": 3,
       "title": "Rustrak",
       "name": "rustrak",
@@ -3524,7 +3587,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 101,
       "type": 3,
       "title": "Ryot",
       "name": "ryot",
@@ -3572,7 +3635,7 @@
       }
     },
     {
-      "id": 101,
+      "id": 102,
       "type": 3,
       "title": "SearXNG",
       "name": "searxng",
@@ -3603,7 +3666,7 @@
       }
     },
     {
-      "id": 102,
+      "id": 103,
       "type": 3,
       "title": "Seerr",
       "name": "seerr",
@@ -3634,7 +3697,7 @@
       }
     },
     {
-      "id": 103,
+      "id": 104,
       "type": 3,
       "title": "SillyTavern",
       "name": "sillytavern",
@@ -3669,7 +3732,7 @@
       }
     },
     {
-      "id": 104,
+      "id": 105,
       "type": 3,
       "title": "SilverBullet",
       "name": "silverbullet",
@@ -3696,7 +3759,7 @@
       }
     },
     {
-      "id": 105,
+      "id": 106,
       "type": 3,
       "title": "SiYuan",
       "name": "siyuan",
@@ -3734,7 +3797,7 @@
       }
     },
     {
-      "id": 106,
+      "id": 107,
       "type": 3,
       "title": "SnapOtter",
       "name": "snapotter",
@@ -3766,7 +3829,7 @@
       }
     },
     {
-      "id": 107,
+      "id": 108,
       "type": 3,
       "title": "SnappyMail",
       "name": "snappymail",
@@ -3791,7 +3854,7 @@
       }
     },
     {
-      "id": 108,
+      "id": 109,
       "type": 3,
       "title": "Snipe-IT",
       "name": "snipe-it",
@@ -3838,7 +3901,7 @@
       }
     },
     {
-      "id": 109,
+      "id": 110,
       "type": 3,
       "title": "SparkyFitness",
       "name": "sparkyfitness",
@@ -3888,7 +3951,7 @@
       }
     },
     {
-      "id": 110,
+      "id": 111,
       "type": 3,
       "title": "Spliit",
       "name": "spliit",
@@ -3918,7 +3981,7 @@
       }
     },
     {
-      "id": 111,
+      "id": 112,
       "type": 3,
       "title": "Spoolman",
       "name": "spoolman",
@@ -3943,7 +4006,7 @@
       }
     },
     {
-      "id": 112,
+      "id": 113,
       "type": 3,
       "title": "Stirling PDF",
       "name": "stirling-pdf",
@@ -3979,7 +4042,7 @@
       }
     },
     {
-      "id": 113,
+      "id": 114,
       "type": 3,
       "title": "Super Productivity",
       "name": "super-productivity",
@@ -4005,7 +4068,7 @@
       }
     },
     {
-      "id": 114,
+      "id": 115,
       "type": 3,
       "title": "Sure",
       "name": "sure",
@@ -4040,7 +4103,7 @@
       }
     },
     {
-      "id": 115,
+      "id": 116,
       "type": 3,
       "title": "Syncthing",
       "name": "syncthing",
@@ -4083,7 +4146,7 @@
       }
     },
     {
-      "id": 116,
+      "id": 117,
       "type": 3,
       "title": "Teable",
       "name": "teable",
@@ -4125,7 +4188,7 @@
       }
     },
     {
-      "id": 117,
+      "id": 118,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -4156,7 +4219,7 @@
       }
     },
     {
-      "id": 118,
+      "id": 119,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -4182,7 +4245,7 @@
       }
     },
     {
-      "id": 119,
+      "id": 120,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -4218,7 +4281,7 @@
       }
     },
     {
-      "id": 120,
+      "id": 121,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -4260,7 +4323,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -4308,7 +4371,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -4334,7 +4397,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -4381,7 +4444,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -4422,7 +4485,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -4447,7 +4510,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -4473,7 +4536,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -4509,7 +4572,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -4545,7 +4608,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -4576,7 +4639,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -4606,7 +4669,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -4632,7 +4695,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -4658,7 +4721,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -4695,7 +4758,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -4746,7 +4809,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
