@@ -116,6 +116,7 @@
   "neosmemo/memos:stable": "sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274",
   "nocobase/nocobase:latest": "sha256:1e2b31e44161dd95b51d022c25ea69d893a6fc5dd22318936eebd754a56924d2",
   "nocodb/nocodb:latest": "sha256:21ad9b7518dce838a8c858a642405b2341f1f795b0ac5f5f98e4c89fbdde9d11",
+  "nodered/node-red:5": "sha256:00fffe22270e5d7428240f1ba249dcb5ef7559e2744ffe0878d6d5eb94d032c8",
   "openlistteam/openlist:latest": "sha256:a014c4d7c9ea4960a57eb22d0541c1753d141016846e8e0f67f3547d573d4547",
   "pglombardo/pwpush:2": "sha256:1ff553ac3e305463e330a7e6ccccf66ed3e08d18fad90d549938f764558d24d0",
   "pgvector/pgvector:pg16": "sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30",

@@ -1,0 +1,23 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-node-red_node-red_1
+      APP_PORT: 1880
+  node-red:
+    image: nodered/node-red:5@sha256:00fffe22270e5d7428240f1ba249dcb5ef7559e2744ffe0878d6d5eb94d032c8
+    restart: unless-stopped
+    entrypoint:
+      - /bin/bash
+      - -c
+    command:
+      - |
+        set -e
+        login="$$(node -p 'const { NODE_RED_USERNAME: username, NODE_RED_PASSWORD: password } = process.env; JSON.stringify({ type: "credentials", users: [{ username, password: require("bcryptjs").hashSync(password, 8), permissions: "*" }] })')"
+        unset NODE_RED_USERNAME NODE_RED_PASSWORD
+        exec ./entrypoint.sh -D "adminAuth=$$login"
+    environment:
+      NODE_RED_USERNAME: admin
+      NODE_RED_PASSWORD: ${APP_PASSWORD}
+      TZ: UTC
+    volumes:
+      - ${APP_DATA_DIR}/data/node-red-data:/data

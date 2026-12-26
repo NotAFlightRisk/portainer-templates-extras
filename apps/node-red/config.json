@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "node-red",
+  "available": true,
+  "name": "Node-RED",
+  "tipi_version": 1,
+  "version": "5",
+  "short_desc": "Wire up devices, APIs and services by dragging boxes around",
+  "author": "node-red",
+  "source": "https://github.com/node-red/node-red",
+  "website": "https://selfhosted-templates.peng.ly/node-red",
+  "categories": [
+    "automation",
+    "development"
+  ],
+  "port": 1880,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "NODE_RED_USERNAME",
+      "label": "Username",
+      "type": "text",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "env_variable": "NODE_RED_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "For the editor. Anyone who gets in can run code on it, so make it a good one. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "NODE_RED_TIMEZONE",
+      "label": "Time zone",
+      "type": "text",
+      "required": false,
+      "hint": "Like Europe/London. Anything you set for a certain time of day goes by this.",
+      "default": "UTC"
+    }
+  ]
+}

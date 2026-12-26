@@ -1,0 +1,52 @@
+manifestVersion: 1.1
+id: selfhosted-node-red
+name: Node-RED
+tagline: Wire up devices, APIs and services by dragging boxes around
+icon: https://raw.githubusercontent.com/node-red/node-red/main/packages/node_modules/@node-red/editor-client/src/images/node-red-icon.svg
+category: automation
+version: 5-ca33425
+port: 21880
+path: ''
+description: |-
+  Automation you build by joining up blocks in your browser. Take a message from a sensor, a website or a schedule, change it however you like, and send it on. There are thousands of add-ons, and it's a favourite for smart homes and MQTT.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  Open `http://umbrel.local:21880` and log in with your username (it's `admin` if you left that blank) and password. To change either of them later, change it here and redeploy.
+
+  The login only covers the editor. Any web pages or webhooks that you make with an `http in` block, and any dashboards, are open to everyone who can reach the port. So keep it on your own network, or put a reverse proxy with a login in front.
+
+  Your flows, saved passwords and any add-ons you install are in the `node-red-data` folder, along with the key that unlocks those passwords, so back all of it up. The rest of the settings are in `settings.js` in there too. It can't see USB sticks like Zigbee ones, so use something like Zigbee2MQTT for those and connect it over MQTT.
+
+  The first time you log in, it asks if you'd like update notifications. Those send the developers some anonymous stats, and nothing's sent unless you say yes. It works fine over plain http.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://nodered.org/docs/getting-started/docker
+developer: node-red
+website: https://selfhosted-templates.peng.ly/node-red
+repo: https://github.com/node-red/node-red
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: NODE_RED_USERNAME
+    services:
+      - node-red
+    default: admin
+    note: Username.
+  - name: NODE_RED_PASSWORD
+    services:
+      - node-red
+    default: made by Umbrel
+    note: Password. For the editor. Anyone who gets in can run code on it, so make it a good one.
+  - name: TZ
+    services:
+      - node-red
+    default: UTC
+    note: Time zone. Like Europe/London. Anything you set for a certain time of day goes by this.

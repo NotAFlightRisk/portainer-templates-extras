@@ -275,6 +275,10 @@
     "hash": "c28a1a810913483d59b2690a6f7b9333208e93d50ec09b41c503feeb98f51f64",
     "version": 1
   },
+  "node-red": {
+    "hash": "a5ae1bcc894a8d90533f42c2b1999cd2b73156e353abb17660332a30b4e976ac",
+    "version": 1
+  },
   "nodebb": {
     "hash": "73f03bf5afc557dde7b38c12520875f09c24b0f001ae0ea2afdc949765a02229",
     "version": 4
