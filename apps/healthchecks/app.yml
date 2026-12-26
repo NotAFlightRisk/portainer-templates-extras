@@ -1,0 +1,83 @@
+name: Healthchecks
+tagline: Get told when a backup or scheduled job doesn't run
+description: >-
+  Keeps an eye on cron jobs, backups and anything else that runs on a schedule. Each job visits its own
+  link when it finishes, and if one goes quiet, you get a message by email, Slack, Discord, ntfy, a
+  webhook and plenty more.
+categories: [Monitoring, Automation]
+source: https://github.com/healthchecks/healthchecks
+docs: https://healthchecks.io/docs/self_hosted/
+logo: https://avatars.githubusercontent.com/u/13053880
+
+web:
+  service: healthchecks
+  port: 8000
+
+settings:
+  HEALTHCHECKS_URL:
+    label: Address you'll open it on
+    help: The full address that goes in your browser, like http://192.168.1.10:8570 or https://checks.example.com.
+    url: full
+  HEALTHCHECKS_EMAIL:
+    label: Your email
+    help: What you'll log in with.
+  HEALTHCHECKS_PASSWORD:
+    label: Password
+    help: Only used the first time it starts.
+    password: hex 16
+  HEALTHCHECKS_SECRET_KEY:
+    label: Secret key
+    help: If it ever changes, you'll have to log in again.
+    secret: hex 32
+  HEALTHCHECKS_LAN_ACCESS:
+    label: Let it reach your own network?
+    help: For sending alerts to something that you host yourself, like ntfy or Gotify.
+    options: { "False": "No", "True": "Yes" }
+  HEALTHCHECKS_PORT:
+    label: Host port for the web UI
+  HEALTHCHECKS_SMTP_HOST:
+    label: Email server
+    advanced: true
+  HEALTHCHECKS_SMTP_PORT:
+    label: Email server port
+    help: It has to be one that uses STARTTLS, which is usually 587.
+    advanced: true
+  HEALTHCHECKS_SMTP_USERNAME:
+    label: Email server username
+    advanced: true
+  HEALTHCHECKS_SMTP_PASSWORD:
+    label: Email server password
+    password: chosen
+    advanced: true
+  HEALTHCHECKS_SMTP_FROM:
+    label: Address that emails come from
+    advanced: true
+
+login:
+  username: HEALTHCHECKS_EMAIL
+  password: HEALTHCHECKS_PASSWORD
+
+owner:
+  healthchecks-data: "999:0"
+
+note: |
+  The address has to be exactly what you'll type in your browser, with the `http://` or `https://` and the
+  port if there is one, like `http://192.168.1.10:8570`. The links that your jobs visit are made from it,
+  and it turns away anyone who comes in on another host name. So pick one that your other machines can
+  reach, and not `localhost`.
+
+  Open {url} and log in with your email (it's `admin@example.com` if you left that blank) and password.
+  They're only used to make that account, so to change your password after that, go to Account --> Site
+  Administration --> Change password. There's no sign-up page.
+
+  Add a check, then put its link at the end of your job, like `&& curl -fsS <link>`. Then pick where the
+  alerts go under Integrations. Telegram and a few others need keys that aren't set up here.
+
+  It can't send any email until you give it a server to use, so until then there's no email alerts, login
+  links or invites, and it can't send the codes that Account Settings asks for. To set one up, add
+  `HEALTHCHECKS_SMTP_HOST`, `HEALTHCHECKS_SMTP_PORT`, `HEALTHCHECKS_SMTP_USERNAME`,
+  `HEALTHCHECKS_SMTP_PASSWORD` and `HEALTHCHECKS_SMTP_FROM` to the stack's environment variables.
+
+  It's all in the `healthchecks-data` volume, as one SQLite database. It works fine over
+  plain http. If you put it behind a reverse proxy, make sure it sends `X-Forwarded-Proto`, or you won't
+  be able to log in.
