@@ -12,13 +12,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 131 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 131 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 131 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 131 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 125 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 130 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 130 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 132 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 132 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 132 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 132 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 126 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 131 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 131 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 56 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 56 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -104,6 +104,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/ui-components/style/icons/jupyter/jupyter.svg" width="16" alt="" /> [JupyterLab](https://github.com/jupyter/docker-stacks) | Python notebooks for poking at data |  |
 | <img src="https://raw.githubusercontent.com/kanboard/kanboard/main/assets/img/adaptive-favicon.svg" width="16" alt="" /> [Kanboard](https://github.com/kanboard/kanboard) | Kanban boards that stay out of the way |  |
 | <img src="https://raw.githubusercontent.com/usekaneo/kaneo/main/apps/web/public/favicon.svg" width="16" alt="" /> [Kaneo](https://github.com/usekaneo/kaneo) | Project boards for small teams, with a backlog and Gantt charts | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/karakeep-app/karakeep/main/apps/mobile/assets/icon.png" width="16" alt="" /> [Karakeep](https://github.com/karakeep-app/karakeep) | Save links, notes and pictures, and find them again later | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/rajnandan1/kener/main/static/logo.png" width="16" alt="" /> [Kener](https://github.com/rajnandan1/kener) | Status page that does its own monitoring | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/TomBursch/kitchenowl/main/kitchenowl/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png" width="16" alt="" /> [KitchenOwl](https://github.com/TomBursch/kitchenowl) | Shopping lists and recipes for the household | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/langflow-ai/langflow/main/src/frontend/src/assets/LangflowLogoColor.svg" width="16" alt="" /> [Langflow](https://github.com/langflow-ai/langflow) | Build AI agents and workflows by dragging boxes | ZimaOS, CasaOS |
