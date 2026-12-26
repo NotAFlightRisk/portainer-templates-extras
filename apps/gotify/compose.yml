@@ -1,0 +1,15 @@
+services:
+  gotify:
+    image: gotify/server:3
+    restart: unless-stopped
+    ports:
+      - "${GOTIFY_PORT:-8610}:80"
+    environment:
+      GOTIFY_DEFAULTUSER_NAME: ${GOTIFY_USERNAME:-admin}
+      GOTIFY_DEFAULTUSER_PASS: ${GOTIFY_PASSWORD:?Set a password}
+      GOTIFY_REGISTRATION: ${GOTIFY_SIGNUPS:-false}
+    volumes:
+      - gotify-data:/app/data
+
+volumes:
+  gotify-data:
