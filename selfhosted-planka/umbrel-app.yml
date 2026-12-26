@@ -1,0 +1,64 @@
+manifestVersion: 1.1
+id: selfhosted-planka
+name: PLANKA
+tagline: Kanban boards for you and your team, a lot like Trello
+icon: https://raw.githubusercontent.com/plankanban/planka/master/client/public/logo512.png
+category: files
+version: latest-78cbdd1
+port: 23050
+path: ''
+description: |-
+  Project boards that update live for everyone on them. Has lists, cards, labels, due dates, checklists, comments, attachments and custom fields, and can send notifications to about 100 different services.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The address has to be exactly what's in your browser's address bar, with the `http://` or `https://` and the port if there is one, like `http://192.168.1.10:3050`. On any other address, it just spins forever once you've logged in.
+
+  Open `http://umbrel.local:23050` and log in with your admin email (it's `admin@example.com` if you left that blank) and password. That account can't be edited inside PLANKA, so to change its password, change it here and redeploy. There's no sign-up page, and you add everyone else under Administration --> Users.
+
+  Everyone has to accept some terms the first time they log in. They're only an example, so don't worry about them unless you want to write your own.
+
+  Boards and accounts are in the `planka-db` folder, and attachments and pictures are in `planka-data`, so back up both. It works fine over plain http.
+
+  If you put it behind a reverse proxy, let websockets through, and add `TRUST_PROXY` to its environment variables, set to `true`. It's free for your own team, but you can't sell it as a service.
+
+  `BASE_URL` starts out as `http://umbrel.local:23050`, so change that if you open it on any other address.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://docs.planka.cloud/
+developer: plankanban
+website: https://selfhosted-templates.peng.ly/planka
+repo: https://github.com/plankanban/planka
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin@example.com
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: BASE_URL
+    services:
+      - planka
+    default: http://umbrel.local:23050
+    note: Address you'll open it on. The full address that goes in your browser, like http://192.168.1.10:3050 or https://boards.example.com.
+  - name: DEFAULT_ADMIN_EMAIL
+    services:
+      - planka
+    default: admin@example.com
+    note: Admin email. Pick one you'll keep. If you change it later, you'll get a second admin.
+  - name: DEFAULT_ADMIN_PASSWORD
+    services:
+      - planka
+    default: made by Umbrel
+    note: Admin password.
+  - name: TRUST_PROXY
+    services:
+      - planka
+    default: 'true'
+    note: Is it behind a reverse proxy?
+    options:
+      - 'false'
+      - 'true'

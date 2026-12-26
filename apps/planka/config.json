@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "planka",
+  "available": true,
+  "name": "PLANKA",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Kanban boards for you and your team, a lot like Trello",
+  "author": "plankanban",
+  "source": "https://github.com/plankanban/planka",
+  "website": "https://selfhosted-templates.peng.ly/planka",
+  "categories": [
+    "utilities"
+  ],
+  "port": 3050,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "PLANKA_ADMIN_EMAIL",
+      "label": "Admin email",
+      "type": "text",
+      "required": false,
+      "hint": "Pick one you'll keep. If you change it later, you'll get a second admin.",
+      "default": "admin@example.com"
+    },
+    {
+      "env_variable": "PLANKA_ADMIN_PASSWORD",
+      "label": "Admin password",
+      "type": "password",
+      "required": true,
+      "hint": "Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "PLANKA_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "PLANKA_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "PLANKA_TRUST_PROXY",
+      "label": "Is it behind a reverse proxy?",
+      "type": "text",
+      "required": false,
+      "hint": "This is PLANKA_TRUST_PROXY in the notes.",
+      "default": "false",
+      "options": [
+        {
+          "value": "false",
+          "label": "No"
+        },
+        {
+          "value": "true",
+          "label": "Yes"
+        }
+      ]
+    }
+  ]
+}

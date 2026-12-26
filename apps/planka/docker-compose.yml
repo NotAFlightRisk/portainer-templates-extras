@@ -1,0 +1,43 @@
+services:
+  planka:
+    image: ghcr.io/plankanban/planka:latest
+    restart: unless-stopped
+    environment:
+      BASE_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      DATABASE_URL: postgresql://planka:${PLANKA_DB_PASSWORD:?Set a database password}@postgres/planka
+      SECRET_KEY: ${PLANKA_SECRET_KEY:?Set a secret key}
+      DEFAULT_ADMIN_EMAIL: ${PLANKA_ADMIN_EMAIL:-admin@example.com}
+      DEFAULT_ADMIN_PASSWORD: ${PLANKA_ADMIN_PASSWORD:?Set an admin password}
+      DEFAULT_ADMIN_NAME: Admin
+      DEFAULT_ADMIN_USERNAME: admin
+      TRUST_PROXY: ${PLANKA_TRUST_PROXY:-false}
+      OUTGOING_BLOCKED_HOSTS: localhost,postgres
+    volumes:
+      - ${APP_DATA_DIR}/data/planka-data:/app/data
+    healthcheck:
+      start_period: 2m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 1337
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: planka
+      POSTGRES_USER: planka
+      POSTGRES_PASSWORD: ${PLANKA_DB_PASSWORD:?Set a database password}
+    volumes:
+      - ${APP_DATA_DIR}/data/planka-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U planka -d planka
+      interval: 10s
+      timeout: 5s
+      retries: 5
+x-runtipi:
+  schema_version: 2
+  overrides: []

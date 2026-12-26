@@ -71,6 +71,7 @@
   "ghcr.io/nodebb/nodebb:4.x": "sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13",
   "ghcr.io/paperless-ngx/paperless-ngx:latest": "sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517",
   "ghcr.io/papra-hq/papra:latest": "sha256:05f71d94948fb63b3db76154e292cf5a81521ee15f9f0289a39633b6f2f5e678",
+  "ghcr.io/plankanban/planka:latest": "sha256:f767ab97b878265ea1fff826867718d6ffa95dac04cd979fb5db82489806fb51",
   "ghcr.io/pouzor/homelable-backend:latest": "sha256:a1e0cf0c138dcf3d5d07036079fa33fef5b6d37d55410f7dce9a367ea3e5f431",
   "ghcr.io/pouzor/homelable-frontend:latest": "sha256:7daa0cab8c23be473b683f3759ca6cc1099af055cf09ab88108b4e1e14303864",
   "ghcr.io/sassanix/warracker/main:latest": "sha256:66051d0db16ee8f6c2f50755d34ea1136231be4188fb21ca8f21afe70685ee41",

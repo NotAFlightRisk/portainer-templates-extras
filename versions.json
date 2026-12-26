@@ -355,6 +355,10 @@
     "hash": "e385392f8623aeb9bf900a1e3f6055654ba2eb690a07826e80bf400bada25989",
     "version": 1
   },
+  "planka": {
+    "hash": "8829f1ce561e4cd6d79064653f2b4fcb666c4e7b6fcb917c0e230aa7db383083",
+    "version": 1
+  },
   "plantuml-server": {
     "hash": "72a98d76914227e233fac4a8381cb73d2895e9e84a033f3a7a43f752f6743f3a",
     "version": 3
