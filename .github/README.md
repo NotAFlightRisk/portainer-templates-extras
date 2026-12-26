@@ -12,13 +12,13 @@ Find your platform, paste in the URL, and the apps show up in its list. If you n
 <!-- platforms -->
 | Platform | Apps | Where to go | What to paste |
 | --- | --- | --- | --- |
-| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 139 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 139 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
-| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 139 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
-| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 139 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
-| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 133 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
-| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 138 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
-| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 138 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
+| [Portainer](https://selfhosted-templates.peng.ly/portainer) | 140 | Settings --> App Templates | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Dockhand](https://selfhosted-templates.peng.ly/dockhand) | 140 | Templates --> Sources --> Add source | `https://selfhosted-templates.peng.ly/templates.json` |
+| [Arcane](https://selfhosted-templates.peng.ly/arcane) | 140 | Templates --> Registries --> Add Registry | `https://selfhosted-templates.peng.ly/arcane.json` |
+| [Dokploy](https://selfhosted-templates.peng.ly/dokploy) | 140 | Create --> Template --> Template source | `https://selfhosted-templates.peng.ly/dokploy` |
+| [CapRover](https://selfhosted-templates.peng.ly/caprover) | 134 | Apps --> Create App --> One-Click App | `https://selfhosted-templates.peng.ly/caprover` |
+| [Runtipi](https://selfhosted-templates.peng.ly/runtipi) | 139 | Settings --> App Stores --> Add appstore | `https://selfhosted-templates.peng.ly/runtipi.git` |
+| [Umbrel](https://selfhosted-templates.peng.ly/umbrel) | 139 | App Store --> three dots --> Community App Stores | `https://selfhosted-templates.peng.ly/umbrel.git` |
 | [ZimaOS](https://selfhosted-templates.peng.ly/zimaos) | 58 | App Store --> gear by Community store --> + | `https://selfhosted-templates.peng.ly/zimaos/store.json` |
 | [CasaOS](https://selfhosted-templates.peng.ly/casaos) | 58 | App Store --> number of apps (top right) --> More apps | `https://selfhosted-templates.peng.ly/casaos.zip` |
 <!-- /platforms -->
@@ -178,6 +178,7 @@ The `.env` starts with how to get going, then says what each setting is for. Fil
 | <img src="https://raw.githubusercontent.com/super-productivity/super-productivity/master/src/assets/icons/icon-512x512.png" width="16" alt="" /> [Super Productivity](https://github.com/super-productivity/super-productivity) | To-do list with time tracking built in |  |
 | <img src="https://raw.githubusercontent.com/we-promise/sure/main/public/android-chrome-512x512.png" width="16" alt="" /> [Sure](https://github.com/we-promise/sure) | Your whole net worth in one place | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/syncthing/syncthing/main/assets/logo-only.svg" width="16" alt="" /> [Syncthing](https://github.com/syncthing/syncthing) | Keep folders in sync between your own devices | ZimaOS, CasaOS |
+| <img src="https://raw.githubusercontent.com/TandoorRecipes/recipes/develop/cookbook/static/assets/logo_color_512.png" width="16" alt="" /> [Tandoor Recipes](https://github.com/TandoorRecipes/recipes) | Keep your recipes, plan meals and write shopping lists | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/teableio/teable/develop/apps/nextjs-app/public/images/favicon/favicon.svg" width="16" alt="" /> [Teable](https://github.com/teableio/teable) | Spreadsheet-style database, like Airtable | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/sismics/docs/master/docs-web/src/main/webapp/src/img/icons/icon-384x384.png" width="16" alt="" /> [Teedy](https://github.com/sismics/docs) | Tag, search and share your scanned documents | ZimaOS, CasaOS |
 | <img src="https://raw.githubusercontent.com/Termix-SSH/Termix/main/public/icon.svg" width="16" alt="" /> [Termix](https://github.com/Termix-SSH/Termix) | SSH terminal and server manager in the browser |  |

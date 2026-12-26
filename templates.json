@@ -4237,6 +4237,47 @@
     {
       "id": 120,
       "type": 3,
+      "title": "Tandoor Recipes",
+      "name": "tandoor",
+      "description": "Recipe manager for your whole household. Imports recipes from websites and other apps, scales the ingredients, plans your meals, and turns them into a shopping list that everyone can tick off. Source: https://github.com/TandoorRecipes/recipes",
+      "categories": [
+        "Productivity"
+      ],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/TandoorRecipes/recipes/develop/cookbook/static/assets/logo_color_512.png",
+      "restart_policy": "unless-stopped",
+      "env": [
+        {
+          "name": "TANDOOR_SECRET_KEY",
+          "label": "Secret key (required)",
+          "description": "Signs its logins, so changing it signs everyone out. Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "TANDOOR_DB_PASSWORD",
+          "label": "Database password (required)",
+          "description": "Generate one with: openssl rand -hex 32"
+        },
+        {
+          "name": "TANDOOR_TIMEZONE",
+          "label": "Timezone",
+          "description": "Like Europe/London.",
+          "default": "UTC"
+        },
+        {
+          "name": "TANDOOR_WEB_PORT",
+          "label": "Host port for the web UI",
+          "default": "8640"
+        }
+      ],
+      "note": "Fill in the <b>secret key</b> and <b>database password</b> before you deploy, since the stack won't start without them. The first start takes a couple of minutes, and you'll get an error page until it's done. Then open <code>http://&lt;your-host&gt;:8640</code> (or whichever port you picked) and make the admin account straight away, since anyone who gets there first can.<br><br>Nobody else can sign up after that, unless you send them an invite link from Database --&gt; Invite Link. That also lets them see your recipes. To let anyone join, with a space of their own, add <code>TANDOOR_SIGNUPS</code> set to <code>1</code> to the stack's environment variables.<br><br>Your recipes are in the <code>tandoor-db</code> volume, and their pictures in <code>tandoor-media</code>. Anyone who has the exact link to a picture can open it without logging in. Docs: <a href=\"https://docs.tandoor.dev/install/docker/\" target=\"_blank\">docs.tandoor.dev/install/docker</a>",
+      "repository": {
+        "url": "https://github.com/NotAFlightRisk/selfhosted-templates",
+        "stackfile": "apps/tandoor/compose.yml"
+      }
+    },
+    {
+      "id": 121,
+      "type": 3,
       "title": "Teable",
       "name": "teable",
       "description": "Spreadsheet-style database in the vein of Airtable, built on Postgres: grid, kanban, calendar, gallery and form views, file attachments, formulas, real-time collaboration and an API. Source: https://github.com/teableio/teable",
@@ -4277,7 +4318,7 @@
       }
     },
     {
-      "id": 121,
+      "id": 122,
       "type": 3,
       "title": "Teedy",
       "name": "teedy",
@@ -4308,7 +4349,7 @@
       }
     },
     {
-      "id": 122,
+      "id": 123,
       "type": 3,
       "title": "Termix",
       "name": "termix",
@@ -4334,7 +4375,7 @@
       }
     },
     {
-      "id": 123,
+      "id": 124,
       "type": 3,
       "title": "Tolgee",
       "name": "tolgee",
@@ -4370,7 +4411,7 @@
       }
     },
     {
-      "id": 124,
+      "id": 125,
       "type": 3,
       "title": "transfer.sh",
       "name": "transfer-sh",
@@ -4412,7 +4453,7 @@
       }
     },
     {
-      "id": 125,
+      "id": 126,
       "type": 3,
       "title": "TREK",
       "name": "trek",
@@ -4460,7 +4501,7 @@
       }
     },
     {
-      "id": 126,
+      "id": 127,
       "type": 3,
       "title": "Trilium Notes",
       "name": "trilium",
@@ -4486,7 +4527,7 @@
       }
     },
     {
-      "id": 127,
+      "id": 128,
       "type": 3,
       "title": "tududi",
       "name": "tududi",
@@ -4533,7 +4574,7 @@
       }
     },
     {
-      "id": 128,
+      "id": 129,
       "type": 3,
       "title": "Umami",
       "name": "umami",
@@ -4574,7 +4615,7 @@
       }
     },
     {
-      "id": 129,
+      "id": 130,
       "type": 3,
       "title": "Uptime Kuma",
       "name": "uptime-kuma",
@@ -4599,7 +4640,7 @@
       }
     },
     {
-      "id": 130,
+      "id": 131,
       "type": 3,
       "title": "Verdaccio",
       "name": "verdaccio",
@@ -4625,7 +4666,7 @@
       }
     },
     {
-      "id": 131,
+      "id": 132,
       "type": 3,
       "title": "Vikunja",
       "name": "vikunja",
@@ -4661,7 +4702,7 @@
       }
     },
     {
-      "id": 132,
+      "id": 133,
       "type": 3,
       "title": "Wakapi",
       "name": "wakapi",
@@ -4697,7 +4738,7 @@
       }
     },
     {
-      "id": 133,
+      "id": 134,
       "type": 3,
       "title": "Wallos",
       "name": "wallos",
@@ -4728,7 +4769,7 @@
       }
     },
     {
-      "id": 134,
+      "id": 135,
       "type": 3,
       "title": "Warracker",
       "name": "warracker",
@@ -4758,7 +4799,7 @@
       }
     },
     {
-      "id": 135,
+      "id": 136,
       "type": 3,
       "title": "Watcharr",
       "name": "watcharr",
@@ -4784,7 +4825,7 @@
       }
     },
     {
-      "id": 136,
+      "id": 137,
       "type": 3,
       "title": "WBO",
       "name": "wbo",
@@ -4810,7 +4851,7 @@
       }
     },
     {
-      "id": 137,
+      "id": 138,
       "type": 3,
       "title": "Yamtrack",
       "name": "yamtrack",
@@ -4847,7 +4888,7 @@
       }
     },
     {
-      "id": 138,
+      "id": 139,
       "type": 3,
       "title": "YOURLS",
       "name": "yourls",
@@ -4898,7 +4939,7 @@
       }
     },
     {
-      "id": 139,
+      "id": 140,
       "type": 3,
       "title": "Zipline",
       "name": "zipline",
