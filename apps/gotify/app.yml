@@ -1,0 +1,47 @@
+name: Gotify
+tagline: Send yourself messages from scripts, servers and apps
+description: >-
+  Notification server for messages from your own scripts and apps, which show up straight away in the
+  browser or on Android. Each app that sends gets its own token and icon, there's support for plugins,
+  and it's one small container.
+categories: [Messaging, Automation]
+source: https://github.com/gotify/server
+docs: https://gotify.net/docs/
+logo: https://raw.githubusercontent.com/gotify/server/master/ui/public/static/mstile-310x310.png
+
+web:
+  service: gotify
+  port: 80
+
+settings:
+  GOTIFY_USERNAME:
+    label: Username
+    help: Only used the first time it starts.
+  GOTIFY_PASSWORD:
+    label: Password
+    help: Only used the first time it starts.
+    password: hex 16
+  GOTIFY_PORT:
+    label: Host port for the web UI
+  GOTIFY_SIGNUPS:
+    label: Let anyone make an account?
+    options: { "false": "No", "true": "Yes" }
+    advanced: true
+
+login:
+  username: GOTIFY_USERNAME
+  password: GOTIFY_PASSWORD
+
+note: |
+  Open {url} and log in with the username (it's `admin` if you left that blank) and password you set.
+  They're only used to make that account, so change your password in Gotify's own settings after that.
+
+  To send something, make an app on the Apps page and copy its token, then run
+  `curl "{url}/message?token=<token>" -F "title=Hello" -F "message=It works"`. Plenty of other apps can
+  send to Gotify by themselves, and they just need the address and a token.
+
+  There's an app for Android, but not for iPhone. Browsers only show notifications over HTTPS, and
+  everything else works fine without it. Nobody can sign up by themselves, so add people on the Users page,
+  or add `GOTIFY_SIGNUPS` to the stack's environment variables, set to `true`.
+
+  It's all in the `gotify-data` volume, as one SQLite database plus any pictures and plugins.
