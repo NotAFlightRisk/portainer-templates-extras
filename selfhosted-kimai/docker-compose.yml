@@ -1,0 +1,47 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-kimai_kimai_1
+      APP_PORT: 8001
+  kimai:
+    image: kimai/kimai2:2@sha256:757118290f3b1a8434d58ceb8b7b1a00d36f94bb36288c902061f370f9c7d849
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kimai:${KIMAI_DB_PASSWORD}@selfhosted-kimai-db:3306/kimai?charset=utf8mb4&serverVersion=11.4.0-MariaDB
+      ADMINMAIL: admin@example.com
+      ADMINPASS: ${APP_PASSWORD}
+      TRUSTED_PROXIES: REMOTE_ADDR
+      TRUSTED_HOSTS: ''
+      MAILER_URL: null://localhost
+      MAILER_FROM: kimai@example.com
+    volumes:
+      - ${APP_DATA_DIR}/data/kimai-data:/opt/kimai/var/data
+      - ${APP_DATA_DIR}/data/kimai-plugins:/opt/kimai/var/plugins
+    healthcheck:
+      start_period: 3m
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - selfhosted-kimai-kimai
+  db:
+    image: mariadb:11.4@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: kimai
+      MARIADB_USER: kimai
+      MARIADB_PASSWORD: ${KIMAI_DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/kimai-db:/var/lib/mysql
+    healthcheck:
+      test: mariadb-admin ping -h 127.0.0.1 -u kimai -p"$$MARIADB_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      default:
+        aliases:
+          - selfhosted-kimai-db

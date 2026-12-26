@@ -1,0 +1,79 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "kimai",
+  "available": true,
+  "name": "Kimai",
+  "tipi_version": 1,
+  "version": "2",
+  "short_desc": "Track your time, and turn it into invoices",
+  "author": "kimai",
+  "source": "https://github.com/kimai/kimai",
+  "website": "https://selfhosted-templates.peng.ly/kimai",
+  "categories": [
+    "utilities"
+  ],
+  "port": 8650,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "KIMAI_EMAIL",
+      "label": "Email",
+      "type": "text",
+      "required": false,
+      "hint": "For the admin account. Only used the first time it starts.",
+      "default": "admin@example.com"
+    },
+    {
+      "env_variable": "KIMAI_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "At least 8 characters. Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "KIMAI_DB_PASSWORD",
+      "label": "Database password",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "KIMAI_TRUSTED_PROXIES",
+      "label": "Reverse proxies it trusts",
+      "type": "text",
+      "required": false,
+      "hint": "Set this to REMOTE_ADDR if it's behind one. This is KIMAI_TRUSTED_PROXIES in the notes.",
+      "default": "127.0.0.1"
+    },
+    {
+      "env_variable": "KIMAI_TRUSTED_HOSTS",
+      "label": "Host names it answers to",
+      "type": "text",
+      "required": false,
+      "hint": "Like kimai.example.com|127.0.0.1. Password resets need it, and its health check needs the 127.0.0.1. This is KIMAI_TRUSTED_HOSTS in the notes."
+    },
+    {
+      "env_variable": "KIMAI_MAIL_URL",
+      "label": "Mail server",
+      "type": "password",
+      "required": false,
+      "hint": "Like smtp://user:password@mail.example.com:587 This is KIMAI_MAIL_URL in the notes.",
+      "default": "null://localhost"
+    },
+    {
+      "env_variable": "KIMAI_MAIL_FROM",
+      "label": "Address it sends from",
+      "type": "text",
+      "required": false,
+      "hint": "This is KIMAI_MAIL_FROM in the notes.",
+      "default": "kimai@example.com"
+    }
+  ]
+}

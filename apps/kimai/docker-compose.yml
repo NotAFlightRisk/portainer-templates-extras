@@ -1,0 +1,41 @@
+services:
+  kimai:
+    image: kimai/kimai2:2
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql://kimai:${KIMAI_DB_PASSWORD:?Set a database password}@db:3306/kimai?charset=utf8mb4&serverVersion=11.4.0-MariaDB
+      ADMINMAIL: ${KIMAI_EMAIL:-admin@example.com}
+      ADMINPASS: ${KIMAI_PASSWORD:?Set a password}
+      TRUSTED_PROXIES: ${KIMAI_TRUSTED_PROXIES:-127.0.0.1}
+      TRUSTED_HOSTS: ${KIMAI_TRUSTED_HOSTS:-}
+      MAILER_URL: ${KIMAI_MAIL_URL:-null://localhost}
+      MAILER_FROM: ${KIMAI_MAIL_FROM:-kimai@example.com}
+    volumes:
+      - ${APP_DATA_DIR}/data/kimai-data:/opt/kimai/var/data
+      - ${APP_DATA_DIR}/data/kimai-plugins:/opt/kimai/var/plugins
+    healthcheck:
+      start_period: 3m
+    depends_on:
+      db:
+        condition: service_healthy
+    x-runtipi:
+      is_main: true
+      internal_port: 8001
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: kimai
+      MARIADB_USER: kimai
+      MARIADB_PASSWORD: ${KIMAI_DB_PASSWORD:?Set a database password}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - ${APP_DATA_DIR}/data/kimai-db:/var/lib/mysql
+    healthcheck:
+      test: mariadb-admin ping -h 127.0.0.1 -u kimai -p"$$MARIADB_PASSWORD"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+x-runtipi:
+  schema_version: 2
+  overrides: []

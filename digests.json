@@ -101,6 +101,7 @@
   "jbtronics/part-db1:latest": "sha256:ab5459c4dc2743b97f3db7803be1301df3645e5bbe48a60a524128d88e2a0285",
   "johannesjo/super-productivity:latest": "sha256:8de78030eac0f9be84f0304c0476991cc18ec55a5ac19d02995b74efdb074a17",
   "kanboard/kanboard:latest": "sha256:b6f8947d588fdb71e2bd7bca22cd9f07ca8b04366265fa20b81ca41b2cd628ce",
+  "kimai/kimai2:2": "sha256:757118290f3b1a8434d58ceb8b7b1a00d36f94bb36288c902061f370f9c7d849",
   "langflowai/langflow:latest": "sha256:dc6cfd3439a5996644bfccc0a4ef6cc14c6a1006378a8ebb6a6b4d3353ae1f33",
   "lfnovo/open_notebook:v1-latest": "sha256:c68615cc01ce2c6fc1b57ef368e114bd9dc7eff8ff555f3100e3e9986dc356a6",
   "libretranslate/libretranslate:latest": "sha256:c8c79a3cb672ca300b0b34f2091c3ccf8027676305abd0f2a357d595e7e78bba",

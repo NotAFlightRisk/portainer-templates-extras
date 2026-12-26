@@ -1,0 +1,67 @@
+manifestVersion: 1.1
+id: selfhosted-kimai
+name: Kimai
+tagline: Track your time, and turn it into invoices
+icon: https://raw.githubusercontent.com/kimai/kimai/main/public/touch-icon-512x512.png
+category: files
+version: 2-33d6e43
+port: 28650
+path: ''
+description: |-
+  Time tracker for freelancers and teams. Log hours against customers, projects and activities, then get reports, timesheets, exports and invoices out of it. Has rates, budgets, teams and an API.
+
+  Umbrel makes up the password, and shows you it when you open the app.
+
+  The first start takes a minute or two. Then open `http://umbrel.local:28650` and log in as `admin`, with the password you set. That and the email are only used the first time, so change them in Kimai after that.
+
+  Nobody can sign up by themselves, so add people under System --> Users. If it's behind a reverse proxy, add `TRUSTED_PROXIES` set to `REMOTE_ADDR` to its environment variables.
+
+  To let people reset their own passwords, add `MAILER_URL` (like `smtp://user:password@mail.example.com:587`), `MAILER_FROM` and `TRUSTED_HOSTS` there too. That last one is the host name you open it on, then `|127.0.0.1`, like `kimai.example.com|127.0.0.1`. Kimai turns away any other host, and the `127.0.0.1` is for its own health check.
+
+  Your hours are in the `kimai-db` folder, invoices in `kimai-data`, and any plugins you add go in `kimai-plugins`.
+
+  Umbrel asks for your Umbrel password before it opens an app. To let other people or other apps in, right-click its icon, open Settings and turn off **Require Umbrel login**. Its environment variables are in there too, under Advanced.
+
+  Docs: https://www.kimai.org/documentation/
+developer: kimai
+website: https://selfhosted-templates.peng.ly/kimai
+repo: https://github.com/kimai/kimai
+support: https://github.com/NotAFlightRisk/selfhosted-templates/issues
+gallery: []
+dependencies: []
+releaseNotes: ''
+defaultUsername: admin
+deterministicPassword: true
+storage:
+  dataRoot: data
+environment:
+  - name: ADMINMAIL
+    services:
+      - kimai
+    default: admin@example.com
+    note: Email. For the admin account. Only used the first time it starts.
+  - name: ADMINPASS
+    services:
+      - kimai
+    default: made by Umbrel
+    note: Password. At least 8 characters. Only used the first time it starts.
+  - name: TRUSTED_PROXIES
+    services:
+      - kimai
+    default: REMOTE_ADDR
+    note: Reverse proxies it trusts. Set this to REMOTE_ADDR if it's behind one.
+  - name: TRUSTED_HOSTS
+    services:
+      - kimai
+    default: ''
+    note: Host names it answers to. Like kimai.example.com|127.0.0.1. Password resets need it, and its health check needs the 127.0.0.1.
+  - name: MAILER_URL
+    services:
+      - kimai
+    default: null://localhost
+    note: Mail server. Like smtp://user:password@mail.example.com:587
+  - name: MAILER_FROM
+    services:
+      - kimai
+    default: kimai@example.com
+    note: Address it sends from.
