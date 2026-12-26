@@ -155,6 +155,10 @@
     "hash": "3629ed817341d4adf135f5df3cf4fd8e77992b187672c3411a4bd9c5a24b57bf",
     "version": 4
   },
+  "homebox": {
+    "hash": "8911c55b6e2a3fd6a82b29bb36d2b21e351cff61d7c07003d318a799bf3ad57b",
+    "version": 1
+  },
   "homelable": {
     "hash": "47f8874b013dc8d5029c11b28ef5706e75ffd8778200051c847959e0783eda5b",
     "version": 6

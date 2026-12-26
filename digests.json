@@ -79,6 +79,7 @@
   "ghcr.io/sillytavern/sillytavern:latest": "sha256:fc2541b2407b435ba8d6cdb0a547fe99872ccd7a0adb3d66a5f2a6fc75dd6bfb",
   "ghcr.io/silverbulletmd/silverbullet:latest-slim": "sha256:111e1501cbe7b9c362b14c9ffb3ea1e8d5c32924dc9d46a127b4d790336c3ad0",
   "ghcr.io/spliit-app/spliit:latest": "sha256:cfaf0f84ef4f11cd3e4c46329039a0f1f51a7d7bf8cc218bf7c1b366e58a99f1",
+  "ghcr.io/sysadminsmedia/homebox:latest": "sha256:9d0b64776c694f018c0ca06faf52105a33ca376024f46bb58e6ab0e2b728bb61",
   "ghcr.io/teableio/teable:latest": "sha256:bcbfb2cdfe536032a69a3edae2c5ab725615f175006119f675b5cf6109012aae",
   "ghcr.io/thomiceli/opengist:1": "sha256:a6f90c5ce5f62b484e40646c84518fcb45b16da86e653913f7faef0f7f9509f0",
   "ghcr.io/toeverything/affine:stable": "sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099",
