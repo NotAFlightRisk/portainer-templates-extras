@@ -1,0 +1,105 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "healthchecks",
+  "available": true,
+  "name": "Healthchecks",
+  "tipi_version": 1,
+  "version": "latest",
+  "short_desc": "Get told when a backup or scheduled job doesn't run",
+  "author": "healthchecks",
+  "source": "https://github.com/healthchecks/healthchecks",
+  "website": "https://selfhosted-templates.peng.ly/healthchecks",
+  "categories": [
+    "utilities",
+    "automation"
+  ],
+  "port": 8570,
+  "url_suffix": "",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "form_fields": [
+    {
+      "env_variable": "HEALTHCHECKS_EMAIL",
+      "label": "Your email",
+      "type": "text",
+      "required": false,
+      "hint": "What you'll log in with.",
+      "default": "admin@example.com"
+    },
+    {
+      "env_variable": "HEALTHCHECKS_PASSWORD",
+      "label": "Password",
+      "type": "password",
+      "required": true,
+      "hint": "Only used the first time it starts. Pick a long one, or generate it with: openssl rand -hex 16"
+    },
+    {
+      "env_variable": "HEALTHCHECKS_SECRET_KEY",
+      "label": "Secret key",
+      "type": "random",
+      "encoding": "hex",
+      "min": 64
+    },
+    {
+      "env_variable": "HEALTHCHECKS_LAN_ACCESS",
+      "label": "Let it reach your own network?",
+      "type": "text",
+      "required": false,
+      "hint": "For sending alerts to something that you host yourself, like ntfy or Gotify.",
+      "default": "False",
+      "options": [
+        {
+          "value": "False",
+          "label": "No"
+        },
+        {
+          "value": "True",
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "env_variable": "HEALTHCHECKS_SMTP_HOST",
+      "label": "Email server",
+      "type": "text",
+      "required": false,
+      "hint": "This is HEALTHCHECKS_SMTP_HOST in the notes.",
+      "default": "localhost"
+    },
+    {
+      "env_variable": "HEALTHCHECKS_SMTP_PORT",
+      "label": "Email server port",
+      "type": "text",
+      "required": false,
+      "hint": "It has to be one that uses STARTTLS, which is usually 587. This is HEALTHCHECKS_SMTP_PORT in the notes.",
+      "default": "587"
+    },
+    {
+      "env_variable": "HEALTHCHECKS_SMTP_USERNAME",
+      "label": "Email server username",
+      "type": "text",
+      "required": false,
+      "hint": "This is HEALTHCHECKS_SMTP_USERNAME in the notes."
+    },
+    {
+      "env_variable": "HEALTHCHECKS_SMTP_PASSWORD",
+      "label": "Email server password",
+      "type": "password",
+      "required": false,
+      "hint": "This is HEALTHCHECKS_SMTP_PASSWORD in the notes."
+    },
+    {
+      "env_variable": "HEALTHCHECKS_SMTP_FROM",
+      "label": "Address that emails come from",
+      "type": "text",
+      "required": false,
+      "hint": "This is HEALTHCHECKS_SMTP_FROM in the notes.",
+      "default": "healthchecks@example.org"
+    }
+  ]
+}

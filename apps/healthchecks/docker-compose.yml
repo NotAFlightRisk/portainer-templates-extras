@@ -1,0 +1,42 @@
+services:
+  healthchecks:
+    image: healthchecks/healthchecks:latest
+    restart: unless-stopped
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        ./manage.py migrate
+        ./manage.py shell -c 'from django.contrib.auth.models import User; exit(not User.objects.filter(is_superuser=True).exists())' ||
+          ./manage.py createsuperuser --email "$$HEALTHCHECKS_EMAIL" --password "$$HEALTHCHECKS_PASSWORD"
+        unset HEALTHCHECKS_EMAIL HEALTHCHECKS_PASSWORD
+        exec ./run.sh
+    environment:
+      HEALTHCHECKS_EMAIL: ${HEALTHCHECKS_EMAIL:-admin@example.com}
+      HEALTHCHECKS_PASSWORD: ${HEALTHCHECKS_PASSWORD:?Set a password}
+      SITE_ROOT: ${APP_PROTOCOL}://${APP_DOMAIN}
+      SECRET_KEY: ${HEALTHCHECKS_SECRET_KEY:?Set a secret key}
+      DB: sqlite
+      DB_NAME: /data/hc.sqlite
+      DEBUG: 'False'
+      REGISTRATION_OPEN: 'False'
+      SITE_NAME: Healthchecks
+      INTEGRATIONS_ALLOW_PRIVATE_IPS: ${HEALTHCHECKS_LAN_ACCESS:-False}
+      APPRISE_ENABLED: 'True'
+      EMAIL_HOST: ${HEALTHCHECKS_SMTP_HOST:-localhost}
+      EMAIL_PORT: ${HEALTHCHECKS_SMTP_PORT:-587}
+      EMAIL_HOST_USER: ${HEALTHCHECKS_SMTP_USERNAME:-}
+      EMAIL_HOST_PASSWORD: ${HEALTHCHECKS_SMTP_PASSWORD:-}
+      DEFAULT_FROM_EMAIL: ${HEALTHCHECKS_SMTP_FROM:-healthchecks@example.org}
+    volumes:
+      - ${APP_DATA_DIR}/data/healthchecks-data:/data
+    healthcheck:
+      interval: 10s
+      start_period: 2m
+    x-runtipi:
+      is_main: true
+      internal_port: 8000
+x-runtipi:
+  schema_version: 2
+  overrides: []

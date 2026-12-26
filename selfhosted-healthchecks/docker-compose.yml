@@ -1,0 +1,40 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: selfhosted-healthchecks_healthchecks_1
+      APP_PORT: 8000
+  healthchecks:
+    image: healthchecks/healthchecks:latest@sha256:b9bbb91f605a57715808cb0c356e7e426727cd0223cc4138d1d2ef07b073f09b
+    restart: unless-stopped
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        ./manage.py migrate
+        ./manage.py shell -c 'from django.contrib.auth.models import User; exit(not User.objects.filter(is_superuser=True).exists())' ||
+          ./manage.py createsuperuser --email "$$HEALTHCHECKS_EMAIL" --password "$$HEALTHCHECKS_PASSWORD"
+        unset HEALTHCHECKS_EMAIL HEALTHCHECKS_PASSWORD
+        exec ./run.sh
+    environment:
+      HEALTHCHECKS_EMAIL: admin@example.com
+      HEALTHCHECKS_PASSWORD: ${APP_PASSWORD}
+      SITE_ROOT: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      SECRET_KEY: ${HEALTHCHECKS_SECRET_KEY}
+      DB: sqlite
+      DB_NAME: /data/hc.sqlite
+      DEBUG: 'False'
+      REGISTRATION_OPEN: 'False'
+      SITE_NAME: Healthchecks
+      INTEGRATIONS_ALLOW_PRIVATE_IPS: 'False'
+      APPRISE_ENABLED: 'True'
+      EMAIL_HOST: localhost
+      EMAIL_PORT: '587'
+      EMAIL_HOST_USER: ''
+      EMAIL_HOST_PASSWORD: ''
+      DEFAULT_FROM_EMAIL: healthchecks@example.org
+    volumes:
+      - ${APP_DATA_DIR}/data/healthchecks-data:/data
+    healthcheck:
+      interval: 10s
+      start_period: 2m
